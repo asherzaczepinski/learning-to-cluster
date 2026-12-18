@@ -20,10 +20,15 @@ LOG="$HERE/cloud/vast-run.log"
 el(){ echo "[$(date '+%H:%M:%S')] $*" | tee -a "$LOG"; }
 vast(){ curl -s --retry 3 --max-time 40 -H "Authorization: Bearer $K" "$@"; }
 
-Q='{"rentable":{"eq":true},"rented":{"eq":false},"num_gpus":{"eq":1},"verified":{"eq":true},"gpu_ram":{"gte":16000},"total_flops":{"gte":'"$MIN_TFLOPS"'},"cpu_cores_effective":{"gte":16},"inet_down":{"gte":200},"reliability2":{"gte":0.97},"disk_space":{"gte":30},"dph_total":{"lte":'"$MAX_DPH"'},"cuda_max_good":{"gte":12.4},"type":"on-demand","order":[["dph_total","asc"]],"limit":5}'
+AVOID=""; [ -f "$HERE/cloud/avoid_machines.txt" ] && for m in $(cat "$HERE/cloud/avoid_machines.txt"); do AVOID="$AVOID\"machine_id\":{\"neq\":$m},"; done
+Q='{"rentable":{"eq":true},"rented":{"eq":false},"num_gpus":{"eq":1},"verified":{"eq":true},"gpu_ram":{"gte":16000},"total_flops":{"gte":'"$MIN_TFLOPS"'},"cpu_cores_effective":{"gte":16},"inet_down":{"gte":200},"reliability2":{"gte":0.97},"disk_space":{"gte":30},"dph_total":{"lte":'"$MAX_DPH"'},'"$AVOID"'"cuda_max_good":{"gte":12.4},"type":"on-demand","order":[["dph_total","asc"]],"limit":5}'
+export AVOID_IPS="$HERE/cloud/avoid_ips.txt"
 read -r OID GPU PRICE CORES LOC < <(vast -G "https://console.vast.ai/api/v0/bundles/" --data-urlencode "q=$Q" | python3 -c "
 import json,sys
-o=json.load(sys.stdin)['offers'][0]
+import os
+bad=set(open(os.environ['AVOID_IPS']).read().split()) if os.path.exists(os.environ.get('AVOID_IPS','')) else set()
+offers=[x for x in json.load(sys.stdin)['offers'] if (x.get('public_ipaddr') or '').strip() not in bad]
+o=offers[0]
 print(o['id'], o['gpu_name'].replace(' ','_'), round(o['dph_total'],3), int(o.get('cpu_cores_effective',0)), (o.get('geolocation') or '?').replace(' ','_'))")
 [ -z "${OID:-}" ] && { el "no offer under \$$MAX_DPH/hr right now"; exit 1; }
 CREDIT=$(vast "https://console.vast.ai/api/v0/users/current/" | python3 -c "import json,sys; print(round(float(json.load(sys.stdin).get('credit',0)),2))")
@@ -55,9 +60,14 @@ el "ssh ok ($h:$p)"
 # self-delete after the time limit, even if this Mac disconnects
 SSH "nohup bash -c 'sleep $((MAX_HOURS*3600)); curl -s -X DELETE -H \"Authorization: Bearer $K\" https://console.vast.ai/api/v0/instances/\$CONTAINER_ID/' >/dev/null 2>&1 &" || true
 SSH "export DEBIAN_FRONTEND=noninteractive; (command -v rsync >/dev/null || (apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq rsync >/dev/null 2>&1)); command -v rsync" | tee -a "$LOG"
-rsync -a -e "ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -p $p -i $HOME/.ssh/id_ed25519" \
-  --exclude .venv --exclude '*.npz' --exclude site --exclude 'router' --exclude '__pycache__' --exclude 'results/*.png' --exclude 'runs' --exclude '.git' \
-  "$HERE/" "root@$h:/root/ltc/" && el "code copied"
+COPIED=0
+for try in 1 2 3; do
+  rsync -a --partial --timeout=120 -e "ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -p $p -i $HOME/.ssh/id_ed25519" \
+  --exclude .venv --include 'realpool/' --include 'realpool/cache/***' --exclude '*.npz' --exclude site --exclude 'router' --exclude '__pycache__' --exclude 'results/*.png' --exclude 'runs' --exclude '.git' --exclude 'baselines' --exclude 'paper' --exclude 'ckpt_conv.pt' --exclude 'ckpt_conv2.pt' --exclude 'ckpt_ctx.pt' --exclude 'ckpt2.pt' --exclude 'ckpt_hd.pt' \
+  "$HERE/" "root@$h:/root/ltc/" && { el "code copied"; COPIED=1; break; }
+  el "upload attempt $try failed; retrying"; sleep 15
+done
+[ $COPIED = 1 ] || { el "!! code copy failed; deleting the box"; exit 1; }
 SSH "pip install -q scikit-learn scipy diptest matplotlib 2>&1 | tail -1; nvidia-smi --query-gpu=name --format=csv,noheader; nproc"
 SSH "cd /root/ltc && setsid nohup bash $EXP > /root/exp.log 2>&1 < /dev/null &"
 el "experiments started; polling"

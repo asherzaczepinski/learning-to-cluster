@@ -14,3 +14,4 @@
 [00:01] night queue finished
 [00:12] night queue started
 [01:23] night queue finished
+[07:56] real-data run launched on instance 66636941; Mac must stay on until the pull (~09:10)

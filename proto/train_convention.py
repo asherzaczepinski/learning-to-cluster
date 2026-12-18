@@ -10,6 +10,7 @@ exactly like the universal model.
 import argparse
 import math
 import os
+import sys
 import time
 
 import numpy as np
@@ -26,15 +27,26 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 class Stream(IterableDataset):
-    def __init__(self, bs, seed):
-        self.bs, self.seed = bs, seed
+    def __init__(self, bs, seed, real_frac=0.0):
+        self.bs, self.seed, self.real_frac = bs, seed, real_frac
 
     def __iter__(self):
         info = torch.utils.data.get_worker_info()
         r = np.random.default_rng([self.seed, info.id if info else 0])
+        pool = None
+        if self.real_frac > 0:
+            sys.path.insert(0, os.path.join(HERE, "..", "realpool"))
+            from puzzles import load_pool, puzzle
+
+            pool = load_pool("train")
         while True:
-            x, y, c = batch(self.bs, int(r.integers(128, 401)), r)
-            yield torch.from_numpy(x), torch.from_numpy(y), torch.tensor(c)
+            n = int(r.integers(128, 401))
+            if pool and r.random() < self.real_frac:  # a batch of REAL puzzles (class = cluster), component convention
+                xs, ys = zip(*(puzzle(n, r, pool)[:2] for _ in range(self.bs)))
+                yield torch.from_numpy(np.stack(xs)), torch.from_numpy(np.stack(ys)), torch.tensor(1)
+            else:
+                x, y, c = batch(self.bs, n, r)
+                yield torch.from_numpy(x), torch.from_numpy(y), torch.tensor(c)
 
 
 def load_conv(path, dev):
@@ -54,6 +66,7 @@ def main():
     ap.add_argument("--out", default=os.path.join(HERE, "ckpt_conv.pt"))
     ap.add_argument("--init", default="", help="continue from a switch checkpoint (already has the switch input)")
     ap.add_argument("--seed", type=int, default=0, help="repeat runs (0 = the original run's seeds)")
+    ap.add_argument("--real-frac", type=float, default=0.0, help="share of batches made from real OpenML datasets")
     args = ap.parse_args()
     dev = "mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu"
     torch.manual_seed(31 + 1000 * args.seed)
@@ -70,9 +83,18 @@ def main():
         model.load_state_dict(sd)
     model.to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.02, betas=(0.9, 0.95))
-    dl = DataLoader(Stream(args.bs, 7 + 1000 * args.seed), batch_size=None, num_workers=args.workers, persistent_workers=True, prefetch_factor=4)
+    dl = DataLoader(Stream(args.bs, 7 + 1000 * args.seed, args.real_frac), batch_size=None, num_workers=args.workers, persistent_workers=True, prefetch_factor=4)
     vr = np.random.default_rng(707)
     val = [batch(16, 300, vr) for _ in range(8)]
+    val_real = []
+    if args.real_frac > 0:  # held-out REAL datasets (never trained on)
+        sys.path.insert(0, os.path.join(HERE, "..", "realpool"))
+        from puzzles import load_pool, puzzle
+
+        hp = load_pool("heldout")
+        for _ in range(6):
+            xs, ys = zip(*(puzzle(300, vr, hp)[:2] for _ in range(16)))
+            val_real.append((np.stack(xs), np.stack(ys), 1))
     t0, step, ema = time.time(), 0, None
     budget = args.minutes * 60
     print(f"device {dev} | fine-tuning universal with a definition switch | batch {args.bs}", flush=True)
@@ -97,7 +119,8 @@ def main():
             model.eval()
             with torch.no_grad():
                 vl = np.mean([loss_fn(*model(torch.from_numpy(xx).to(dev), torch.full(xx.shape[:2], float(cc), device=dev)), torch.from_numpy(yy).to(dev))[1] for xx, yy, cc in val])
-            print(f"step {step:6d}  {el / 60:5.1f} min  train {ema:.4f}  val {vl:.4f}", flush=True)
+                vr_l = np.mean([loss_fn(*model(torch.from_numpy(xx).to(dev), torch.full(xx.shape[:2], 1.0, device=dev)), torch.from_numpy(yy).to(dev))[1] for xx, yy, _ in val_real]) if val_real else float("nan")
+            print(f"step {step:6d}  {el / 60:5.1f} min  train {ema:.4f}  val synthetic {vl:.4f}  val held-out REAL {vr_l:.4f}", flush=True)
             torch.save({"model": model.state_dict(), "args": a, "focus": True, "step": step}, args.out)
     torch.save({"model": model.state_dict(), "args": a, "focus": True, "step": step}, args.out)
     print(f"done: {step} steps in {(time.time() - t0) / 60:.1f} min", flush=True)

@@ -1,0 +1,201 @@
+6 cached
+28 cached
+30 cached
+32 ok pendigits (5000, 16) 10 classes
+60 cached
+375 cached
+1459 cached
+1475 cached
+1476 cached
+1477 cached
+1497 cached
+1531 cached
+1532 cached
+1533 cached
+1534 cached
+1535 cached
+1536 cached
+1537 cached
+1538 cached
+1539 cached
+1540 cached
+1541 cached
+4538 cached
+40499 cached
+41082 cached
+41671 cached
+41972 cached
+45449 ok timing-attack-dataset-1-micro-seconds-delay-2022-09-01 (5000, 16) 11 classes
+45450 ok timing-attack-dataset-1-micro-seconds-delay-2022-09-12 (5000, 16) 11 classes
+45451 ok timing-attack-dataset-1-micro-seconds-delay-2022-09-17 (5000, 16) 11 classes
+45452 ok timing-attack-dataset-2-micro-seconds-delay-2022-09-01 (5000, 16) 11 classes
+45453 ok timing-attack-dataset-2-micro-seconds-delay-2022-09-12 (5000, 16) 11 classes
+45454 ok timing-attack-dataset-2-micro-seconds-delay-2022-09-17 (5000, 16) 11 classes
+45455 ok timing-attack-dataset-4-micro-seconds-delay-2022-09-01 (5000, 16) 11 classes
+45456 ok timing-attack-dataset-4-micro-seconds-delay-2022-09-12 (5000, 16) 11 classes
+45457 ok timing-attack-dataset-4-micro-seconds-delay-2022-09-17 (5000, 16) 11 classes
+45458 ok timing-attack-dataset-8-micro-seconds-delay-2022-09-01 (5000, 16) 11 classes
+45459 ok timing-attack-dataset-8-micro-seconds-delay-2022-09-12 (5000, 16) 11 classes
+45460 ok timing-attack-dataset-8-micro-seconds-delay-2022-09-17 (5000, 16) 11 classes
+45461 ok timing-attack-dataset-16-micro-seconds-delay-2022-09-01 (5000, 16) 11 classes
+45462 ok timing-attack-dataset-16-micro-seconds-delay-2022-09-12 (5000, 16) 11 classes
+45463 ok timing-attack-dataset-16-micro-seconds-delay-2022-09-17 (5000, 16) 11 classes
+45464 ok timing-attack-dataset-32-micro-seconds-delay-2022-09-01 (5000, 16) 11 classes
+45465 ok timing-attack-dataset-32-micro-seconds-delay-2022-09-12 (5000, 16) 11 classes
+45466 ok timing-attack-dataset-32-micro-seconds-delay-2022-09-17 (5000, 16) 11 classes
+45467 ok timing-attack-dataset-64-micro-seconds-delay-2022-09-01 (5000, 16) 11 classes
+45468 ok timing-attack-dataset-64-micro-seconds-delay-2022-09-12 (5000, 16) 11 classes
+45469 ok timing-attack-dataset-64-micro-seconds-delay-2022-09-17 (5000, 16) 11 classes
+45470 ok timing-attack-dataset-128-micro-seconds-delay-2022-09-01 (5000, 16) 11 classes
+45471 ok timing-attack-dataset-128-micro-seconds-delay-2022-09-12 (5000, 16) 11 classes
+45472 ok timing-attack-dataset-128-micro-seconds-delay-2022-09-17 (5000, 16) 11 classes
+45473 ok timing-attack-dataset-256-micro-seconds-delay-2022-09-01 (5000, 16) 11 classes
+45474 ok timing-attack-dataset-256-micro-seconds-delay-2022-09-12 (5000, 16) 11 classes
+45475 ok timing-attack-dataset-256-micro-seconds-delay-2022-09-17 (5000, 16) 11 classes
+45476 ok timing-attack-dataset-10-micro-seconds-delay-2022-09-04 (5000, 16) 11 classes
+45477 ok timing-attack-dataset-10-micro-seconds-delay-2022-09-08 (5000, 16) 11 classes
+45478 ok timing-attack-dataset-10-micro-seconds-delay-2022-09-09 (5000, 16) 11 classes
+45479 ok timing-attack-dataset-10-micro-seconds-delay-2022-09-13 (5000, 16) 11 classes
+45480 ok timing-attack-dataset-10-micro-seconds-delay-2022-09-14 (5000, 16) 11 classes
+45481 ok timing-attack-dataset-10-micro-seconds-delay-2022-09-15 (5000, 16) 11 classes
+45482 ok timing-attack-dataset-10-micro-seconds-delay-2022-09-18 (5000, 16) 11 classes
+45483 ok timing-attack-dataset-10-micro-seconds-delay-2022-09-19 (5000, 16) 11 classes
+45484 ok timing-attack-dataset-10-micro-seconds-delay-2022-09-20 (5000, 16) 11 classes
+45485 ok timing-attack-dataset-10-micro-seconds-delay-2022-09-21 (5000, 16) 11 classes
+45486 ok timing-attack-dataset-15-micro-seconds-delay-2022-09-04 (5000, 16) 11 classes
+45487 ok timing-attack-dataset-15-micro-seconds-delay-2022-09-08 (5000, 16) 11 classes
+45488 ok timing-attack-dataset-15-micro-seconds-delay-2022-09-09 (5000, 16) 11 classes
+45489 ok timing-attack-dataset-15-micro-seconds-delay-2022-09-13 (5000, 16) 11 classes
+45490 ok timing-attack-dataset-15-micro-seconds-delay-2022-09-14 (5000, 16) 11 classes
+45491 ok timing-attack-dataset-15-micro-seconds-delay-2022-09-15 (5000, 16) 11 classes
+45492 ok timing-attack-dataset-15-micro-seconds-delay-2022-09-18 (5000, 16) 11 classes
+45493 ok timing-attack-dataset-15-micro-seconds-delay-2022-09-19 (5000, 16) 11 classes
+45494 ok timing-attack-dataset-15-micro-seconds-delay-2022-09-20 (5000, 16) 11 classes
+45495 ok timing-attack-dataset-15-micro-seconds-delay-2022-09-21 (5000, 16) 11 classes
+45496 ok timing-attack-dataset-20-micro-seconds-delay-2022-09-04 (5000, 16) 11 classes
+45497 ok timing-attack-dataset-20-micro-seconds-delay-2022-09-08 (5000, 16) 11 classes
+45498 ok timing-attack-dataset-20-micro-seconds-delay-2022-09-09 (5000, 16) 11 classes
+45499 ok timing-attack-dataset-20-micro-seconds-delay-2022-09-13 (5000, 16) 11 classes
+45500 ok timing-attack-dataset-20-micro-seconds-delay-2022-09-14 (5000, 16) 11 classes
+45501 ok timing-attack-dataset-20-micro-seconds-delay-2022-09-15 (5000, 16) 11 classes
+45502 ok timing-attack-dataset-20-micro-seconds-delay-2022-09-18 (5000, 16) 11 classes
+45504 ok timing-attack-dataset-20-micro-seconds-delay-2022-09-20 (5000, 16) 11 classes
+45505 ok timing-attack-dataset-20-micro-seconds-delay-2022-09-21 (5000, 16) 11 classes
+45506 ok timing-attack-dataset-25-micro-seconds-delay-2022-09-04 (5000, 16) 11 classes
+45507 ok timing-attack-dataset-25-micro-seconds-delay-2022-09-08 (5000, 16) 11 classes
+45508 ok timing-attack-dataset-25-micro-seconds-delay-2022-09-09 (5000, 16) 11 classes
+45509 cached
+45510 ok timing-attack-dataset-25-micro-seconds-delay-2022-09-14 (5000, 16) 11 classes
+45511 ok timing-attack-dataset-25-micro-seconds-delay-2022-09-15 (5000, 16) 11 classes
+45512 ok timing-attack-dataset-25-micro-seconds-delay-2022-09-18 (5000, 16) 11 classes
+45513 ok timing-attack-dataset-25-micro-seconds-delay-2022-09-19 (5000, 16) 11 classes
+45514 ok timing-attack-dataset-25-micro-seconds-delay-2022-09-20 (5000, 16) 11 classes
+45515 ok timing-attack-dataset-25-micro-seconds-delay-2022-09-21 (5000, 16) 11 classes
+45516 ok timing-attack-dataset-30-micro-seconds-delay-2022-09-04 (5000, 16) 11 classes
+45517 ok timing-attack-dataset-30-micro-seconds-delay-2022-09-08 (5000, 16) 11 classes
+45518 ok timing-attack-dataset-30-micro-seconds-delay-2022-09-09 (5000, 16) 11 classes
+45519 ok timing-attack-dataset-30-micro-seconds-delay-2022-09-13 (5000, 16) 11 classes
+45520 ok timing-attack-dataset-30-micro-seconds-delay-2022-09-14 (5000, 16) 11 classes
+45521 ok timing-attack-dataset-30-micro-seconds-delay-2022-09-15 (5000, 16) 11 classes
+45522 ok timing-attack-dataset-30-micro-seconds-delay-2022-09-18 (5000, 16) 11 classes
+45523 ok timing-attack-dataset-30-micro-seconds-delay-2022-09-19 (5000, 16) 11 classes
+45524 ok timing-attack-dataset-30-micro-seconds-delay-2022-09-20 (5000, 16) 11 classes
+45525 ok timing-attack-dataset-30-micro-seconds-delay-2022-09-21 (5000, 16) 11 classes
+45526 ok timing-attack-dataset-35-micro-seconds-delay-2022-09-04 (5000, 16) 11 classes
+45527 ok timing-attack-dataset-35-micro-seconds-delay-2022-09-08 (5000, 16) 11 classes
+45528 ok timing-attack-dataset-35-micro-seconds-delay-2022-09-09 (5000, 16) 11 classes
+45529 ok timing-attack-dataset-35-micro-seconds-delay-2022-09-13 (5000, 16) 11 classes
+45530 ok timing-attack-dataset-35-micro-seconds-delay-2022-09-14 (5000, 16) 11 classes
+45531 ok timing-attack-dataset-35-micro-seconds-delay-2022-09-15 (5000, 16) 11 classes
+45532 ok timing-attack-dataset-35-micro-seconds-delay-2022-09-18 (5000, 16) 11 classes
+45533 ok timing-attack-dataset-35-micro-seconds-delay-2022-09-19 (5000, 16) 11 classes
+45534 ok timing-attack-dataset-35-micro-seconds-delay-2022-09-20 (5000, 16) 11 classes
+45535 ok timing-attack-dataset-35-micro-seconds-delay-2022-09-21 (5000, 16) 11 classes
+46372 ok Multiclass_Classification_for_Corporate_Credit_Ratings (5000, 7) 10 classes
+46652 ok news_channel (5000, 16) 6 classes
+46745 ok Advanced_IoT_Dataset (5000, 12) 6 classes
+46762 ok air-quality-and-pollution-assessment (5000, 9) 4 classes
+46806 ok product_sentiment_machine_hack (5000, 3) 4 classes
+40497 ok thyroid-ann (3772, 21) 3 classes
+46764 ok football-player-position (3611, 11) 4 classes
+1527 ok volcanoes-a1 (3252, 3) 5 classes
+46420 ok Apple_Stock_Price_Trends_(2014-2023) (2516, 19) 3 classes
+46435 ok Apple_Stock_Price_Trends_Classification (2516, 22) 3 classes
+46566 ok Apple_Stock_Price_Trends (2516, 22) 3 classes
+36 ok segment (2310, 18) 7 classes
+1466 ok cardiotocography (2126, 35) 10 classes
+46863 ok Fetal_cardiotocography_dataset (2126, 35) 10 classes
+46597 ok Estimation_of_Obesity_Levels (2111, 8) 7 classes
+46525 ok Corporate_Credit_Rating_Classification (2029, 41) 10 classes
+46549 ok Corporate_Credit (2029, 25) 10 classes
+46571 ok Corporate_Credit_Ratings (2029, 45) 10 classes
+12 ok mfeat-factors (2000, 216) 10 classes
+14 ok mfeat-fourier (2000, 76) 10 classes
+16 ok mfeat-karhunen (2000, 64) 10 classes
+18 ok mfeat-morphological (2000, 6) 10 classes
+22 ok mfeat-zernike (2000, 47) 10 classes
+40979 ok mfeat-pixel (2000, 240) 10 classes
+44513 ok dilbert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 5 classes
+44514 ok dilbert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 5 classes
+44515 ok dilbert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 5 classes
+44516 ok dilbert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 5 classes
+44517 ok dilbert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 5 classes
+44518 ok fabert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 99) 7 classes
+44519 ok fabert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 99) 7 classes
+44520 ok fabert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 7 classes
+44521 ok fabert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 99) 7 classes
+44522 ok fabert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 98) 7 classes
+44623 ok mfeat-factors_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 10 classes
+44624 ok mfeat-factors_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 10 classes
+44625 ok mfeat-factors_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 10 classes
+44626 ok mfeat-factors_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 10 classes
+44627 ok mfeat-factors_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 10 classes
+44633 ok segment_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 16) 7 classes
+44634 ok segment_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 16) 7 classes
+44635 ok segment_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 16) 7 classes
+44636 ok segment_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 16) 7 classes
+44637 ok segment_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 16) 7 classes
+44663 ok first-order-theorem-proving_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 51) 6 classes
+44664 ok first-order-theorem-proving_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 51) 6 classes
+44665 ok first-order-theorem-proving_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 51) 6 classes
+44666 ok first-order-theorem-proving_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 51) 6 classes
+44667 ok first-order-theorem-proving_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 51) 6 classes
+44668 ok GesturePhaseSegmentationProcessed_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 32) 5 classes
+44669 ok GesturePhaseSegmentationProcessed_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 32) 5 classes
+44670 ok GesturePhaseSegmentationProcessed_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 32) 5 classes
+44671 ok GesturePhaseSegmentationProcessed_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 32) 5 classes
+44672 ok GesturePhaseSegmentationProcessed_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 32) 5 classes
+44698 ok Fashion-MNIST_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 10 classes
+44699 ok Fashion-MNIST_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 10 classes
+44700 ok Fashion-MNIST_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 99) 10 classes
+44701 ok Fashion-MNIST_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 10 classes
+44702 ok Fashion-MNIST_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 10 classes
+44718 ok jungle_chess_2pcs_raw_endgame_complete_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 6) 3 classes
+44719 ok jungle_chess_2pcs_raw_endgame_complete_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 6) 3 classes
+44720 ok jungle_chess_2pcs_raw_endgame_complete_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 6) 3 classes
+44721 ok jungle_chess_2pcs_raw_endgame_complete_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 6) 3 classes
+44722 ok jungle_chess_2pcs_raw_endgame_complete_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 6) 3 classes
+44733 ok volkert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 85) 10 classes
+44734 ok volkert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 82) 10 classes
+44735 ok volkert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 81) 10 classes
+44736 ok volkert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 83) 10 classes
+44737 ok volkert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 84) 10 classes
+44738 ok robert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 10 classes
+44739 ok robert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 10 classes
+44740 ok robert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 10 classes
+44741 ok robert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 10 classes
+44742 ok robert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 10 classes
+44743 ok shuttle_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 9) 5 classes
+44744 ok shuttle_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 9) 5 classes
+44745 ok shuttle_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 9) 5 classes
+44746 ok shuttle_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 9) 5 classes
+44747 ok shuttle_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 9) 5 classes
+46752 ok student_lifestyle_dataset (2000, 7) 3 classes
+44503 ok steel-plates-fault_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (1941, 27) 7 classes
+44504 ok steel-plates-fault_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (1941, 27) 7 classes
+44505 ok steel-plates-fault_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (1941, 27) 7 classes
+44506 ok steel-plates-fault_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (1941, 27) 7 classes
+44507 ok steel-plates-fault_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (1941, 27) 7 classes
+1528 ok volcanoes-a2 (1623, 3) 5 classes
+1501 ok semeion (1593, 256) 10 classes
+datasets in pool: 205

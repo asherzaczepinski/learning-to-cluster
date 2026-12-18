@@ -293,3 +293,14 @@ localhost:4317 site after each milestone.
   0.396, switch v2 0.533, switch run 2 0.536 (+0.109 [+0.003, +0.242] vs universal). eval scripts now dedupe. Paper,
   site corrected.
 - Started: merge judge (Asher's idea: the transformer decides whether two pieces combine, by shape) on the Mac.
+
+### Dec 18 ~07:50 Real-data training: ready, paused (Asher turning the Mac off)
+- 202 real OpenML datasets downloaded (172 train / 30 held out; every test-benchmark dataset excluded by name):
+  `realpool/fetch.py`, `realpool/puzzles.py`. Trainer: `train_convention.py --real-frac 0.35` (+ held-out real val).
+- Cloud: first 3 attempts failed to upload (one host at 38.34.175.110 kept dropping connections; the launcher was
+  also uploading 815 MB incl. baseline models). Fixed: exclude baselines/unneeded checkpoints (upload ~75 MB),
+  retries, avoid that IP, abort+delete if upload fails. 4th attempt uploaded fine, but was cancelled because the Mac
+  had to be turned off (results are pulled by the Mac). Total spent on these attempts ~$0.15.
+- TO RESTART (Mac must stay on ~80 min): `EXP=cloud/realmix.sh MAX_HOURS=2 PULL="proto/ckpt_real.pt proto/realmix_log.txt" bash cloud/run_on_vast.sh --go`
+- Merge judge (Asher's idea) was training on the Mac; checkpoint saves every 250 steps (proto/merge_judge.pt).
+  Evaluate with `cd proto && OMP_NUM_THREADS=4 nice -n 15 ../.venv/bin/python eval_merge.py`.
