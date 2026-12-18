@@ -33,7 +33,8 @@ out-of-distribution false alarms. Finally, a single 6.5M-parameter model trained
 synthetic problems of many kinds in 2 to 16 dimensions reaches 0.93--0.97 ARI on held-out synthetic suites (including
 multi-scale data in one pass and hidden high-dimensional clusters, where HDBSCAN reaches 0.62), but only 0.51 on 56 real
 benchmark datasets, below a narrower model (0.64) and HDBSCAN (0.60): a broad prior commits the model to its own
-definition of a cluster, which can disagree with benchmark labels.
+definition of a cluster. A one-bit \emph{definition switch} (gap vs.\ component convention) raises real-data ARI to 0.59
+($+0.13$ over the same model with the other setting), closing most of the gap without hurting synthetic accuracy.
 \end{abstract}
 
 \section{Introduction}
@@ -222,7 +223,19 @@ with mean same-cluster probability up to 0.99, and changing the merge threshold 
 thresholds 0.5--0.95). Its prior contains many single clusters without internal gaps (uniform squares, filled
 outlines) and teaches it that a cluster is a gap-separated region; benchmarks often label touching or overlapping
 regions as separate clusters. A broad synthetic prior thus buys robustness on its own definition of a cluster at the
-price of agreement with benchmark conventions. Making that definition an explicit input is a natural next step.
+price of agreement with benchmark conventions. We test this next.
+
+\paragraph{A definition switch.} We fine-tune the universal model (100 minutes on a laptop GPU) with one extra input
+feature, the same for every point: $c=0$ asks for the \emph{gap} convention (touching regions form one cluster), $c=1$
+for the \emph{component} convention (touching or overlapping regions that differ in shape or density are separate).
+The two conventions share the whole training mixture and differ only on a new family of problems with 2--4 touching
+uniform shapes; we also add scenes of 20--50 tiny clusters. The switch's input weights start at zero, so training
+begins from the universal model. Fixing $c=1$ in advance for the real benchmarks (their labelling convention), mean ARI
+on the 56 two-dimensional datasets rises from 0.511 to 0.588 ($+0.077$ $[+0.022, +0.142]$), now statistically tied
+with HDBSCAN ($-0.015$ $[-0.103, +0.071]$) and the narrower model ($-0.049$ $[-0.114, +0.016]$). The switch itself is
+responsible: the same fine-tuned model scores 0.458 with $c=0$ and 0.588 with $c=1$ ($+0.129$ $[+0.056, +0.215]$).
+Synthetic performance is unchanged (0.92--0.98 at either setting; 100\% correct ``one cluster'' answers). On the 12
+higher-dimensional datasets the switch does not help (0.434 vs 0.463, n.s.).
 
 Because this model was trained on multi-scale problems, zoom-in adds nothing on top of it (0.964 vs 0.965): zooming
 fixes a fixed-resolution clusterer \emph{without retraining}, while training on multi-scale data fixes it \emph{with}
@@ -266,8 +279,8 @@ points (we use up to 560). Most real-data comparisons use subsamples of 400 poin
 Zooming in turns a fixed-resolution amortized clusterer into a multi-scale one, and a learned test calibrated on the
 fragments it actually judges is a better stopping rule than classical unimodality tests. Learned clusterability tests
 need shape-neutral priors and fragment-level calibration to be trusted. Finally, a broad synthetic prior yields a
-single model that is excellent on its own definition of a cluster in 2--16 dimensions, but that definition appears to limit
-agreement with real benchmark labels more than decoding choices do.
+single model that is excellent on its own definition of a cluster in 2--16 dimensions, but that definition appears to limit agreement with real benchmark labels more than decoding choices do; making the
+definition an explicit input recovers most of the difference on two-dimensional benchmarks.
 
 \paragraph{Code and data.} All code, trained models and result tables are in the project repository (to be made
 public with the preprint).

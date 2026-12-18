@@ -236,3 +236,12 @@ localhost:4317 site after each milestone.
 - `proto/train_convention.py`: fine-tune universal (switch weights start at 0), 100 min on the Mac GPU, nice, 2 workers.
 - `proto/eval_convention.py`: same datasets/subsamples as eval_universal (paired); switch FIXED IN ADVANCE to 1 for real
   benchmarks; synthetic checked at both settings. Runs after training (~03:50).
+
+### 03:15 Definition switch DONE: closes most of the real-data gap
+- `proto/results/eval_convention.md` (paired, same subsamples). Switch fixed in advance to "component" for real data.
+  Real 2-D (56): 0.511 -> **0.588** (+0.077 [+0.022, +0.142]); now tied with HDBSCAN 0.603 (-0.015 [-0.103, +0.071])
+  and the 2-D specialist 0.637 (-0.049 [-0.114, +0.016]). Real high-D (12): 0.434 vs 0.463 (n.s., no help).
+- Ablation (`proto/results/convention_switch_ablation.txt`): SAME model, switch=gap 0.458 vs switch=component 0.588
+  (+0.129 [+0.056, +0.215]) -> the switch itself does the work, not just extra training.
+- Synthetic unchanged at both settings (0.92-0.98), single-cluster answers still 100%.
+- Paper updated (abstract, new "definition switch" paragraph, conclusion) and rebuilt.

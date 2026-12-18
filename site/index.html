@@ -175,6 +175,7 @@
       <li><b>Error bars from a rented GPU ($0.25):</b> detection is rock solid (100% on moons and rings in all 5 repeats), but the &ldquo;fewest false alarms on new shapes&rdquo; claim depends on the training recipe (23% vs 34%). Thin and hollow shapes are the consistent weak spot.</li>
       <li><b>The paper is drafted</b> (<a href="/paper.pdf">PDF</a>, LaTeX in <code>paper/</code>): abstract, related work with 19 checked references, method, results with confidence intervals, figures, limitations, and your router as an appendix.</li>
       <li><b>The universal model (rented GPU):</b> best on <em>every</em> synthetic test, including 16-D data (0.925 vs HDBSCAN 0.624), and solves multi-scale data in one pass. But on real benchmarks it's worse than the narrower model (0.51 vs 0.64): it learned a strict &ldquo;gap = new cluster&rdquo; definition that real labels don't always follow. Honest finding, in the paper.</li>
+      <li><b>Fixed most of it with a &ldquo;definition switch&rdquo;</b> (one extra input: gap vs component). On real 2-D benchmarks: 0.51 &rarr; 0.59, now tied with HDBSCAN and the specialist, with no loss on synthetic data.</li>
       <li><b>Tried and failed (honestly):</b> context-aware zoom (keep neighbors in view while zoomed in) hurt on multi-scale data (0.92 &rarr; 0.71). Diagnosis and fix are in the log.</li>
       <li><b>Your higher-dimensions idea works.</b> Looking at all the dimensions beats squashing to 2-D first: 0.52 vs 0.41 on 12 real datasets (chainlink 0.29 &rarr; 0.74, tetra 0.54 &rarr; 1.00), and 0.93 on synthetic data vs 0.66 for HDBSCAN. Weak spot: plain round blobs in 10&ndash;16 dimensions.</li>
     </ol>
@@ -610,6 +611,18 @@
       </ul></div>
     </div>
     <p class="hint">Zoom-in on multi-dimensional data now works too (a 16-D &ldquo;any clusters?&rdquo; test, calibrated on 1,530 real pieces). On top of the universal model it neither helps nor hurts, because the universal model already gets multi-scale data right in one pass. Zoom-in's value is fixing a model that <em>wasn't</em> trained on multi-scale data, without retraining it.</p>
+  
+    <h3 class="h3">The fix: a &ldquo;definition switch&rdquo;</h3>
+    <p class="lede">The universal model's real-data problem came from its definition of a cluster. So it got one extra input: <b>0 = &ldquo;gap&rdquo;</b> (touching regions are one cluster) or <b>1 = &ldquo;component&rdquo;</b> (touching regions that look different are separate, the way real benchmarks label). It was fine-tuned for 100 minutes on your Mac on new &ldquo;touching shapes&rdquo; puzzles. For real benchmarks the switch was set to &ldquo;component&rdquo; <em>before</em> looking at results.</p>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>Mean ARI</th><th class="num">Universal (before)</th><th class="num">Switch = gap</th><th class="num">Switch = component</th><th class="num">HDBSCAN</th><th class="num">Narrower specialist</th></tr></thead>
+      <tbody>
+        <tr><td><b>Real, 2-D (56)</b></td><td class="num">0.511</td><td class="num">0.458</td><td class="num best">0.588</td><td class="num">0.603</td><td class="num">0.637</td></tr>
+        <tr><td>Real, 3&ndash;60 features (12)</td><td class="num">0.463</td><td class="num">&mdash;</td><td class="num">0.434</td><td class="num">0.437</td><td class="num">0.541</td></tr>
+        <tr><td>Synthetic suites</td><td class="num">0.92&ndash;0.97</td><td class="num">0.92&ndash;0.97</td><td class="num">0.92&ndash;0.98</td><td class="num">0.62&ndash;0.84</td><td class="num">0.57&ndash;0.96</td></tr>
+      </tbody>
+    </table></div>
+    <p class="pick"><b>Result:</b> one input flips which definition the model uses. The same model goes from 0.458 (gap) to 0.588 (component) on real benchmarks, a significant +0.129. It's now statistically tied with HDBSCAN and the specialist, and it kept every synthetic strength. It didn't help on the higher-dimensional real data.</p>
   </section>
 
   <section id="next">
