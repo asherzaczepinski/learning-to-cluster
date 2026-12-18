@@ -173,6 +173,11 @@ No zoom (one pass) & 0.580 & $+0.349$ $[+0.336, +0.361]$ \\\bottomrule
 \caption{Paired comparison on 200 multi-scale datasets (300 points each).}\label{tab:zoom}
 \end{table}
 
+\begin{figure}[t]\centering
+\includegraphics[width=0.7\linewidth]{figs/zoom_split_rules.png}
+\caption{Split rules inside the same zoom loop (Table~\ref{tab:zoom}).}\label{fig:splitrules}
+\end{figure}
+
 \paragraph{Negative result: context.} Showing the refiner nearby points outside the zoomed group (flagged as context)
 \emph{hurt} on multi-scale data (0.92 $\to$ 0.71; limiting context to nearby points did not help) and improved real
 data only marginally ($+0.008$). We attribute this to a mismatch between training and inference: the context model was
@@ -203,6 +208,31 @@ Gagolewski \cite{gagolewski2022}, three 400-point subsamples each; wider dataset
 
 \TBD{} (discussion of Table~\ref{tab:universal}, paired CIs vs HDBSCAN and vs the specialist models, and
 looking at all dimensions vs squashing to two.)
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{figs/universal_training.png}
+\caption{Validation loss of the universal model per problem type during training. Left: 2-D (or native high-dimensional)
+problems; right: the same problems lifted into 10 dimensions.}\label{fig:training}
+\end{figure}
+
+\subsection{Zoom-in on multi-dimensional data}\label{sec:zoomhd}
+To zoom in on data with more than two features, we train a second clusterability test with the same shape-neutral
+principle in 2--16 dimensions: single clusters are 2-D prior samples tilted into random planes (with small noise in the
+remaining directions and optional warps) or native $D$-dimensional clusters (Gaussians with random covariance, uniform
+balls, heavy-tailed); multi-cluster examples are the same pieces pulled apart with a gap. Its merge threshold is
+calibrated on clean single clusters and its ``sure'' threshold on \TBD{} fragments produced by the universal
+clusterer's coarse pass. Table~\ref{tab:zoomhd} reports zoom-in against one pass on multi-scale and nested data in
+3, 5 and 10 dimensions, and on ordinary high-dimensional data, where zooming should not hurt.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lrrr}\toprule
+Data (40 datasets each) & Zoom-in & One pass & Difference [95\% CI] \\\midrule
+Multi-scale, 3/5/10-D & \TBD & \TBD & \TBD \\
+Nested, 3/5/10-D & \TBD & \TBD & \TBD \\
+Gaussian blobs / hidden clusters, 5/10-D & \TBD & \TBD & \TBD \\\bottomrule
+\end{tabular}
+\caption{Zoom-in with the 2--16-D clusterability test and the universal clusterer.}\label{tab:zoomhd}
+\end{table}
 
 \section{Limitations}
 Synthetic priors encode a definition of ``cluster''; benchmarks disagree on whether overlapping Gaussians are one

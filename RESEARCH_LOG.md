@@ -193,3 +193,8 @@ localhost:4317 site after each milestone.
 - `zoom/zoom.py`: pluggable test + thresholds, pads to the test's width. `zoom/calibrate_hd.py`: merge threshold on
   clean singles, "sure" threshold on fragments from the universal clusterer's coarse pass (selection-bias fix).
 - `zoom/eval_zoom_hd.py`: multi-scale and nested data in 3/5/10 dims + ordinary high-D data; paired CIs.
+
+### 23:30 Asher: "keep working well till 7 am, don't kill my CPU"
+- Replaced parallel waiters with `night_queue.sh`: one job at a time, `nice -n 15`, max 4 threads per job, nothing
+  new after 7 AM. Order: wait for the universal model + 16-D test -> eval_universal -> calibrate_hd -> eval_zoom_hd.
+- Heartbeat updated with the same rules. Then: fill the paper's [TBD]s, site, push.
