@@ -34,8 +34,10 @@ out-of-distribution false alarms. Finally, a single 6.5M-parameter model trained
 synthetic problems of many kinds in 2 to 16 dimensions reaches 0.93--0.97 ARI on held-out synthetic suites (including
 multi-scale data in one pass and hidden high-dimensional clusters, where HDBSCAN reaches 0.62), but only 0.51 on 56 real
 benchmark datasets, below a narrower model (0.64) and HDBSCAN (0.60): a broad prior commits the model to its own
-definition of a cluster. A one-bit \emph{definition switch} (gap vs.\ component convention) raises real-data ARI to 0.59
-($+0.13$ over the same model with the other setting), closing most of the gap without hurting synthetic accuracy.
+definition of a cluster. A one-bit \emph{definition switch} (gap vs.\ component convention) raises real-data ARI to
+0.59--0.60 ($+0.13$ over the same model with the other setting), closing most of the gap without hurting synthetic
+accuracy, and significantly outperforming the published learned clusterers TabClustPFN and Cluster-PFN on the 56
+two-dimensional benchmarks, even when they are given the true number of clusters.
 \end{abstract}
 
 \section{Introduction}
@@ -203,7 +205,7 @@ Multi-scale & \textbf{0.965} & 0.964 & 0.843 & 0.557 & 0.457 & 0.852 \\
 New problem types (2-D) & \textbf{0.958} & 0.956 & 0.844 & 0.808 & 0.913 & 0.848 \\
 3--16 dimensions & \textbf{0.925} & --- & 0.624 & 0.621 & 0.539 & 0.627 \\
 Real, 2-D (56 datasets) & 0.511 & 0.509 & 0.603 & 0.533 & 0.538 & \textbf{0.696} \\
-Real, 3--60 features (15) & 0.463 & --- & 0.437 & 0.507 & 0.481 & \textbf{0.643} \\\bottomrule
+Real, 3--60 features (15) & 0.427 & --- & 0.400 & 0.474 & 0.446 & \textbf{0.619} \\\bottomrule
 \end{tabular}
 \caption{Universal model. $^*$Given the true number of clusters. Real datasets from the benchmark battery of
 Gagolewski \cite{gagolewski2022}, three 400-point subsamples each; wider datasets reduced to 16 features with PCA.}
@@ -217,8 +219,7 @@ answers ``one cluster'' for 100\% of single-cluster datasets (HDBSCAN 10\%, GMM+
 
 On real benchmarks it is \emph{worse} than the narrower 2-D model: 0.511 vs 0.637 on the 56 two-dimensional datasets
 (difference $-0.126$, 95\% CI $[-0.195, -0.064]$), and not significantly different from HDBSCAN ($-0.092$
-$[-0.196, +0.010]$). On 15 higher-dimensional datasets it ties HDBSCAN ($+0.026$ $[-0.156, +0.168]$) and the earlier
-16-feature model ($-0.078$ $[-0.223, +0.054]$). The failures are systematic: on datasets such as two touching
+$[-0.196, +0.010]$). On 15 higher-dimensional datasets it ties HDBSCAN ($+0.027$ $[-0.158, +0.180]$) and the earlier 16-feature model ($-0.083$ $[-0.234, +0.056]$). The failures are systematic: on datasets such as two touching
 diamonds, 50 small clusters subsampled to about 8 points each, or noisy zigzags, the model predicts a single cluster,
 with mean same-cluster probability up to 0.99, and changing the merge threshold does not help (mean ARI 0.40--0.50 for
 thresholds 0.5--0.95). Its prior contains many single clusters without internal gaps (uniform squares, filled
@@ -235,18 +236,20 @@ begins from the universal model. Fixing $c=1$ in advance for the real benchmarks
 on the 56 two-dimensional datasets rises from 0.511 to 0.588 ($+0.077$ $[+0.022, +0.142]$), now statistically tied
 with HDBSCAN ($-0.015$ $[-0.103, +0.071]$) and the narrower model ($-0.049$ $[-0.114, +0.016]$). The switch itself is
 responsible: the same fine-tuned model scores 0.458 with $c=0$ and 0.588 with $c=1$ ($+0.129$ $[+0.056, +0.215]$). An independent repeat (different seed, trained from the universal model on the final
-mixture) gives 0.599 ($+0.088$ $[+0.031, +0.155]$ over the universal model), so the gain is not a one-run accident.
-Synthetic performance is unchanged (0.92--0.98 at either setting; 100\% correct ``one cluster'' answers). On the 15 higher-dimensional datasets the switch does not help (0.434 vs 0.463, n.s.). Figure~\ref{fig:switch} shows the trade-off on individual
+mixture) gives 0.599 ($+0.088$ $[+0.031, +0.155]$ over the universal model), so the gain is not a one-run accident; this run
+also reaches 0.536 on the higher-dimensional sets ($+0.109$ $[+0.003, +0.242]$), though its training mixture includes
+the targeted additions described next.
+Synthetic performance is unchanged (0.92--0.98 at either setting; 100\% correct ``one cluster'' answers). On the 15 higher-dimensional datasets this first switch model does not help (0.396 vs 0.427, $-0.031$ $[-0.096, +0.029]$). Figure~\ref{fig:switch} shows the trade-off on individual
 datasets: the switch separates two touching diamonds (0.00 $\to$ 0.94, HDBSCAN 0.85) but merges neighbouring small
 clusters in \texttt{a1} (0.75 $\to$ 0.34), and neither setting resolves the line-drawing \texttt{graph} set.
 
 \paragraph{Targeted additions (reported with a caveat).} Inspecting the higher-dimensional failures, we added two
 problem families \emph{after} seeing them: rings linked like a chain in 3-D (as in FCPS \texttt{chainlink}) and touching
 balls in $D$ dimensions (as in \texttt{tetra}), and fine-tuned for another 95 minutes. On those two datasets ARI rises
-from 0.00 to 0.77 and from 0.27 to 0.98, and the higher-dimensional mean from 0.463 to 0.562; but because the additions
+from 0.00 to 0.77 and from 0.27 to 0.98, and the higher-dimensional mean from 0.427 to 0.533; but because the additions
 were designed after seeing these datasets, these gains are biased. On the other 13 higher-dimensional datasets the
 change is negligible (0.480 vs 0.472, $+0.008$ $[-0.036, +0.056]$), while the model remains ahead of HDBSCAN (0.351;
-$+0.129$ $[-0.003, +0.241]$) and level with the 16-feature model (0.463). Two-dimensional and synthetic results are
+$+0.129$ $[-0.003, +0.241]$) and level with the 16-feature model (0.463 on the same 13). Two-dimensional and synthetic results are
 unchanged (real 2-D 0.586; synthetic 0.92--0.98).
 
 \begin{figure}[htbp]\centering
@@ -264,6 +267,33 @@ retraining.
 \caption{Validation loss of the universal model per problem type during training. Left: 2-D (or native high-dimensional)
 problems; right: the same problems lifted into 10 dimensions.}\label{fig:training}
 \end{figure}
+
+\subsection{Comparison with published learned clusterers}\label{sec:baselines}
+We ran the two strongest published amortized clusterers with their released pretrained weights on exactly the same
+real-data subsamples: TabClustPFN \cite{zhao2026tabclustpfn} (34M parameters) and Cluster-PFN
+\cite{bhaskaran2025clusterpfn} (``hard'' checkpoints), each choosing the number of clusters itself (primary setting,
+fixed in advance) and, as a secondary setting, given the true $K$ (Table~\ref{tab:baselines}). On the 56
+two-dimensional datasets our definition-switch model (run 2, 0.599) is significantly better than both, even when they
+are given the true number of clusters: $+0.152$ $[+0.067, +0.236]$ over TabClustPFN and $+0.176$ $[+0.077, +0.277]$ over
+Cluster-PFN choosing $K$ themselves, and $+0.092$ $[+0.003, +0.179]$ and $+0.119$ $[+0.029, +0.213]$ when given $K$. Both
+baselines are limited to at most 10 clusters; excluding the nine datasets with more, our model still leads (0.586 vs
+0.44--0.51). On the 15 higher-dimensional datasets no difference is significant. Caveats: Cluster-PFN has only 2-D and
+5-D checkpoints (we reduce or pad to 5 features), and TabClustPFN rescales each feature separately by default.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrr}\toprule
+Mean ARI (real datasets) & 2-D (56) & 3--60 features (15) \\\midrule
+\textbf{Definition switch (ours, run 2)} & \textbf{0.599} & 0.536 \\
+Universal (ours, no switch) & 0.511 & 0.427 \\
+TabClustPFN, chooses $K$ & 0.436 & 0.420 \\
+TabClustPFN, given $K$ & 0.496 & 0.515 \\
+Cluster-PFN, chooses $K$ & 0.411 & 0.400 \\
+Cluster-PFN, given $K$ & 0.469 & 0.474 \\
+HDBSCAN & 0.603 & 0.400 \\
+Spectral, given $K$ & 0.696 & 0.619 \\\bottomrule
+\end{tabular}
+\caption{Real benchmarks, same three 400-point subsamples per dataset for every method.}\label{tab:baselines}
+\end{table}
 
 \subsection{Zoom-in on multi-dimensional data}\label{sec:zoomhd}
 To zoom in on data with more than two features, we train a second clusterability test with the same shape-neutral

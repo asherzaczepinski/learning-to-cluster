@@ -180,7 +180,8 @@ def main():
         sc = score(data, x.shape[1])
         name = f"real: {f.replace('.data.gz', '').replace('hd_', '').replace('__', '/')} ({x.shape[1]}-D)"
         per[name] = {m: np.array([v.mean()]) for m, v in sc.items()}
-        real_names.append(name)
+        if name not in real_names:  # hepta is downloaded twice; count each dataset once
+            real_names.append(name)
         print("done", name, flush=True)
 
     allm = list(methods(2))

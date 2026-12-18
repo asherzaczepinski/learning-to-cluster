@@ -281,3 +281,15 @@ localhost:4317 site after each milestone.
 - `proto/results/eval_convention_conv_s1.md`: independent run (seed 1, final mix, 90 min): real 2-D 0.599 (+0.088
   [+0.031, +0.155] vs universal; vs HDBSCAN -0.004 [-0.097, +0.088]); real high-D 0.565 (+0.102 [+0.005, +0.222]);
   synthetic 0.92-0.97; single-cluster answers 100%. Run 1 was 0.588 (+0.077). Added to the paper.
+
+### Dec 18 morning: published baselines + a counting fix
+- `baselines/` (run_baselines.py, results_baselines.md): TabClustPFN (commit 5f81dae, released 34M-param weights,
+  CC BY-NC) and Cluster-PFN (commit b4a3433, released 2-D/5-D weights) on exactly the same subsamples. Real 2-D:
+  switch run 2 0.599 vs TabClustPFN 0.436 auto-K (+0.152 [+0.067, +0.236]) / 0.496 given K (+0.092 [+0.003, +0.179]);
+  Cluster-PFN 0.411 auto (+0.176 [+0.077, +0.277]) / 0.469 given K (+0.119 [+0.029, +0.213]). Still wins without the 9
+  sets with >10 clusters (0.586 vs 0.44-0.51). Higher-D: no significant differences.
+- BUG FIXED: higher-D group means double-counted fcps/hepta (downloaded twice). Corrected over 15 unique sets:
+  universal 0.427, HDBSCAN 0.400, GMM 0.474, k-means* 0.446, spectral* 0.619, high-D specialist 0.510, switch run 1
+  0.396, switch v2 0.533, switch run 2 0.536 (+0.109 [+0.003, +0.242] vs universal). eval scripts now dedupe. Paper,
+  site corrected.
+- Started: merge judge (Asher's idea: the transformer decides whether two pieces combine, by shape) on the Mac.

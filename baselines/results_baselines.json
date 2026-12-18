@@ -1,0 +1,9943 @@
+{
+ "res": {
+  "real: fcps/engytime (2-D)": {
+   "TabClustPFN auto K": 0.5613273870135548,
+   "TabClustPFN given K": 0.6707519561753257,
+   "TabClustPFN auto K, no re-norm": 0.5448202613343401,
+   "Cluster-PFN auto K (hard)": 0.8710772114424771,
+   "Cluster-PFN given K (hard)": 0.8710772114424771,
+   "Cluster-PFN auto K (easy)": 0.8616619041482059,
+   "Cluster-PFN given K (easy)": 0.8616619041482059
+  },
+  "real: fcps/hepta (3-D)": {
+   "TabClustPFN auto K": 1.0,
+   "TabClustPFN given K": 0.702947695343191,
+   "TabClustPFN auto K, no re-norm": 1.0,
+   "Cluster-PFN auto K (hard)": 0.7060646391159805,
+   "Cluster-PFN given K (hard)": 0.8085389625811269,
+   "Cluster-PFN auto K (easy)": 0.5938771815824809,
+   "Cluster-PFN given K (easy)": 0.6563076830628409
+  },
+  "real: fcps/lsun (2-D)": {
+   "TabClustPFN auto K": 0.6476412916137636,
+   "TabClustPFN given K": 0.42546537170794835,
+   "TabClustPFN auto K, no re-norm": 0.6509987162939548,
+   "Cluster-PFN auto K (hard)": 0.5624908409518383,
+   "Cluster-PFN given K (hard)": 0.9946711099475097,
+   "Cluster-PFN auto K (easy)": 0.6893494989113639,
+   "Cluster-PFN given K (easy)": 0.7999426430805835
+  },
+  "real: fcps/target (2-D)": {
+   "TabClustPFN auto K": 0.6431349898743645,
+   "TabClustPFN given K": 0.6428240016014994,
+   "TabClustPFN auto K, no re-norm": 0.6445307063933506,
+   "Cluster-PFN auto K (hard)": 0.3827297752809966,
+   "Cluster-PFN given K (hard)": 0.6008528127256371,
+   "Cluster-PFN auto K (easy)": 0.31145333012124804,
+   "Cluster-PFN given K (easy)": 0.38099432159934316
+  },
+  "real: fcps/twodiamonds (2-D)": {
+   "TabClustPFN auto K": 0.5252156449455964,
+   "TabClustPFN given K": 0.9734502230915677,
+   "TabClustPFN auto K, no re-norm": 0.9507183926098826,
+   "Cluster-PFN auto K (hard)": 0.29202605558797107,
+   "Cluster-PFN given K (hard)": 0.966933896748572,
+   "Cluster-PFN auto K (easy)": 0.5735540767695434,
+   "Cluster-PFN given K (easy)": 0.9312696490340565
+  },
+  "real: fcps/wingnut (2-D)": {
+   "TabClustPFN auto K": 0.302439798554111,
+   "TabClustPFN given K": 0.47187464064843504,
+   "TabClustPFN auto K, no re-norm": 0.5308301663881401,
+   "Cluster-PFN auto K (hard)": 0.11689991684596863,
+   "Cluster-PFN given K (hard)": 0.07602663732427918,
+   "Cluster-PFN auto K (easy)": 0.10624738096035445,
+   "Cluster-PFN given K (easy)": 0.13309175995415426
+  },
+  "real: graves/dense (2-D)": {
+   "TabClustPFN auto K": 0.6181921951337983,
+   "TabClustPFN given K": 0.979999505050755,
+   "TabClustPFN auto K, no re-norm": 0.6344326962529514,
+   "Cluster-PFN auto K (hard)": 1.0,
+   "Cluster-PFN given K (hard)": 1.0,
+   "Cluster-PFN auto K (easy)": 1.0,
+   "Cluster-PFN given K (easy)": 1.0
+  },
+  "real: graves/fuzzyx (2-D)": {
+   "TabClustPFN auto K": 0.5418972302271117,
+   "TabClustPFN given K": 0.6879285798320445,
+   "TabClustPFN auto K, no re-norm": 0.5347319260489489,
+   "Cluster-PFN auto K (hard)": 0.3985447629335115,
+   "Cluster-PFN given K (hard)": 0.39108555050614835,
+   "Cluster-PFN auto K (easy)": 0.4015688308611063,
+   "Cluster-PFN given K (easy)": 0.4015688308611063
+  },
+  "real: graves/line (2-D)": {
+   "TabClustPFN auto K": 0.12620771374254539,
+   "TabClustPFN given K": -0.013007773693326249,
+   "TabClustPFN auto K, no re-norm": 0.12620771374254539,
+   "Cluster-PFN auto K (hard)": 0.5491315707966359,
+   "Cluster-PFN given K (hard)": 1.0,
+   "Cluster-PFN auto K (easy)": 1.0,
+   "Cluster-PFN given K (easy)": 1.0
+  },
+  "real: graves/parabolic (2-D)": {
+   "TabClustPFN auto K": 0.3125296592426827,
+   "TabClustPFN given K": 0.4889469802416026,
+   "TabClustPFN auto K, no re-norm": 0.27362104994231146,
+   "Cluster-PFN auto K (hard)": 0.22384824828726813,
+   "Cluster-PFN given K (hard)": 0.5615124528826535,
+   "Cluster-PFN auto K (easy)": 0.2748966945199618,
+   "Cluster-PFN given K (easy)": 0.5201032502787949
+  },
+  "real: graves/ring (2-D)": {
+   "TabClustPFN auto K": 0.6153881925742551,
+   "TabClustPFN given K": 1.0,
+   "TabClustPFN auto K, no re-norm": 0.6130886933730965,
+   "Cluster-PFN auto K (hard)": 0.23002932511039167,
+   "Cluster-PFN given K (hard)": 0.47518625484872806,
+   "Cluster-PFN auto K (easy)": 0.19484248424939868,
+   "Cluster-PFN given K (easy)": 0.7279372309495783
+  },
+  "real: graves/ring_noisy (2-D)": {
+   "TabClustPFN auto K": 0.5770187214873822,
+   "TabClustPFN given K": 1.0,
+   "TabClustPFN auto K, no re-norm": 0.5894062159685237,
+   "Cluster-PFN auto K (hard)": 0.23399602387544086,
+   "Cluster-PFN given K (hard)": 0.5996869185545515,
+   "Cluster-PFN auto K (easy)": 0.19421185149105855,
+   "Cluster-PFN given K (easy)": 0.7578022560837017
+  },
+  "real: graves/ring_outliers (2-D)": {
+   "TabClustPFN auto K": 0.630580079465379,
+   "TabClustPFN given K": 0.6360909683106402,
+   "TabClustPFN auto K, no re-norm": 0.6335495097017513,
+   "Cluster-PFN auto K (hard)": 0.215760373164022,
+   "Cluster-PFN given K (hard)": 0.4178717359612428,
+   "Cluster-PFN auto K (easy)": 0.17853517964781127,
+   "Cluster-PFN given K (easy)": 0.22561019759349935
+  },
+  "real: graves/zigzag (2-D)": {
+   "TabClustPFN auto K": 0.34719761921632536,
+   "TabClustPFN given K": 0.7158359783021603,
+   "TabClustPFN auto K, no re-norm": 0.3849582507562103,
+   "Cluster-PFN auto K (hard)": 0.4589081319212595,
+   "Cluster-PFN given K (hard)": 0.34377749097482946,
+   "Cluster-PFN auto K (easy)": 0.45340206930204935,
+   "Cluster-PFN given K (easy)": 0.31328578551360153
+  },
+  "real: graves/zigzag_noisy (2-D)": {
+   "TabClustPFN auto K": 0.34526590050808587,
+   "TabClustPFN given K": 0.19097585460969746,
+   "TabClustPFN auto K, no re-norm": 0.35052617921060913,
+   "Cluster-PFN auto K (hard)": 0.3294487589963626,
+   "Cluster-PFN given K (hard)": 0.3532384715528282,
+   "Cluster-PFN auto K (easy)": 0.39906284445468065,
+   "Cluster-PFN given K (easy)": 0.20816871473761075
+  },
+  "real: graves/zigzag_outliers (2-D)": {
+   "TabClustPFN auto K": 0.37625010875423576,
+   "TabClustPFN given K": 0.13474628879078687,
+   "TabClustPFN auto K, no re-norm": 0.36486527002847174,
+   "Cluster-PFN auto K (hard)": 0.626015869858927,
+   "Cluster-PFN given K (hard)": 0.19134743908435206,
+   "Cluster-PFN auto K (easy)": 0.47893802059011453,
+   "Cluster-PFN given K (easy)": 0.5193045431718704
+  },
+  "real: fcps/atom (3-D)": {
+   "TabClustPFN auto K": 0.6209951761181878,
+   "TabClustPFN given K": 1.0,
+   "TabClustPFN auto K, no re-norm": 0.7434403932972279,
+   "Cluster-PFN auto K (hard)": 0.5600124987115822,
+   "Cluster-PFN given K (hard)": 0.8952800999996104,
+   "Cluster-PFN auto K (easy)": 0.44997874956379547,
+   "Cluster-PFN given K (easy)": 0.7506948196485231
+  },
+  "real: fcps/chainlink (3-D)": {
+   "TabClustPFN auto K": 0.28053464410806345,
+   "TabClustPFN given K": 0.7101094624499164,
+   "TabClustPFN auto K, no re-norm": 0.2871268804828567,
+   "Cluster-PFN auto K (hard)": 0.18399171011872242,
+   "Cluster-PFN given K (hard)": 0.778328299067887,
+   "Cluster-PFN auto K (easy)": 0.1373611018824007,
+   "Cluster-PFN given K (easy)": 0.17174886894527955
+  },
+  "real: fcps/tetra (3-D)": {
+   "TabClustPFN auto K": 0.6693598713004638,
+   "TabClustPFN given K": 0.6693598713004638,
+   "TabClustPFN auto K, no re-norm": 0.6693598713004638,
+   "Cluster-PFN auto K (hard)": 0.6773081019360913,
+   "Cluster-PFN given K (hard)": 0.6773081019360913,
+   "Cluster-PFN auto K (easy)": 0.32121055541788285,
+   "Cluster-PFN given K (easy)": 0.3275219115891154
+  },
+  "real: uci/ecoli (7-D)": {
+   "TabClustPFN auto K": 0.6897352138046858,
+   "TabClustPFN given K": 0.6608291462999952,
+   "TabClustPFN auto K, no re-norm": 0.6897352138046858,
+   "Cluster-PFN auto K (hard)": 0.5420494217115222,
+   "Cluster-PFN given K (hard)": 0.55493358961808,
+   "Cluster-PFN auto K (easy)": 0.16505185678408327,
+   "Cluster-PFN given K (easy)": 0.21375213569412055
+  },
+  "real: uci/glass (9-D)": {
+   "TabClustPFN auto K": 0.2597066772005506,
+   "TabClustPFN given K": 0.27180022854676944,
+   "TabClustPFN auto K, no re-norm": 0.2597066772005506,
+   "Cluster-PFN auto K (hard)": 0.1534677999882725,
+   "Cluster-PFN given K (hard)": 0.2077222835092368,
+   "Cluster-PFN auto K (easy)": 0.2546977998361698,
+   "Cluster-PFN given K (easy)": 0.23402173626652534
+  },
+  "real: uci/ionosphere (16-D)": {
+   "TabClustPFN auto K": 0.32558150714730394,
+   "TabClustPFN given K": 0.5878464134074796,
+   "TabClustPFN auto K, no re-norm": 0.3024254538910856,
+   "Cluster-PFN auto K (hard)": 0.13504570557988954,
+   "Cluster-PFN given K (hard)": -0.02932551319648094,
+   "Cluster-PFN auto K (easy)": 0.12459279183149634,
+   "Cluster-PFN given K (easy)": -0.043727841501564134
+  },
+  "real: uci/sonar (16-D)": {
+   "TabClustPFN auto K": 0.054431181957137885,
+   "TabClustPFN given K": -0.004645722253951996,
+   "TabClustPFN auto K, no re-norm": 0.0011861281339946529,
+   "Cluster-PFN auto K (hard)": -0.005768352060279058,
+   "Cluster-PFN given K (hard)": -0.004489580123458017,
+   "Cluster-PFN auto K (easy)": -0.004632821264500479,
+   "Cluster-PFN given K (easy)": -0.004632821264500479
+  },
+  "real: uci/statlog (16-D)": {
+   "TabClustPFN auto K": 0.005165633423525834,
+   "TabClustPFN given K": 0.4083651086541557,
+   "TabClustPFN auto K, no re-norm": 0.3859775945644963,
+   "Cluster-PFN auto K (hard)": 0.3297197081488809,
+   "Cluster-PFN given K (hard)": 0.3036131320102816,
+   "Cluster-PFN auto K (easy)": 0.2559317793735188,
+   "Cluster-PFN given K (easy)": 0.28347392879365146
+  },
+  "real: uci/wdbc (16-D)": {
+   "TabClustPFN auto K": 0.026928911911303578,
+   "TabClustPFN given K": 0.026928911911303578,
+   "TabClustPFN auto K, no re-norm": 0.6999384882599232,
+   "Cluster-PFN auto K (hard)": 0.4134677296279932,
+   "Cluster-PFN given K (hard)": 0.46277871973662,
+   "Cluster-PFN auto K (easy)": 0.3546160254684541,
+   "Cluster-PFN given K (easy)": 0.3546160254684541
+  },
+  "real: uci/wine (13-D)": {
+   "TabClustPFN auto K": 0.8076571646868511,
+   "TabClustPFN given K": 0.7612572709166269,
+   "TabClustPFN auto K, no re-norm": 0.8076571646868511,
+   "Cluster-PFN auto K (hard)": 0.5300781779547036,
+   "Cluster-PFN given K (hard)": 0.5309374177473531,
+   "Cluster-PFN auto K (easy)": 0.06969357407414363,
+   "Cluster-PFN given K (easy)": 0.15765333927050326
+  },
+  "real: uci/yeast (8-D)": {
+   "TabClustPFN auto K": 0.019962637576718994,
+   "TabClustPFN given K": 0.09206052895048956,
+   "TabClustPFN auto K, no re-norm": 0.026796280980142365,
+   "Cluster-PFN auto K (hard)": 0.053228331104376074,
+   "Cluster-PFN given K (hard)": 0.047886085170894134,
+   "Cluster-PFN auto K (easy)": 0.021462258578101887,
+   "Cluster-PFN given K (easy)": 0.03502615164350594
+  },
+  "real: other/chameleon_t4_8k (2-D)": {
+   "TabClustPFN auto K": 0.4876553672652708,
+   "TabClustPFN given K": 0.5314384672544631,
+   "TabClustPFN auto K, no re-norm": 0.4752877828569761,
+   "Cluster-PFN auto K (hard)": 0.33024286139113385,
+   "Cluster-PFN given K (hard)": 0.3758569054463102,
+   "Cluster-PFN auto K (easy)": 0.2602743599283419,
+   "Cluster-PFN given K (easy)": 0.2601825735109791
+  },
+  "real: other/chameleon_t5_8k (2-D)": {
+   "TabClustPFN auto K": 0.27801596999108696,
+   "TabClustPFN given K": 0.2685598785605658,
+   "TabClustPFN auto K, no re-norm": 0.510676266414833,
+   "Cluster-PFN auto K (hard)": 0.31208159885529113,
+   "Cluster-PFN given K (hard)": 0.2948026488558333,
+   "Cluster-PFN auto K (easy)": 0.1310920340220312,
+   "Cluster-PFN given K (easy)": 0.3814041688221379
+  },
+  "real: other/chameleon_t7_10k (2-D)": {
+   "TabClustPFN auto K": 0.40894367914496305,
+   "TabClustPFN given K": 0.3737169121605926,
+   "TabClustPFN auto K, no re-norm": 0.3798426999533507,
+   "Cluster-PFN auto K (hard)": 0.3645593503269901,
+   "Cluster-PFN given K (hard)": 0.3333664328074093,
+   "Cluster-PFN auto K (easy)": 0.30172043370540247,
+   "Cluster-PFN given K (easy)": 0.32444173483060673
+  },
+  "real: other/chameleon_t8_8k (2-D)": {
+   "TabClustPFN auto K": 0.4907112416201043,
+   "TabClustPFN given K": 0.49078487367628937,
+   "TabClustPFN auto K, no re-norm": 0.4113272345041228,
+   "Cluster-PFN auto K (hard)": 0.48750982360349565,
+   "Cluster-PFN given K (hard)": 0.46461717496361815,
+   "Cluster-PFN auto K (easy)": 0.49796068959409673,
+   "Cluster-PFN given K (easy)": 0.4745980246991968
+  },
+  "real: other/hdbscan (2-D)": {
+   "TabClustPFN auto K": 0.3973912022553876,
+   "TabClustPFN given K": 0.6211065018315479,
+   "TabClustPFN auto K, no re-norm": 0.40836904450034756,
+   "Cluster-PFN auto K (hard)": 0.5214865374814563,
+   "Cluster-PFN given K (hard)": 0.5864334770845998,
+   "Cluster-PFN auto K (easy)": 0.5349936598131873,
+   "Cluster-PFN given K (easy)": 0.5556965736190502
+  },
+  "real: other/square (2-D)": {
+   "TabClustPFN auto K": 0.20927470489840408,
+   "TabClustPFN given K": 0.7311829793443838,
+   "TabClustPFN auto K, no re-norm": 0.2238962534135122,
+   "Cluster-PFN auto K (hard)": 0.35907006007620196,
+   "Cluster-PFN given K (hard)": 0.40631298528517945,
+   "Cluster-PFN auto K (easy)": 0.2640742696902018,
+   "Cluster-PFN given K (easy)": 0.37356364834110795
+  },
+  "real: sipu/a1 (2-D)": {
+   "TabClustPFN auto K": 0.3234701954820253,
+   "TabClustPFN given K": 0.34974940837340496,
+   "TabClustPFN auto K, no re-norm": 0.19869231653669117,
+   "Cluster-PFN auto K (hard)": 0.3883680560865866,
+   "Cluster-PFN given K (hard)": 0.3883680560865866,
+   "Cluster-PFN auto K (easy)": 0.3636318657430169,
+   "Cluster-PFN given K (easy)": 0.3636318657430169
+  },
+  "real: sipu/a2 (2-D)": {
+   "TabClustPFN auto K": 0.3193352535616308,
+   "TabClustPFN given K": 0.3193352535616308,
+   "TabClustPFN auto K, no re-norm": 0.26179447914488724,
+   "Cluster-PFN auto K (hard)": 0.23464838010178482,
+   "Cluster-PFN given K (hard)": 0.23464838010178482,
+   "Cluster-PFN auto K (easy)": 0.19900255573671277,
+   "Cluster-PFN given K (easy)": 0.19900255573671277
+  },
+  "real: sipu/a3 (2-D)": {
+   "TabClustPFN auto K": 0.2231343377508582,
+   "TabClustPFN given K": 0.2231343377508582,
+   "TabClustPFN auto K, no re-norm": 0.22805759824934177,
+   "Cluster-PFN auto K (hard)": 0.15268064190863506,
+   "Cluster-PFN given K (hard)": 0.15826206351555686,
+   "Cluster-PFN auto K (easy)": 0.06693035343829727,
+   "Cluster-PFN given K (easy)": 0.09011440849847885
+  },
+  "real: sipu/aggregation (2-D)": {
+   "TabClustPFN auto K": 0.5627497626336522,
+   "TabClustPFN given K": 0.6093265337656443,
+   "TabClustPFN auto K, no re-norm": 0.49001489439288065,
+   "Cluster-PFN auto K (hard)": 0.7010711349657816,
+   "Cluster-PFN given K (hard)": 0.8235652416294766,
+   "Cluster-PFN auto K (easy)": 0.791028992917143,
+   "Cluster-PFN given K (easy)": 0.8111213673965657
+  },
+  "real: sipu/compound (2-D)": {
+   "TabClustPFN auto K": 0.7401046625349924,
+   "TabClustPFN given K": 0.802368793900015,
+   "TabClustPFN auto K, no re-norm": 0.74686488434364,
+   "Cluster-PFN auto K (hard)": 0.4321617120432954,
+   "Cluster-PFN given K (hard)": 0.45461527661590945,
+   "Cluster-PFN auto K (easy)": 0.47234173026154497,
+   "Cluster-PFN given K (easy)": 0.47234173026154497
+  },
+  "real: sipu/d31 (2-D)": {
+   "TabClustPFN auto K": 0.32018421141394354,
+   "TabClustPFN given K": 0.32018421141394354,
+   "TabClustPFN auto K, no re-norm": 0.33562260549842904,
+   "Cluster-PFN auto K (hard)": 0.292920771998946,
+   "Cluster-PFN given K (hard)": 0.292920771998946,
+   "Cluster-PFN auto K (easy)": 0.27617263668709235,
+   "Cluster-PFN given K (easy)": 0.27617263668709235
+  },
+  "real: sipu/flame (2-D)": {
+   "TabClustPFN auto K": 0.2698537726671885,
+   "TabClustPFN given K": 0.44228460178850754,
+   "TabClustPFN auto K, no re-norm": 0.24360800306071084,
+   "Cluster-PFN auto K (hard)": 0.20193277613699542,
+   "Cluster-PFN given K (hard)": 0.2892370410141494,
+   "Cluster-PFN auto K (easy)": 0.3986384011909267,
+   "Cluster-PFN given K (easy)": 0.3986384011909267
+  },
+  "real: sipu/jain (2-D)": {
+   "TabClustPFN auto K": 0.23548339142696442,
+   "TabClustPFN given K": 0.42094024274411107,
+   "TabClustPFN auto K, no re-norm": 0.22904389852477788,
+   "Cluster-PFN auto K (hard)": 0.04695994267923786,
+   "Cluster-PFN given K (hard)": 0.02785529959607423,
+   "Cluster-PFN auto K (easy)": 0.10744424155324739,
+   "Cluster-PFN given K (easy)": 0.09921876288323499
+  },
+  "real: sipu/pathbased (2-D)": {
+   "TabClustPFN auto K": 0.5708898884708433,
+   "TabClustPFN given K": 0.5039518270583105,
+   "TabClustPFN auto K, no re-norm": 0.40125715241714993,
+   "Cluster-PFN auto K (hard)": 0.32047281976535386,
+   "Cluster-PFN given K (hard)": 0.4835331219658258,
+   "Cluster-PFN auto K (easy)": 0.6695691919883423,
+   "Cluster-PFN given K (easy)": 0.5157657260939992
+  },
+  "real: sipu/r15 (2-D)": {
+   "TabClustPFN auto K": 0.4300087536025494,
+   "TabClustPFN given K": 0.4338427585845228,
+   "TabClustPFN auto K, no re-norm": 0.3968545167821893,
+   "Cluster-PFN auto K (hard)": 0.49919021045239287,
+   "Cluster-PFN given K (hard)": 0.49919021045239287,
+   "Cluster-PFN auto K (easy)": 0.451297178546034,
+   "Cluster-PFN given K (easy)": 0.451297178546034
+  },
+  "real: sipu/s1 (2-D)": {
+   "TabClustPFN auto K": 0.608211331437681,
+   "TabClustPFN given K": 0.6227142396747366,
+   "TabClustPFN auto K, no re-norm": 0.5817113412210634,
+   "Cluster-PFN auto K (hard)": 0.5208840540489417,
+   "Cluster-PFN given K (hard)": 0.5208840540489417,
+   "Cluster-PFN auto K (easy)": 0.424682346688922,
+   "Cluster-PFN given K (easy)": 0.424682346688922
+  },
+  "real: sipu/s2 (2-D)": {
+   "TabClustPFN auto K": 0.45783770486818964,
+   "TabClustPFN given K": 0.48906188003833745,
+   "TabClustPFN auto K, no re-norm": 0.4753779650951439,
+   "Cluster-PFN auto K (hard)": 0.5562343650309857,
+   "Cluster-PFN given K (hard)": 0.5562343650309857,
+   "Cluster-PFN auto K (easy)": 0.4622900881357242,
+   "Cluster-PFN given K (easy)": 0.4622900881357242
+  },
+  "real: sipu/s3 (2-D)": {
+   "TabClustPFN auto K": 0.48618642168311527,
+   "TabClustPFN given K": 0.48618642168311527,
+   "TabClustPFN auto K, no re-norm": 0.49067867233909573,
+   "Cluster-PFN auto K (hard)": 0.39770318117363646,
+   "Cluster-PFN given K (hard)": 0.39770318117363646,
+   "Cluster-PFN auto K (easy)": 0.23422453764795512,
+   "Cluster-PFN given K (easy)": 0.23422453764795512
+  },
+  "real: sipu/s4 (2-D)": {
+   "TabClustPFN auto K": 0.3663838198071147,
+   "TabClustPFN given K": 0.37929896552512776,
+   "TabClustPFN auto K, no re-norm": 0.37300148979747333,
+   "Cluster-PFN auto K (hard)": 0.25908745286101603,
+   "Cluster-PFN given K (hard)": 0.25908745286101603,
+   "Cluster-PFN auto K (easy)": 0.2051749677547552,
+   "Cluster-PFN given K (easy)": 0.2051749677547552
+  },
+  "real: sipu/spiral (2-D)": {
+   "TabClustPFN auto K": 0.025760560376132544,
+   "TabClustPFN given K": -0.006424453458360103,
+   "TabClustPFN auto K, no re-norm": 0.013817948560391946,
+   "Cluster-PFN auto K (hard)": 0.0,
+   "Cluster-PFN given K (hard)": -0.00015965103242309778,
+   "Cluster-PFN auto K (easy)": 0.02738278141901407,
+   "Cluster-PFN given K (easy)": 0.0
+  },
+  "real: sipu/unbalance (2-D)": {
+   "TabClustPFN auto K": 0.7352569205277256,
+   "TabClustPFN given K": 0.952182032154019,
+   "TabClustPFN auto K, no re-norm": 0.11910147848244634,
+   "Cluster-PFN auto K (hard)": 0.8544119620257987,
+   "Cluster-PFN given K (hard)": 0.9339677140070503,
+   "Cluster-PFN auto K (easy)": 0.9955799068743975,
+   "Cluster-PFN given K (easy)": 0.9276720903398689
+  },
+  "real: wut/circles (2-D)": {
+   "TabClustPFN auto K": 0.42935709741210526,
+   "TabClustPFN given K": 0.5721367167946912,
+   "TabClustPFN auto K, no re-norm": 0.43477426546058046,
+   "Cluster-PFN auto K (hard)": 0.1813114218991518,
+   "Cluster-PFN given K (hard)": 0.022837413136094914,
+   "Cluster-PFN auto K (easy)": 0.2399063477845648,
+   "Cluster-PFN given K (easy)": 0.09225858881747122
+  },
+  "real: wut/cross (2-D)": {
+   "TabClustPFN auto K": 0.05569100225380108,
+   "TabClustPFN given K": 0.11058337594080914,
+   "TabClustPFN auto K, no re-norm": 0.055439609118473676,
+   "Cluster-PFN auto K (hard)": 0.4019036424728637,
+   "Cluster-PFN given K (hard)": 0.453280058921885,
+   "Cluster-PFN auto K (easy)": 0.3864217668694645,
+   "Cluster-PFN given K (easy)": 0.38467080829313055
+  },
+  "real: wut/graph (2-D)": {
+   "TabClustPFN auto K": 0.06580570264011719,
+   "TabClustPFN given K": 0.4099448628520188,
+   "TabClustPFN auto K, no re-norm": 0.0644361203387392,
+   "Cluster-PFN auto K (hard)": 0.47326992659642825,
+   "Cluster-PFN given K (hard)": 0.47326992659642825,
+   "Cluster-PFN auto K (easy)": 0.42811111462060875,
+   "Cluster-PFN given K (easy)": 0.42811111462060875
+  },
+  "real: wut/isolation (2-D)": {
+   "TabClustPFN auto K": 0.03520090265528341,
+   "TabClustPFN given K": -0.0006040946102400759,
+   "TabClustPFN auto K, no re-norm": 0.033558992524176226,
+   "Cluster-PFN auto K (hard)": 0.02707797423217831,
+   "Cluster-PFN given K (hard)": 0.023283073557237324,
+   "Cluster-PFN auto K (easy)": 0.05164173684710443,
+   "Cluster-PFN given K (easy)": 0.08812329719830629
+  },
+  "real: wut/labirynth (2-D)": {
+   "TabClustPFN auto K": 0.3086152686238756,
+   "TabClustPFN given K": 0.31391276439680754,
+   "TabClustPFN auto K, no re-norm": 0.29442247922402104,
+   "Cluster-PFN auto K (hard)": 0.29942668161338903,
+   "Cluster-PFN given K (hard)": 0.36557684004701274,
+   "Cluster-PFN auto K (easy)": 0.3025423230709862,
+   "Cluster-PFN given K (easy)": 0.33416224148596196
+  },
+  "real: wut/mk1 (2-D)": {
+   "TabClustPFN auto K": 0.9899831669528852,
+   "TabClustPFN given K": 0.9899831669528852,
+   "TabClustPFN auto K, no re-norm": 0.9899831669528852,
+   "Cluster-PFN auto K (hard)": 0.9899831669528852,
+   "Cluster-PFN given K (hard)": 0.9899831669528852,
+   "Cluster-PFN auto K (easy)": 0.9899831669528852,
+   "Cluster-PFN given K (easy)": 0.9899831669528852
+  },
+  "real: wut/mk2 (2-D)": {
+   "TabClustPFN auto K": 0.008913543560984796,
+   "TabClustPFN given K": 0.004024358970421161,
+   "TabClustPFN auto K, no re-norm": 0.009621593955469082,
+   "Cluster-PFN auto K (hard)": 0.005790893518480382,
+   "Cluster-PFN given K (hard)": 0.0005837014716214848,
+   "Cluster-PFN auto K (easy)": 0.004810000517304011,
+   "Cluster-PFN given K (easy)": 0.0013514736741767376
+  },
+  "real: wut/mk3 (3-D)": {
+   "TabClustPFN auto K": 0.8561601054914986,
+   "TabClustPFN given K": 0.8561601054914986,
+   "TabClustPFN auto K, no re-norm": 0.8561601054914986,
+   "Cluster-PFN auto K (hard)": 0.5380990675311944,
+   "Cluster-PFN given K (hard)": 0.4937245008845313,
+   "Cluster-PFN auto K (easy)": 0.5591410986165184,
+   "Cluster-PFN given K (easy)": 0.5079537860253024
+  },
+  "real: wut/mk4 (3-D)": {
+   "TabClustPFN auto K": 0.44485516633884403,
+   "TabClustPFN given K": 0.5467799702283505,
+   "TabClustPFN auto K, no re-norm": 0.4400155216552952,
+   "Cluster-PFN auto K (hard)": 0.9465697001983177,
+   "Cluster-PFN given K (hard)": 0.9825984584819122,
+   "Cluster-PFN auto K (easy)": 0.5510748826711174,
+   "Cluster-PFN given K (easy)": 0.9925680508764997
+  },
+  "real: wut/olympic (2-D)": {
+   "TabClustPFN auto K": 0.15785171543007046,
+   "TabClustPFN given K": 0.14571550787090473,
+   "TabClustPFN auto K, no re-norm": 0.1395383444026658,
+   "Cluster-PFN auto K (hard)": 0.04894476605615061,
+   "Cluster-PFN given K (hard)": 0.06842675693599248,
+   "Cluster-PFN auto K (easy)": 0.0980931537181907,
+   "Cluster-PFN given K (easy)": 0.027106257947220925
+  },
+  "real: wut/smile (2-D)": {
+   "TabClustPFN auto K": 0.5731283805431554,
+   "TabClustPFN given K": 0.5600380340292234,
+   "TabClustPFN auto K, no re-norm": 0.6148795464450757,
+   "Cluster-PFN auto K (hard)": 0.3985448359550409,
+   "Cluster-PFN given K (hard)": 0.35570723031588464,
+   "Cluster-PFN auto K (easy)": 0.5120285212714597,
+   "Cluster-PFN given K (easy)": 0.5178896683459885
+  },
+  "real: wut/stripes (2-D)": {
+   "TabClustPFN auto K": 0.13783476039344364,
+   "TabClustPFN given K": 0.23729592930621016,
+   "TabClustPFN auto K, no re-norm": 0.08777874633175121,
+   "Cluster-PFN auto K (hard)": 0.12412619438345444,
+   "Cluster-PFN given K (hard)": 0.25603991026986644,
+   "Cluster-PFN auto K (easy)": 0.20961753385267756,
+   "Cluster-PFN given K (easy)": 0.2623973482355547
+  },
+  "real: wut/trajectories (2-D)": {
+   "TabClustPFN auto K": 0.8950379292283137,
+   "TabClustPFN given K": 0.9196720160185426,
+   "TabClustPFN auto K, no re-norm": 0.7516250617960374,
+   "Cluster-PFN auto K (hard)": 0.8037528527963776,
+   "Cluster-PFN given K (hard)": 0.9794633162180286,
+   "Cluster-PFN auto K (easy)": 0.6210057024363017,
+   "Cluster-PFN given K (easy)": 0.9338597729011641
+  },
+  "real: wut/trapped_lovers (3-D)": {
+   "TabClustPFN auto K": 0.24362157160467887,
+   "TabClustPFN given K": 0.43266196027229237,
+   "TabClustPFN auto K, no re-norm": 0.25463951909394694,
+   "Cluster-PFN auto K (hard)": 0.24025601862621782,
+   "Cluster-PFN given K (hard)": 0.4050995789936505,
+   "Cluster-PFN auto K (easy)": 0.23250770398258305,
+   "Cluster-PFN given K (easy)": 0.5116265497907063
+  },
+  "real: wut/twosplashes (2-D)": {
+   "TabClustPFN auto K": 0.4632826554462351,
+   "TabClustPFN given K": 0.005971939188253664,
+   "TabClustPFN auto K, no re-norm": 0.22847117794486216,
+   "Cluster-PFN auto K (hard)": 0.3786993817975657,
+   "Cluster-PFN given K (hard)": 0.16192503408760636,
+   "Cluster-PFN auto K (easy)": 0.3206546269221433,
+   "Cluster-PFN given K (easy)": 0.6716036181979156
+  },
+  "real: wut/windows (2-D)": {
+   "TabClustPFN auto K": 0.106589357332138,
+   "TabClustPFN given K": 0.10913179408105149,
+   "TabClustPFN auto K, no re-norm": 0.10047123504639505,
+   "Cluster-PFN auto K (hard)": 0.26744767397002006,
+   "Cluster-PFN given K (hard)": 0.3202552332757967,
+   "Cluster-PFN auto K (easy)": 0.31629721124363336,
+   "Cluster-PFN given K (easy)": 0.39764749973883023
+  },
+  "real: wut/x1 (2-D)": {
+   "TabClustPFN auto K": 1.0,
+   "TabClustPFN given K": 1.0,
+   "TabClustPFN auto K, no re-norm": 1.0,
+   "Cluster-PFN auto K (hard)": 1.0,
+   "Cluster-PFN given K (hard)": 1.0,
+   "Cluster-PFN auto K (easy)": 1.0,
+   "Cluster-PFN given K (easy)": 1.0
+  },
+  "real: wut/x2 (2-D)": {
+   "TabClustPFN auto K": 0.42780061664953745,
+   "TabClustPFN given K": 0.24788399226286542,
+   "TabClustPFN auto K, no re-norm": 0.42780061664953745,
+   "Cluster-PFN auto K (hard)": 0.5807513338558524,
+   "Cluster-PFN given K (hard)": 0.5807513338558524,
+   "Cluster-PFN auto K (easy)": 0.3278945716975212,
+   "Cluster-PFN given K (easy)": 0.47703123247729057
+  },
+  "real: wut/x3 (2-D)": {
+   "TabClustPFN auto K": 0.7114974370034454,
+   "TabClustPFN given K": 0.6945433379722047,
+   "TabClustPFN auto K, no re-norm": 0.6993855563105752,
+   "Cluster-PFN auto K (hard)": 0.7169258043345349,
+   "Cluster-PFN given K (hard)": 0.693538170417826,
+   "Cluster-PFN auto K (easy)": 0.5392257331869733,
+   "Cluster-PFN given K (easy)": 0.6136046954526112
+  },
+  "real: wut/z1 (2-D)": {
+   "TabClustPFN auto K": 0.11534774818859377,
+   "TabClustPFN given K": 0.14311069857488848,
+   "TabClustPFN auto K, no re-norm": 0.1421580362742319,
+   "Cluster-PFN auto K (hard)": 0.11572414569676008,
+   "Cluster-PFN given K (hard)": 0.0678878026370369,
+   "Cluster-PFN auto K (easy)": 0.09579391130604363,
+   "Cluster-PFN given K (easy)": 0.0518602290254492
+  },
+  "real: wut/z2 (2-D)": {
+   "TabClustPFN auto K": 0.8358752091764062,
+   "TabClustPFN given K": 0.9493315174897669,
+   "TabClustPFN auto K, no re-norm": 0.6697138111419191,
+   "Cluster-PFN auto K (hard)": 0.9891059951043825,
+   "Cluster-PFN given K (hard)": 0.9891059951043825,
+   "Cluster-PFN auto K (easy)": 0.9956596290694302,
+   "Cluster-PFN given K (easy)": 0.9956596290694302
+  },
+  "real: wut/z3 (2-D)": {
+   "TabClustPFN auto K": 0.9817494152768612,
+   "TabClustPFN given K": 0.9958570047806026,
+   "TabClustPFN auto K, no re-norm": 0.9726631059052219,
+   "Cluster-PFN auto K (hard)": 0.5100396598215718,
+   "Cluster-PFN given K (hard)": 0.8109678113992193,
+   "Cluster-PFN auto K (easy)": 0.4386630233307409,
+   "Cluster-PFN given K (easy)": 0.6508610235935395
+  }
+ },
+ "detail": {
+  "real: fcps/engytime (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     4,
+     3,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.5661308197868316,
+     0.6361301944593258,
+     0.4817211467945069
+    ],
+    "sec": 0.3620631694793701
+   },
+   "TabClustPFN given K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.791578286366774,
+     0.7389564353646962,
+     0.4817211467945069
+    ],
+    "sec": 0.09226417541503906
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     4,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.5519429791126805,
+     0.7650373247831863,
+     0.3174804801071539
+    ],
+    "sec": 0.3558542728424072
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.9022550373437485,
+     0.8833080173569939,
+     0.8276685796266888
+    ],
+    "sec": 0.03871440887451172
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.9022550373437485,
+     0.8833080173569939,
+     0.8276685796266888
+    ],
+    "sec": 0.020845890045166016
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.8927562520055898,
+     0.864560880812339,
+     0.8276685796266888
+    ],
+    "sec": 0.039916038513183594
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.8927562520055898,
+     0.864560880812339,
+     0.8276685796266888
+    ],
+    "sec": 0.021551132202148438
+   }
+  },
+  "real: fcps/hepta (3-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     7,
+     7,
+     7
+    ],
+    "ari": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sec": 0.21421289443969727
+   },
+   "TabClustPFN given K": {
+    "k": [
+     7,
+     7,
+     7
+    ],
+    "true_k": [
+     7,
+     7,
+     7
+    ],
+    "ari": [
+     0.702947695343191,
+     0.702947695343191,
+     0.702947695343191
+    ],
+    "sec": 0.07669401168823242
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     7,
+     7,
+     7
+    ],
+    "ari": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sec": 0.2160017490386963
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     9,
+     9,
+     9
+    ],
+    "true_k": [
+     7,
+     7,
+     7
+    ],
+    "ari": [
+     0.7060646391159804,
+     0.7060646391159804,
+     0.7060646391159804
+    ],
+    "sec": 0.02275252342224121
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     7,
+     7,
+     7
+    ],
+    "true_k": [
+     7,
+     7,
+     7
+    ],
+    "ari": [
+     0.8085389625811269,
+     0.8085389625811269,
+     0.8085389625811269
+    ],
+    "sec": 0.011684656143188477
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     9,
+     9,
+     9
+    ],
+    "true_k": [
+     7,
+     7,
+     7
+    ],
+    "ari": [
+     0.5938771815824809,
+     0.5938771815824809,
+     0.5938771815824809
+    ],
+    "sec": 0.021787166595458984
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     7,
+     7,
+     7
+    ],
+    "true_k": [
+     7,
+     7,
+     7
+    ],
+    "ari": [
+     0.6563076830628409,
+     0.6563076830628409,
+     0.6563076830628409
+    ],
+    "sec": 0.01161646842956543
+   }
+  },
+  "real: fcps/lsun (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.6476412916137636,
+     0.6476412916137636,
+     0.6476412916137636
+    ],
+    "sec": 0.35285186767578125
+   },
+   "TabClustPFN given K": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.42546537170794835,
+     0.42546537170794835,
+     0.42546537170794835
+    ],
+    "sec": 0.09736824035644531
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.6509987162939548,
+     0.6509987162939548,
+     0.6509987162939548
+    ],
+    "sec": 0.35366296768188477
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.5624908409518383,
+     0.5624908409518383,
+     0.5624908409518383
+    ],
+    "sec": 0.0384674072265625
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.9946711099475097,
+     0.9946711099475097,
+     0.9946711099475097
+    ],
+    "sec": 0.02010202407836914
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.6893494989113639,
+     0.6893494989113639,
+     0.6893494989113639
+    ],
+    "sec": 0.038213491439819336
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.7999426430805835,
+     0.7999426430805835,
+     0.7999426430805835
+    ],
+    "sec": 0.020851850509643555
+   }
+  },
+  "real: fcps/target (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     6,
+     6,
+     5
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.6157081315404203,
+     0.644772864980053,
+     0.6689239731026202
+    ],
+    "sec": 0.3545689582824707
+   },
+   "TabClustPFN given K": {
+    "k": [
+     5,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.6157081315404203,
+     0.644772864980053,
+     0.6679910082840251
+    ],
+    "sec": 0.09540295600891113
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     6,
+     6,
+     5
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.6158109276596317,
+     0.6480600491469394,
+     0.6697211423734811
+    ],
+    "sec": 0.35544872283935547
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.4048301891951072,
+     0.31671272862208977,
+     0.42664640802579284
+    ],
+    "sec": 0.03916597366333008
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.60474778560695,
+     0.5459875594514904,
+     0.651823093118471
+    ],
+    "sec": 0.018751144409179688
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     9
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.31674636583945914,
+     0.2251126254916572,
+     0.39250099903262775
+    ],
+    "sec": 0.03586220741271973
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.5118534513189911,
+     0.3221348980920245,
+     0.30899461538701384
+    ],
+    "sec": 0.01847672462463379
+   }
+  },
+  "real: fcps/twodiamonds (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     2,
+     9,
+     9
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.9701502667415114,
+     0.3107743550069389,
+     0.29472231308833907
+    ],
+    "sec": 0.3574051856994629
+   },
+   "TabClustPFN given K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.9701502667415114,
+     0.9800500124186167,
+     0.9701503901145754
+    ],
+    "sec": 0.09762692451477051
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.9800500579450578,
+     0.9603005667248999,
+     0.9118045531596898
+    ],
+    "sec": 0.35723280906677246
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     8,
+     8,
+     9
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.3084489560833916,
+     0.3250865650862029,
+     0.24254264559431873
+    ],
+    "sec": 0.03705406188964844
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.9603005986689017,
+     0.9899999403015262,
+     0.9505011512752882
+    ],
+    "sec": 0.018079042434692383
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     4,
+     5,
+     5
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.5906923508760229,
+     0.651589178315407,
+     0.47838070111720044
+    ],
+    "sec": 0.03861284255981445
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.892756568885579,
+     0.940751691795461,
+     0.9603006864211292
+    ],
+    "sec": 0.018031835556030273
+   }
+  },
+  "real: fcps/wingnut (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     2,
+     10,
+     10
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.4475159984981325,
+     0.22590611955904702,
+     0.23389727760515344
+    ],
+    "sec": 0.3772389888763428
+   },
+   "TabClustPFN given K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.4475159984981325,
+     0.32898719901865736,
+     0.6391207244285151
+    ],
+    "sec": 0.09243988990783691
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     2,
+     2,
+     10
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.7303498101166473,
+     0.6074304772481258,
+     0.25471021179964687
+    ],
+    "sec": 0.354097843170166
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.13611645736142886,
+     0.1329573812112893,
+     0.08162591196518776
+    ],
+    "sec": 0.04722714424133301
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.06889445016929192,
+     0.06117259687591972,
+     0.0980128649276259
+    ],
+    "sec": 0.021901845932006836
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.12638271401196466,
+     0.011538963256528156,
+     0.18082046561257054
+    ],
+    "sec": 0.0382232666015625
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.049024608518809944,
+     0.07114318956105611,
+     0.2791074817825967
+    ],
+    "sec": 0.019879817962646484
+   }
+  },
+  "real: graves/dense (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.6181921951337983,
+     0.6181921951337983,
+     0.6181921951337983
+    ],
+    "sec": 0.2058858871459961
+   },
+   "TabClustPFN given K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.9799995050507551,
+     0.9799995050507551,
+     0.9799995050507551
+    ],
+    "sec": 0.05958199501037598
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.6344326962529514,
+     0.6344326962529514,
+     0.6344326962529514
+    ],
+    "sec": 0.1955857276916504
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sec": 0.021532297134399414
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sec": 0.010918140411376953
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sec": 0.02028679847717285
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sec": 0.0107421875
+   }
+  },
+  "real: graves/fuzzyx (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.5831583094812456,
+     0.48814255410291185,
+     0.5543908270971775
+    ],
+    "sec": 0.3545370101928711
+   },
+   "TabClustPFN given K": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.6897836038445478,
+     0.5974279405607735,
+     0.7765741950908122
+    ],
+    "sec": 0.09202361106872559
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.5831583094812456,
+     0.48235486047770537,
+     0.5386826081878956
+    ],
+    "sec": 0.3535499572753906
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     4,
+     3,
+     5
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.3886259957555855,
+     0.33241865537588955,
+     0.4745896376690594
+    ],
+    "sec": 0.03293609619140625
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.40216035115421905,
+     0.2965066626951665,
+     0.4745896376690594
+    ],
+    "sec": 0.019566059112548828
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.5327291012678621,
+     0.3344623566974144,
+     0.33751503461804233
+    ],
+    "sec": 0.03716087341308594
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.5327291012678621,
+     0.3344623566974144,
+     0.33751503461804233
+    ],
+    "sec": 0.01829242706298828
+   }
+  },
+  "real: graves/line (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.12620771374254539,
+     0.12620771374254539,
+     0.12620771374254539
+    ],
+    "sec": 0.23966717720031738
+   },
+   "TabClustPFN given K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     -0.013007773693326249,
+     -0.013007773693326249,
+     -0.013007773693326249
+    ],
+    "sec": 0.07794928550720215
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.12620771374254539,
+     0.12620771374254539,
+     0.12620771374254539
+    ],
+    "sec": 0.23370790481567383
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.5491315707966359,
+     0.5491315707966359,
+     0.5491315707966359
+    ],
+    "sec": 0.0248870849609375
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sec": 0.011948347091674805
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sec": 0.023531198501586914
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sec": 0.012003421783447266
+   }
+  },
+  "real: graves/parabolic (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     7,
+     9,
+     8
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.3007623305534061,
+     0.3096732585983818,
+     0.3271533885762603
+    ],
+    "sec": 0.3581533432006836
+   },
+   "TabClustPFN given K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.4610596513006015,
+     0.5100074717235548,
+     0.49577381770065154
+    ],
+    "sec": 0.09648013114929199
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     9,
+     9,
+     10
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.26693543679369214,
+     0.282966292387433,
+     0.27096142064580925
+    ],
+    "sec": 0.3569190502166748
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     9,
+     8,
+     7
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.2214754403786143,
+     0.2155891116531365,
+     0.23448019283005364
+    ],
+    "sec": 0.049134016036987305
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.5765502010880026,
+     0.5614446024217397,
+     0.5465425551382183
+    ],
+    "sec": 0.02277398109436035
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     8,
+     8,
+     7
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.2113424661869657,
+     0.2789799517754689,
+     0.3343676655974508
+    ],
+    "sec": 0.037534236907958984
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.6311133423898507,
+     0.47479135875542466,
+     0.45440504969110934
+    ],
+    "sec": 0.01703190803527832
+   }
+  },
+  "real: graves/ring (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     6,
+     7,
+     6
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.6383085604735854,
+     0.5831665196699648,
+     0.6246894975792151
+    ],
+    "sec": 0.35759997367858887
+   },
+   "TabClustPFN given K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sec": 0.09237194061279297
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     7,
+     7,
+     6
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.6341467170321364,
+     0.5804298655079376,
+     0.6246894975792151
+    ],
+    "sec": 0.3615710735321045
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     7,
+     7,
+     8
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.2214065818444554,
+     0.22793438351703701,
+     0.24074700996968268
+    ],
+    "sec": 0.03471827507019043
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.48875024388486993,
+     0.4409411950147204,
+     0.495867325646594
+    ],
+    "sec": 0.019907236099243164
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.21747776382103032,
+     0.18944181477766675,
+     0.17760787414949897
+    ],
+    "sec": 0.036620140075683594
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.7389490040789218,
+     0.7650369617140244,
+     0.6798257270557886
+    ],
+    "sec": 0.019842147827148438
+   }
+  },
+  "real: graves/ring_noisy (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     7,
+     7,
+     7
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.5883280272707729,
+     0.5801812128405323,
+     0.5625469243508415
+    ],
+    "sec": 0.3544940948486328
+   },
+   "TabClustPFN given K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sec": 0.09799695014953613
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     6,
+     7,
+     7
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.6188525941907506,
+     0.582879970307253,
+     0.5664860834075673
+    ],
+    "sec": 0.3608579635620117
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     9,
+     10,
+     10
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.23073386861343992,
+     0.24371268192021653,
+     0.2275415210926661
+    ],
+    "sec": 0.036513328552246094
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.928225187556051,
+     0.6240573352879701,
+     0.24677823281963326
+    ],
+    "sec": 0.019097089767456055
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.2253017310016517,
+     0.19797300183850775,
+     0.1593608216330161
+    ],
+    "sec": 0.03827714920043945
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.569233979941166,
+     0.7456201551676911,
+     0.9585526331422481
+    ],
+    "sec": 0.02082228660583496
+   }
+  },
+  "real: graves/ring_outliers (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     5,
+     6,
+     7
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.6579018362422235,
+     0.6700098935220559,
+     0.5638285086318575
+    ],
+    "sec": 0.3571591377258301
+   },
+   "TabClustPFN given K": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.6579018362422235,
+     0.6686340341651058,
+     0.5817370345245911
+    ],
+    "sec": 0.09523797035217285
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     5,
+     6,
+     7
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.6677463377593442,
+     0.6686022595966179,
+     0.5642999317492918
+    ],
+    "sec": 0.3742637634277344
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.19832814876039517,
+     0.20573325531189945,
+     0.2432197154197714
+    ],
+    "sec": 0.03330206871032715
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.38462113666557934,
+     0.4401811596203347,
+     0.4288129115978143
+    ],
+    "sec": 0.017900943756103516
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.1531757412688819,
+     0.20761517188783868,
+     0.17481462578671314
+    ],
+    "sec": 0.037065982818603516
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.16659072629987973,
+     0.23488349696709865,
+     0.2753563695135197
+    ],
+    "sec": 0.019110679626464844
+   }
+  },
+  "real: graves/zigzag (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     9,
+     9,
+     9
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.34719761921632536,
+     0.34719761921632536,
+     0.34719761921632536
+    ],
+    "sec": 0.23955178260803223
+   },
+   "TabClustPFN given K": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.7158359783021603,
+     0.7158359783021603,
+     0.7158359783021603
+    ],
+    "sec": 0.07261800765991211
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     9,
+     9,
+     9
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.3849582507562103,
+     0.3849582507562103,
+     0.3849582507562103
+    ],
+    "sec": 0.23916101455688477
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.4589081319212595,
+     0.4589081319212595,
+     0.4589081319212595
+    ],
+    "sec": 0.025665998458862305
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.34377749097482946,
+     0.34377749097482946,
+     0.34377749097482946
+    ],
+    "sec": 0.013299942016601562
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.4534020693020494,
+     0.4534020693020494,
+     0.4534020693020494
+    ],
+    "sec": 0.024925708770751953
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.31328578551360153,
+     0.31328578551360153,
+     0.31328578551360153
+    ],
+    "sec": 0.013633966445922852
+   }
+  },
+  "real: graves/zigzag_noisy (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.34526590050808587,
+     0.34526590050808587,
+     0.34526590050808587
+    ],
+    "sec": 0.2743337154388428
+   },
+   "TabClustPFN given K": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.19097585460969746,
+     0.19097585460969746,
+     0.19097585460969746
+    ],
+    "sec": 0.09518074989318848
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     9,
+     9,
+     9
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.35052617921060913,
+     0.35052617921060913,
+     0.35052617921060913
+    ],
+    "sec": 0.2779042720794678
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.3294487589963626,
+     0.3294487589963626,
+     0.3294487589963626
+    ],
+    "sec": 0.031213045120239258
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.35323847155282817,
+     0.35323847155282817,
+     0.35323847155282817
+    ],
+    "sec": 0.016702890396118164
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.39906284445468065,
+     0.39906284445468065,
+     0.39906284445468065
+    ],
+    "sec": 0.029082536697387695
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.20816871473761075,
+     0.20816871473761075,
+     0.20816871473761075
+    ],
+    "sec": 0.015480995178222656
+   }
+  },
+  "real: graves/zigzag_outliers (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.37625010875423576,
+     0.37625010875423576,
+     0.37625010875423576
+    ],
+    "sec": 0.2612466812133789
+   },
+   "TabClustPFN given K": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.13474628879078687,
+     0.13474628879078687,
+     0.13474628879078687
+    ],
+    "sec": 0.07563257217407227
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.3648652700284717,
+     0.3648652700284717,
+     0.3648652700284717
+    ],
+    "sec": 0.28234386444091797
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     8,
+     8,
+     8
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.626015869858927,
+     0.626015869858927,
+     0.626015869858927
+    ],
+    "sec": 0.026705503463745117
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.19134743908435206,
+     0.19134743908435206,
+     0.19134743908435206
+    ],
+    "sec": 0.013344764709472656
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     7,
+     7,
+     7
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.4789380205901145,
+     0.4789380205901145,
+     0.4789380205901145
+    ],
+    "sec": 0.02767014503479004
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.5193045431718704,
+     0.5193045431718704,
+     0.5193045431718704
+    ],
+    "sec": 0.01395273208618164
+   }
+  },
+  "real: fcps/atom (3-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     5,
+     6,
+     5
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.6256436156424189,
+     0.5922678545718949,
+     0.6450740581402495
+    ],
+    "sec": 0.36863279342651367
+   },
+   "TabClustPFN given K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sec": 0.10718894004821777
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     2,
+     6,
+     4
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     1.0,
+     0.5910152599953412,
+     0.6393059198963423
+    ],
+    "sec": 0.37005186080932617
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     6,
+     7,
+     6
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.6105159410965956,
+     0.4801179433132274,
+     0.5894036117249236
+    ],
+    "sec": 0.03343486785888672
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.9407515715125934,
+     0.9800501303132505,
+     0.7650385981729876
+    ],
+    "sec": 0.018229007720947266
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     7,
+     7,
+     8
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.4177732943909841,
+     0.5329961505105396,
+     0.3991668037898627
+    ],
+    "sec": 0.03653311729431152
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.7826854307998939,
+     0.7218035534985815,
+     0.7475954746470941
+    ],
+    "sec": 0.019663333892822266
+   }
+  },
+  "real: fcps/chainlink (3-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     9,
+     9,
+     9
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.2937092731829574,
+     0.26822047367757396,
+     0.27967418546365913
+    ],
+    "sec": 0.38548922538757324
+   },
+   "TabClustPFN given K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.47478696741854637,
+     0.8095263823372179,
+     0.846015037593985
+    ],
+    "sec": 0.10570120811462402
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     9,
+     10,
+     9
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.29962406015037596,
+     0.28679417528315654,
+     0.2749624060150376
+    ],
+    "sec": 0.3601357936859131
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     9,
+     8,
+     9
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.2018045112781955,
+     0.2261856566719567,
+     0.12398496240601503
+    ],
+    "sec": 0.03572201728820801
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.8552631578947368,
+     0.6881427919405032,
+     0.791578947368421
+    ],
+    "sec": 0.019043922424316406
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.13418546365914788,
+     0.18626876930634992,
+     0.09162907268170425
+    ],
+    "sec": 0.03757882118225098
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.1619298245614035,
+     0.2531664063345855,
+     0.10015037593984963
+    ],
+    "sec": 0.020007610321044922
+   }
+  },
+  "real: fcps/tetra (3-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.6693598713004638,
+     0.6693598713004638,
+     0.6693598713004638
+    ],
+    "sec": 0.3676891326904297
+   },
+   "TabClustPFN given K": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.6693598713004638,
+     0.6693598713004638,
+     0.6693598713004638
+    ],
+    "sec": 0.1047658920288086
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.6693598713004638,
+     0.6693598713004638,
+     0.6693598713004638
+    ],
+    "sec": 0.3624742031097412
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.6773081019360913,
+     0.6773081019360913,
+     0.6773081019360913
+    ],
+    "sec": 0.03335237503051758
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.6773081019360913,
+     0.6773081019360913,
+     0.6773081019360913
+    ],
+    "sec": 0.018220901489257812
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.32121055541788285,
+     0.32121055541788285,
+     0.32121055541788285
+    ],
+    "sec": 0.03714299201965332
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.3275219115891154,
+     0.3275219115891154,
+     0.3275219115891154
+    ],
+    "sec": 0.0180361270904541
+   }
+  },
+  "real: uci/ecoli (7-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     8,
+     8,
+     8
+    ],
+    "ari": [
+     0.6897352138046858,
+     0.6897352138046858,
+     0.6897352138046858
+    ],
+    "sec": 0.34113621711730957
+   },
+   "TabClustPFN given K": {
+    "k": [
+     8,
+     8,
+     8
+    ],
+    "true_k": [
+     8,
+     8,
+     8
+    ],
+    "ari": [
+     0.6608291462999952,
+     0.6608291462999952,
+     0.6608291462999952
+    ],
+    "sec": 0.12145447731018066
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     8,
+     8,
+     8
+    ],
+    "ari": [
+     0.6897352138046858,
+     0.6897352138046858,
+     0.6897352138046858
+    ],
+    "sec": 0.35613107681274414
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     8,
+     8,
+     8
+    ],
+    "ari": [
+     0.5420494217115222,
+     0.5420494217115222,
+     0.5420494217115222
+    ],
+    "sec": 0.03380990028381348
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     8,
+     8,
+     8
+    ],
+    "true_k": [
+     8,
+     8,
+     8
+    ],
+    "ari": [
+     0.55493358961808,
+     0.55493358961808,
+     0.55493358961808
+    ],
+    "sec": 0.017024517059326172
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     8,
+     8,
+     8
+    ],
+    "ari": [
+     0.16505185678408327,
+     0.16505185678408327,
+     0.16505185678408327
+    ],
+    "sec": 0.03289294242858887
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     8,
+     8,
+     8
+    ],
+    "true_k": [
+     8,
+     8,
+     8
+    ],
+    "ari": [
+     0.21375213569412055,
+     0.21375213569412055,
+     0.21375213569412055
+    ],
+    "sec": 0.01679682731628418
+   }
+  },
+  "real: uci/glass (9-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.2597066772005506,
+     0.2597066772005506,
+     0.2597066772005506
+    ],
+    "sec": 0.24601984024047852
+   },
+   "TabClustPFN given K": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.27180022854676944,
+     0.27180022854676944,
+     0.27180022854676944
+    ],
+    "sec": 0.09821391105651855
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.2597066772005506,
+     0.2597066772005506,
+     0.2597066772005506
+    ],
+    "sec": 0.24923491477966309
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.1534677999882725,
+     0.1534677999882725,
+     0.1534677999882725
+    ],
+    "sec": 0.022023916244506836
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.20772228350923677,
+     0.20772228350923677,
+     0.20772228350923677
+    ],
+    "sec": 0.01236724853515625
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.2546977998361698,
+     0.2546977998361698,
+     0.2546977998361698
+    ],
+    "sec": 0.022220849990844727
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.23402173626652534,
+     0.23402173626652534,
+     0.23402173626652534
+    ],
+    "sec": 0.011864423751831055
+   }
+  },
+  "real: uci/ionosphere (16-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     7,
+     7,
+     7
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.32558150714730394,
+     0.32558150714730394,
+     0.32558150714730394
+    ],
+    "sec": 0.4260118007659912
+   },
+   "TabClustPFN given K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.5878464134074796,
+     0.5878464134074796,
+     0.5878464134074796
+    ],
+    "sec": 0.19944977760314941
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.3024254538910856,
+     0.3024254538910856,
+     0.3024254538910856
+    ],
+    "sec": 0.4301791191101074
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.13504570557988954,
+     0.13504570557988954,
+     0.13504570557988954
+    ],
+    "sec": 0.034256935119628906
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     -0.02932551319648094,
+     -0.02932551319648094,
+     -0.02932551319648094
+    ],
+    "sec": 0.015910625457763672
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.12459279183149634,
+     0.12459279183149634,
+     0.12459279183149634
+    ],
+    "sec": 0.03294968605041504
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     -0.04372784150156413,
+     -0.04372784150156413,
+     -0.04372784150156413
+    ],
+    "sec": 0.018033742904663086
+   }
+  },
+  "real: uci/sonar (16-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.05443118195713788,
+     0.05443118195713788,
+     0.05443118195713788
+    ],
+    "sec": 0.2684462070465088
+   },
+   "TabClustPFN given K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     -0.004645722253951996,
+     -0.004645722253951996,
+     -0.004645722253951996
+    ],
+    "sec": 0.1313629150390625
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.0011861281339946529,
+     0.0011861281339946529,
+     0.0011861281339946529
+    ],
+    "sec": 0.26546478271484375
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     -0.005768352060279058,
+     -0.005768352060279058,
+     -0.005768352060279058
+    ],
+    "sec": 0.02135920524597168
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     -0.004489580123458017,
+     -0.004489580123458017,
+     -0.004489580123458017
+    ],
+    "sec": 0.012152910232543945
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     -0.004632821264500479,
+     -0.004632821264500479,
+     -0.004632821264500479
+    ],
+    "sec": 0.022289037704467773
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     -0.004632821264500479,
+     -0.004632821264500479,
+     -0.004632821264500479
+    ],
+    "sec": 0.012250661849975586
+   }
+  },
+  "real: uci/statlog (16-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     7,
+     7,
+     7
+    ],
+    "ari": [
+     0.0019760078218911963,
+     0.0022142776998410572,
+     0.011306614748845251
+    ],
+    "sec": 0.4619472026824951
+   },
+   "TabClustPFN given K": {
+    "k": [
+     7,
+     7,
+     7
+    ],
+    "true_k": [
+     7,
+     7,
+     7
+    ],
+    "ari": [
+     0.3894588678032984,
+     0.47235052755418694,
+     0.3632859306049817
+    ],
+    "sec": 0.19847488403320312
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     8,
+     8,
+     2
+    ],
+    "true_k": [
+     7,
+     7,
+     7
+    ],
+    "ari": [
+     0.5039011436892084,
+     0.47382977080791705,
+     0.18020186919636355
+    ],
+    "sec": 0.4725930690765381
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     7,
+     7,
+     7
+    ],
+    "ari": [
+     0.31720523154065117,
+     0.40744641331462417,
+     0.26450747959136744
+    ],
+    "sec": 0.03898024559020996
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     7,
+     7,
+     7
+    ],
+    "true_k": [
+     7,
+     7,
+     7
+    ],
+    "ari": [
+     0.3012542419883499,
+     0.36009536636740097,
+     0.24948978767509397
+    ],
+    "sec": 0.01878523826599121
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     7,
+     7,
+     7
+    ],
+    "ari": [
+     0.3184159730023232,
+     0.25959018295312203,
+     0.18978918216511126
+    ],
+    "sec": 0.039289236068725586
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     7,
+     7,
+     7
+    ],
+    "true_k": [
+     7,
+     7,
+     7
+    ],
+    "ari": [
+     0.3653002613216957,
+     0.27408710223933225,
+     0.21103442281992654
+    ],
+    "sec": 0.021816253662109375
+   }
+  },
+  "real: uci/wdbc (16-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.03520521739399565,
+     0.01658492128625611,
+     0.028996597053658976
+    ],
+    "sec": 0.49637913703918457
+   },
+   "TabClustPFN given K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.03520521739399565,
+     0.01658492128625611,
+     0.028996597053658976
+    ],
+    "sec": 0.20615100860595703
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.7183490408704064,
+     0.7286219617543898,
+     0.6528444621549738
+    ],
+    "sec": 0.47588205337524414
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     3,
+     3,
+     4
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.4377394749362552,
+     0.34496011123066533,
+     0.457703602717059
+    ],
+    "sec": 0.038743019104003906
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.4588157652969424,
+     0.4276563153866267,
+     0.5018640785262909
+    ],
+    "sec": 0.020007610321044922
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.34283965163345104,
+     0.289015343386879,
+     0.4319930813850323
+    ],
+    "sec": 0.0389094352722168
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.34283965163345104,
+     0.289015343386879,
+     0.4319930813850323
+    ],
+    "sec": 0.02054309844970703
+   }
+  },
+  "real: uci/wine (13-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.8076571646868511,
+     0.8076571646868511,
+     0.8076571646868511
+    ],
+    "sec": 0.22460412979125977
+   },
+   "TabClustPFN given K": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.7612572709166269,
+     0.7612572709166269,
+     0.7612572709166269
+    ],
+    "sec": 0.10407304763793945
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.8076571646868511,
+     0.8076571646868511,
+     0.8076571646868511
+    ],
+    "sec": 0.22185111045837402
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.5300781779547036,
+     0.5300781779547036,
+     0.5300781779547036
+    ],
+    "sec": 0.017441749572753906
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.5309374177473531,
+     0.5309374177473531,
+     0.5309374177473531
+    ],
+    "sec": 0.009810686111450195
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.06969357407414363,
+     0.06969357407414363,
+     0.06969357407414363
+    ],
+    "sec": 0.017965316772460938
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.15765333927050326,
+     0.15765333927050326,
+     0.15765333927050326
+    ],
+    "sec": 0.009657859802246094
+   }
+  },
+  "real: uci/yeast (8-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     10,
+     10,
+     10
+    ],
+    "ari": [
+     0.017251858779630376,
+     0.017475315533099365,
+     0.025160738417427234
+    ],
+    "sec": 0.4048731327056885
+   },
+   "TabClustPFN given K": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     10,
+     10,
+     10
+    ],
+    "ari": [
+     0.14605651863745966,
+     0.043071618165756,
+     0.08705345004825304
+    ],
+    "sec": 0.13724899291992188
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     10,
+     10,
+     10
+    ],
+    "ari": [
+     0.05034838172891779,
+     0.0014422802133990994,
+     0.028598180998110203
+    ],
+    "sec": 0.41599059104919434
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     6,
+     5,
+     5
+    ],
+    "true_k": [
+     10,
+     10,
+     10
+    ],
+    "ari": [
+     0.09418752562031729,
+     0.00846871493952209,
+     0.05702875275328884
+    ],
+    "sec": 0.03952527046203613
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     10,
+     10,
+     10
+    ],
+    "ari": [
+     0.11593770012744108,
+     0.00889963008174908,
+     0.018820925303492234
+    ],
+    "sec": 0.0204775333404541
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     3,
+     4,
+     3
+    ],
+    "true_k": [
+     10,
+     10,
+     10
+    ],
+    "ari": [
+     0.005898750532868417,
+     0.011631075842958506,
+     0.04685694935847874
+    ],
+    "sec": 0.039154052734375
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     10,
+     10,
+     10
+    ],
+    "ari": [
+     0.019397165726057704,
+     0.002785609364305309,
+     0.0828956798401548
+    ],
+    "sec": 0.021102428436279297
+   }
+  },
+  "real: other/chameleon_t4_8k (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.512255525703502,
+     0.4610671329543774,
+     0.489643443137933
+    ],
+    "sec": 0.3564329147338867
+   },
+   "TabClustPFN given K": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.5452388731008375,
+     0.5364508703889704,
+     0.5126256582735813
+    ],
+    "sec": 0.09031915664672852
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     6,
+     6,
+     2
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.45135003302103277,
+     0.6267720426684996,
+     0.3477412728813957
+    ],
+    "sec": 0.3488790988922119
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     8,
+     6,
+     8
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.32058088412490554,
+     0.3576151613612308,
+     0.3125325386872651
+    ],
+    "sec": 0.03632926940917969
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.43509067025233394,
+     0.3576151613612308,
+     0.3348648847253659
+    ],
+    "sec": 0.018870115280151367
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     4,
+     3,
+     4
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.2486136979758972,
+     0.23121058173327158,
+     0.300998800075857
+    ],
+    "sec": 0.03818058967590332
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.26455323586260404,
+     0.2591992394597027,
+     0.2567952452106307
+    ],
+    "sec": 0.020097970962524414
+   }
+  },
+  "real: other/chameleon_t5_8k (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.2826059555192841,
+     0.342592909060432,
+     0.2088490453935449
+    ],
+    "sec": 0.3696296215057373
+   },
+   "TabClustPFN given K": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.3242806841716021,
+     0.2364654530298503,
+     0.24493349848024493
+    ],
+    "sec": 0.09035706520080566
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     4,
+     3,
+     4
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.48331782392239436,
+     0.4873535521458874,
+     0.5613574231762173
+    ],
+    "sec": 0.3526725769042969
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     9,
+     9,
+     10
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.386221171931055,
+     0.27966847887332247,
+     0.270355145761496
+    ],
+    "sec": 0.033416032791137695
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.34746812785298936,
+     0.24295897500202043,
+     0.29398084371249017
+    ],
+    "sec": 0.01855778694152832
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.1805093185150192,
+     0.08882026466111254,
+     0.12394651888996183
+    ],
+    "sec": 0.03639984130859375
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.4645839164508197,
+     0.5029432806091109,
+     0.17668530940648305
+    ],
+    "sec": 0.019140005111694336
+   }
+  },
+  "real: other/chameleon_t7_10k (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     9,
+     10,
+     7
+    ],
+    "true_k": [
+     9,
+     9,
+     9
+    ],
+    "ari": [
+     0.37778177195457846,
+     0.37326317049592955,
+     0.4757860949843813
+    ],
+    "sec": 0.3551321029663086
+   },
+   "TabClustPFN given K": {
+    "k": [
+     9,
+     9,
+     9
+    ],
+    "true_k": [
+     9,
+     9,
+     9
+    ],
+    "ari": [
+     0.37778177195457846,
+     0.3892862097864793,
+     0.3540827547407202
+    ],
+    "sec": 0.08996057510375977
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     10,
+     8,
+     9
+    ],
+    "true_k": [
+     9,
+     9,
+     9
+    ],
+    "ari": [
+     0.317386714240361,
+     0.4303142444936355,
+     0.39182714112605577
+    ],
+    "sec": 0.34906435012817383
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     9,
+     10
+    ],
+    "true_k": [
+     9,
+     9,
+     9
+    ],
+    "ari": [
+     0.3871594712769351,
+     0.4027762469818103,
+     0.30374233272222495
+    ],
+    "sec": 0.03729701042175293
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     9,
+     9,
+     9
+    ],
+    "true_k": [
+     9,
+     9,
+     9
+    ],
+    "ari": [
+     0.31151197518707896,
+     0.4027762469818103,
+     0.2858110762533385
+    ],
+    "sec": 0.020127058029174805
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     3,
+     10
+    ],
+    "true_k": [
+     9,
+     9,
+     9
+    ],
+    "ari": [
+     0.28614244149253387,
+     0.3839610145525475,
+     0.2350578450711261
+    ],
+    "sec": 0.03896522521972656
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     9,
+     9,
+     9
+    ],
+    "true_k": [
+     9,
+     9,
+     9
+    ],
+    "ari": [
+     0.36533541518414486,
+     0.3375974800352269,
+     0.27039230927244845
+    ],
+    "sec": 0.021075725555419922
+   }
+  },
+  "real: other/chameleon_t8_8k (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     9,
+     10,
+     10
+    ],
+    "true_k": [
+     8,
+     8,
+     8
+    ],
+    "ari": [
+     0.3758599875980123,
+     0.5685520624655338,
+     0.527721674796767
+    ],
+    "sec": 0.3496837615966797
+   },
+   "TabClustPFN given K": {
+    "k": [
+     8,
+     8,
+     7
+    ],
+    "true_k": [
+     8,
+     8,
+     8
+    ],
+    "ari": [
+     0.3639225482353821,
+     0.527998611267144,
+     0.580433461526342
+    ],
+    "sec": 0.09512591361999512
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     8,
+     6,
+     10
+    ],
+    "true_k": [
+     8,
+     8,
+     8
+    ],
+    "ari": [
+     0.3957665524214649,
+     0.461950512036389,
+     0.3762646390545144
+    ],
+    "sec": 0.3681831359863281
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     8,
+     9,
+     10
+    ],
+    "true_k": [
+     8,
+     8,
+     8
+    ],
+    "ari": [
+     0.4055032511828639,
+     0.5146776459956461,
+     0.542348573631977
+    ],
+    "sec": 0.0525507926940918
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     8,
+     8,
+     8
+    ],
+    "true_k": [
+     8,
+     8,
+     8
+    ],
+    "ari": [
+     0.4055032511828639,
+     0.5521676143978119,
+     0.4361806593101788
+    ],
+    "sec": 0.019832134246826172
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     4,
+     6,
+     10
+    ],
+    "true_k": [
+     8,
+     8,
+     8
+    ],
+    "ari": [
+     0.4991696989592789,
+     0.5483730466945866,
+     0.44633932312842467
+    ],
+    "sec": 0.038964033126831055
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     8,
+     8,
+     8
+    ],
+    "true_k": [
+     8,
+     8,
+     8
+    ],
+    "ari": [
+     0.39783539798322337,
+     0.6075497476346451,
+     0.41840892847972205
+    ],
+    "sec": 0.020469188690185547
+   }
+  },
+  "real: other/hdbscan (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     8,
+     2,
+     2
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.6298515918048563,
+     0.28761187370353863,
+     0.274710141257768
+    ],
+    "sec": 0.35149717330932617
+   },
+   "TabClustPFN given K": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.687006713880059,
+     0.6772950406718593,
+     0.49901775094272527
+    ],
+    "sec": 0.09153366088867188
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     8,
+     2,
+     2
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.6853549913890363,
+     0.2700710508306489,
+     0.26968109128135737
+    ],
+    "sec": 0.34940385818481445
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.49135595847153973,
+     0.6201124760968334,
+     0.45299117787599585
+    ],
+    "sec": 0.0339198112487793
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.5768666451345439,
+     0.6801679517121728,
+     0.5022658344070827
+    ],
+    "sec": 0.019321203231811523
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.6058693947498831,
+     0.5754722688278073,
+     0.4236393158618715
+    ],
+    "sec": 0.038710832595825195
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.5939314812144361,
+     0.7141175130672488,
+     0.3590407265754657
+    ],
+    "sec": 0.017917394638061523
+   }
+  },
+  "real: other/square (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.20821767258831358,
+     0.22207451444909312,
+     0.19753192765780556
+    ],
+    "sec": 0.35907721519470215
+   },
+   "TabClustPFN given K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.7563007784283298,
+     0.7738366230602646,
+     0.6634115365445573
+    ],
+    "sec": 0.09552001953125
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     9,
+     2,
+     4
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.1967876094161736,
+     0.17884149311604094,
+     0.29605965770832204
+    ],
+    "sec": 0.3784503936767578
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     8,
+     7,
+     8
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.31149637864094704,
+     0.4362510164942273,
+     0.3294627850934316
+    ],
+    "sec": 0.04078507423400879
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.414745942659104,
+     0.3829762059971468,
+     0.4212168071992875
+    ],
+    "sec": 0.02054286003112793
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.25559513400902917,
+     0.2556201662137913,
+     0.2810075088477849
+    ],
+    "sec": 0.041617393493652344
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.2582525916352207,
+     0.35240926924193067,
+     0.5100290841461725
+    ],
+    "sec": 0.0197298526763916
+   }
+  },
+  "real: sipu/a1 (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     5,
+     7,
+     6
+    ],
+    "true_k": [
+     20,
+     20,
+     20
+    ],
+    "ari": [
+     0.27393918434003856,
+     0.3663586947158464,
+     0.330112707390191
+    ],
+    "sec": 0.36446595191955566
+   },
+   "TabClustPFN given K": {
+    "k": [
+     9,
+     9,
+     10
+    ],
+    "true_k": [
+     20,
+     20,
+     20
+    ],
+    "ari": [
+     0.35544526721338965,
+     0.3461153958470726,
+     0.3476875620597527
+    ],
+    "sec": 0.09566473960876465
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     4,
+     4,
+     5
+    ],
+    "true_k": [
+     20,
+     20,
+     20
+    ],
+    "ari": [
+     0.15951081939797337,
+     0.1721986870788261,
+     0.264367443133274
+    ],
+    "sec": 0.3573153018951416
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     20,
+     20,
+     20
+    ],
+    "ari": [
+     0.3507128230081766,
+     0.4347110136667558,
+     0.3796803315848275
+    ],
+    "sec": 0.035669803619384766
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     20,
+     20,
+     20
+    ],
+    "ari": [
+     0.3507128230081766,
+     0.4347110136667558,
+     0.3796803315848275
+    ],
+    "sec": 0.020106792449951172
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     20,
+     20,
+     20
+    ],
+    "ari": [
+     0.377105585323609,
+     0.3655804342192486,
+     0.3482095776861934
+    ],
+    "sec": 0.03879833221435547
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     20,
+     20,
+     20
+    ],
+    "ari": [
+     0.377105585323609,
+     0.3655804342192486,
+     0.3482095776861934
+    ],
+    "sec": 0.02013254165649414
+   }
+  },
+  "real: sipu/a2 (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     35,
+     35,
+     35
+    ],
+    "ari": [
+     0.32629089174939496,
+     0.3196062401076008,
+     0.3121086288278967
+    ],
+    "sec": 0.37203216552734375
+   },
+   "TabClustPFN given K": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     35,
+     35,
+     35
+    ],
+    "ari": [
+     0.32629089174939496,
+     0.3196062401076008,
+     0.3121086288278967
+    ],
+    "sec": 0.09435391426086426
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     10,
+     9,
+     9
+    ],
+    "true_k": [
+     35,
+     35,
+     35
+    ],
+    "ari": [
+     0.2960911985615937,
+     0.25232921250230456,
+     0.23696302637076347
+    ],
+    "sec": 0.3589596748352051
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     35,
+     35,
+     35
+    ],
+    "ari": [
+     0.25474908096093013,
+     0.23852353991988084,
+     0.21067251942454354
+    ],
+    "sec": 0.034058332443237305
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     35,
+     35,
+     35
+    ],
+    "ari": [
+     0.25474908096093013,
+     0.23852353991988084,
+     0.21067251942454354
+    ],
+    "sec": 0.018878459930419922
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     35,
+     35,
+     35
+    ],
+    "ari": [
+     0.22021555923601902,
+     0.19920926407186,
+     0.17758284390225934
+    ],
+    "sec": 0.035843849182128906
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     35,
+     35,
+     35
+    ],
+    "ari": [
+     0.22021555923601902,
+     0.19920926407186,
+     0.17758284390225934
+    ],
+    "sec": 0.01751399040222168
+   }
+  },
+  "real: sipu/a3 (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     50,
+     50,
+     50
+    ],
+    "ari": [
+     0.22942100958553352,
+     0.2277006470240652,
+     0.21228135664297582
+    ],
+    "sec": 0.3656747341156006
+   },
+   "TabClustPFN given K": {
+    "k": [
+     10,
+     10,
+     9
+    ],
+    "true_k": [
+     50,
+     50,
+     50
+    ],
+    "ari": [
+     0.22942100958553352,
+     0.2277006470240652,
+     0.21228135664297582
+    ],
+    "sec": 0.09861016273498535
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     50,
+     50,
+     50
+    ],
+    "ari": [
+     0.23442861218556943,
+     0.2395231856298569,
+     0.21022099693259896
+    ],
+    "sec": 0.3650188446044922
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     8,
+     9
+    ],
+    "true_k": [
+     50,
+     50,
+     50
+    ],
+    "ari": [
+     0.1774086789967691,
+     0.16179266861834826,
+     0.11884057811078785
+    ],
+    "sec": 0.03833937644958496
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     50,
+     50,
+     50
+    ],
+    "ari": [
+     0.1774086789967691,
+     0.15573831174434027,
+     0.1416391998055612
+    ],
+    "sec": 0.02015089988708496
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     1,
+     10
+    ],
+    "true_k": [
+     50,
+     50,
+     50
+    ],
+    "ari": [
+     0.07645691326545097,
+     0.0,
+     0.12433414704944082
+    ],
+    "sec": 0.03651881217956543
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     50,
+     50,
+     50
+    ],
+    "ari": [
+     0.07645691326545097,
+     0.06955216518054474,
+     0.12433414704944082
+    ],
+    "sec": 0.019573211669921875
+   }
+  },
+  "real: sipu/aggregation (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     7,
+     10,
+     9
+    ],
+    "true_k": [
+     7,
+     7,
+     7
+    ],
+    "ari": [
+     0.6447765656447803,
+     0.5551292119160413,
+     0.488343510340135
+    ],
+    "sec": 0.39194750785827637
+   },
+   "TabClustPFN given K": {
+    "k": [
+     6,
+     7,
+     7
+    ],
+    "true_k": [
+     7,
+     7,
+     7
+    ],
+    "ari": [
+     0.6447765656447803,
+     0.5189469813261861,
+     0.6642560543259662
+    ],
+    "sec": 0.0996091365814209
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     5,
+     2,
+     2
+    ],
+    "true_k": [
+     7,
+     7,
+     7
+    ],
+    "ari": [
+     0.7532424305106832,
+     0.34658956721709505,
+     0.3702126854508639
+    ],
+    "sec": 0.3608567714691162
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     8,
+     8
+    ],
+    "true_k": [
+     7,
+     7,
+     7
+    ],
+    "ari": [
+     0.6806058896412522,
+     0.5378069445105405,
+     0.8848005707455519
+    ],
+    "sec": 0.03845620155334473
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     7,
+     7,
+     7
+    ],
+    "true_k": [
+     7,
+     7,
+     7
+    ],
+    "ari": [
+     0.7987446725884361,
+     0.7754615419675905,
+     0.8964895103324034
+    ],
+    "sec": 0.020398616790771484
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     8,
+     7,
+     7
+    ],
+    "true_k": [
+     7,
+     7,
+     7
+    ],
+    "ari": [
+     0.6823454492131142,
+     0.7395621720568024,
+     0.9511793574815125
+    ],
+    "sec": 0.04128551483154297
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     7,
+     7,
+     7
+    ],
+    "true_k": [
+     7,
+     7,
+     7
+    ],
+    "ari": [
+     0.7426225726513823,
+     0.7395621720568024,
+     0.9511793574815125
+    ],
+    "sec": 0.020471811294555664
+   }
+  },
+  "real: sipu/compound (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.7401046625349924,
+     0.7401046625349924,
+     0.7401046625349924
+    ],
+    "sec": 0.3671236038208008
+   },
+   "TabClustPFN given K": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.802368793900015,
+     0.802368793900015,
+     0.802368793900015
+    ],
+    "sec": 0.0993199348449707
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.7468648843436398,
+     0.7468648843436398,
+     0.7468648843436398
+    ],
+    "sec": 0.35767626762390137
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.4321617120432954,
+     0.4321617120432954,
+     0.4321617120432954
+    ],
+    "sec": 0.035878896713256836
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.4546152766159094,
+     0.4546152766159094,
+     0.4546152766159094
+    ],
+    "sec": 0.01769733428955078
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.47234173026154497,
+     0.47234173026154497,
+     0.47234173026154497
+    ],
+    "sec": 0.033831119537353516
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.47234173026154497,
+     0.47234173026154497,
+     0.47234173026154497
+    ],
+    "sec": 0.017514944076538086
+   }
+  },
+  "real: sipu/d31 (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     31,
+     31,
+     31
+    ],
+    "ari": [
+     0.32775088488505966,
+     0.31538238426437165,
+     0.3174193650923992
+    ],
+    "sec": 0.45715761184692383
+   },
+   "TabClustPFN given K": {
+    "k": [
+     9,
+     10,
+     10
+    ],
+    "true_k": [
+     31,
+     31,
+     31
+    ],
+    "ari": [
+     0.32775088488505966,
+     0.31538238426437165,
+     0.3174193650923992
+    ],
+    "sec": 0.11159062385559082
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     31,
+     31,
+     31
+    ],
+    "ari": [
+     0.32477026822981553,
+     0.3492483292660972,
+     0.3328492189993743
+    ],
+    "sec": 0.4468209743499756
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     31,
+     31,
+     31
+    ],
+    "ari": [
+     0.27774987864312806,
+     0.29146005661696067,
+     0.3095523807367492
+    ],
+    "sec": 0.040328025817871094
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     31,
+     31,
+     31
+    ],
+    "ari": [
+     0.27774987864312806,
+     0.29146005661696067,
+     0.3095523807367492
+    ],
+    "sec": 0.01955103874206543
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     31,
+     31,
+     31
+    ],
+    "ari": [
+     0.29050521901584275,
+     0.2161896897782124,
+     0.32182300126722196
+    ],
+    "sec": 0.03917121887207031
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     31,
+     31,
+     31
+    ],
+    "ari": [
+     0.29050521901584275,
+     0.2161896897782124,
+     0.32182300126722196
+    ],
+    "sec": 0.020295143127441406
+   }
+  },
+  "real: sipu/flame (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     9,
+     9,
+     9
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.2698537726671885,
+     0.2698537726671885,
+     0.2698537726671885
+    ],
+    "sec": 0.24394512176513672
+   },
+   "TabClustPFN given K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.44228460178850754,
+     0.44228460178850754,
+     0.44228460178850754
+    ],
+    "sec": 0.06817269325256348
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     7,
+     7,
+     7
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.24360800306071084,
+     0.24360800306071084,
+     0.24360800306071084
+    ],
+    "sec": 0.25501585006713867
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.20193277613699542,
+     0.20193277613699542,
+     0.20193277613699542
+    ],
+    "sec": 0.02523183822631836
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.2892370410141494,
+     0.2892370410141494,
+     0.2892370410141494
+    ],
+    "sec": 0.012347221374511719
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.3986384011909267,
+     0.3986384011909267,
+     0.3986384011909267
+    ],
+    "sec": 0.025284290313720703
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.3986384011909267,
+     0.3986384011909267,
+     0.3986384011909267
+    ],
+    "sec": 0.013084888458251953
+   }
+  },
+  "real: sipu/jain (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     8,
+     8,
+     8
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.23548339142696445,
+     0.23548339142696445,
+     0.23548339142696445
+    ],
+    "sec": 0.3246779441833496
+   },
+   "TabClustPFN given K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.42094024274411107,
+     0.42094024274411107,
+     0.42094024274411107
+    ],
+    "sec": 0.08559083938598633
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.22904389852477788,
+     0.22904389852477788,
+     0.22904389852477788
+    ],
+    "sec": 0.32395362854003906
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.04695994267923786,
+     0.04695994267923786,
+     0.04695994267923786
+    ],
+    "sec": 0.03388714790344238
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.02785529959607423,
+     0.02785529959607423,
+     0.02785529959607423
+    ],
+    "sec": 0.015595197677612305
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.10744424155324739,
+     0.10744424155324739,
+     0.10744424155324739
+    ],
+    "sec": 0.033547401428222656
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.09921876288323499,
+     0.09921876288323499,
+     0.09921876288323499
+    ],
+    "sec": 0.01722574234008789
+   }
+  },
+  "real: sipu/pathbased (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.5708898884708433,
+     0.5708898884708433,
+     0.5708898884708433
+    ],
+    "sec": 0.2645301818847656
+   },
+   "TabClustPFN given K": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.5039518270583105,
+     0.5039518270583105,
+     0.5039518270583105
+    ],
+    "sec": 0.07091212272644043
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.40125715241714993,
+     0.40125715241714993,
+     0.40125715241714993
+    ],
+    "sec": 0.26395392417907715
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.32047281976535386,
+     0.32047281976535386,
+     0.32047281976535386
+    ],
+    "sec": 0.029809951782226562
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.4835331219658258,
+     0.4835331219658258,
+     0.4835331219658258
+    ],
+    "sec": 0.016176939010620117
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.6695691919883424,
+     0.6695691919883424,
+     0.6695691919883424
+    ],
+    "sec": 0.03147292137145996
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.5157657260939992,
+     0.5157657260939992,
+     0.5157657260939992
+    ],
+    "sec": 0.014912128448486328
+   }
+  },
+  "real: sipu/r15 (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     9,
+     7
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.46532188233601834,
+     0.4423424586503488,
+     0.3823619198212811
+    ],
+    "sec": 0.3646519184112549
+   },
+   "TabClustPFN given K": {
+    "k": [
+     9,
+     8,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.46532188233601834,
+     0.42740743202677217,
+     0.4087989613907779
+    ],
+    "sec": 0.08391523361206055
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     9,
+     9,
+     7
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.413981544880628,
+     0.408021590575438,
+     0.3685604148905019
+    ],
+    "sec": 0.3468656539916992
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.4689396569513064,
+     0.5224098016516848,
+     0.5062211727541873
+    ],
+    "sec": 0.03601360321044922
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.4689396569513064,
+     0.5224098016516848,
+     0.5062211727541873
+    ],
+    "sec": 0.018886566162109375
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.4678121090179014,
+     0.46396838884078,
+     0.42211103777942066
+    ],
+    "sec": 0.03909587860107422
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.4678121090179014,
+     0.46396838884078,
+     0.42211103777942066
+    ],
+    "sec": 0.018639087677001953
+   }
+  },
+  "real: sipu/s1 (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     9,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.6333954317421538,
+     0.565083022867861,
+     0.6261555397030282
+    ],
+    "sec": 0.34976792335510254
+   },
+   "TabClustPFN given K": {
+    "k": [
+     9,
+     9,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.6333954317421538,
+     0.6085917475790275,
+     0.6261555397030282
+    ],
+    "sec": 0.08772015571594238
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     10,
+     8,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.6465764207918236,
+     0.4724020631683382,
+     0.6261555397030282
+    ],
+    "sec": 0.365145206451416
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.5417475717129976,
+     0.5263797986900466,
+     0.4945247917437808
+    ],
+    "sec": 0.039071083068847656
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.5417475717129976,
+     0.5263797986900466,
+     0.4945247917437808
+    ],
+    "sec": 0.018964052200317383
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.4753664165065746,
+     0.4195154838638604,
+     0.3791651396963311
+    ],
+    "sec": 0.03605008125305176
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.4753664165065746,
+     0.4195154838638604,
+     0.3791651396963311
+    ],
+    "sec": 0.017512083053588867
+   }
+  },
+  "real: sipu/s2 (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     9,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.42553750398337176,
+     0.45354795886190363,
+     0.49442765175929354
+    ],
+    "sec": 0.35570836067199707
+   },
+   "TabClustPFN given K": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.519210029493815,
+     0.45354795886190363,
+     0.49442765175929354
+    ],
+    "sec": 0.0938100814819336
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     9,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.467058062121193,
+     0.4598100846166932,
+     0.4992657485475455
+    ],
+    "sec": 0.38531994819641113
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.5522611946115897,
+     0.5477731867732425,
+     0.5686687137081248
+    ],
+    "sec": 0.03760075569152832
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.5522611946115897,
+     0.5477731867732425,
+     0.5686687137081248
+    ],
+    "sec": 0.019829988479614258
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.4778504031682362,
+     0.4304743633525735,
+     0.47854549788636297
+    ],
+    "sec": 0.040801048278808594
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.4778504031682362,
+     0.4304743633525735,
+     0.47854549788636297
+    ],
+    "sec": 0.01981353759765625
+   }
+  },
+  "real: sipu/s3 (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.5152533170385963,
+     0.4522360089137765,
+     0.4910699390969728
+    ],
+    "sec": 0.3630084991455078
+   },
+   "TabClustPFN given K": {
+    "k": [
+     10,
+     10,
+     9
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.5152533170385963,
+     0.4522360089137765,
+     0.4910699390969728
+    ],
+    "sec": 0.09192562103271484
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.5099791964414095,
+     0.4578459975069504,
+     0.5042108230689272
+    ],
+    "sec": 0.3598966598510742
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.3687183272700756,
+     0.41245194053611806,
+     0.4119392757147157
+    ],
+    "sec": 0.03865814208984375
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.3687183272700756,
+     0.41245194053611806,
+     0.4119392757147157
+    ],
+    "sec": 0.020168066024780273
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.19579269084778572,
+     0.2804615427946615,
+     0.22641937930141803
+    ],
+    "sec": 0.03611421585083008
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.19579269084778572,
+     0.2804615427946615,
+     0.22641937930141803
+    ],
+    "sec": 0.018427133560180664
+   }
+  },
+  "real: sipu/s4 (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     8,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.34026655932966654,
+     0.33532656513643905,
+     0.4235583349552386
+    ],
+    "sec": 0.39464473724365234
+   },
+   "TabClustPFN given K": {
+    "k": [
+     10,
+     9,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.34026655932966654,
+     0.3740720022904781,
+     0.4235583349552386
+    ],
+    "sec": 0.10286998748779297
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     9,
+     9,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.34741508176839725,
+     0.3780373360640458,
+     0.39355205155997675
+    ],
+    "sec": 0.39753222465515137
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.19512684874599637,
+     0.3657203895968007,
+     0.21641512024025095
+    ],
+    "sec": 0.03887677192687988
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.19512684874599637,
+     0.3657203895968007,
+     0.21641512024025095
+    ],
+    "sec": 0.018044710159301758
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.2211146180815426,
+     0.2577256776559822,
+     0.13668460752674083
+    ],
+    "sec": 0.03371286392211914
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     15,
+     15,
+     15
+    ],
+    "ari": [
+     0.2211146180815426,
+     0.2577256776559822,
+     0.13668460752674083
+    ],
+    "sec": 0.01879596710205078
+   }
+  },
+  "real: sipu/spiral (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     9,
+     9,
+     9
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.025760560376132544,
+     0.025760560376132544,
+     0.025760560376132544
+    ],
+    "sec": 0.38446736335754395
+   },
+   "TabClustPFN given K": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     -0.006424453458360103,
+     -0.006424453458360103,
+     -0.006424453458360103
+    ],
+    "sec": 0.10446977615356445
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     9,
+     9,
+     9
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.013817948560391946,
+     0.013817948560391946,
+     0.013817948560391946
+    ],
+    "sec": 0.37926530838012695
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     1,
+     1,
+     1
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sec": 0.03131914138793945
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     -0.00015965103242309778,
+     -0.00015965103242309778,
+     -0.00015965103242309778
+    ],
+    "sec": 0.016381025314331055
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.02738278141901407,
+     0.02738278141901407,
+     0.02738278141901407
+    ],
+    "sec": 0.032071590423583984
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sec": 0.015217304229736328
+   }
+  },
+  "real: sipu/unbalance (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     3,
+     4,
+     3
+    ],
+    "true_k": [
+     8,
+     8,
+     8
+    ],
+    "ari": [
+     0.59089559683321,
+     0.9868221935197828,
+     0.6280529712301838
+    ],
+    "sec": 0.4623448848724365
+   },
+   "TabClustPFN given K": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     8,
+     8,
+     8
+    ],
+    "ari": [
+     0.8769536213406868,
+     0.9882286876332297,
+     0.9913637874881404
+    ],
+    "sec": 0.12463498115539551
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     8,
+     8,
+     8
+    ],
+    "ari": [
+     0.1113809716683379,
+     0.1311154343087177,
+     0.11480802947028347
+    ],
+    "sec": 0.4569861888885498
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     5,
+     5,
+     4
+    ],
+    "true_k": [
+     8,
+     8,
+     8
+    ],
+    "ari": [
+     0.972141086695548,
+     0.6716838940509012,
+     0.9194109053309466
+    ],
+    "sec": 0.03671765327453613
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     8,
+     8,
+     8
+    ],
+    "true_k": [
+     8,
+     8,
+     8
+    ],
+    "ari": [
+     0.9652493752548827,
+     0.8501992021591444,
+     0.9864545646071232
+    ],
+    "sec": 0.01914668083190918
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     6,
+     6,
+     5
+    ],
+    "true_k": [
+     8,
+     8,
+     8
+    ],
+    "ari": [
+     0.9973852400994668,
+     0.9965352984515569,
+     0.9928191820721688
+    ],
+    "sec": 0.03900313377380371
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     8,
+     8,
+     8
+    ],
+    "true_k": [
+     8,
+     8,
+     8
+    ],
+    "ari": [
+     0.9474896350913176,
+     0.8822593507141875,
+     0.9532672852141014
+    ],
+    "sec": 0.018352985382080078
+   }
+  },
+  "real: wut/circles (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.4972493745016539,
+     0.4178703802474601,
+     0.3729515374872018
+    ],
+    "sec": 0.46303725242614746
+   },
+   "TabClustPFN given K": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.5713028853887208,
+     0.3637125252081995,
+     0.7813947397871536
+    ],
+    "sec": 0.11604475975036621
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.4992879062300587,
+     0.39882542695898077,
+     0.40620946319270207
+    ],
+    "sec": 0.46342897415161133
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.2077341645969027,
+     0.16124301275174927,
+     0.17495708834880339
+    ],
+    "sec": 0.03720903396606445
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.05454564557896254,
+     0.0005796372607657528,
+     0.01338695656855645
+    ],
+    "sec": 0.019092798233032227
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.2258690650139227,
+     0.23525273483396988,
+     0.25859724350580177
+    ],
+    "sec": 0.03759002685546875
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.09099597471035395,
+     0.08961663553416731,
+     0.0961631562078924
+    ],
+    "sec": 0.018483638763427734
+   }
+  },
+  "real: wut/cross (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.08155211637383133,
+     0.038993083486686723,
+     0.04652780690088516
+    ],
+    "sec": 0.4856581687927246
+   },
+   "TabClustPFN given K": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.15829139710658502,
+     0.08144347302778969,
+     0.09201525768805269
+    ],
+    "sec": 0.12424492835998535
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.08079793696784915,
+     0.038993083486686723,
+     0.04652780690088516
+    ],
+    "sec": 0.4708101749420166
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.44325241409663463,
+     0.31353548823516003,
+     0.4489230250867965
+    ],
+    "sec": 0.03766274452209473
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.46357147024593004,
+     0.43599359873486765,
+     0.46027510778485725
+    ],
+    "sec": 0.01894068717956543
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     3,
+     2,
+     3
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.36358087027228925,
+     0.4223673529823651,
+     0.3733170773537391
+    ],
+    "sec": 0.03939318656921387
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.4004490420730014,
+     0.34783381015097126,
+     0.40572957265541915
+    ],
+    "sec": 0.019850969314575195
+   }
+  },
+  "real: wut/graph (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     10,
+     10,
+     10
+    ],
+    "ari": [
+     0.024866776869284162,
+     0.05233606564013475,
+     0.12021426541093264
+    ],
+    "sec": 0.46497511863708496
+   },
+   "TabClustPFN given K": {
+    "k": [
+     9,
+     9,
+     10
+    ],
+    "true_k": [
+     10,
+     10,
+     10
+    ],
+    "ari": [
+     0.3905236721354357,
+     0.40346027672238877,
+     0.43585063969823207
+    ],
+    "sec": 0.11980009078979492
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     10,
+     10,
+     10
+    ],
+    "ari": [
+     0.024866776869284162,
+     0.05233606564013475,
+     0.1161055185067987
+    ],
+    "sec": 0.4624652862548828
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     10,
+     10,
+     10
+    ],
+    "ari": [
+     0.45805186804149384,
+     0.5056875009922367,
+     0.45607041075555416
+    ],
+    "sec": 0.036401987075805664
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     10,
+     10,
+     10
+    ],
+    "ari": [
+     0.45805186804149384,
+     0.5056875009922367,
+     0.45607041075555416
+    ],
+    "sec": 0.019937753677368164
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     10,
+     10,
+     10
+    ],
+    "ari": [
+     0.36954796730764145,
+     0.4990789805017813,
+     0.4157063960524035
+    ],
+    "sec": 0.03804755210876465
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     10,
+     10,
+     10
+    ],
+    "ari": [
+     0.36954796730764145,
+     0.4990789805017813,
+     0.4157063960524035
+    ],
+    "sec": 0.03088521957397461
+   }
+  },
+  "real: wut/isolation (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     9,
+     10,
+     10
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.030926591299017044,
+     0.010975335223284371,
+     0.06370078144354882
+    ],
+    "sec": 0.48319578170776367
+   },
+   "TabClustPFN given K": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     -0.003949812458190161,
+     0.002511944715826889,
+     -0.00037441608835695606
+    ],
+    "sec": 0.1260383129119873
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     9,
+     10,
+     10
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.029457116813931948,
+     0.011619902164016137,
+     0.059599958594580595
+    ],
+    "sec": 0.4655442237854004
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     5,
+     4,
+     5
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.02046948223912217,
+     0.03931661921575812,
+     0.02144782124165464
+    ],
+    "sec": 0.04286050796508789
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.01451755262545537,
+     0.01718722224366922,
+     0.03814444580258738
+    ],
+    "sec": 0.018987417221069336
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.058384167449999635,
+     0.01149494776555185,
+     0.0850460953257618
+    ],
+    "sec": 0.034352779388427734
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.01831794365707142,
+     0.05018312616279156,
+     0.19586882177505588
+    ],
+    "sec": 0.017797231674194336
+   }
+  },
+  "real: wut/labirynth (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     9,
+     10
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.3460593449627152,
+     0.31763805057080613,
+     0.26214841033810565
+    ],
+    "sec": 0.4731142520904541
+   },
+   "TabClustPFN given K": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.30357175794090996,
+     0.33711273523139734,
+     0.30105380001811544
+    ],
+    "sec": 0.12398910522460938
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     10,
+     9,
+     10
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.3079884676431701,
+     0.31971978588682753,
+     0.2555591841420656
+    ],
+    "sec": 0.4571828842163086
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.27615124259816864,
+     0.29408684335131097,
+     0.3280419588906876
+    ],
+    "sec": 0.03740286827087402
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.35297420165887233,
+     0.3688929259888611,
+     0.3748633924933048
+    ],
+    "sec": 0.020774364471435547
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.29494304778131897,
+     0.4189609488392596,
+     0.19372297259238008
+    ],
+    "sec": 0.03876161575317383
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.29594288850594763,
+     0.4471740866642446,
+     0.2593697492876936
+    ],
+    "sec": 0.02043294906616211
+   }
+  },
+  "real: wut/mk1 (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.9899831669528851,
+     0.9899831669528851,
+     0.9899831669528851
+    ],
+    "sec": 0.3211967945098877
+   },
+   "TabClustPFN given K": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.9899831669528851,
+     0.9899831669528851,
+     0.9899831669528851
+    ],
+    "sec": 0.09290218353271484
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.9899831669528851,
+     0.9899831669528851,
+     0.9899831669528851
+    ],
+    "sec": 0.3205275535583496
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.9899831669528851,
+     0.9899831669528851,
+     0.9899831669528851
+    ],
+    "sec": 0.02857375144958496
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.9899831669528851,
+     0.9899831669528851,
+     0.9899831669528851
+    ],
+    "sec": 0.014247894287109375
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.9899831669528851,
+     0.9899831669528851,
+     0.9899831669528851
+    ],
+    "sec": 0.027684926986694336
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.9899831669528851,
+     0.9899831669528851,
+     0.9899831669528851
+    ],
+    "sec": 0.015088081359863281
+   }
+  },
+  "real: wut/mk2 (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     9,
+     9
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.008897243107769423,
+     0.004252374640196164,
+     0.013591012934988801
+    ],
+    "sec": 0.3653867244720459
+   },
+   "TabClustPFN given K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     -0.0022807017543859647,
+     0.004734944111714326,
+     0.009618834553935121
+    ],
+    "sec": 0.08265519142150879
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     10,
+     9,
+     10
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.01025062656641604,
+     0.004722338493558514,
+     0.01389181680643269
+    ],
+    "sec": 0.34217190742492676
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.006892230576441102,
+     -7.03127303345627e-05,
+     0.010550762709334607
+    ],
+    "sec": 0.03611612319946289
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.0,
+     0.0015673072982570477,
+     0.00018379711660740654
+    ],
+    "sec": 0.019507884979248047
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     3,
+     3,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.011102756892230576,
+     -0.0032603470385209163,
+     0.0065875916982023755
+    ],
+    "sec": 0.03885674476623535
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.0,
+     -0.0025331706756721623,
+     0.0065875916982023755
+    ],
+    "sec": 0.019482851028442383
+   }
+  },
+  "real: wut/mk3 (3-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.8578150533507701,
+     0.8869800347970074,
+     0.8236852283267181
+    ],
+    "sec": 0.3573119640350342
+   },
+   "TabClustPFN given K": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.8578150533507701,
+     0.8869800347970074,
+     0.8236852283267181
+    ],
+    "sec": 0.09203195571899414
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.8578150533507701,
+     0.8869800347970074,
+     0.8236852283267181
+    ],
+    "sec": 0.35164952278137207
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.5225267591904907,
+     0.5384957002324103,
+     0.5532747431706823
+    ],
+    "sec": 0.03694653511047363
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.5244794262792704,
+     0.41795055339531567,
+     0.5387435229790077
+    ],
+    "sec": 0.01967906951904297
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.5493049407156008,
+     0.5748436119632723,
+     0.5532747431706823
+    ],
+    "sec": 0.03960418701171875
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.5017454575259788,
+     0.4779042827760186,
+     0.54421161777391
+    ],
+    "sec": 0.0215146541595459
+   }
+  },
+  "real: wut/mk4 (3-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.5354634465937835,
+     0.38851868188191696,
+     0.41058337054083155
+    ],
+    "sec": 0.35060858726501465
+   },
+   "TabClustPFN given K": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.7323005425447741,
+     0.42144735670663314,
+     0.4865920114336443
+    ],
+    "sec": 0.0898447036743164
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.5267369386826244,
+     0.38652789612494115,
+     0.40678173015832
+    ],
+    "sec": 0.3494729995727539
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     6,
+     6,
+     5
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     1.0,
+     0.8945125950015962,
+     0.9451965055933566
+    ],
+    "sec": 0.03650379180908203
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.9848876157686578,
+     0.9851231213708166,
+     0.9777846383062619
+    ],
+    "sec": 0.018563508987426758
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     7,
+     8,
+     7
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.5557412540161105,
+     0.5660933179179652,
+     0.5313900760792761
+    ],
+    "sec": 0.03863167762756348
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.9925709213965551,
+     1.0,
+     0.9851332312329437
+    ],
+    "sec": 0.018100976943969727
+   }
+  },
+  "real: wut/olympic (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     9,
+     9,
+     10
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.2063126486291449,
+     0.14595688380517388,
+     0.1212856138558926
+    ],
+    "sec": 0.34561991691589355
+   },
+   "TabClustPFN given K": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.17123954281084863,
+     0.13519342234391626,
+     0.13071355845794924
+    ],
+    "sec": 0.08428406715393066
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     10,
+     9,
+     10
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.1548278205827213,
+     0.12803410853759284,
+     0.13575310408768324
+    ],
+    "sec": 0.3409266471862793
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     6,
+     9,
+     1
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.02556661599689882,
+     0.12126768217155301,
+     0.0
+    ],
+    "sec": 0.039742231369018555
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.023818206713535787,
+     0.10343387403227298,
+     0.0780281900621687
+    ],
+    "sec": 0.01976799964904785
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.06827122178283657,
+     0.1290050630793414,
+     0.09700317629239415
+    ],
+    "sec": 0.03811812400817871
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.01049860658420179,
+     0.005960014710442246,
+     0.06486015254701874
+    ],
+    "sec": 0.017300844192504883
+   }
+  },
+  "real: wut/smile (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     5,
+     8,
+     5
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.5222503456238703,
+     0.4944211370323627,
+     0.7027136589732335
+    ],
+    "sec": 0.36237382888793945
+   },
+   "TabClustPFN given K": {
+    "k": [
+     6,
+     5,
+     5
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.5043258315605752,
+     0.5604089366705514,
+     0.6153793338565435
+    ],
+    "sec": 0.08238673210144043
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     6,
+     7,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.6283732875426792,
+     0.5853470523297202,
+     0.6309182994628275
+    ],
+    "sec": 0.34461188316345215
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     9,
+     10,
+     9
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.44257552797214045,
+     0.324787745310035,
+     0.42827123458294725
+    ],
+    "sec": 0.03806710243225098
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.3310587819952751,
+     0.3908686362723043,
+     0.3451942726800745
+    ],
+    "sec": 0.01832413673400879
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.44762166841740797,
+     0.4786909183215983,
+     0.6097729770753728
+    ],
+    "sec": 0.040953874588012695
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     6,
+     6,
+     6
+    ],
+    "ari": [
+     0.47956861191941635,
+     0.5292560396190575,
+     0.5448443534994913
+    ],
+    "sec": 0.01957106590270996
+   }
+  },
+  "real: wut/stripes (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.1512536514264328,
+     0.1315990006812164,
+     0.1306516290726817
+    ],
+    "sec": 0.3438282012939453
+   },
+   "TabClustPFN given K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.323217542557551,
+     0.38914643583727004,
+     -0.0004761904761904762
+    ],
+    "sec": 0.08371710777282715
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     7,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.06476399995948838,
+     0.20097825407335926,
+     -0.002406015037593985
+    ],
+    "sec": 0.3487076759338379
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     7,
+     8,
+     8
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.1128998206355661,
+     0.16977951439449646,
+     0.08969924812030075
+    ],
+    "sec": 0.03798961639404297
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.23856109189097965,
+     0.3010874609737575,
+     0.22847117794486216
+    ],
+    "sec": 0.019547224044799805
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     3,
+     6,
+     3
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.15541469837606478,
+     0.2742649708511409,
+     0.19917293233082706
+    ],
+    "sec": 0.03719139099121094
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.21425971387959647,
+     0.33473684210526317,
+     0.23819548872180452
+    ],
+    "sec": 0.019603729248046875
+   }
+  },
+  "real: wut/trajectories (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     6,
+     7,
+     6
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.8904473721034701,
+     0.9287700036958478,
+     0.8658964118856232
+    ],
+    "sec": 0.3419222831726074
+   },
+   "TabClustPFN given K": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.8940494436346434,
+     1.0,
+     0.8649666044209842
+    ],
+    "sec": 0.08285212516784668
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     8,
+     8,
+     10
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.7835707978758107,
+     0.7547671598849726,
+     0.716537227627329
+    ],
+    "sec": 0.343306303024292
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     8,
+     9,
+     8
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.7072975630512134,
+     0.7913524398531259,
+     0.9126085554847937
+    ],
+    "sec": 0.038292646408081055
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.9601030495772029,
+     0.9782868990768827,
+     1.0
+    ],
+    "sec": 0.01949024200439453
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.5774258072431633,
+     0.7243946564882505,
+     0.561196643577491
+    ],
+    "sec": 0.03415083885192871
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.8809411697592097,
+     0.9577397912277175,
+     0.9628983577165652
+    ],
+    "sec": 0.017972946166992188
+   }
+  },
+  "real: wut/trapped_lovers (3-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.1984194826428207,
+     0.26670005478927855,
+     0.26574517738193737
+    ],
+    "sec": 0.3506760597229004
+   },
+   "TabClustPFN given K": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.4253445660336947,
+     0.5507873500588918,
+     0.3218539647242907
+    ],
+    "sec": 0.09019899368286133
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.23281882471405127,
+     0.2670531317363017,
+     0.26404660083148773
+    ],
+    "sec": 0.35001301765441895
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     8,
+     7,
+     8
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.23299878152995493,
+     0.2713310063276481,
+     0.21643826802105035
+    ],
+    "sec": 0.037033796310424805
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.3858302350770492,
+     0.3397473191460632,
+     0.4897211827578391
+    ],
+    "sec": 0.0205230712890625
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     9,
+     8,
+     8
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.3145236310734612,
+     0.1392878245203751,
+     0.24371165635391287
+    ],
+    "sec": 0.038097381591796875
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.6296975746273894,
+     0.3629470965994875,
+     0.542234978145242
+    ],
+    "sec": 0.019272804260253906
+   }
+  },
+  "real: wut/twosplashes (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     7,
+     7,
+     7
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.4632826554462351,
+     0.4632826554462351,
+     0.4632826554462351
+    ],
+    "sec": 0.3503749370574951
+   },
+   "TabClustPFN given K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.005971939188253664,
+     0.005971939188253664,
+     0.005971939188253664
+    ],
+    "sec": 0.08308172225952148
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.22847117794486216,
+     0.22847117794486216,
+     0.22847117794486216
+    ],
+    "sec": 0.35690808296203613
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     7,
+     7,
+     7
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.3786993817975657,
+     0.3786993817975657,
+     0.3786993817975657
+    ],
+    "sec": 0.036482810974121094
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.16192503408760636,
+     0.16192503408760636,
+     0.16192503408760636
+    ],
+    "sec": 0.020628929138183594
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.3206546269221433,
+     0.3206546269221433,
+     0.3206546269221433
+    ],
+    "sec": 0.03705000877380371
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     2,
+     2,
+     2
+    ],
+    "ari": [
+     0.6716036181979156,
+     0.6716036181979156,
+     0.6716036181979156
+    ],
+    "sec": 0.01983475685119629
+   }
+  },
+  "real: wut/windows (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     10,
+     2
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.20109673080142415,
+     0.13652726753698788,
+     -0.01785592634199806
+    ],
+    "sec": 0.34172797203063965
+   },
+   "TabClustPFN given K": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.11340806573820694,
+     0.1295432385470234,
+     0.08444407795792414
+    ],
+    "sec": 0.08507204055786133
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     10,
+     10,
+     2
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.20515841764240655,
+     0.13512690866477098,
+     -0.038871621167992414
+    ],
+    "sec": 0.34172964096069336
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     9,
+     8,
+     9
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.23878197440653676,
+     0.3628630757416024,
+     0.20069797176192095
+    ],
+    "sec": 0.03913450241088867
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.298530886579137,
+     0.38471922255845925,
+     0.2775155906897938
+    ],
+    "sec": 0.01914215087890625
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     9,
+     8
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.3368869392056296,
+     0.36594082338455686,
+     0.24606387114071357
+    ],
+    "sec": 0.0345156192779541
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.4258896684947352,
+     0.4265973493370254,
+     0.3404554813847301
+    ],
+    "sec": 0.019029617309570312
+   }
+  },
+  "real: wut/x1 (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sec": 0.13169360160827637
+   },
+   "TabClustPFN given K": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sec": 0.047095298767089844
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sec": 0.1286296844482422
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sec": 0.013840198516845703
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sec": 0.007510185241699219
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sec": 0.013888359069824219
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sec": 0.007841348648071289
+   }
+  },
+  "real: wut/x2 (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.4278006166495375,
+     0.4278006166495375,
+     0.4278006166495375
+    ],
+    "sec": 0.1285719871520996
+   },
+   "TabClustPFN given K": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.24788399226286545,
+     0.24788399226286545,
+     0.24788399226286545
+    ],
+    "sec": 0.04617786407470703
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.4278006166495375,
+     0.4278006166495375,
+     0.4278006166495375
+    ],
+    "sec": 0.13061881065368652
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.5807513338558524,
+     0.5807513338558524,
+     0.5807513338558524
+    ],
+    "sec": 0.013872623443603516
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.5807513338558524,
+     0.5807513338558524,
+     0.5807513338558524
+    ],
+    "sec": 0.007184028625488281
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     2,
+     2,
+     2
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.3278945716975212,
+     0.3278945716975212,
+     0.3278945716975212
+    ],
+    "sec": 0.014470100402832031
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.47703123247729057,
+     0.47703123247729057,
+     0.47703123247729057
+    ],
+    "sec": 0.0072400569915771484
+   }
+  },
+  "real: wut/x3 (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.7114974370034454,
+     0.7114974370034454,
+     0.7114974370034454
+    ],
+    "sec": 0.18086791038513184
+   },
+   "TabClustPFN given K": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.6945433379722047,
+     0.6945433379722047,
+     0.6945433379722047
+    ],
+    "sec": 0.05530357360839844
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.6993855563105752,
+     0.6993855563105752,
+     0.6993855563105752
+    ],
+    "sec": 0.17400193214416504
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     7,
+     7,
+     7
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.7169258043345349,
+     0.7169258043345349,
+     0.7169258043345349
+    ],
+    "sec": 0.01846623420715332
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.693538170417826,
+     0.693538170417826,
+     0.693538170417826
+    ],
+    "sec": 0.010029077529907227
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.5392257331869733,
+     0.5392257331869733,
+     0.5392257331869733
+    ],
+    "sec": 0.018565893173217773
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.6136046954526112,
+     0.6136046954526112,
+     0.6136046954526112
+    ],
+    "sec": 0.009720087051391602
+   }
+  },
+  "real: wut/z1 (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.11534774818859375,
+     0.11534774818859375,
+     0.11534774818859375
+    ],
+    "sec": 0.1788480281829834
+   },
+   "TabClustPFN given K": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.14311069857488848,
+     0.14311069857488848,
+     0.14311069857488848
+    ],
+    "sec": 0.054656982421875
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     7,
+     7,
+     7
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.1421580362742319,
+     0.1421580362742319,
+     0.1421580362742319
+    ],
+    "sec": 0.17680668830871582
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     6,
+     6,
+     6
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.11572414569676007,
+     0.11572414569676007,
+     0.11572414569676007
+    ],
+    "sec": 0.021645069122314453
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.0678878026370369,
+     0.0678878026370369,
+     0.0678878026370369
+    ],
+    "sec": 0.010816097259521484
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.09579391130604363,
+     0.09579391130604363,
+     0.09579391130604363
+    ],
+    "sec": 0.022351980209350586
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     3,
+     3,
+     3
+    ],
+    "true_k": [
+     3,
+     3,
+     3
+    ],
+    "ari": [
+     0.0518602290254492,
+     0.0518602290254492,
+     0.0518602290254492
+    ],
+    "sec": 0.011258125305175781
+   }
+  },
+  "real: wut/z2 (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     4,
+     4,
+     2
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.92513285231987,
+     0.8327510928185909,
+     0.749741682390758
+    ],
+    "sec": 0.34112095832824707
+   },
+   "TabClustPFN given K": {
+    "k": [
+     5,
+     4,
+     5
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.9587619046547636,
+     0.9797203755982694,
+     0.9095122722162675
+    ],
+    "sec": 0.08264517784118652
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.7582527475456367,
+     0.6555832385422198,
+     0.5953054473379006
+    ],
+    "sec": 0.3586430549621582
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.9739659882346032,
+     1.0,
+     0.9933519970785443
+    ],
+    "sec": 0.0360569953918457
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.9739659882346032,
+     1.0,
+     0.9933519970785443
+    ],
+    "sec": 0.016468286514282227
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.9869788872082904,
+     1.0,
+     1.0
+    ],
+    "sec": 0.0342707633972168
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     5,
+     5,
+     5
+    ],
+    "true_k": [
+     5,
+     5,
+     5
+    ],
+    "ari": [
+     0.9869788872082904,
+     1.0,
+     1.0
+    ],
+    "sec": 0.01910686492919922
+   }
+  },
+  "real: wut/z3 (2-D)": {
+   "TabClustPFN auto K": {
+    "k": [
+     5,
+     4,
+     4
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.9576772314887763,
+     0.99632169930431,
+     0.9912493150374976
+    ],
+    "sec": 0.34459757804870605
+   },
+   "TabClustPFN given K": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     1.0,
+     0.99632169930431,
+     0.9912493150374976
+    ],
+    "sec": 0.08557415008544922
+   },
+   "TabClustPFN auto K, no re-norm": {
+    "k": [
+     4,
+     4,
+     5
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.9938695611918835,
+     0.99632169930431,
+     0.9277980572194721
+    ],
+    "sec": 0.34250688552856445
+   },
+   "Cluster-PFN auto K (hard)": {
+    "k": [
+     10,
+     10,
+     10
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.4784583070635207,
+     0.41731635758057206,
+     0.6343443148206227
+    ],
+    "sec": 0.03726005554199219
+   },
+   "Cluster-PFN given K (hard)": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.9044958038226062,
+     0.8468344677145012,
+     0.6815731626605507
+    ],
+    "sec": 0.01786494255065918
+   },
+   "Cluster-PFN auto K (easy)": {
+    "k": [
+     7,
+     9,
+     7
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.46478271138701915,
+     0.3742298950463163,
+     0.47697646355888745
+    ],
+    "sec": 0.03668093681335449
+   },
+   "Cluster-PFN given K (easy)": {
+    "k": [
+     4,
+     4,
+     4
+    ],
+    "true_k": [
+     4,
+     4,
+     4
+    ],
+    "ari": [
+     0.6995732629576592,
+     0.5573335702886825,
+     0.695676237534277
+    ],
+    "sec": 0.020017623901367188
+   }
+  }
+ },
+ "groups": {
+  "Real, 2-D (56)": [
+   "real: fcps/engytime (2-D)",
+   "real: fcps/lsun (2-D)",
+   "real: fcps/target (2-D)",
+   "real: fcps/twodiamonds (2-D)",
+   "real: fcps/wingnut (2-D)",
+   "real: graves/dense (2-D)",
+   "real: graves/fuzzyx (2-D)",
+   "real: graves/line (2-D)",
+   "real: graves/parabolic (2-D)",
+   "real: graves/ring (2-D)",
+   "real: graves/ring_noisy (2-D)",
+   "real: graves/ring_outliers (2-D)",
+   "real: graves/zigzag (2-D)",
+   "real: graves/zigzag_noisy (2-D)",
+   "real: graves/zigzag_outliers (2-D)",
+   "real: other/chameleon_t4_8k (2-D)",
+   "real: other/chameleon_t5_8k (2-D)",
+   "real: other/chameleon_t7_10k (2-D)",
+   "real: other/chameleon_t8_8k (2-D)",
+   "real: other/hdbscan (2-D)",
+   "real: other/square (2-D)",
+   "real: sipu/a1 (2-D)",
+   "real: sipu/a2 (2-D)",
+   "real: sipu/a3 (2-D)",
+   "real: sipu/aggregation (2-D)",
+   "real: sipu/compound (2-D)",
+   "real: sipu/d31 (2-D)",
+   "real: sipu/flame (2-D)",
+   "real: sipu/jain (2-D)",
+   "real: sipu/pathbased (2-D)",
+   "real: sipu/r15 (2-D)",
+   "real: sipu/s1 (2-D)",
+   "real: sipu/s2 (2-D)",
+   "real: sipu/s3 (2-D)",
+   "real: sipu/s4 (2-D)",
+   "real: sipu/spiral (2-D)",
+   "real: sipu/unbalance (2-D)",
+   "real: wut/circles (2-D)",
+   "real: wut/cross (2-D)",
+   "real: wut/graph (2-D)",
+   "real: wut/isolation (2-D)",
+   "real: wut/labirynth (2-D)",
+   "real: wut/mk1 (2-D)",
+   "real: wut/mk2 (2-D)",
+   "real: wut/olympic (2-D)",
+   "real: wut/smile (2-D)",
+   "real: wut/stripes (2-D)",
+   "real: wut/trajectories (2-D)",
+   "real: wut/twosplashes (2-D)",
+   "real: wut/windows (2-D)",
+   "real: wut/x1 (2-D)",
+   "real: wut/x2 (2-D)",
+   "real: wut/x3 (2-D)",
+   "real: wut/z1 (2-D)",
+   "real: wut/z2 (2-D)",
+   "real: wut/z3 (2-D)"
+  ],
+  "Real, 3-60 features (15)": [
+   "real: fcps/hepta (3-D)",
+   "real: fcps/atom (3-D)",
+   "real: fcps/chainlink (3-D)",
+   "real: fcps/tetra (3-D)",
+   "real: uci/ecoli (7-D)",
+   "real: uci/glass (9-D)",
+   "real: uci/ionosphere (16-D)",
+   "real: uci/sonar (16-D)",
+   "real: uci/statlog (16-D)",
+   "real: uci/wdbc (16-D)",
+   "real: uci/wine (13-D)",
+   "real: uci/yeast (8-D)",
+   "real: wut/mk3 (3-D)",
+   "real: wut/mk4 (3-D)",
+   "real: wut/trapped_lovers (3-D)"
+  ]
+ },
+ "summary": {
+  "Real, 2-D (56)": {
+   "n": 56,
+   "Universal (one pass)": 0.5106026033929912,
+   "HDBSCAN": 0.6030760299798208,
+   "2-D specialist (clusterer v2)": 0.6368328336916791,
+   "Spectral (given K)": 0.6955631693420286,
+   "Switch model (eval_convention, switch=1)": 0.5878310329169902,
+   "Switch model s1 (conv_s1, switch=1)": 0.5986009521529093,
+   "TabClustPFN auto K": 0.43601234990250476,
+   "TabClustPFN given K": 0.49605968151655017,
+   "TabClustPFN auto K, no re-norm": 0.42033760249923496,
+   "Cluster-PFN auto K (hard)": 0.41138233766293064,
+   "Cluster-PFN given K (hard)": 0.4685259457368451,
+   "Cluster-PFN auto K (easy)": 0.41306395471538065,
+   "Cluster-PFN given K (easy)": 0.4642885382225277
+  },
+  "Real, 3-60 features (15)": {
+   "n": 15,
+   "Universal (one pass)": 0.4269508214875571,
+   "HDBSCAN": 0.39958536045936455,
+   "2-D specialist (clusterer v2)": null,
+   "Spectral (given K)": 0.6192276487417182,
+   "Switch model (eval_convention, switch=1)": 0.39636184858005025,
+   "Switch model s1 (conv_s1, switch=1)": 0.5355741693671828,
+   "TabClustPFN auto K": 0.42031303084465427,
+   "TabClustPFN given K": 0.5148307301012387,
+   "TabClustPFN auto K, no re-norm": 0.49494435285620125,
+   "Cluster-PFN auto K (hard)": 0.40023935055289767,
+   "Cluster-PFN given K (hard)": 0.4743289424278224,
+   "Cluster-PFN auto K (easy)": 0.2724376358932164,
+   "Cluster-PFN given K (easy)": 0.34324028828726416
+  },
+  "Real, 3-60 (project's 16-entry list, hepta x2)": {
+   "n": 16,
+   "Universal (one pass)": 0.46276639514458484,
+   "HDBSCAN": 0.4371112754306542,
+   "2-D specialist (clusterer v2)": null,
+   "Spectral (given K)": 0.6430259206953608,
+   "Switch model (eval_convention, switch=1)": 0.43408923304379704,
+   "Switch model s1 (conv_s1, switch=1)": 0.5646007837817338,
+   "TabClustPFN auto K": 0.4565434664168634,
+   "TabClustPFN given K": 0.5265880404288608,
+   "TabClustPFN auto K, no re-norm": 0.5265103308026886,
+   "Cluster-PFN auto K (hard)": 0.41935343108809037,
+   "Cluster-PFN given K (hard)": 0.49521706868740395,
+   "Cluster-PFN auto K (easy)": 0.29252760749879547,
+   "Cluster-PFN given K (easy)": 0.36280700046073777
+  }
+ },
+ "cis": {
+  "Real, 2-D (56) | switch minus TabClustPFN auto K": [
+   0.1518186830144854,
+   0.06712310356203664,
+   0.23618239248785816
+  ],
+  "Real, 2-D (56) | switch minus TabClustPFN given K": [
+   0.09177135140043997,
+   0.003313662751537431,
+   0.17859403660389536
+  ],
+  "Real, 2-D (56) | switch minus TabClustPFN auto K, no re-norm": [
+   0.16749343041775513,
+   0.08196792404499952,
+   0.25566087246050495
+  ],
+  "Real, 2-D (56) | switch minus Cluster-PFN auto K (hard)": [
+   0.17644869525405957,
+   0.07720906468881909,
+   0.2769388169304071
+  ],
+  "Real, 2-D (56) | switch minus Cluster-PFN given K (hard)": [
+   0.11930508718014507,
+   0.028582590107924556,
+   0.21267289149904442
+  ],
+  "Real, 2-D (56) | switch minus Cluster-PFN auto K (easy)": [
+   0.1747670782016095,
+   0.08069428059591414,
+   0.2745971857632822
+  ],
+  "Real, 2-D (56) | switch minus Cluster-PFN given K (easy)": [
+   0.12354249469446245,
+   0.03186008779442614,
+   0.2158896636386018
+  ],
+  "Real, 3-60 features (15) | switch minus TabClustPFN auto K": [
+   -0.02395118226460413,
+   -0.15095887094519422,
+   0.11477001711618501
+  ],
+  "Real, 3-60 features (15) | switch minus TabClustPFN given K": [
+   -0.11846888152118853,
+   -0.28183221752067983,
+   0.03431173624179083
+  ],
+  "Real, 3-60 features (15) | switch minus TabClustPFN auto K, no re-norm": [
+   -0.09858250427615109,
+   -0.24201976455209445,
+   0.05302631145484551
+  ],
+  "Real, 3-60 features (15) | switch minus Cluster-PFN auto K (hard)": [
+   -0.0038775019728475007,
+   -0.13005334082502776,
+   0.12678251687349207
+  ],
+  "Real, 3-60 features (15) | switch minus Cluster-PFN given K (hard)": [
+   -0.07796709384777226,
+   -0.250827337588607,
+   0.08474305647435468
+  ],
+  "Real, 3-60 features (15) | switch minus Cluster-PFN auto K (easy)": [
+   0.12392421268683378,
+   -0.004696047939532532,
+   0.2555347406291871
+  ],
+  "Real, 3-60 features (15) | switch minus Cluster-PFN given K (easy)": [
+   0.05312156029278594,
+   -0.0740943755245485,
+   0.1830253263210102
+  ]
+ },
+ "k_over_10": [
+  "real: sipu/a1 (2-D)",
+  "real: sipu/a2 (2-D)",
+  "real: sipu/a3 (2-D)",
+  "real: sipu/d31 (2-D)",
+  "real: sipu/r15 (2-D)",
+  "real: sipu/s1 (2-D)",
+  "real: sipu/s2 (2-D)",
+  "real: sipu/s3 (2-D)",
+  "real: sipu/s4 (2-D)"
+ ]
+}

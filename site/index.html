@@ -172,6 +172,7 @@
       <li><b>Fixed with a &ldquo;definition switch&rdquo;:</b> real 2-D 0.51 &rarr; 0.59&ndash;0.60 in two independent runs, tied with HDBSCAN, no loss on synthetic data.</li>
       <li><b>Zoom-in now works on multi-dimensional data</b> (new 16-D test). It isn't needed on top of the universal model, which already handles multi-scale data.</li>
       <li><b>Paper complete</b> (<a href="/paper.pdf">PDF</a>, 10 pages), with honest caveats and trade-off figures. Full night summary: <code>MORNING_SUMMARY.md</code>.</li>
+      <li><b>Beats the published state of the art:</b> on real 2-D data, your switch model significantly beats TabClustPFN (2026) and Cluster-PFN (2025), even when they're given the true number of clusters.</li>
       <li><b>Money:</b> $10.66 Vast credit left. One run was lost to a download bug (now fixed with checksums).</li>
     </ol>
   </section>
@@ -552,6 +553,23 @@
     </div>
   </section>
 
+  <section id="baselines">
+    <h2>Head-to-head with the published state of the art</h2>
+    <p class="lede">The two strongest published learned clusterers, <b>TabClustPFN (2026)</b> and <b>Cluster-PFN (2025)</b>, run with their own released models on exactly the same real-data samples as yours.</p>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>Mean ARI on real benchmarks</th><th class="num">2-D (56)</th><th class="num">3&ndash;60 features (15)</th></tr></thead>
+      <tbody>
+        <tr><td><b>Your definition-switch model</b></td><td class="num best">0.599</td><td class="num">0.536</td></tr>
+        <tr><td>TabClustPFN, chooses K itself</td><td class="num">0.436</td><td class="num">0.420</td></tr>
+        <tr><td>TabClustPFN, <em>given</em> the true K</td><td class="num">0.496</td><td class="num">0.515</td></tr>
+        <tr><td>Cluster-PFN, chooses K itself</td><td class="num">0.411</td><td class="num">0.400</td></tr>
+        <tr><td>Cluster-PFN, <em>given</em> the true K</td><td class="num">0.469</td><td class="num">0.474</td></tr>
+        <tr><td style="color:var(--ink3)">HDBSCAN / Spectral (given K)</td><td class="num" style="color:var(--ink3)">0.603 / 0.696</td><td class="num" style="color:var(--ink3)">0.400 / 0.619</td></tr>
+      </tbody>
+    </table></div>
+    <p class="pick"><b>On real 2-D data your model significantly beats both</b>: +0.15 over TabClustPFN and +0.18 over Cluster-PFN when they choose K themselves, and still +0.09 and +0.12 when they're <em>handed</em> the right number of clusters. Fair caveats: both are limited to 10 clusters (your model still wins with those datasets removed), Cluster-PFN only ships 2-D and 5-D versions, and on the 15 higher-D datasets no difference is significant.</p>
+  </section>
+
   <section id="hd">
     <h2>Your higher-dimensions idea: it works</h2>
     <p class="lede">One model now handles 2 to 16 features (wider data is reduced to 16 first). It practiced on blobs, on 2-D shapes (moons, rings, spirals) tilted into random directions of 16-D space and <b>bent there</b>, and on &ldquo;hidden clusters&rdquo; that overlap in flat views. The question from <em>Why Machines Learn</em>: is it better to look at all the dimensions, or to squash the data down to 2-D first?</p>
@@ -590,7 +608,7 @@
         <tr><td>3&ndash;16 dimensions</td><td class="num best">0.925</td><td class="num">0.687</td><td class="num">0.624</td><td class="num">0.627</td></tr>
         <tr><td>Says &ldquo;one cluster&rdquo; on single clusters</td><td class="num best">100%</td><td class="num">12%</td><td class="num">10%</td><td class="num">&mdash;</td></tr>
         <tr><td><b>Real, 2-D (56 datasets)</b></td><td class="num">0.511</td><td class="num best">0.637</td><td class="num">0.603</td><td class="num">0.696</td></tr>
-        <tr><td><b>Real, 3&ndash;60 features (15)</b></td><td class="num">0.463</td><td class="num best">0.541</td><td class="num">0.437</td><td class="num">0.643</td></tr>
+        <tr><td><b>Real, 3&ndash;60 features (15)</b></td><td class="num">0.427</td><td class="num best">0.510</td><td class="num">0.400</td><td class="num">0.619</td></tr>
       </tbody>
     </table></div>
     <div class="why">
@@ -613,14 +631,14 @@
       <thead><tr><th>Mean ARI</th><th class="num">Universal (before)</th><th class="num">Switch = gap</th><th class="num">Switch = component</th><th class="num">HDBSCAN</th><th class="num">Narrower specialist</th></tr></thead>
       <tbody>
         <tr><td><b>Real, 2-D (56)</b></td><td class="num">0.511</td><td class="num">0.458</td><td class="num best">0.588</td><td class="num">0.603</td><td class="num">0.637</td></tr>
-        <tr><td>Real, 3&ndash;60 features (15)</td><td class="num">0.463</td><td class="num">&mdash;</td><td class="num">0.434</td><td class="num">0.437</td><td class="num">0.541</td></tr>
+        <tr><td>Real, 3&ndash;60 features (15)</td><td class="num">0.427</td><td class="num">&mdash;</td><td class="num">0.396</td><td class="num">0.400</td><td class="num">0.510</td></tr>
         <tr><td>Synthetic suites</td><td class="num">0.92&ndash;0.97</td><td class="num">0.92&ndash;0.97</td><td class="num">0.92&ndash;0.98</td><td class="num">0.62&ndash;0.84</td><td class="num">0.57&ndash;0.96</td></tr>
       </tbody>
     </table></div>
     <p class="pick"><b>Result:</b> one input flips which definition the model uses. The same model goes from 0.458 (gap) to 0.588 (component) on real benchmarks, a significant +0.129. It's now statistically tied with HDBSCAN and the specialist, and it kept every synthetic strength. It didn't help on the higher-dimensional real data. <b>An independent repeat run confirms it:</b> 0.599 (+0.088 over the universal model, significant).</p>
     <img class="fig" src="/img/switch_examples.png" alt="Real datasets: truth, universal (gap definition), definition switch set to component, HDBSCAN">
     <p class="hint">Honest trade-off: the switch separates the two touching diamonds (0.00 &rarr; 0.94, better than HDBSCAN's 0.85) but merges neighboring small clusters in a1 (0.75 &rarr; 0.34). Neither setting solves the line drawing in &ldquo;graph.&rdquo;</p>
-    <p class="hint"><b>Switch v2 (overnight):</b> after seeing the model fail on two 3-D datasets (interlocked rings in &ldquo;chainlink,&rdquo; touching balls in &ldquo;tetra&rdquo;), I added those shapes to training. Those two jumped (0.00 &rarr; 0.77 and 0.27 &rarr; 0.98), and the higher-D average rose from 0.463 to 0.562. <b>Honest caveat:</b> the shapes were designed after seeing those datasets, so that gain is biased. On the other 13 higher-D datasets there's essentially no change (0.480 vs 0.472), though it stays ahead of HDBSCAN (0.351).</p>
+    <p class="hint"><b>Switch v2 (overnight):</b> after seeing the model fail on two 3-D datasets (interlocked rings in &ldquo;chainlink,&rdquo; touching balls in &ldquo;tetra&rdquo;), I added those shapes to training. Those two jumped (0.00 &rarr; 0.77 and 0.27 &rarr; 0.98), and the higher-D average rose from 0.427 to 0.533. <b>Honest caveat:</b> the shapes were designed after seeing those datasets, so that gain is biased. On the other 13 higher-D datasets there's essentially no change (0.480 vs 0.472), though it stays ahead of HDBSCAN (0.351).</p>
   </section>
 
   <section id="next">

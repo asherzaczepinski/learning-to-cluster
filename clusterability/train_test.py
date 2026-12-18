@@ -39,8 +39,8 @@ class StructNet(PairClusterer):
         d = self.pair.in_features
         self.head = nn.Sequential(nn.Linear(2 * d, d), nn.GELU(), nn.Linear(d, 1))
 
-    def forward(self, x):
-        h = self.encode(x)
+    def forward(self, x, f=None):
+        h = self.encode(x, f)
         u = F.normalize(self.pair(h), dim=-1)
         pair = self.temp.exp() * (u @ u.transpose(1, 2)) + self.bias
         s = self.head(torch.cat([h.mean(1), h.amax(1)], -1)).squeeze(-1)

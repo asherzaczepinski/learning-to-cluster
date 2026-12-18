@@ -101,7 +101,8 @@ def main():
             sc.append(ari(y[idx], run((xs - xs.mean(0)) / (xs.std() + 1e-12), 1)))
         name = f"real: {f.replace('.data.gz', '').replace('hd_', '').replace('__', '/')} ({x.shape[1]}-D)"
         res[name] = {"switch=1": float(np.mean(sc))}
-        real.append(name)
+        if name not in real:  # hepta is downloaded twice; count each dataset once
+            real.append(name)
     out = [f"# Definition switch: universal model fine-tuned with a gap/component switch ({CK})", ""]
     groups = {
         "2-D classics": [k for k in res if k.startswith("2-D:") and "multiscale" not in k],
