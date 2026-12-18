@@ -227,3 +227,12 @@ localhost:4317 site after each milestone.
   universal already solves multi-scale in one pass. Zoom = fix WITHOUT retraining; multi-scale training = fix WITH.
 - 16-D clusterability test: calibrated on 1,530 fragments (sure 0.985, merge 0.011).
 - `paper/paper.pdf`: all TBDs filled; abstract and conclusion state the real-data shortfall honestly.
+
+### 02:10 Definition switch (Mac, gentle) RUNNING
+- Idea: the universal model's real-data shortfall comes from its definition of a cluster (gap-separated). Add an input
+  switch: 0 = gap convention, 1 = component convention (touching/overlapping regions that look different are separate;
+  how real benchmarks label). `proto/convention.py`: new "touching" puzzles (2-4 uniform shapes that touch, one cluster
+  under c=0, several under c=1) + "tiny_many" (20-50 tiny clusters); rest = the universal mix (conventions agree).
+- `proto/train_convention.py`: fine-tune universal (switch weights start at 0), 100 min on the Mac GPU, nice, 2 workers.
+- `proto/eval_convention.py`: same datasets/subsamples as eval_universal (paired); switch FIXED IN ADVANCE to 1 for real
+  benchmarks; synthetic checked at both settings. Runs after training (~03:50).
