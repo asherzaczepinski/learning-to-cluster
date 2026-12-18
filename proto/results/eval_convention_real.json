@@ -1,0 +1,365 @@
+{
+ "res": {
+  "2-D: scenes": {
+   "switch=0": 0.9827909747320591,
+   "switch=1": 0.9832201462636793
+  },
+  "2-D: noisy": {
+   "switch=0": 0.8962701635729292,
+   "switch=1": 0.8673725958316464
+  },
+  "2-D: moons": {
+   "switch=0": 0.9978309129878342,
+   "switch=1": 0.9978880586402739
+  },
+  "2-D: rings": {
+   "switch=0": 0.9944727416188556,
+   "switch=1": 0.9945554282262975
+  },
+  "2-D: spirals": {
+   "switch=0": 0.9999811635137539,
+   "switch=1": 0.9997461748255049
+  },
+  "2-D: unseen": {
+   "switch=0": 0.9716283280920713,
+   "switch=1": 0.9983220185232897
+  },
+  "2-D: multiscale": {
+   "switch=0": 0.9565610787994328,
+   "switch=1": 0.9597470549529998
+  },
+  "new type: many": {
+   "switch=0": 0.9725331581246389,
+   "switch=1": 0.9148929882870329
+  },
+  "new type: overlap": {
+   "switch=0": 0.909024384759459,
+   "switch=1": 0.8794065293109029
+  },
+  "new type: density": {
+   "switch=0": 0.9829247081306106,
+   "switch=1": 0.984415762542596
+  },
+  "new type: unbalanced": {
+   "switch=0": 0.9996456336584362,
+   "switch=1": 0.9990206433651818
+  },
+  "new type: nested": {
+   "switch=0": 0.9941252450352264,
+   "switch=1": 0.9939549231770726
+  },
+  "new type: chains": {
+   "switch=0": 0.9235042079243999,
+   "switch=1": 0.9105704960216822
+  },
+  "3-D: hd_blobs": {
+   "switch=0": 0.9952709038376838,
+   "switch=1": 0.9954953355993568
+  },
+  "5-D: hd_blobs": {
+   "switch=0": 0.9987802015169541,
+   "switch=1": 0.9987802015169541
+  },
+  "10-D: hd_blobs": {
+   "switch=0": 0.9984510864891017,
+   "switch=1": 0.9983872931971051
+  },
+  "16-D: hd_blobs": {
+   "switch=0": 0.9996203622643822,
+   "switch=1": 0.9996203622643822
+  },
+  "3-D: embedded": {
+   "switch=0": 0.9592211931474439,
+   "switch=1": 0.9613797192903643
+  },
+  "5-D: embedded": {
+   "switch=0": 0.9708631768867292,
+   "switch=1": 0.964945060803679
+  },
+  "10-D: embedded": {
+   "switch=0": 0.9841700594872367,
+   "switch=1": 0.9821142647900849
+  },
+  "16-D: embedded": {
+   "switch=0": 0.9710651957777711,
+   "switch=1": 0.9707168549429095
+  },
+  "3-D: hidden": {
+   "switch=0": 0.7360299507138581,
+   "switch=1": 0.737217256839302
+  },
+  "5-D: hidden": {
+   "switch=0": 0.8001229517397698,
+   "switch=1": 0.7872931971339144
+  },
+  "10-D: hidden": {
+   "switch=0": 0.8812363024365139,
+   "switch=1": 0.882705112914864
+  },
+  "16-D: hidden": {
+   "switch=0": 0.7981997333909123,
+   "switch=1": 0.8032874876467441
+  },
+  "real: fcps/engytime (2-D)": {
+   "switch=1": 0.8175505097705934
+  },
+  "real: fcps/hepta (3-D)": {
+   "switch=1": 0.7871221899062945
+  },
+  "real: fcps/lsun (2-D)": {
+   "switch=1": 1.0
+  },
+  "real: fcps/target (2-D)": {
+   "switch=1": 0.8225222027642735
+  },
+  "real: fcps/twodiamonds (2-D)": {
+   "switch=1": 0.9752128490735963
+  },
+  "real: fcps/wingnut (2-D)": {
+   "switch=1": 0.15834289020708484
+  },
+  "real: graves/dense (2-D)": {
+   "switch=1": 1.0
+  },
+  "real: graves/fuzzyx (2-D)": {
+   "switch=1": 0.5996500463967994
+  },
+  "real: graves/line (2-D)": {
+   "switch=1": 1.0
+  },
+  "real: graves/parabolic (2-D)": {
+   "switch=1": 0.0
+  },
+  "real: graves/ring (2-D)": {
+   "switch=1": 1.0
+  },
+  "real: graves/ring_noisy (2-D)": {
+   "switch=1": 0.9878057143562863
+  },
+  "real: graves/ring_outliers (2-D)": {
+   "switch=1": 0.9257988669126638
+  },
+  "real: graves/zigzag (2-D)": {
+   "switch=1": 0.21782520364705063
+  },
+  "real: graves/zigzag_noisy (2-D)": {
+   "switch=1": 0.15061003634040424
+  },
+  "real: graves/zigzag_outliers (2-D)": {
+   "switch=1": 0.01003816123704898
+  },
+  "real: fcps/atom (3-D)": {
+   "switch=1": 0.44888904144488445
+  },
+  "real: fcps/chainlink (3-D)": {
+   "switch=1": 0.7359732664995823
+  },
+  "real: fcps/tetra (3-D)": {
+   "switch=1": 1.0
+  },
+  "real: uci/ecoli (7-D)": {
+   "switch=1": 0.6881406569465359
+  },
+  "real: uci/glass (9-D)": {
+   "switch=1": 0.2017664298123278
+  },
+  "real: uci/ionosphere (16-D)": {
+   "switch=1": 0.201940603986829
+  },
+  "real: uci/sonar (16-D)": {
+   "switch=1": 0.023248383872063363
+  },
+  "real: uci/statlog (16-D)": {
+   "switch=1": 0.5331071417784696
+  },
+  "real: uci/wdbc (16-D)": {
+   "switch=1": 0.5697864657151598
+  },
+  "real: uci/wine (13-D)": {
+   "switch=1": 0.8639244319641203
+  },
+  "real: uci/yeast (8-D)": {
+   "switch=1": 0.06391735835406286
+  },
+  "real: other/chameleon_t4_8k (2-D)": {
+   "switch=1": 0.0
+  },
+  "real: other/chameleon_t5_8k (2-D)": {
+   "switch=1": 0.0
+  },
+  "real: other/chameleon_t7_10k (2-D)": {
+   "switch=1": 0.1333433792567968
+  },
+  "real: other/chameleon_t8_8k (2-D)": {
+   "switch=1": 0.41388621060393627
+  },
+  "real: other/hdbscan (2-D)": {
+   "switch=1": 0.642349380829531
+  },
+  "real: other/square (2-D)": {
+   "switch=1": 0.1419233431863379
+  },
+  "real: sipu/a1 (2-D)": {
+   "switch=1": 0.42575704651789775
+  },
+  "real: sipu/a2 (2-D)": {
+   "switch=1": 0.5654414676806064
+  },
+  "real: sipu/a3 (2-D)": {
+   "switch=1": 0.41302958044500054
+  },
+  "real: sipu/aggregation (2-D)": {
+   "switch=1": 0.47677244746364983
+  },
+  "real: sipu/compound (2-D)": {
+   "switch=1": 0.8672664799691866
+  },
+  "real: sipu/d31 (2-D)": {
+   "switch=1": 0.4790151623667283
+  },
+  "real: sipu/flame (2-D)": {
+   "switch=1": 0.8815179346270723
+  },
+  "real: sipu/jain (2-D)": {
+   "switch=1": 1.0
+  },
+  "real: sipu/pathbased (2-D)": {
+   "switch=1": 0.2459974088531227
+  },
+  "real: sipu/r15 (2-D)": {
+   "switch=1": 0.9810862217111955
+  },
+  "real: sipu/s1 (2-D)": {
+   "switch=1": 0.9587794047815982
+  },
+  "real: sipu/s2 (2-D)": {
+   "switch=1": 0.8422444683877724
+  },
+  "real: sipu/s3 (2-D)": {
+   "switch=1": 0.6701764522317695
+  },
+  "real: sipu/s4 (2-D)": {
+   "switch=1": 0.43249342404589525
+  },
+  "real: sipu/spiral (2-D)": {
+   "switch=1": -0.004779201250282285
+  },
+  "real: sipu/unbalance (2-D)": {
+   "switch=1": 0.9897670369897291
+  },
+  "real: wut/circles (2-D)": {
+   "switch=1": 1.0
+  },
+  "real: wut/cross (2-D)": {
+   "switch=1": 0.0
+  },
+  "real: wut/graph (2-D)": {
+   "switch=1": 0.08655689380837145
+  },
+  "real: wut/isolation (2-D)": {
+   "switch=1": 0.9220170784274139
+  },
+  "real: wut/labirynth (2-D)": {
+   "switch=1": 0.222888099241806
+  },
+  "real: wut/mk1 (2-D)": {
+   "switch=1": 0.9899831669528852
+  },
+  "real: wut/mk2 (2-D)": {
+   "switch=1": 0.01181912015248973
+  },
+  "real: wut/mk3 (3-D)": {
+   "switch=1": 0.8512622285692709
+  },
+  "real: wut/mk4 (3-D)": {
+   "switch=1": 0.4182770239877252
+  },
+  "real: wut/olympic (2-D)": {
+   "switch=1": 0.1008175636937491
+  },
+  "real: wut/smile (2-D)": {
+   "switch=1": 0.7124709575180028
+  },
+  "real: wut/stripes (2-D)": {
+   "switch=1": 0.0
+  },
+  "real: wut/trajectories (2-D)": {
+   "switch=1": 0.6720121950326862
+  },
+  "real: wut/trapped_lovers (3-D)": {
+   "switch=1": 0.32546634487214016
+  },
+  "real: wut/twosplashes (2-D)": {
+   "switch=1": 0.0
+  },
+  "real: wut/windows (2-D)": {
+   "switch=1": 0.12117965795709874
+  },
+  "real: wut/x1 (2-D)": {
+   "switch=1": 1.0
+  },
+  "real: wut/x2 (2-D)": {
+   "switch=1": 0.6560693641618497
+  },
+  "real: wut/x3 (2-D)": {
+   "switch=1": 0.8424314966497121
+  },
+  "real: wut/z1 (2-D)": {
+   "switch=1": 0.8651591568218308
+  },
+  "real: wut/z2 (2-D)": {
+   "switch=1": 0.5253535656095444
+  },
+  "real: wut/z3 (2-D)": {
+   "switch=1": 0.9516858432662566
+  }
+ },
+ "summary": {
+  "Real, 2-D (56)": {
+   "switch": 0.5518190765838759,
+   "universal": 0.5106026033929912,
+   "specialist": 0.6368328336916791,
+   "hdbscan": 0.6030760299798208,
+   "vs_universal": [
+    0.04121647319088446,
+    -0.02210049661748087,
+    0.11211499319144923
+   ],
+   "vs_hdbscan": [
+    -0.051256953395945125,
+    -0.14960664869399432,
+    0.04868501540581295
+   ],
+   "vs_specialist": [
+    -0.08501375710780333,
+    -0.13985116194903122,
+    -0.026447348793143914
+   ]
+  },
+  "Real, 3-60 features (15)": {
+   "switch": 0.5141881045139644,
+   "universal": 0.4269508214875571,
+   "specialist": 0.5100876073524512,
+   "hdbscan": 0.39958536045936455,
+   "vs_universal": [
+    0.08723728302640726,
+    -0.07100952458546146,
+    0.2533897346610547
+   ],
+   "vs_hdbscan": [
+    0.11460274405459986,
+    -0.05446430546758703,
+    0.2797223243136469
+   ],
+   "vs_specialist": [
+    0.004100497161513213,
+    -0.06902680202312869,
+    0.07793135883155473
+   ]
+  }
+ },
+ "one": {
+  "switch=0": 1.0,
+  "switch=1": 1.0
+ }
+}

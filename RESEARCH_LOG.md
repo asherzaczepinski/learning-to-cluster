@@ -345,3 +345,11 @@ localhost:4317 site after each milestone.
 - Bug: the box's self-STOP failed ("Not found"): $CONTAINER_ID is not set in ssh-started shells, so the request
   went to /instances//. The box billed ~35 extra minutes. Fix: the launcher writes the instance id into the script.
   collect.sh: ssh -n (don't eat the loop's input) + says "can't ssh" instead of a misleading "not finished".
+
+### Dec 18 ~12:10 Real-data training: NEGATIVE on the benchmark
+- ckpt_real.pt (switch model s1 + 60 min with 35% OpenML puzzles, class = cluster) vs its starting point s1:
+  real 2-D 0.552 vs 0.599, real high-D 0.514 vs 0.536. Synthetic suites unchanged (no regressions).
+- It DID get better at its own task (held-out OpenML val loss 0.71 -> 0.60), but OpenML classes are not clusters:
+  classes often overlap or split into several blobs, so "group by class" teaches a different notion of a cluster than
+  the clustering benchmark uses. Keep s1 as the main model. Paper: report as a negative result (labels != clusters).
+- Results: proto/results/eval_real.md.
