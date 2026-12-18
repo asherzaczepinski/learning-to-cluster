@@ -1,0 +1,1066 @@
+{
+ "res": {
+  "2-D: scenes": {
+   "Universal (one pass)": 0.9871406762485246,
+   "Universal + zoom-in": 0.9881521749454111,
+   "2-D specialist (clusterer v2)": 0.9724518935533574,
+   "High-D specialist": 0.9376888226419393,
+   "HDBSCAN": 0.8660629951729083,
+   "GMM + BIC": 0.6420751811096979,
+   "k-means (given K)": 0.9115128057550361,
+   "Spectral (given K)": 0.8071118920664077
+  },
+  "2-D: noisy": {
+   "Universal (one pass)": 0.8485793495362127,
+   "Universal + zoom-in": 0.8479188095302597,
+   "2-D specialist (clusterer v2)": 0.7978864539313031,
+   "High-D specialist": 0.9500560776340237,
+   "HDBSCAN": 0.7261468947748358,
+   "GMM + BIC": 0.6643428622496683,
+   "k-means (given K)": 0.9307196897224894,
+   "Spectral (given K)": 0.716181712943704
+  },
+  "2-D: moons": {
+   "Universal (one pass)": 0.9979472811702177,
+   "Universal + zoom-in": 0.9979472811702177,
+   "2-D specialist (clusterer v2)": 0.9979488636073999,
+   "High-D specialist": 0.9983536099955355,
+   "HDBSCAN": 0.857813438407619,
+   "GMM + BIC": 0.24635417139624635,
+   "k-means (given K)": 0.20598896914125078,
+   "Spectral (given K)": 0.699820761303369
+  },
+  "2-D: rings": {
+   "Universal (one pass)": 0.9966544228958343,
+   "Universal + zoom-in": 0.9966544228958343,
+   "2-D specialist (clusterer v2)": 0.9916507473040553,
+   "High-D specialist": 0.9933888330846745,
+   "HDBSCAN": 0.5707669132241033,
+   "GMM + BIC": 0.13269269555258498,
+   "k-means (given K)": -7.812959139258326e-05,
+   "Spectral (given K)": 0.3896893208119846
+  },
+  "2-D: spirals": {
+   "Universal (one pass)": 0.9999776324015206,
+   "Universal + zoom-in": 0.9999776324015206,
+   "2-D specialist (clusterer v2)": 0.9999776324015206,
+   "High-D specialist": 0.9996915235326863,
+   "HDBSCAN": 0.9828028980694979,
+   "GMM + BIC": 0.23347581072579793,
+   "k-means (given K)": 0.563443439385807,
+   "Spectral (given K)": 0.814809665982461
+  },
+  "2-D: unseen": {
+   "Universal (one pass)": 1.0,
+   "Universal + zoom-in": 0.994677605466553,
+   "2-D specialist (clusterer v2)": 0.9986092953119734,
+   "High-D specialist": 0.9929527290533168,
+   "HDBSCAN": 0.9953948693404581,
+   "GMM + BIC": 0.5869776592558782,
+   "k-means (given K)": 1.0,
+   "Spectral (given K)": 0.9763717086757353
+  },
+  "2-D: multiscale": {
+   "Universal (one pass)": 0.9647974023439359,
+   "Universal + zoom-in": 0.9637501062299068,
+   "2-D specialist (clusterer v2)": 0.571632977231224,
+   "High-D specialist": 0.5477522488480645,
+   "HDBSCAN": 0.8431146949248017,
+   "GMM + BIC": 0.5567163662088281,
+   "k-means (given K)": 0.4572004717074333,
+   "Spectral (given K)": 0.8516052112411282
+  },
+  "new type: many": {
+   "Universal (one pass)": 0.970645796359339,
+   "Universal + zoom-in": 0.970645796359339,
+   "2-D specialist (clusterer v2)": 0.9598071823208391,
+   "High-D specialist": 0.7911448648308695,
+   "HDBSCAN": 0.6889774967694345,
+   "GMM + BIC": 0.7020861546115114,
+   "k-means (given K)": 0.9480561109367425,
+   "Spectral (given K)": 0.7630236461071862
+  },
+  "new type: overlap": {
+   "Universal (one pass)": 0.8929012788962362,
+   "Universal + zoom-in": 0.8895860696898874,
+   "2-D specialist (clusterer v2)": 0.898744691614325,
+   "High-D specialist": 0.871298329865941,
+   "HDBSCAN": 0.8083903531070608,
+   "GMM + BIC": 0.8849821504784259,
+   "k-means (given K)": 0.8005739259179004,
+   "Spectral (given K)": 0.7031309566244031
+  },
+  "new type: density": {
+   "Universal (one pass)": 0.9838305694978795,
+   "Universal + zoom-in": 0.9838305694978795,
+   "2-D specialist (clusterer v2)": 0.9805254386053718,
+   "High-D specialist": 0.982807893351957,
+   "HDBSCAN": 0.9587083532653866,
+   "GMM + BIC": 0.9806500100179387,
+   "k-means (given K)": 0.9604045703243679,
+   "Spectral (given K)": 0.943203285178185
+  },
+  "new type: unbalanced": {
+   "Universal (one pass)": 0.9990206433651818,
+   "Universal + zoom-in": 0.9990206433651818,
+   "2-D specialist (clusterer v2)": 0.9967970219837964,
+   "High-D specialist": 0.9985796017054954,
+   "HDBSCAN": 0.996131442709815,
+   "GMM + BIC": 0.9820810913307072,
+   "k-means (given K)": 0.960723762151717,
+   "Spectral (given K)": 0.9347272761536954
+  },
+  "new type: nested": {
+   "Universal (one pass)": 0.9944173344110091,
+   "Universal + zoom-in": 0.9906295520595809,
+   "2-D specialist (clusterer v2)": 0.8580359753984061,
+   "High-D specialist": 0.8553351850550073,
+   "HDBSCAN": 0.9383716281573655,
+   "GMM + BIC": 0.9537549222549352,
+   "k-means (given K)": 0.9746071714256352,
+   "Spectral (given K)": 0.9340649451814532
+  },
+  "new type: chains": {
+   "Universal (one pass)": 0.9071981027357877,
+   "Universal + zoom-in": 0.9026429677094924,
+   "2-D specialist (clusterer v2)": 0.6525335015823758,
+   "High-D specialist": 0.6261967710751064,
+   "HDBSCAN": 0.6762146851313012,
+   "GMM + BIC": 0.3433136807065484,
+   "k-means (given K)": 0.834586028454755,
+   "Spectral (given K)": 0.8125002276847526
+  },
+  "3-D: hd_blobs": {
+   "Universal (one pass)": 0.9878621834482766,
+   "High-D specialist": 0.9881792411130967,
+   "HDBSCAN": 0.918567853986724,
+   "GMM + BIC": 0.9955845073399701,
+   "k-means (given K)": 0.991267898942777,
+   "Spectral (given K)": 0.9637658054505086
+  },
+  "5-D: hd_blobs": {
+   "Universal (one pass)": 0.9664793851654797,
+   "High-D specialist": 0.9976751838709867,
+   "HDBSCAN": 0.9938656997913203,
+   "GMM + BIC": 1.0,
+   "k-means (given K)": 0.9976505871034327,
+   "Spectral (given K)": 0.9663922413337522
+  },
+  "10-D: hd_blobs": {
+   "Universal (one pass)": 1.0,
+   "High-D specialist": 0.999366094916091,
+   "HDBSCAN": 0.9973843679402584,
+   "GMM + BIC": 1.0,
+   "k-means (given K)": 1.0,
+   "Spectral (given K)": 0.9934972551076797
+  },
+  "16-D: hd_blobs": {
+   "Universal (one pass)": 0.9955855101213854,
+   "High-D specialist": 0.8596432634068493,
+   "HDBSCAN": 0.99973011606243,
+   "GMM + BIC": 0.993271769320419,
+   "k-means (given K)": 1.0,
+   "Spectral (given K)": 0.9986360303555382
+  },
+  "3-D: embedded": {
+   "Universal (one pass)": 0.9629469981126962,
+   "High-D specialist": 0.9378550883883356,
+   "HDBSCAN": 0.6862281298730963,
+   "GMM + BIC": 0.4575488407013809,
+   "k-means (given K)": 0.48536493982340795,
+   "Spectral (given K)": 0.5584679428528363
+  },
+  "5-D: embedded": {
+   "Universal (one pass)": 0.9681398504868864,
+   "High-D specialist": 0.9411316624241999,
+   "HDBSCAN": 0.7717971043625578,
+   "GMM + BIC": 0.5969131518524916,
+   "k-means (given K)": 0.6412290017808708,
+   "Spectral (given K)": 0.7966837991842736
+  },
+  "10-D: embedded": {
+   "Universal (one pass)": 0.9750834495578379,
+   "High-D specialist": 0.9699930590039874,
+   "HDBSCAN": 0.7018843237573508,
+   "GMM + BIC": 0.3568251961072642,
+   "k-means (given K)": 0.5510163857626649,
+   "Spectral (given K)": 0.6666352180339971
+  },
+  "16-D: embedded": {
+   "Universal (one pass)": 0.9747508737231079,
+   "High-D specialist": 0.9122332152584693,
+   "HDBSCAN": 0.6947234805338328,
+   "GMM + BIC": 0.1676246358098408,
+   "k-means (given K)": 0.5458921628042669,
+   "Spectral (given K)": 0.710652195791988
+  },
+  "3-D: hidden": {
+   "Universal (one pass)": 0.7424846396169275,
+   "High-D specialist": 0.5235917032934568,
+   "HDBSCAN": 0.5580986043354055,
+   "GMM + BIC": 0.6510452437691572,
+   "k-means (given K)": 0.19674297853888054,
+   "Spectral (given K)": 0.4710123374993801
+  },
+  "5-D: hidden": {
+   "Universal (one pass)": 0.8068042881448959,
+   "High-D specialist": 0.07751257772773976,
+   "HDBSCAN": 0.16855631045084957,
+   "GMM + BIC": 0.6678580692332596,
+   "k-means (given K)": 0.019091187100672022,
+   "Spectral (given K)": 0.2921761320207829
+  },
+  "10-D: hidden": {
+   "Universal (one pass)": 0.885449494654005,
+   "High-D specialist": 0.016928683453276205,
+   "HDBSCAN": 0.0021745494944933326,
+   "GMM + BIC": 0.5141222732698012,
+   "k-means (given K)": 0.03636804243613368,
+   "Spectral (given K)": 0.10517426548323684
+  },
+  "16-D: hidden": {
+   "Universal (one pass)": 0.8310594658149697,
+   "High-D specialist": 0.025401178909034722,
+   "HDBSCAN": 0.0,
+   "GMM + BIC": 0.05607052077148414,
+   "k-means (given K)": 0.007746793033039733,
+   "Spectral (given K)": 0.0069064617351704775
+  },
+  "real: fcps/engytime (2-D)": {
+   "Universal (one pass)": 0.880191620596972,
+   "Universal + zoom-in": 0.880191620596972,
+   "2-D specialist (clusterer v2)": 0.862980833755605,
+   "High-D specialist": 0.8040296727312292,
+   "HDBSCAN": 0.30935474891585457,
+   "GMM + BIC": 0.8678276576509698,
+   "k-means (given K)": 0.8035923823471108,
+   "Spectral (given K)": 0.7419035182005058
+  },
+  "real: fcps/hepta (3-D)": {
+   "Universal (one pass)": 1.0,
+   "High-D specialist": 1.0,
+   "HDBSCAN": 1.0,
+   "GMM + BIC": 1.0,
+   "k-means (given K)": 1.0,
+   "Spectral (given K)": 1.0
+  },
+  "real: fcps/lsun (2-D)": {
+   "Universal (one pass)": 0.6526464325463243,
+   "Universal + zoom-in": 0.6526464325463243,
+   "2-D specialist (clusterer v2)": 0.6551488511616815,
+   "High-D specialist": 0.6621338347438966,
+   "HDBSCAN": 0.9894483602723466,
+   "GMM + BIC": 0.7334716694239317,
+   "k-means (given K)": 0.43893102680348767,
+   "Spectral (given K)": 1.0
+  },
+  "real: fcps/target (2-D)": {
+   "Universal (one pass)": 0.9997157130514154,
+   "Universal + zoom-in": 0.9997157130514154,
+   "2-D specialist (clusterer v2)": 0.9999498308546734,
+   "High-D specialist": 0.9456739624183429,
+   "HDBSCAN": 0.9997157130514154,
+   "GMM + BIC": 0.548651308686527,
+   "k-means (given K)": 0.626407121480595,
+   "Spectral (given K)": 0.3686593915984331
+  },
+  "real: fcps/twodiamonds (2-D)": {
+   "Universal (one pass)": 0.0,
+   "Universal + zoom-in": 0.0,
+   "2-D specialist (clusterer v2)": 0.5265596812025509,
+   "High-D specialist": 0.9671695346894228,
+   "HDBSCAN": 0.8684820117671624,
+   "GMM + BIC": 0.6273544640807769,
+   "k-means (given K)": 1.0,
+   "Spectral (given K)": 0.9966666666666667
+  },
+  "real: fcps/wingnut (2-D)": {
+   "Universal (one pass)": 0.0,
+   "Universal + zoom-in": 0.0,
+   "2-D specialist (clusterer v2)": 0.5557986038534563,
+   "High-D specialist": 0.7337287053094236,
+   "HDBSCAN": 0.29374148088490754,
+   "GMM + BIC": 0.3990662771739541,
+   "k-means (given K)": 0.8341011903696759,
+   "Spectral (given K)": 0.9736005256361567
+  },
+  "real: graves/dense (2-D)": {
+   "Universal (one pass)": 1.0,
+   "Universal + zoom-in": 1.0,
+   "2-D specialist (clusterer v2)": 0.8141938464820466,
+   "High-D specialist": 0.9243914860593518,
+   "HDBSCAN": 0.7866433399940048,
+   "GMM + BIC": 1.0,
+   "k-means (given K)": 0.8090500479773749,
+   "Spectral (given K)": 0.960200080403878
+  },
+  "real: graves/fuzzyx (2-D)": {
+   "Universal (one pass)": 0.0,
+   "Universal + zoom-in": 0.0,
+   "2-D specialist (clusterer v2)": 0.7731341095876245,
+   "High-D specialist": 0.82243754750191,
+   "HDBSCAN": 0.24204762625726509,
+   "GMM + BIC": 0.5084730281554303,
+   "k-means (given K)": 0.6000097059919667,
+   "Spectral (given K)": 0.6135359150342178
+  },
+  "real: graves/line (2-D)": {
+   "Universal (one pass)": 1.0,
+   "Universal + zoom-in": 1.0,
+   "2-D specialist (clusterer v2)": 1.0,
+   "High-D specialist": 0.441552395392855,
+   "HDBSCAN": 1.0,
+   "GMM + BIC": 1.0,
+   "k-means (given K)": -0.009239623395487596,
+   "Spectral (given K)": 1.0
+  },
+  "real: graves/parabolic (2-D)": {
+   "Universal (one pass)": 0.0,
+   "Universal + zoom-in": 0.0,
+   "2-D specialist (clusterer v2)": 0.16953446051194385,
+   "High-D specialist": 0.6526785385075812,
+   "HDBSCAN": 0.429973673120694,
+   "GMM + BIC": 0.2864448680397163,
+   "k-means (given K)": 0.6049862978227403,
+   "Spectral (given K)": 0.6580666411875419
+  },
+  "real: graves/ring (2-D)": {
+   "Universal (one pass)": 1.0,
+   "Universal + zoom-in": 1.0,
+   "2-D specialist (clusterer v2)": 1.0,
+   "High-D specialist": 1.0,
+   "HDBSCAN": 1.0,
+   "GMM + BIC": 0.33013031110474395,
+   "k-means (given K)": 0.19673974791756854,
+   "Spectral (given K)": 1.0
+  },
+  "real: graves/ring_noisy (2-D)": {
+   "Universal (one pass)": 0.9982318641164508,
+   "Universal + zoom-in": 0.9982318641164508,
+   "2-D specialist (clusterer v2)": 1.0,
+   "High-D specialist": 1.0,
+   "HDBSCAN": 1.0,
+   "GMM + BIC": 0.26937895624949754,
+   "k-means (given K)": 0.12589430715391522,
+   "Spectral (given K)": 1.0
+  },
+  "real: graves/ring_outliers (2-D)": {
+   "Universal (one pass)": 0.9986231511375753,
+   "Universal + zoom-in": 0.9986231511375753,
+   "2-D specialist (clusterer v2)": 0.9985469466589043,
+   "High-D specialist": 0.9347906875483435,
+   "HDBSCAN": 0.9331881614210187,
+   "GMM + BIC": 0.32043225884269744,
+   "k-means (given K)": 0.6332327975195567,
+   "Spectral (given K)": 0.41013227157605064
+  },
+  "real: graves/zigzag (2-D)": {
+   "Universal (one pass)": 0.0,
+   "Universal + zoom-in": 0.0,
+   "2-D specialist (clusterer v2)": 0.41661359746752374,
+   "High-D specialist": 0.46678289278936824,
+   "HDBSCAN": 1.0,
+   "GMM + BIC": 0.4790120314049144,
+   "k-means (given K)": 0.13669679262194298,
+   "Spectral (given K)": 1.0
+  },
+  "real: graves/zigzag_noisy (2-D)": {
+   "Universal (one pass)": 0.19168162038000916,
+   "Universal + zoom-in": 0.19168162038000916,
+   "2-D specialist (clusterer v2)": 0.34642776223014043,
+   "High-D specialist": 0.5067919747530741,
+   "HDBSCAN": 0.9906281241628889,
+   "GMM + BIC": 0.45508281980587634,
+   "k-means (given K)": 0.13165714285714286,
+   "Spectral (given K)": 0.38231312562778563
+  },
+  "real: graves/zigzag_outliers (2-D)": {
+   "Universal (one pass)": 0.34953389641055915,
+   "Universal + zoom-in": 0.30112728826371316,
+   "2-D specialist (clusterer v2)": 0.37132035283573533,
+   "High-D specialist": 0.35345044397970765,
+   "HDBSCAN": 1.0,
+   "GMM + BIC": 0.4651046185502859,
+   "k-means (given K)": 0.17308024554663567,
+   "Spectral (given K)": 0.846201358863496
+  },
+  "real: fcps/atom (3-D)": {
+   "Universal (one pass)": 0.5729797947223835,
+   "High-D specialist": 0.5445745061071884,
+   "HDBSCAN": 1.0,
+   "GMM + BIC": 0.5477671891835324,
+   "k-means (given K)": 0.1558119829940436,
+   "Spectral (given K)": 1.0
+  },
+  "real: fcps/chainlink (3-D)": {
+   "Universal (one pass)": 0.0,
+   "High-D specialist": 0.6273782032406339,
+   "HDBSCAN": 1.0,
+   "GMM + BIC": 0.2034767989190941,
+   "k-means (given K)": 0.005520447531600701,
+   "Spectral (given K)": 1.0
+  },
+  "real: fcps/tetra (3-D)": {
+   "Universal (one pass)": 0.2705172944342235,
+   "High-D specialist": 1.0,
+   "HDBSCAN": 0.4303476391665894,
+   "GMM + BIC": 1.0,
+   "k-means (given K)": 1.0,
+   "Spectral (given K)": 1.0
+  },
+  "real: uci/ecoli (7-D)": {
+   "Universal (one pass)": 0.6911563988749062,
+   "High-D specialist": 0.7574452385230641,
+   "HDBSCAN": 0.397571733208093,
+   "GMM + BIC": 0.5912193233262297,
+   "k-means (given K)": 0.504239252436687,
+   "Spectral (given K)": 0.383532591735878
+  },
+  "real: uci/glass (9-D)": {
+   "Universal (one pass)": 0.2658525324625673,
+   "High-D specialist": 0.20428618202547774,
+   "HDBSCAN": 0.25361243498501024,
+   "GMM + BIC": 0.14666789832904,
+   "k-means (given K)": 0.1977566758892856,
+   "Spectral (given K)": 0.15398785290408676
+  },
+  "real: uci/ionosphere (16-D)": {
+   "Universal (one pass)": 0.18460074538101656,
+   "High-D specialist": 0.23917610533385278,
+   "HDBSCAN": 0.08406835706291006,
+   "GMM + BIC": 0.39428588385740965,
+   "k-means (given K)": 0.16790201414259873,
+   "Spectral (given K)": -0.027916292206958532
+  },
+  "real: uci/sonar (16-D)": {
+   "Universal (one pass)": -0.004489580123458017,
+   "High-D specialist": 0.01766012973079977,
+   "HDBSCAN": 0.0,
+   "GMM + BIC": 0.0028081113417037173,
+   "k-means (given K)": 0.0008538963118700946,
+   "Spectral (given K)": -0.0024971477148162235
+  },
+  "real: uci/statlog (16-D)": {
+   "Universal (one pass)": 0.36463243453159994,
+   "High-D specialist": 0.41448198191393787,
+   "HDBSCAN": 0.21068523087206512,
+   "GMM + BIC": 0.38819807165671233,
+   "k-means (given K)": 0.4509166095139406,
+   "Spectral (given K)": 0.3939265245994526
+  },
+  "real: uci/wdbc (16-D)": {
+   "Universal (one pass)": 0.22376604362828023,
+   "High-D specialist": 0.6116430636802569,
+   "HDBSCAN": 0.0,
+   "GMM + BIC": 0.5175859833277046,
+   "k-means (given K)": 0.7056251064298547,
+   "Spectral (given K)": 0.7638195700044879
+  },
+  "real: uci/wine (13-D)": {
+   "Universal (one pass)": 0.5507586381607451,
+   "High-D specialist": 0.5897859840653934,
+   "HDBSCAN": 0.26135690054052985,
+   "GMM + BIC": 0.43597274461630614,
+   "k-means (given K)": 0.8974949815093206,
+   "Spectral (given K)": 0.8803997758776984
+  },
+  "real: uci/yeast (8-D)": {
+   "Universal (one pass)": 0.0,
+   "High-D specialist": 0.05725249184322164,
+   "HDBSCAN": -0.0008762072282968307,
+   "GMM + BIC": 0.046464968527736496,
+   "k-means (given K)": 0.18911102773974853,
+   "Spectral (given K)": 0.1445858018289754
+  },
+  "real: other/chameleon_t4_8k (2-D)": {
+   "Universal (one pass)": 0.0,
+   "Universal + zoom-in": 0.0,
+   "2-D specialist (clusterer v2)": 0.6414832819635997,
+   "High-D specialist": 0.22268610769923067,
+   "HDBSCAN": 0.4484345520845792,
+   "GMM + BIC": 0.4448423059546169,
+   "k-means (given K)": 0.530697427228401,
+   "Spectral (given K)": 0.5820768420393474
+  },
+  "real: other/chameleon_t5_8k (2-D)": {
+   "Universal (one pass)": 0.0,
+   "Universal + zoom-in": 0.0,
+   "2-D specialist (clusterer v2)": 0.0,
+   "High-D specialist": 0.43254657392864065,
+   "HDBSCAN": 0.9496638678110222,
+   "GMM + BIC": 0.9217353090733348,
+   "k-means (given K)": 1.0,
+   "Spectral (given K)": 1.0
+  },
+  "real: other/chameleon_t7_10k (2-D)": {
+   "Universal (one pass)": 0.0,
+   "Universal + zoom-in": 0.0,
+   "2-D specialist (clusterer v2)": 0.35318513434713056,
+   "High-D specialist": 0.27470405394793235,
+   "HDBSCAN": 0.30009481880768896,
+   "GMM + BIC": 0.38055104257925815,
+   "k-means (given K)": 0.3839245218124662,
+   "Spectral (given K)": 0.3969354647034165
+  },
+  "real: other/chameleon_t8_8k (2-D)": {
+   "Universal (one pass)": 0.0,
+   "Universal + zoom-in": 0.0,
+   "2-D specialist (clusterer v2)": 0.5066673548833329,
+   "High-D specialist": 0.32471513378031214,
+   "HDBSCAN": 0.3545746545813318,
+   "GMM + BIC": 0.5533944437070636,
+   "k-means (given K)": 0.36558110417637096,
+   "Spectral (given K)": 0.43968744515285657
+  },
+  "real: other/hdbscan (2-D)": {
+   "Universal (one pass)": 0.768996876109087,
+   "Universal + zoom-in": 0.768996876109087,
+   "2-D specialist (clusterer v2)": 0.80495815349555,
+   "High-D specialist": 0.7132528916755089,
+   "HDBSCAN": 0.7657779924490762,
+   "GMM + BIC": 0.8620328392729218,
+   "k-means (given K)": 0.6518955342488527,
+   "Spectral (given K)": 0.714977096987384
+  },
+  "real: other/square (2-D)": {
+   "Universal (one pass)": 0.0,
+   "Universal + zoom-in": 0.0,
+   "2-D specialist (clusterer v2)": 0.26004510962234667,
+   "High-D specialist": 0.7561652902794141,
+   "HDBSCAN": 0.6091623434709966,
+   "GMM + BIC": 0.27470002749183325,
+   "k-means (given K)": 0.026476912851747785,
+   "Spectral (given K)": 1.0
+  },
+  "real: sipu/a1 (2-D)": {
+   "Universal (one pass)": 0.7290174424497581,
+   "Universal + zoom-in": 0.7130823538413037,
+   "2-D specialist (clusterer v2)": 0.5252413176040781,
+   "High-D specialist": 0.23060007492089898,
+   "HDBSCAN": 0.510268693286636,
+   "GMM + BIC": 0.5183448337316691,
+   "k-means (given K)": 0.8966849616498919,
+   "Spectral (given K)": 0.9319231383036808
+  },
+  "real: sipu/a2 (2-D)": {
+   "Universal (one pass)": 0.0059755122525508115,
+   "Universal + zoom-in": 0.0059755122525508115,
+   "2-D specialist (clusterer v2)": 0.7033392434018028,
+   "High-D specialist": 0.1808119360664996,
+   "HDBSCAN": 0.3516000810100522,
+   "GMM + BIC": 0.3301029031505444,
+   "k-means (given K)": 0.926960172409295,
+   "Spectral (given K)": 0.9246250136161064
+  },
+  "real: sipu/a3 (2-D)": {
+   "Universal (one pass)": 0.0,
+   "Universal + zoom-in": 0.0,
+   "2-D specialist (clusterer v2)": 0.6884965589149425,
+   "High-D specialist": 0.06417881752657091,
+   "HDBSCAN": 0.1371902362798769,
+   "GMM + BIC": 0.18517289644377133,
+   "k-means (given K)": 0.9319291204258701,
+   "Spectral (given K)": 0.8718613509130799
+  },
+  "real: sipu/aggregation (2-D)": {
+   "Universal (one pass)": 0.9105847946943797,
+   "Universal + zoom-in": 0.9105847946943797,
+   "2-D specialist (clusterer v2)": 0.8977856472842202,
+   "High-D specialist": 0.9862119670468853,
+   "HDBSCAN": 0.8516215373708181,
+   "GMM + BIC": 0.8119690810731056,
+   "k-means (given K)": 0.7158315909373251,
+   "Spectral (given K)": 0.8617613758665787
+  },
+  "real: sipu/compound (2-D)": {
+   "Universal (one pass)": 0.8440343488948852,
+   "Universal + zoom-in": 0.8440343488948852,
+   "2-D specialist (clusterer v2)": 0.8018789697373406,
+   "High-D specialist": 0.8282273872118168,
+   "HDBSCAN": 0.7649693816171149,
+   "GMM + BIC": 0.7505499948553306,
+   "k-means (given K)": 0.5386079522634194,
+   "Spectral (given K)": 0.4930561968211627
+  },
+  "real: sipu/d31 (2-D)": {
+   "Universal (one pass)": 0.8858527622277119,
+   "Universal + zoom-in": 0.8858527622277119,
+   "2-D specialist (clusterer v2)": 0.8534080804321681,
+   "High-D specialist": 0.16498325475161038,
+   "HDBSCAN": 0.28351735114088555,
+   "GMM + BIC": 0.3585115968582188,
+   "k-means (given K)": 0.9266172769151789,
+   "Spectral (given K)": 0.9209898439504133
+  },
+  "real: sipu/flame (2-D)": {
+   "Universal (one pass)": 0.8859105271186581,
+   "Universal + zoom-in": 0.8859105271186581,
+   "2-D specialist (clusterer v2)": 0.5069768782528125,
+   "High-D specialist": 0.8842869410709536,
+   "HDBSCAN": 0.583192239686147,
+   "GMM + BIC": 0.5882776875550019,
+   "k-means (given K)": 0.43859862228735974,
+   "Spectral (given K)": 0.33696999668777017
+  },
+  "real: sipu/jain (2-D)": {
+   "Universal (one pass)": 1.0,
+   "Universal + zoom-in": 1.0,
+   "2-D specialist (clusterer v2)": 1.0,
+   "High-D specialist": 1.0,
+   "HDBSCAN": 0.8963413268030224,
+   "GMM + BIC": 0.21990208359948463,
+   "k-means (given K)": 0.32410804461158343,
+   "Spectral (given K)": 0.9887008202352007
+  },
+  "real: sipu/pathbased (2-D)": {
+   "Universal (one pass)": 0.7436502630858576,
+   "Universal + zoom-in": 0.7436502630858576,
+   "2-D specialist (clusterer v2)": 0.6114000961148559,
+   "High-D specialist": 0.6471229317987234,
+   "HDBSCAN": 0.7211412898146851,
+   "GMM + BIC": 0.6642291165092616,
+   "k-means (given K)": 0.46246492684373514,
+   "Spectral (given K)": 0.5380320042274443
+  },
+  "real: sipu/r15 (2-D)": {
+   "Universal (one pass)": 0.9834401764946173,
+   "Universal + zoom-in": 0.9730880953347977,
+   "2-D specialist (clusterer v2)": 0.95857129129308,
+   "High-D specialist": 0.853123443965505,
+   "HDBSCAN": 0.6987472741245915,
+   "GMM + BIC": 0.584784936476423,
+   "k-means (given K)": 0.9905992034893424,
+   "Spectral (given K)": 0.9905992034893424
+  },
+  "real: sipu/s1 (2-D)": {
+   "Universal (one pass)": 0.9808588452872806,
+   "Universal + zoom-in": 0.950103921412503,
+   "2-D specialist (clusterer v2)": 0.9827683276830296,
+   "High-D specialist": 0.8604462970856529,
+   "HDBSCAN": 0.9456721987016995,
+   "GMM + BIC": 0.7153482641550978,
+   "k-means (given K)": 0.9873153569476999,
+   "Spectral (given K)": 0.9891331237999236
+  },
+  "real: sipu/s2 (2-D)": {
+   "Universal (one pass)": 0.8230907893125444,
+   "Universal + zoom-in": 0.7716709812000158,
+   "2-D specialist (clusterer v2)": 0.842148447725913,
+   "High-D specialist": 0.7465215503434349,
+   "HDBSCAN": 0.6692525105744022,
+   "GMM + BIC": 0.6707338249223921,
+   "k-means (given K)": 0.9361615712680713,
+   "Spectral (given K)": 0.9348829993373488
+  },
+  "real: sipu/s3 (2-D)": {
+   "Universal (one pass)": 0.6017278598604539,
+   "Universal + zoom-in": 0.5723199578172754,
+   "2-D specialist (clusterer v2)": 0.6621139992595418,
+   "High-D specialist": 0.45159633120225645,
+   "HDBSCAN": 0.26660013787140696,
+   "GMM + BIC": 0.4441565446491533,
+   "k-means (given K)": 0.6822289432862098,
+   "Spectral (given K)": 0.7136766910051809
+  },
+  "real: sipu/s4 (2-D)": {
+   "Universal (one pass)": 0.5090241609819532,
+   "Universal + zoom-in": 0.47892396565369627,
+   "2-D specialist (clusterer v2)": 0.5560147759662754,
+   "High-D specialist": 0.322499554774167,
+   "HDBSCAN": 0.24183539047213523,
+   "GMM + BIC": 0.30258549451836064,
+   "k-means (given K)": 0.5952209624870545,
+   "Spectral (given K)": 0.619824880120842
+  },
+  "real: sipu/spiral (2-D)": {
+   "Universal (one pass)": -0.005965481495768791,
+   "Universal + zoom-in": 0.10900474216417573,
+   "2-D specialist (clusterer v2)": -0.0002971433294168243,
+   "High-D specialist": -0.005047653875103875,
+   "HDBSCAN": 0.5536816785076192,
+   "GMM + BIC": 0.10388579787204676,
+   "k-means (given K)": -0.005798842363707417,
+   "Spectral (given K)": 0.4459179990137813
+  },
+  "real: sipu/unbalance (2-D)": {
+   "Universal (one pass)": 0.9897670369897291,
+   "Universal + zoom-in": 0.998910581514561,
+   "2-D specialist (clusterer v2)": 0.9897670369897291,
+   "High-D specialist": 0.9897670369897291,
+   "HDBSCAN": 0.9897670369897291,
+   "GMM + BIC": 0.9932935339598828,
+   "k-means (given K)": 1.0,
+   "Spectral (given K)": 0.5168196009181681
+  },
+  "real: wut/circles (2-D)": {
+   "Universal (one pass)": 1.0,
+   "Universal + zoom-in": 1.0,
+   "2-D specialist (clusterer v2)": 1.0,
+   "High-D specialist": 0.13912529225012207,
+   "HDBSCAN": 0.9129285016142501,
+   "GMM + BIC": 0.4025130708985638,
+   "k-means (given K)": 1.0,
+   "Spectral (given K)": 1.0
+  },
+  "real: wut/cross (2-D)": {
+   "Universal (one pass)": 0.0,
+   "Universal + zoom-in": 0.0,
+   "2-D specialist (clusterer v2)": 0.03229683439440876,
+   "High-D specialist": 0.17388843402894164,
+   "HDBSCAN": 0.07474018703974013,
+   "GMM + BIC": 0.43355459813216557,
+   "k-means (given K)": 0.1250174386350501,
+   "Spectral (given K)": 0.9391508985539487
+  },
+  "real: wut/graph (2-D)": {
+   "Universal (one pass)": 0.0,
+   "Universal + zoom-in": 0.0,
+   "2-D specialist (clusterer v2)": 0.586485525634775,
+   "High-D specialist": 0.5715757502302767,
+   "HDBSCAN": 0.41025905340673435,
+   "GMM + BIC": 0.8712593719204018,
+   "k-means (given K)": 0.4760198183657134,
+   "Spectral (given K)": 0.6508553260769308
+  },
+  "real: wut/isolation (2-D)": {
+   "Universal (one pass)": 1.0,
+   "Universal + zoom-in": 1.0,
+   "2-D specialist (clusterer v2)": 0.8673671022384508,
+   "High-D specialist": 0.7043824670117519,
+   "HDBSCAN": 0.18760585852639725,
+   "GMM + BIC": 0.06868175765105473,
+   "k-means (given K)": -0.0007033476350180628,
+   "Spectral (given K)": 0.0005863532694455562
+  },
+  "real: wut/labirynth (2-D)": {
+   "Universal (one pass)": -0.019200710181047038,
+   "Universal + zoom-in": -0.019200710181047038,
+   "2-D specialist (clusterer v2)": 0.22727859272980097,
+   "High-D specialist": 0.33204373451751384,
+   "HDBSCAN": 0.31454926318971715,
+   "GMM + BIC": 0.5787423920604485,
+   "k-means (given K)": 0.3459077989962429,
+   "Spectral (given K)": 0.49986399134872056
+  },
+  "real: wut/mk1 (2-D)": {
+   "Universal (one pass)": 0.9899831669528852,
+   "Universal + zoom-in": 0.9899831669528852,
+   "2-D specialist (clusterer v2)": 0.9899831669528852,
+   "High-D specialist": 0.9899831669528852,
+   "HDBSCAN": 0.8839818834783153,
+   "GMM + BIC": 0.9899831669528852,
+   "k-means (given K)": 0.9899831669528852,
+   "Spectral (given K)": 0.9899831669528852
+  },
+  "real: wut/mk2 (2-D)": {
+   "Universal (one pass)": -0.00015873015873015873,
+   "Universal + zoom-in": -0.00015873015873015873,
+   "2-D specialist (clusterer v2)": 0.004195007601518838,
+   "High-D specialist": 0.018702598700391804,
+   "HDBSCAN": 0.04974677667094909,
+   "GMM + BIC": 0.012492776238721076,
+   "k-means (given K)": 0.017593262116161027,
+   "Spectral (given K)": 0.01578703132283901
+  },
+  "real: wut/mk3 (3-D)": {
+   "Universal (one pass)": 0.8381907303686025,
+   "High-D specialist": 0.5652909046777584,
+   "HDBSCAN": 0.4681255556934821,
+   "GMM + BIC": 0.5500319867223219,
+   "k-means (given K)": 0.8715778443875402,
+   "Spectral (given K)": 0.8557989202084745
+  },
+  "real: wut/mk4 (3-D)": {
+   "Universal (one pass)": 0.8839342530666143,
+   "High-D specialist": 0.42499652988787967,
+   "HDBSCAN": 0.488847989899133,
+   "GMM + BIC": 0.994950677862537,
+   "k-means (given K)": 0.38966637955353917,
+   "Spectral (given K)": 0.9473101484235777
+  },
+  "real: wut/olympic (2-D)": {
+   "Universal (one pass)": 0.0,
+   "Universal + zoom-in": 0.0,
+   "2-D specialist (clusterer v2)": 0.17355146267274457,
+   "High-D specialist": 0.04016067912173501,
+   "HDBSCAN": 0.039662301089730845,
+   "GMM + BIC": 0.13321097429984655,
+   "k-means (given K)": 0.13251830093662778,
+   "Spectral (given K)": 0.14843563847767163
+  },
+  "real: wut/smile (2-D)": {
+   "Universal (one pass)": 0.6574928685986834,
+   "Universal + zoom-in": 0.6574928685986834,
+   "2-D specialist (clusterer v2)": 0.9633746166516476,
+   "High-D specialist": 0.5875310658701315,
+   "HDBSCAN": 0.939205618768515,
+   "GMM + BIC": 0.4645549050118636,
+   "k-means (given K)": 0.4997349500929709,
+   "Spectral (given K)": 0.4612506439449487
+  },
+  "real: wut/stripes (2-D)": {
+   "Universal (one pass)": 0.0,
+   "Universal + zoom-in": 0.0,
+   "2-D specialist (clusterer v2)": 0.08714124340433077,
+   "High-D specialist": 0.019277443613692782,
+   "HDBSCAN": 0.1225075053778525,
+   "GMM + BIC": 0.14564104706339956,
+   "k-means (given K)": 0.0040256707226785085,
+   "Spectral (given K)": 0.002753493352827938
+  },
+  "real: wut/trajectories (2-D)": {
+   "Universal (one pass)": 0.7027121070590194,
+   "Universal + zoom-in": 0.6893777287819279,
+   "2-D specialist (clusterer v2)": 0.8215129758354172,
+   "High-D specialist": 0.8994758698397681,
+   "HDBSCAN": 0.8596706583449206,
+   "GMM + BIC": 0.7398075530462845,
+   "k-means (given K)": 1.0,
+   "Spectral (given K)": 0.784120808272291
+  },
+  "real: wut/trapped_lovers (3-D)": {
+   "Universal (one pass)": 0.5623630368058757,
+   "High-D specialist": 0.5973427892573033,
+   "HDBSCAN": 0.4000407726909521,
+   "GMM + BIC": 0.29393975765391955,
+   "k-means (given K)": 0.15181699231391324,
+   "Spectral (given K)": 0.7954669854649157
+  },
+  "real: wut/twosplashes (2-D)": {
+   "Universal (one pass)": 0.0,
+   "Universal + zoom-in": 0.0,
+   "2-D specialist (clusterer v2)": 0.5561043274632622,
+   "High-D specialist": 0.2294087471726448,
+   "HDBSCAN": 0.4246935120462651,
+   "GMM + BIC": 0.35668621598117484,
+   "k-means (given K)": 0.279093216080402,
+   "Spectral (given K)": 0.16600979899497487
+  },
+  "real: wut/windows (2-D)": {
+   "Universal (one pass)": 0.1023416390430948,
+   "Universal + zoom-in": 0.10465140485421938,
+   "2-D specialist (clusterer v2)": 0.10834242144484536,
+   "High-D specialist": 0.8101023729147331,
+   "HDBSCAN": 0.4469333095959575,
+   "GMM + BIC": 0.2962002164051442,
+   "k-means (given K)": 0.09561978920405571,
+   "Spectral (given K)": 0.6119023013327954
+  },
+  "real: wut/x1 (2-D)": {
+   "Universal (one pass)": 1.0,
+   "Universal + zoom-in": 1.0,
+   "2-D specialist (clusterer v2)": 1.0,
+   "High-D specialist": 1.0,
+   "HDBSCAN": 0.990774735789513,
+   "GMM + BIC": 1.0,
+   "k-means (given K)": 1.0,
+   "Spectral (given K)": 1.0
+  },
+  "real: wut/x2 (2-D)": {
+   "Universal (one pass)": 0.6679939747200209,
+   "Universal + zoom-in": 0.6679939747200209,
+   "2-D specialist (clusterer v2)": 0.6041385201972866,
+   "High-D specialist": 0.6560625888246303,
+   "HDBSCAN": 0.27952865586942166,
+   "GMM + BIC": 0.4480254592106922,
+   "k-means (given K)": 0.2090548061351082,
+   "Spectral (given K)": 0.6882872342370341
+  },
+  "real: wut/x3 (2-D)": {
+   "Universal (one pass)": 0.8392776856485478,
+   "Universal + zoom-in": 0.8392776856485478,
+   "2-D specialist (clusterer v2)": 0.8089869101308987,
+   "High-D specialist": 0.78749131257578,
+   "HDBSCAN": 0.4705592102140878,
+   "GMM + BIC": 0.8993240526420676,
+   "k-means (given K)": 0.8560203474029379,
+   "Spectral (given K)": 0.9155847318755997
+  },
+  "real: wut/z1 (2-D)": {
+   "Universal (one pass)": 0.6387559250005838,
+   "Universal + zoom-in": 0.6438439537556547,
+   "2-D specialist (clusterer v2)": 0.7062493442551633,
+   "High-D specialist": 0.0993712310952285,
+   "HDBSCAN": 0.014868659006369656,
+   "GMM + BIC": 0.0634600479346874,
+   "k-means (given K)": 0.20237733320712328,
+   "Spectral (given K)": 0.3316990451874167
+  },
+  "real: wut/z2 (2-D)": {
+   "Universal (one pass)": 0.9564359797662569,
+   "Universal + zoom-in": 0.9564359797662569,
+   "2-D specialist (clusterer v2)": 0.907816345263833,
+   "High-D specialist": 0.8361538496832667,
+   "HDBSCAN": 0.923499186125183,
+   "GMM + BIC": 1.0,
+   "k-means (given K)": 0.4758808299288079,
+   "Spectral (given K)": 0.6422568948415527
+  },
+  "real: wut/z3 (2-D)": {
+   "Universal (one pass)": 0.3315216710551932,
+   "Universal + zoom-in": 0.3315216710551932,
+   "2-D specialist (clusterer v2)": 0.5816528516185407,
+   "High-D specialist": 0.9905021083911777,
+   "HDBSCAN": 0.6902129694129742,
+   "GMM + BIC": 0.9885796677666456,
+   "k-means (given K)": 1.0,
+   "Spectral (given K)": 0.9392795431279537
+  }
+ },
+ "groups": {
+  "2-D classics": [
+   "2-D: scenes",
+   "2-D: noisy",
+   "2-D: moons",
+   "2-D: rings",
+   "2-D: spirals",
+   "2-D: unseen"
+  ],
+  "Multi-scale": [
+   "2-D: multiscale"
+  ],
+  "New puzzle types (2-D)": [
+   "new type: many",
+   "new type: overlap",
+   "new type: density",
+   "new type: unbalanced",
+   "new type: nested",
+   "new type: chains"
+  ],
+  "Higher dimensions (3-16)": [
+   "3-D: hd_blobs",
+   "5-D: hd_blobs",
+   "10-D: hd_blobs",
+   "16-D: hd_blobs",
+   "3-D: embedded",
+   "5-D: embedded",
+   "10-D: embedded",
+   "16-D: embedded",
+   "3-D: hidden",
+   "5-D: hidden",
+   "10-D: hidden",
+   "16-D: hidden"
+  ],
+  "Real, 2-D (56)": [
+   "real: fcps/engytime (2-D)",
+   "real: fcps/lsun (2-D)",
+   "real: fcps/target (2-D)",
+   "real: fcps/twodiamonds (2-D)",
+   "real: fcps/wingnut (2-D)",
+   "real: graves/dense (2-D)",
+   "real: graves/fuzzyx (2-D)",
+   "real: graves/line (2-D)",
+   "real: graves/parabolic (2-D)",
+   "real: graves/ring (2-D)",
+   "real: graves/ring_noisy (2-D)",
+   "real: graves/ring_outliers (2-D)",
+   "real: graves/zigzag (2-D)",
+   "real: graves/zigzag_noisy (2-D)",
+   "real: graves/zigzag_outliers (2-D)",
+   "real: other/chameleon_t4_8k (2-D)",
+   "real: other/chameleon_t5_8k (2-D)",
+   "real: other/chameleon_t7_10k (2-D)",
+   "real: other/chameleon_t8_8k (2-D)",
+   "real: other/hdbscan (2-D)",
+   "real: other/square (2-D)",
+   "real: sipu/a1 (2-D)",
+   "real: sipu/a2 (2-D)",
+   "real: sipu/a3 (2-D)",
+   "real: sipu/aggregation (2-D)",
+   "real: sipu/compound (2-D)",
+   "real: sipu/d31 (2-D)",
+   "real: sipu/flame (2-D)",
+   "real: sipu/jain (2-D)",
+   "real: sipu/pathbased (2-D)",
+   "real: sipu/r15 (2-D)",
+   "real: sipu/s1 (2-D)",
+   "real: sipu/s2 (2-D)",
+   "real: sipu/s3 (2-D)",
+   "real: sipu/s4 (2-D)",
+   "real: sipu/spiral (2-D)",
+   "real: sipu/unbalance (2-D)",
+   "real: wut/circles (2-D)",
+   "real: wut/cross (2-D)",
+   "real: wut/graph (2-D)",
+   "real: wut/isolation (2-D)",
+   "real: wut/labirynth (2-D)",
+   "real: wut/mk1 (2-D)",
+   "real: wut/mk2 (2-D)",
+   "real: wut/olympic (2-D)",
+   "real: wut/smile (2-D)",
+   "real: wut/stripes (2-D)",
+   "real: wut/trajectories (2-D)",
+   "real: wut/twosplashes (2-D)",
+   "real: wut/windows (2-D)",
+   "real: wut/x1 (2-D)",
+   "real: wut/x2 (2-D)",
+   "real: wut/x3 (2-D)",
+   "real: wut/z1 (2-D)",
+   "real: wut/z2 (2-D)",
+   "real: wut/z3 (2-D)"
+  ],
+  "Real, 3-60 features (12)": [
+   "real: fcps/hepta (3-D)",
+   "real: fcps/atom (3-D)",
+   "real: fcps/chainlink (3-D)",
+   "real: fcps/hepta (3-D)",
+   "real: fcps/tetra (3-D)",
+   "real: uci/ecoli (7-D)",
+   "real: uci/glass (9-D)",
+   "real: uci/ionosphere (16-D)",
+   "real: uci/sonar (16-D)",
+   "real: uci/statlog (16-D)",
+   "real: uci/wdbc (16-D)",
+   "real: uci/wine (13-D)",
+   "real: uci/yeast (8-D)",
+   "real: wut/mk3 (3-D)",
+   "real: wut/mk4 (3-D)",
+   "real: wut/trapped_lovers (3-D)"
+  ]
+ },
+ "one_rate": {
+  "Universal (one pass)": 1.0,
+  "Universal + zoom-in": 1.0,
+  "2-D specialist (clusterer v2)": 0.125,
+  "High-D specialist": 0.375,
+  "HDBSCAN": 0.1,
+  "GMM + BIC": 0.2
+ },
+ "cis": {
+  "Real, 2-D (56) | HDBSCAN": [
+   -0.09247342658682958,
+   -0.19616495975762754,
+   0.010459961043992144
+  ],
+  "Real, 2-D (56) | 2-D specialist (clusterer v2)": [
+   -0.1262302302986878,
+   -0.1954662973532997,
+   -0.06439631458021627
+  ],
+  "Real, 2-D (56) | High-D specialist": [
+   -0.07922329502504118,
+   -0.17460037492907624,
+   0.018969160101733655
+  ],
+  "Real, 2-D (56) | Spectral (given K)": [
+   -0.18496056594903726,
+   -0.3041852808538652,
+   -0.0642263813280832
+  ],
+  "Real, 3-60 features (12) | HDBSCAN": [
+   0.02565511971393055,
+   -0.15557717075294894,
+   0.1684432270746401
+  ],
+  "Real, 3-60 features (12) | High-D specialist": [
+   -0.0779407367483382,
+   -0.22345035988324777,
+   0.05443117640958719
+  ],
+  "Real, 3-60 features (12) | Spectral (given K)": [
+   -0.18025952555077596,
+   -0.3576373014541671,
+   -0.02610628625951572
+  ]
+ }
+}

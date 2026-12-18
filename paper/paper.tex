@@ -29,9 +29,11 @@ single-cluster shapes learns to recognize shapes rather than gaps, with 85\% fal
 shape-neutral prior, in which multi-cluster examples are built from the same pieces as single-cluster ones, fixes most
 of this; (ii) applied to fragments produced by the clusterer, a test calibrated on clean clusters false-alarms 5.6$\times$
 more often, which we correct by calibrating on fragments; (iii) the training recipe sets a trade-off between power and
-out-of-distribution false alarms. Finally, a single 6.5M-parameter model trained on a broad mixture of clustering
-problems in 2 to 16 dimensions reaches \TBD{} mean ARI on 56 real two-dimensional benchmark datasets and \TBD{} on 12
-higher-dimensional ones (HDBSCAN: \TBD{} and \TBD{}).
+out-of-distribution false alarms. Finally, a single 6.5M-parameter model trained on 5.8M
+synthetic problems of many kinds in 2 to 16 dimensions reaches 0.93--0.97 ARI on held-out synthetic suites (including
+multi-scale data in one pass and hidden high-dimensional clusters, where HDBSCAN reaches 0.62), but only 0.51 on 56 real
+benchmark datasets, below a narrower model (0.64) and HDBSCAN (0.60): a broad prior commits the model to its own
+definition of a cluster, which can disagree with benchmark labels.
 \end{abstract}
 
 \section{Introduction}
@@ -189,25 +191,42 @@ Gaussians labeled by component, multi-scale scenes, very different densities, un
 chains, single clusters, noise and outliers. 2-D problems are also tilted into random planes of 3--16-dimensional space
 and warped there, and native high-dimensional problems include Gaussians with random covariances and clusters
 separated only along low-variance directions. Inputs are zero-padded to 16 features and randomly rotated. Training:
-\TBD{} puzzles on one RTX 4090 in 70 minutes (cost under \$1).
+5.8M problems on one rented RTX 4090 in 70 minutes (about \$0.50).
 
 \begin{table}[t]\centering\small
 \begin{tabular}{lrrrrrr}\toprule
 Mean ARI & Universal & Univ.+zoom & HDBSCAN & GMM & $k$-means$^*$ & Spectral$^*$ \\\midrule
-2-D classic suites & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD \\
-Multi-scale & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD \\
-New problem types (2-D) & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD \\
-3--16 dimensions & \TBD & --- & \TBD & \TBD & \TBD & \TBD \\
-Real, 2-D (56 datasets) & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD \\
-Real, 3--60 features (12) & \TBD & --- & \TBD & \TBD & \TBD & \TBD \\\bottomrule
+2-D classic suites & \textbf{0.972} & 0.971 & 0.833 & 0.418 & 0.602 & 0.734 \\
+Multi-scale & \textbf{0.965} & 0.964 & 0.843 & 0.557 & 0.457 & 0.852 \\
+New problem types (2-D) & \textbf{0.958} & 0.956 & 0.844 & 0.808 & 0.913 & 0.848 \\
+3--16 dimensions & \textbf{0.925} & --- & 0.624 & 0.621 & 0.539 & 0.627 \\
+Real, 2-D (56 datasets) & 0.511 & 0.509 & 0.603 & 0.533 & 0.538 & \textbf{0.696} \\
+Real, 3--60 features (12) & 0.463 & --- & 0.437 & 0.507 & 0.481 & \textbf{0.643} \\\bottomrule
 \end{tabular}
 \caption{Universal model. $^*$Given the true number of clusters. Real datasets from the benchmark battery of
 Gagolewski \cite{gagolewski2022}, three 400-point subsamples each; wider datasets reduced to 16 features with PCA.}
 \label{tab:universal}
 \end{table}
 
-\TBD{} (discussion of Table~\ref{tab:universal}, paired CIs vs HDBSCAN and vs the specialist models, and
-looking at all dimensions vs squashing to two.)
+On every held-out synthetic suite the universal model is best (Table~\ref{tab:universal}). It solves multi-scale
+data in a single pass (0.965, vs 0.572 for the 2-D model trained without multi-scale problems), clusters
+high-dimensional data far better than HDBSCAN (0.925 vs 0.624) and than our earlier 16-feature model (0.687), and
+answers ``one cluster'' for 100\% of single-cluster datasets (HDBSCAN 10\%, GMM+BIC 20\%).
+
+On real benchmarks it is \emph{worse} than the narrower 2-D model: 0.511 vs 0.637 on the 56 two-dimensional datasets
+(difference $-0.126$, 95\% CI $[-0.195, -0.064]$), and not significantly different from HDBSCAN ($-0.092$
+$[-0.196, +0.010]$). On 12 higher-dimensional datasets it ties HDBSCAN ($+0.026$ $[-0.156, +0.168]$) and the earlier
+16-feature model ($-0.078$ $[-0.223, +0.054]$). The failures are systematic: on datasets such as two touching
+diamonds, 50 small clusters subsampled to about 8 points each, or noisy zigzags, the model predicts a single cluster,
+with mean same-cluster probability up to 0.99, and changing the merge threshold does not help (mean ARI 0.40--0.50 for
+thresholds 0.5--0.95). Its prior contains many single clusters without internal gaps (uniform squares, filled
+outlines) and teaches it that a cluster is a gap-separated region; benchmarks often label touching or overlapping
+regions as separate clusters. A broad synthetic prior thus buys robustness on its own definition of a cluster at the
+price of agreement with benchmark conventions. Making that definition an explicit input is a natural next step.
+
+Because this model was trained on multi-scale problems, zoom-in adds nothing on top of it (0.964 vs 0.965): zooming
+fixes a fixed-resolution clusterer \emph{without retraining}, while training on multi-scale data fixes it \emph{with}
+retraining.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{figs/universal_training.png}
@@ -220,16 +239,18 @@ To zoom in on data with more than two features, we train a second clusterability
 principle in 2--16 dimensions: single clusters are 2-D prior samples tilted into random planes (with small noise in the
 remaining directions and optional warps) or native $D$-dimensional clusters (Gaussians with random covariance, uniform
 balls, heavy-tailed); multi-cluster examples are the same pieces pulled apart with a gap. Its merge threshold is
-calibrated on clean single clusters and its ``sure'' threshold on \TBD{} fragments produced by the universal
+calibrated on clean single clusters and its ``sure'' threshold on 1{,}530 fragments produced by the universal
 clusterer's coarse pass. Table~\ref{tab:zoomhd} reports zoom-in against one pass on multi-scale and nested data in
-3, 5 and 10 dimensions, and on ordinary high-dimensional data, where zooming should not hurt.
+3, 5 and 10 dimensions, and on ordinary high-dimensional data. With the universal clusterer, zoom-in neither helps nor hurts: the coarse pass is
+already right (multi-scale 0.959 in one pass, vs HDBSCAN 0.70--0.80), so the confident test almost never asks for a
+split. The multi-dimensional test is in place for clusterers that, unlike this one, were not trained on multi-scale data.
 
 \begin{table}[t]\centering\small
 \begin{tabular}{lrrr}\toprule
 Data (40 datasets each) & Zoom-in & One pass & Difference [95\% CI] \\\midrule
-Multi-scale, 3/5/10-D & \TBD & \TBD & \TBD \\
-Nested, 3/5/10-D & \TBD & \TBD & \TBD \\
-Gaussian blobs / hidden clusters, 5/10-D & \TBD & \TBD & \TBD \\\bottomrule
+Multi-scale, 3/5/10-D & 0.958 & 0.959 & $-0.005$ to $+0.004$ (all CIs contain 0) \\
+Nested, 3/5/10-D & 0.812 & 0.812 & $-0.003$ to $+0.003$ (all CIs contain 0) \\
+Gaussian blobs / hidden clusters, 5/10-D & 0.928 & 0.928 & $0.000$ to $+0.001$ \\\bottomrule
 \end{tabular}
 \caption{Zoom-in with the 2--16-D clusterability test and the universal clusterer.}\label{tab:zoomhd}
 \end{table}
@@ -237,16 +258,19 @@ Gaussian blobs / hidden clusters, 5/10-D & \TBD & \TBD & \TBD \\\bottomrule
 \section{Limitations}
 Synthetic priors encode a definition of ``cluster''; benchmarks disagree on whether overlapping Gaussians are one
 cluster or several, and our results depend on that choice. Calibration of the learned test on truly novel shapes is
-not exact (thin curves and hollow outlines remain hard), and depends on the training recipe. Zoom-in is about 6$\times$
-slower than one pass, and the clusterability test is 2-D only. Attention cost grows quadratically with the number of
+not exact (thin curves and hollow outlines remain hard), and depends on the training recipe. Zoom-in is about 6$\times$ slower than one pass. The universal model's commitment to gap-separated clusters makes it
+worse than a narrower model on real benchmarks. Attention cost grows quadratically with the number of
 points (we use up to 560). Most real-data comparisons use subsamples of 400 points.
 
 \section{Conclusion}
 Zooming in turns a fixed-resolution amortized clusterer into a multi-scale one, and a learned test calibrated on the
 fragments it actually judges is a better stopping rule than classical unimodality tests. Learned clusterability tests
-need shape-neutral priors and fragment-level calibration to be trusted.
+need shape-neutral priors and fragment-level calibration to be trusted. Finally, a broad synthetic prior yields a
+single model that is excellent on its own definition of a cluster in 2--16 dimensions, but that definition appears to limit
+agreement with real benchmark labels more than decoding choices do.
 
-\paragraph{Code and data.} All code, trained models and result tables: \TBD{} (repository to be made public).
+\paragraph{Code and data.} All code, trained models and result tables are in the project repository (to be made
+public with the preprint).
 
 \appendix
 \section{Per-region algorithm routing}\label{app:router}

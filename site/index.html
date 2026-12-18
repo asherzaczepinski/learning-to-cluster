@@ -174,7 +174,7 @@
       <li><b>Your router beats the oracle, but only on scene types it practiced on</b> (on brand-new mixed scenes it drops below the oracle, 0.764 vs 0.801). On hard mixed scenes (touching blobs next to moons), router v2 scores 0.93 vs 0.80 for a cheating oracle that picks the best single algorithm, and 0.79 for the same network making one global choice. The trust map shows touching blobs trusting k-means, moons trusting HDBSCAN, rings trusting spectral.</li>
       <li><b>Error bars from a rented GPU ($0.25):</b> detection is rock solid (100% on moons and rings in all 5 repeats), but the &ldquo;fewest false alarms on new shapes&rdquo; claim depends on the training recipe (23% vs 34%). Thin and hollow shapes are the consistent weak spot.</li>
       <li><b>The paper is drafted</b> (<a href="/paper.pdf">PDF</a>, LaTeX in <code>paper/</code>): abstract, related work with 19 checked references, method, results with confidence intervals, figures, limitations, and your router as an appendix.</li>
-      <li><b>Training now on a rented RTX 4090 (your OK):</b> one &ldquo;universal&rdquo; model, 5&times; bigger, about 8 million puzzles of every type in 2&ndash;16 dimensions. Plus, on the Mac: an &ldquo;any clusters?&rdquo; test for 16-D data, so your zoom-in works on multi-dimensional data too.</li>
+      <li><b>The universal model (rented GPU):</b> best on <em>every</em> synthetic test, including 16-D data (0.925 vs HDBSCAN 0.624), and solves multi-scale data in one pass. But on real benchmarks it's worse than the narrower model (0.51 vs 0.64): it learned a strict &ldquo;gap = new cluster&rdquo; definition that real labels don't always follow. Honest finding, in the paper.</li>
       <li><b>Tried and failed (honestly):</b> context-aware zoom (keep neighbors in view while zoomed in) hurt on multi-scale data (0.92 &rarr; 0.71). Diagnosis and fix are in the log.</li>
       <li><b>Your higher-dimensions idea works.</b> Looking at all the dimensions beats squashing to 2-D first: 0.52 vs 0.41 on 12 real datasets (chainlink 0.29 &rarr; 0.74, tetra 0.54 &rarr; 1.00), and 0.93 on synthetic data vs 0.66 for HDBSCAN. Weak spot: plain round blobs in 10&ndash;16 dimensions.</li>
     </ol>
@@ -580,6 +580,36 @@
         <li><b>Only 12 real datasets and no error bars yet;</b> some (sonar, yeast) are near zero for every method.</li>
       </ul></div>
     </div>
+  </section>
+
+  <section id="universal">
+    <h2>The universal model (rented RTX 4090)</h2>
+    <p class="lede">One 6.5M-parameter model trained on 5.8 million puzzles of every kind we built, in 2&ndash;16 dimensions: separated shapes, moons/rings/spirals, 8&ndash;30 clusters, overlapping blobs, multi-scale scenes, very different densities, unbalanced sizes, clusters inside clusters, chains, single clusters, noise, shapes bent in high dimensions, and properly hidden high-D clusters. Cost: about $0.50 (plus $0.48 lost to a download bug, now fixed).</p>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>Mean ARI</th><th class="num">Universal</th><th class="num">Earlier specialist</th><th class="num">HDBSCAN</th><th class="num">Spectral (given K)</th></tr></thead>
+      <tbody>
+        <tr><td>2-D classic suites</td><td class="num best">0.972</td><td class="num">0.960</td><td class="num">0.833</td><td class="num">0.734</td></tr>
+        <tr><td>Multi-scale (one pass!)</td><td class="num best">0.965</td><td class="num">0.572</td><td class="num">0.843</td><td class="num">0.852</td></tr>
+        <tr><td>New puzzle types</td><td class="num best">0.958</td><td class="num">0.891</td><td class="num">0.844</td><td class="num">0.848</td></tr>
+        <tr><td>3&ndash;16 dimensions</td><td class="num best">0.925</td><td class="num">0.687</td><td class="num">0.624</td><td class="num">0.627</td></tr>
+        <tr><td>Says &ldquo;one cluster&rdquo; on single clusters</td><td class="num best">100%</td><td class="num">12%</td><td class="num">10%</td><td class="num">&mdash;</td></tr>
+        <tr><td><b>Real, 2-D (56 datasets)</b></td><td class="num">0.511</td><td class="num best">0.637</td><td class="num">0.603</td><td class="num">0.696</td></tr>
+        <tr><td><b>Real, 3&ndash;60 features (12)</b></td><td class="num">0.463</td><td class="num best">0.541</td><td class="num">0.437</td><td class="num">0.643</td></tr>
+      </tbody>
+    </table></div>
+    <div class="why">
+      <div><h3>What worked</h3><ul>
+        <li><b>Best on every synthetic test</b>, including high-dimensional data (0.925 vs HDBSCAN 0.624).</li>
+        <li><b>Solves multi-scale data in one pass</b> (0.965), so it doesn't even need zoom-in.</li>
+        <li><b>Always knows when there's just one group</b> (100% vs 10&ndash;38% for everything else).</li>
+      </ul></div>
+      <div><h3>What didn't</h3><ul>
+        <li><b>Worse on real data</b> than the narrower model (0.511 vs 0.637, significant). On touching diamonds, tiny clusters and noisy zigzags it says &ldquo;it's all one cluster.&rdquo;</li>
+        <li><b>Why:</b> it practiced on many single clusters with no gaps inside, so it learned &ldquo;a cluster = a region separated by gaps.&rdquo; Real benchmarks often call touching regions separate clusters. Changing its cut-off doesn't fix it; the definition does.</li>
+        <li><b>Next:</b> make the definition a switch (&ldquo;gap&rdquo; vs &ldquo;component&rdquo;) the model is told about.</li>
+      </ul></div>
+    </div>
+    <p class="hint">Zoom-in on multi-dimensional data now works too (a 16-D &ldquo;any clusters?&rdquo; test, calibrated on 1,530 real pieces). On top of the universal model it neither helps nor hurts, because the universal model already gets multi-scale data right in one pass. Zoom-in's value is fixing a model that <em>wasn't</em> trained on multi-scale data, without retraining it.</p>
   </section>
 
   <section id="next">

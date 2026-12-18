@@ -1,0 +1,6 @@
+{
+ "merge": 0.011260295286774635,
+ "sure": 0.9849233263731003,
+ "fragments": 1530,
+ "clusterer": "ckpt_universal.pt"
+}

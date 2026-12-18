@@ -1,0 +1,7 @@
+Universal one-pass on 56 real 2-D sets: merge groups while mean P(same) > threshold
+  threshold 0.50: mean ARI 0.494
+  threshold 0.60: mean ARI 0.504
+  threshold 0.70: mean ARI 0.488
+  threshold 0.80: mean ARI 0.480
+  threshold 0.90: mean ARI 0.454
+  threshold 0.95: mean ARI 0.402

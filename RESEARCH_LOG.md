@@ -213,3 +213,17 @@ localhost:4317 site after each milestone.
 - `paper/figs/universal_training.png`: every problem type keeps improving; hardest: hidden clusters, overlap, chains
   (esp. lifted to 10-D); easiest: many clusters, single clusters, density.
 - Night queue: eval_universal running (nice, 4 threads), then calibrate_hd, then eval_zoom_hd.
+
+### 01:50 Universal evaluation DONE + paper complete (no TBDs)
+- `proto/results/eval_ckpt_universal.md`. Synthetic: universal best everywhere: 2-D classics 0.972, multi-scale 0.965
+  in ONE pass (2-D specialist 0.572), new types 0.958, 3-16 dims 0.925 (HDBSCAN 0.624, high-D specialist 0.687);
+  says "one cluster" on 100% of single clusters (HDBSCAN 10%).
+- Real: WORSE than the narrower 2-D specialist: 2-D 0.511 vs 0.637 (-0.126 [-0.195, -0.064]); vs HDBSCAN 0.603 n.s.
+  (-0.092 [-0.196, +0.010]); 12 high-D sets 0.463 (ties HDBSCAN 0.437 and high-D specialist 0.541). Cause: it predicts
+  ONE cluster on touching/overlapping/tiny-cluster sets (mean P up to 0.99); decode threshold doesn't help (0.40-0.50,
+  `proto/results/universal_threshold_sensitivity.txt`). Its gap-based definition of a cluster disagrees with benchmark
+  labels.
+- Zoom on top of universal adds nothing (2-D 0.964 vs 0.965; 3/5/10-D all CIs contain 0, `zoom/results/zoom_hd.md`):
+  universal already solves multi-scale in one pass. Zoom = fix WITHOUT retraining; multi-scale training = fix WITH.
+- 16-D clusterability test: calibrated on 1,530 fragments (sure 0.985, merge 0.011).
+- `paper/paper.pdf`: all TBDs filled; abstract and conclusion state the real-data shortfall honestly.
