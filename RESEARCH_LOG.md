@@ -370,3 +370,10 @@ localhost:4317 site after each milestone.
   sampling = half base mix + half LEARNING PROGRESS (|fast - slow loss average|; Graves et al. 2017). Model
   selection by held-out synthetic + held-out clean-real loss only; the benchmark is run once at the end.
 - Smoke test (Mac, 4 min): works; mix moves on its own (touching_hd, single, real up).
+
+### Dec 18 ~14:15 Adaptive run finished; model waiting on a stopped box
+- Box 66673192 trained 60 min and STOPPED itself (self-stop fix works). Restart -> Vast "resources_unavailable":
+  someone else rented that GPU meanwhile; our restart is queued, the disk (with ckpt_adapt*.pt) is kept,
+  only storage is billed. A watcher polls every 2 min and runs collect.sh once the box is running.
+- Lesson: stop-and-keep can strand results for a while. Next time: keep the box running ~30 min after DONE2
+  (costs ~$0.17) before stopping, or set up the deploy key so the box pushes results itself.
