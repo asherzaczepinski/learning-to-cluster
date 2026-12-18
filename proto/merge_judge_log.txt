@@ -154,3 +154,4 @@ step  38000   51.7 min  loss 0.1140  val acc 0.974
 step  38250   52.1 min  loss 0.1012  val acc 0.964
 step  38500   52.5 min  loss 0.1223  val acc 0.969
 step  38750   52.8 min  loss 0.1046  val acc 0.953
+step  39000   53.2 min  loss 0.1110  val acc 0.953
