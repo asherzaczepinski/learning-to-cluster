@@ -235,7 +235,15 @@ on the 56 two-dimensional datasets rises from 0.511 to 0.588 ($+0.077$ $[+0.022,
 with HDBSCAN ($-0.015$ $[-0.103, +0.071]$) and the narrower model ($-0.049$ $[-0.114, +0.016]$). The switch itself is
 responsible: the same fine-tuned model scores 0.458 with $c=0$ and 0.588 with $c=1$ ($+0.129$ $[+0.056, +0.215]$).
 Synthetic performance is unchanged (0.92--0.98 at either setting; 100\% correct ``one cluster'' answers). On the 12
-higher-dimensional datasets the switch does not help (0.434 vs 0.463, n.s.).
+higher-dimensional datasets the switch does not help (0.434 vs 0.463, n.s.). Figure~\ref{fig:switch} shows the trade-off on individual
+datasets: the switch separates two touching diamonds (0.00 $\to$ 0.94, HDBSCAN 0.85) but merges neighbouring small
+clusters in \texttt{a1} (0.75 $\to$ 0.34), and neither setting resolves the line-drawing \texttt{graph} set.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.92\linewidth]{figs/switch_examples.png}
+\caption{Real benchmark datasets (400-point subsamples). The definition switch fixes touching regions
+(\texttt{twodiamonds}) but can merge small neighbouring clusters (\texttt{a1}).}\label{fig:switch}
+\end{figure}
 
 Because this model was trained on multi-scale problems, zoom-in adds nothing on top of it (0.964 vs 0.965): zooming
 fixes a fixed-resolution clusterer \emph{without retraining}, while training on multi-scale data fixes it \emph{with}

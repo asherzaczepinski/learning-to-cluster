@@ -176,6 +176,8 @@ class H(SimpleHTTPRequestHandler):
                 "prior2_samples.png": os.path.join(CLUS, "results", "prior2_samples.png"),
                 "router_map.png": os.path.join(HERE, "..", "router", "results", "router_map.png"),
                 "router_map_hard.png": os.path.join(HERE, "..", "router", "results", "router_map_hard.png"),
+                "switch_examples.png": os.path.join(HERE, "..", "paper", "figs", "switch_examples.png"),
+                "universal_training.png": os.path.join(HERE, "..", "paper", "figs", "universal_training.png"),
                 "zoom_examples.png": os.path.join(HERE, "..", "zoom", "results", "zoom_examples.png"),
             }
             p = files.get(u.path[5:])
