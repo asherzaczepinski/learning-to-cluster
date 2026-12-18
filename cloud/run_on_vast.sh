@@ -61,7 +61,7 @@ SSH "cd /root/ltc && nohup bash cloud/experiments.sh > /root/exp.log 2>&1 &"
 el "experiments started; polling"
 DEADLINE=$(( $(date +%s) + MAX_HOURS*3600 - 300 ))
 while [ "$(date +%s)" -lt $DEADLINE ]; do
-  SSH "test -f /root/DONE" 2>/dev/null && break
+  SSH "test -f /root/DONE2 || (test -f /root/DONE && ! test -f /root/retry.sh)" 2>/dev/null && break
   SSH "tail -1 /root/exp.log" 2>/dev/null | sed 's/^/   remote: /' | tee -a "$LOG"; sleep 60
 done
 mkdir -p "$HERE/clusterability/runs" "$HERE/clusterability/results"

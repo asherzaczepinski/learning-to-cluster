@@ -161,3 +161,16 @@ localhost:4317 site after each milestone.
   then evaluates. A local watcher pulls results and deletes the box (verified). Vast credit: $11.90 (Asher added).
 - Site: new "The story behind the ideas" section (timeline of how each idea came up, what it is, how it differs,
   what happened), the research process, and a side-by-side table of Asher's ideas vs closest prior work.
+
+### 22:50 Vast error-bar batch DONE (cost $0.25; instance deleted, verified on the v1 list)
+- 16 models (5 seeds + 11 leave-one-family-out), RTX 4090, ~6,000 puzzles/s, 4 min per seed (batch 256, lr 6e-4).
+  `clusterability/results/runs_cloud.md`.
+- Seeds: never-seen false alarms **34.3% +- 2.7%**, v1 held-out 20.4% +- 1.4%; detection at d=3 87.7% +- 5.0%,
+  moons/rings/never-seen multi 100% / 100% / 99.8%.
+- Same protocol on the original Mac-trained v2 (batch 32, lr 2e-4, 20 min): never-seen 23.3%, v1 held-out 15.6%,
+  d=3 detection 70%. => The recipe sets a POWER vs OUT-OF-DISTRIBUTION FALSE-ALARM trade-off; "best on never-seen
+  shapes" (25%) is recipe-dependent, NOT robust. Need seeds with the original recipe for honest error bars.
+- Leave-one-family-out: false alarms on the held-out family avg 14.1%; 9/11 families 0-6.5%; failures: curve 85%,
+  star_hollow 53.5% (thin / hollow shapes = consistent weak spot).
+- Bugs fixed: DataLoader "Too many open files" (file_system sharing strategy); launcher deleted the box before the
+  retry finished (now waits for DONE2); the v0 instance list can look empty while a box is alive (verify on v1).
