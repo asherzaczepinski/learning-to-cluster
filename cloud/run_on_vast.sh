@@ -52,8 +52,9 @@ for i in $(seq 1 30); do SSH true 2>/dev/null && break; sleep 10; done
 el "ssh ok ($h:$p)"
 # self-delete after the time limit, even if this Mac disconnects
 SSH "nohup bash -c 'sleep $((MAX_HOURS*3600)); curl -s -X DELETE -H \"Authorization: Bearer $K\" https://console.vast.ai/api/v0/instances/\$CONTAINER_ID/' >/dev/null 2>&1 &" || true
+SSH "export DEBIAN_FRONTEND=noninteractive; (command -v rsync >/dev/null || (apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq rsync >/dev/null 2>&1)); command -v rsync" | tee -a "$LOG"
 rsync -a -e "ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -p $p -i $HOME/.ssh/id_ed25519" \
-  --exclude .venv --exclude '*.npz' --exclude site --exclude 'router' --exclude '__pycache__' --exclude 'results/*.png' \
+  --exclude .venv --exclude '*.npz' --exclude site --exclude 'router' --exclude '__pycache__' --exclude 'results/*.png' --exclude 'runs' --exclude '.git' \
   "$HERE/" "root@$h:/root/ltc/" && el "code copied"
 SSH "pip install -q scikit-learn scipy diptest matplotlib 2>&1 | tail -1; nvidia-smi --query-gpu=name --format=csv,noheader; nproc"
 SSH "cd /root/ltc && nohup bash cloud/experiments.sh > /root/exp.log 2>&1 &"

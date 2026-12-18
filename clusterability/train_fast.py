@@ -19,7 +19,10 @@ import time
 
 import numpy as np
 import torch
+import torch.multiprocessing
 import torch.nn.functional as F
+
+torch.multiprocessing.set_sharing_strategy("file_system")  # avoids "Too many open files" with many workers
 from torch.utils.data import DataLoader, IterableDataset
 
 HERE = os.path.dirname(os.path.abspath(__file__))

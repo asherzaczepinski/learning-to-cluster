@@ -121,6 +121,14 @@
   .gloss { display: grid; grid-template-columns: 150px 1fr; gap: 8px 18px; margin: 12px 0 0; font-size: 15.5px; }
   .gloss dt { font-weight: 750; font-family: var(--display); } .gloss dd { margin: 0; color: var(--ink2); }
   @media (max-width: 760px) { .sys { grid-template-columns: 1fr; } .gloss { grid-template-columns: 1fr; } .gloss dd { margin-bottom: 8px; } }
+  .timeline { list-style: none; margin: 24px 0 0; padding: 0 0 0 26px; border-left: 3px solid var(--rule); }
+  .timeline li { position: relative; margin: 0 0 26px; }
+  .timeline li::before { content: ""; position: absolute; left: -35px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3.5px solid var(--violet); }
+  .tl-when { font-size: 14px; font-weight: 750; color: var(--violet); }
+  .timeline h3 { font-size: 22px; margin: 2px 0 6px; }
+  .timeline p { color: var(--ink2); margin: 0; font-size: 16.5px; max-width: 820px; }
+  .timeline b { color: var(--ink); }
+  .process { color: var(--ink2); padding-left: 22px; } .process li { margin-bottom: 6px; } .process b { color: var(--ink); }
   .away { margin-top: 30px; padding: 26px 28px 18px; background: #f1faf6; border-left: 5px solid var(--mint); border-radius: 0 16px 16px 0; }
   .away h2 { font-size: clamp(28px, 3.4vw, 38px); }
   .away-list { margin: 14px 0 0; padding-left: 22px; color: var(--ink2); }
@@ -167,6 +175,64 @@
       <li><b>Tried and failed (honestly):</b> context-aware zoom (keep neighbors in view while zoomed in) hurt on multi-scale data (0.92 &rarr; 0.71). Diagnosis and fix are in the log.</li>
       <li><b>Your higher-dimensions idea works.</b> Looking at all the dimensions beats squashing to 2-D first: 0.52 vs 0.41 on 12 real datasets (chainlink 0.29 &rarr; 0.74, tetra 0.54 &rarr; 1.00), and 0.93 on synthetic data vs 0.66 for HDBSCAN. Weak spot: plain round blobs in 10&ndash;16 dimensions.</li>
     </ol>
+  </section>
+
+  <section id="story">
+    <h2>The story behind the ideas</h2>
+    <p class="lede">How this project went from a question to three research directions in one evening (Dec 17, 2026). Your own words are lightly cleaned up for spelling; the thinking is yours.</p>
+
+    <ol class="timeline">
+      <li>
+        <div class="tl-when">The spark</div>
+        <h3>&ldquo;Why can't you rip out a connection and let the others adjust?&rdquo;</h3>
+        <p>While learning about neural networks, you asked why you can't remove a connection, watch how the rest adapts, and learn from that, many times in parallel. It turned out that pieces of this are real techniques: <b>dropout</b> (randomly removing parts while training), <b>pruning</b> (Optimal Brain Damage, 1989; lottery tickets, 2019) and <b>evolution strategies</b>. That was the first lesson of the night: good instincts often rediscover real ideas, so always check what exists.</p>
+      </li>
+      <li>
+        <div class="tl-when">Step 1</div>
+        <h3>&ldquo;What are the best clustering algorithms? Could a transformer cluster?&rdquo;</h3>
+        <p>A ChatGPT conversation led to the idea of training a transformer on millions of made-up clustering puzzles so it learns what a cluster is. We built it (the demo on this page) and it beat HDBSCAN on our tests. Then the literature check: <b>this exact idea was already published</b> (Attention-Based Clustering 2020; TabClustPFN 2026). That turned the question into: what's still open?</p>
+      </li>
+      <li>
+        <div class="tl-when">Step 2, your idea</div>
+        <h3>&ldquo;Have the transformer deploy different clustering algorithms in different areas.&rdquo;</h3>
+        <p><b>What it is:</b> instead of one algorithm for the whole dataset, look at each region and choose the algorithm that suits it: k-means for round blobs, density methods for moons, spectral for rings. <b>How it differs:</b> existing &ldquo;pick an algorithm&rdquo; tools (ClustRecNet, ML2DAC) choose one algorithm per dataset, and existing ensembles (LWCA 2018) blend algorithms with fixed rules. Yours <em>learns</em>, region by region, which algorithm to trust, and works on new data instantly. <b>What happened:</b> on scenes like the ones it practiced on, it beat a cheating oracle (0.93 vs 0.80). On brand-new kinds of scenes it didn't, which pointed to the next idea.</p>
+      </li>
+      <li>
+        <div class="tl-when">Step 3, your idea</div>
+        <h3>&ldquo;Pick rough groups first, then hone in, and only split if it's truly sure.&rdquo;</h3>
+        <p>Your words: first find general groupings (is this noisy? does it need separate groups?), then zoom into each one, use what you know about density and the surrounding groups, and separate further only when you're sure. <b>What it is:</b> <em>zoom-in clustering</em>. A rough pass, then each group is re-scaled to fill the view, and a learned test decides whether to split. <b>How it differs:</b> &ldquo;split while a test says so&rdquo; exists with simple statistical tests (X-means 2000, G-means 2003, Dip-means 2012), and transformers that cluster exist. Nobody had combined a learned clusterer with a calibrated learned test in a zoom loop. <b>What happened:</b> multi-scale data went from 0.58 to 0.93, and the learned test beat all three classic tests with statistically significant margins. It's the strongest result of the project.</p>
+      </li>
+      <li>
+        <div class="tl-when">Step 4, your idea</div>
+        <h3>&ldquo;Project into higher dimensions to find things better, like in <em>Why Machines Learn</em>.&rdquo;</h3>
+        <p><b>What it is:</b> the kernel-trick idea. Structure that's tangled in a flat view can separate when you look in more dimensions. <b>What we built:</b> one model for 2 to 16 features, trained on shapes bent inside high-dimensional space and on clusters hidden from flat views. <b>How it differs:</b> the big tabular clustering models (TabClustPFN) work in many dimensions, but they don't test your question head-to-head: all dimensions vs squashing to 2-D first. <b>What happened:</b> looking at all dimensions won on real data (0.52 vs 0.41).</p>
+      </li>
+      <li>
+        <div class="tl-when">Along the way</div>
+        <h3>The &ldquo;any clusters at all?&rdquo; test</h3>
+        <p>To make zoom-in work, we needed a judge that says whether a group really holds more than one cluster. The first version learned a cheat: it memorized its 7 practice shapes and called anything new &ldquo;several clusters,&rdquo; with 85% false alarms. The fix was to build the &ldquo;several&rdquo; examples from the same shapes, pulled apart, so shape gives nothing away. Then we found a hidden bias: pieces cut out by the clusterer fool the test more than clean clusters do. Re-calibrating on real pieces fixed it. Both are findings worth reporting.</p>
+      </li>
+    </ol>
+
+    <h3 class="h3">The research process we used for every idea</h3>
+    <ol class="process">
+      <li><b>Idea</b> (yours): say it in plain words.</li>
+      <li><b>Novelty check:</b> search the papers first, so we know what's been done and what would be new.</li>
+      <li><b>Build the smallest version</b> that can answer the question (no retraining when possible).</li>
+      <li><b>Fair test:</b> compare against the strongest existing methods, including cheating &ldquo;oracles,&rdquo; on data the model never saw.</li>
+      <li><b>Statistics:</b> paired comparisons with 95% confidence intervals, so a win is real, not luck.</li>
+      <li><b>Report honestly,</b> failures included (context-aware zoom, router v3). A clear failure tells you what to try next.</li>
+    </ol>
+
+    <h3 class="h3">Your ideas vs what already existed, side by side</h3>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>Your idea</th><th>Closest existing work</th><th>What's different about yours</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><b>Router</b>: different algorithm per region</td><td>ClustRecNet 2025, ML2DAC 2023 (one algorithm per dataset); LWCA 2018 (fixed-rule blending); Gönen &amp; Margolin 2014 (same blending math, for kernels)</td><td>Learns, per point, which <em>different algorithm</em> to trust; trained once, used on any new dataset; readable trust map</td><td>Works on familiar scene types; doesn't generalize yet</td></tr>
+        <tr><td><b>Zoom-in</b>: rough groups, then hone in, split only if sure</td><td>X-means, G-means, Dip-means (hand-made tests); UniForCE (merge step); Cluster-PFN / TabClustPFN (one-pass learned clustering)</td><td>Learned clusterer + learned, calibrated test inside a zoom loop; calibration on real pieces</td><td><b>Strongest result</b> (0.58 &rarr; 0.93, significant)</td></tr>
+        <tr><td><b>Higher dimensions</b></td><td>TabClustPFN (many features); kernel methods (the classic &ldquo;lift&rdquo;)</td><td>Direct test: all dimensions vs squashing to 2-D, with shapes warped in high-D and hidden clusters</td><td>Works on real data (0.52 vs 0.41)</td></tr>
+      </tbody>
+    </table></div>
   </section>
 
   <section id="system">

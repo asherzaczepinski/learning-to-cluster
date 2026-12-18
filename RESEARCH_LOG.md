@@ -149,3 +149,15 @@ localhost:4317 site after each milestone.
 - Diagnosis: experts run on the WHOLE scene (k-means must pick one K, HDBSCAN one density for everything), so the
   router can only pick among globally-tuned answers. Next idea: **zoom + router**: coarse pass, then run the classic
   experts LOCALLY inside each zoomed region and let the router choose per region.
+
+### 21:30 Error bars on the Mac (free) RUNNING (~4.5 h)
+- `cloud/mac_runs.sh`: 5 seeds x 20 min of the v2 clusterability test + 11 leave-one-family-out runs x 12 min, then
+  `eval_runs.py` -> `clusterability/results/runs.md`. Progress in QUEUE_STATUS.txt. No money spent.
+
+### 21:45 Vast run (Asher approved) + site story section
+- Rented RTX 4090 (Colorado, $0.306/h, instance 66554951) for the error-bar batch: ~6,155 puzzles/s (Mac: 164).
+  Seeds 0 and 2 crashed ("Too many open files" from DataLoader workers); fixed with
+  `torch.multiprocessing.set_sharing_strategy("file_system")` in train_fast.py; `/root/retry.sh` re-runs failures,
+  then evaluates. A local watcher pulls results and deletes the box (verified). Vast credit: $11.90 (Asher added).
+- Site: new "The story behind the ideas" section (timeline of how each idea came up, what it is, how it differs,
+  what happened), the research process, and a side-by-side table of Asher's ideas vs closest prior work.
