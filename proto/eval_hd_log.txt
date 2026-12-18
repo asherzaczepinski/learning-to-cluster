@@ -1,0 +1,26 @@
+blobs, D=3 {'Transformer, all dimensions': 1.0, 'Transformer, squashed to 2-D first': 0.98, 'HDBSCAN': 0.86, 'GMM + BIC': 1.0, 'k-means (given true K)': 1.0, 'Spectral (given true K)': 0.94}
+blobs, D=5 {'Transformer, all dimensions': 0.99, 'Transformer, squashed to 2-D first': 0.94, 'HDBSCAN': 0.99, 'GMM + BIC': 1.0, 'k-means (given true K)': 1.0, 'Spectral (given true K)': 0.97}
+blobs, D=10 {'Transformer, all dimensions': 0.9, 'Transformer, squashed to 2-D first': 0.98, 'HDBSCAN': 1.0, 'GMM + BIC': 1.0, 'k-means (given true K)': 1.0, 'Spectral (given true K)': 1.0}
+blobs, D=16 {'Transformer, all dimensions': 0.87, 'Transformer, squashed to 2-D first': 0.96, 'HDBSCAN': 1.0, 'GMM + BIC': 0.99, 'k-means (given true K)': 1.0, 'Spectral (given true K)': 1.0}
+embedded, D=3 {'Transformer, all dimensions': 0.95, 'Transformer, squashed to 2-D first': 0.85, 'HDBSCAN': 0.68, 'GMM + BIC': 0.52, 'k-means (given true K)': 0.55, 'Spectral (given true K)': 0.6}
+embedded, D=5 {'Transformer, all dimensions': 0.92, 'Transformer, squashed to 2-D first': 0.89, 'HDBSCAN': 0.68, 'GMM + BIC': 0.52, 'k-means (given true K)': 0.57, 'Spectral (given true K)': 0.62}
+embedded, D=10 {'Transformer, all dimensions': 0.95, 'Transformer, squashed to 2-D first': 0.95, 'HDBSCAN': 0.68, 'GMM + BIC': 0.41, 'k-means (given true K)': 0.64, 'Spectral (given true K)': 0.79}
+embedded, D=16 {'Transformer, all dimensions': 0.97, 'Transformer, squashed to 2-D first': 0.89, 'HDBSCAN': 0.73, 'GMM + BIC': 0.1, 'k-means (given true K)': 0.6, 'Spectral (given true K)': 0.83}
+hidden, D=3 {'Transformer, all dimensions': 0.92, 'Transformer, squashed to 2-D first': 0.87, 'HDBSCAN': 0.47, 'GMM + BIC': 0.89, 'k-means (given true K)': 0.86, 'Spectral (given true K)': 0.83}
+hidden, D=5 {'Transformer, all dimensions': 0.95, 'Transformer, squashed to 2-D first': 0.89, 'HDBSCAN': 0.49, 'GMM + BIC': 0.85, 'k-means (given true K)': 0.93, 'Spectral (given true K)': 0.93}
+hidden, D=10 {'Transformer, all dimensions': 0.92, 'Transformer, squashed to 2-D first': 0.86, 'HDBSCAN': 0.24, 'GMM + BIC': 0.35, 'k-means (given true K)': 0.92, 'Spectral (given true K)': 0.93}
+hidden, D=16 {'Transformer, all dimensions': 0.85, 'Transformer, squashed to 2-D first': 0.84, 'HDBSCAN': 0.14, 'GMM + BIC': 0.0, 'k-means (given true K)': 0.89, 'Spectral (given true K)': 0.9}
+real: fcps/atom (3-D) {'Transformer, all dimensions': 0.57, 'Transformer, squashed to 2-D first': 0.57, 'HDBSCAN': 0.9, 'GMM + BIC': 0.58, 'k-means (given true K)': 0.17, 'Spectral (given true K)': 1.0}
+real: fcps/chainlink (3-D) {'Transformer, all dimensions': 0.74, 'Transformer, squashed to 2-D first': 0.29, 'HDBSCAN': 1.0, 'GMM + BIC': 0.21, 'k-means (given true K)': 0.04, 'Spectral (given true K)': 1.0}
+real: fcps/hepta (3-D) {'Transformer, all dimensions': 1.0, 'Transformer, squashed to 2-D first': 0.96, 'HDBSCAN': 1.0, 'GMM + BIC': 1.0, 'k-means (given true K)': 1.0, 'Spectral (given true K)': 1.0}
+real: fcps/tetra (3-D) {'Transformer, all dimensions': 1.0, 'Transformer, squashed to 2-D first': 0.54, 'HDBSCAN': 0.43, 'GMM + BIC': 1.0, 'k-means (given true K)': 1.0, 'Spectral (given true K)': 1.0}
+real: uci/ecoli (7-D) {'Transformer, all dimensions': 0.76, 'Transformer, squashed to 2-D first': 0.69, 'HDBSCAN': 0.4, 'GMM + BIC': 0.62, 'k-means (given true K)': 0.51, 'Spectral (given true K)': 0.38}
+real: uci/glass (9-D) {'Transformer, all dimensions': 0.2, 'Transformer, squashed to 2-D first': 0.25, 'HDBSCAN': 0.25, 'GMM + BIC': 0.14, 'k-means (given true K)': 0.16, 'Spectral (given true K)': 0.15}
+real: uci/ionosphere (16-D) {'Transformer, all dimensions': 0.24, 'Transformer, squashed to 2-D first': 0.08, 'HDBSCAN': 0.08, 'GMM + BIC': 0.39, 'k-means (given true K)': 0.17, 'Spectral (given true K)': -0.03}
+real: uci/sonar (16-D) {'Transformer, all dimensions': 0.02, 'Transformer, squashed to 2-D first': 0.02, 'HDBSCAN': 0.0, 'GMM + BIC': 0.0, 'k-means (given true K)': -0.0, 'Spectral (given true K)': -0.0}
+real: uci/statlog (16-D) {'Transformer, all dimensions': 0.44, 'Transformer, squashed to 2-D first': 0.4, 'HDBSCAN': 0.24, 'GMM + BIC': 0.42, 'k-means (given true K)': 0.48, 'Spectral (given true K)': 0.41}
+real: uci/wdbc (16-D) {'Transformer, all dimensions': 0.62, 'Transformer, squashed to 2-D first': 0.64, 'HDBSCAN': 0.0, 'GMM + BIC': 0.52, 'k-means (given true K)': 0.72, 'Spectral (given true K)': 0.79}
+real: uci/wine (13-D) {'Transformer, all dimensions': 0.59, 'Transformer, squashed to 2-D first': 0.5, 'HDBSCAN': 0.26, 'GMM + BIC': 0.45, 'k-means (given true K)': 0.89, 'Spectral (given true K)': 0.88}
+real: uci/yeast (8-D) {'Transformer, all dimensions': 0.01, 'Transformer, squashed to 2-D first': 0.02, 'HDBSCAN': 0.0, 'GMM + BIC': 0.05, 'k-means (given true K)': 0.16, 'Spectral (given true K)': 0.13}
+| **Average, synthetic** | **0.93** | **0.91** | **0.66** | **0.64** | **0.83** | **0.86** |
+| **Average, real** | **0.52** | **0.41** | **0.38** | **0.45** | **0.44** | **0.56** |

@@ -1,0 +1,194 @@
+{
+ "blobs, D=3": {
+  "Transformer, all dimensions": 0.9964649736949379,
+  "Transformer, squashed to 2-D first": 0.9771567215817254,
+  "HDBSCAN": 0.8641284031358066,
+  "GMM + BIC": 0.9995549762939876,
+  "k-means (given true K)": 0.9992287336664053,
+  "Spectral (given true K)": 0.9400328765923817
+ },
+ "blobs, D=5": {
+  "Transformer, all dimensions": 0.9924202946278827,
+  "Transformer, squashed to 2-D first": 0.9385937635000201,
+  "HDBSCAN": 0.9933242180746357,
+  "GMM + BIC": 0.9995193303756467,
+  "k-means (given true K)": 0.9993435975030924,
+  "Spectral (given true K)": 0.9691648289355396
+ },
+ "blobs, D=10": {
+  "Transformer, all dimensions": 0.8997460230769281,
+  "Transformer, squashed to 2-D first": 0.9789344937993784,
+  "HDBSCAN": 0.9962085296774766,
+  "GMM + BIC": 0.9986477079510105,
+  "k-means (given true K)": 0.9970999680792265,
+  "Spectral (given true K)": 0.9981195277739209
+ },
+ "blobs, D=16": {
+  "Transformer, all dimensions": 0.8666666666666667,
+  "Transformer, squashed to 2-D first": 0.9558992602490196,
+  "HDBSCAN": 0.9979566332203423,
+  "GMM + BIC": 0.9938192352572378,
+  "k-means (given true K)": 1.0,
+  "Spectral (given true K)": 0.9970590526508528
+ },
+ "embedded, D=3": {
+  "Transformer, all dimensions": 0.9497437516925381,
+  "Transformer, squashed to 2-D first": 0.851539102194826,
+  "HDBSCAN": 0.6771903057950298,
+  "GMM + BIC": 0.5231918025488409,
+  "k-means (given true K)": 0.5508167380390887,
+  "Spectral (given true K)": 0.595565420624083
+ },
+ "embedded, D=5": {
+  "Transformer, all dimensions": 0.9191222848631063,
+  "Transformer, squashed to 2-D first": 0.8897339130793502,
+  "HDBSCAN": 0.6819881826154146,
+  "GMM + BIC": 0.5195092118889417,
+  "k-means (given true K)": 0.5745309848354937,
+  "Spectral (given true K)": 0.61640726254731
+ },
+ "embedded, D=10": {
+  "Transformer, all dimensions": 0.9517282838745482,
+  "Transformer, squashed to 2-D first": 0.9504189468000971,
+  "HDBSCAN": 0.6820434163694868,
+  "GMM + BIC": 0.4121602140349984,
+  "k-means (given true K)": 0.6420124585198048,
+  "Spectral (given true K)": 0.7894819500944321
+ },
+ "embedded, D=16": {
+  "Transformer, all dimensions": 0.9659957136294726,
+  "Transformer, squashed to 2-D first": 0.8856004391706951,
+  "HDBSCAN": 0.7270734368052848,
+  "GMM + BIC": 0.10396517100302545,
+  "k-means (given true K)": 0.6028693608987937,
+  "Spectral (given true K)": 0.8252173475341675
+ },
+ "hidden, D=3": {
+  "Transformer, all dimensions": 0.917336666094024,
+  "Transformer, squashed to 2-D first": 0.8673424692091138,
+  "HDBSCAN": 0.4695622520988618,
+  "GMM + BIC": 0.8891427783421773,
+  "k-means (given true K)": 0.8569330718095022,
+  "Spectral (given true K)": 0.825889059837916
+ },
+ "hidden, D=5": {
+  "Transformer, all dimensions": 0.9508336215084255,
+  "Transformer, squashed to 2-D first": 0.8921631811475579,
+  "HDBSCAN": 0.4940933822872183,
+  "GMM + BIC": 0.8512187591676578,
+  "k-means (given true K)": 0.9263942329718045,
+  "Spectral (given true K)": 0.9328215787743886
+ },
+ "hidden, D=10": {
+  "Transformer, all dimensions": 0.9172033885204641,
+  "Transformer, squashed to 2-D first": 0.8583414631148514,
+  "HDBSCAN": 0.24413451864305138,
+  "GMM + BIC": 0.3505804591613119,
+  "k-means (given true K)": 0.9162372029984375,
+  "Spectral (given true K)": 0.9306268919662568
+ },
+ "hidden, D=16": {
+  "Transformer, all dimensions": 0.8528078887985865,
+  "Transformer, squashed to 2-D first": 0.8363145821207705,
+  "HDBSCAN": 0.14402288769425572,
+  "GMM + BIC": 0.0,
+  "k-means (given true K)": 0.894511581025806,
+  "Spectral (given true K)": 0.9009777075132169
+ },
+ "real: fcps/atom (3-D)": {
+  "Transformer, all dimensions": 0.5684362993700587,
+  "Transformer, squashed to 2-D first": 0.569218558948513,
+  "HDBSCAN": 0.90045550653284,
+  "GMM + BIC": 0.5820822729106535,
+  "k-means (given true K)": 0.16982550899889406,
+  "Spectral (given true K)": 1.0
+ },
+ "real: fcps/chainlink (3-D)": {
+  "Transformer, all dimensions": 0.7408509968062565,
+  "Transformer, squashed to 2-D first": 0.2946740484367341,
+  "HDBSCAN": 1.0,
+  "GMM + BIC": 0.20957564576471724,
+  "k-means (given true K)": 0.04083902848249226,
+  "Spectral (given true K)": 1.0
+ },
+ "real: fcps/hepta (3-D)": {
+  "Transformer, all dimensions": 1.0,
+  "Transformer, squashed to 2-D first": 0.9574157440769687,
+  "HDBSCAN": 1.0,
+  "GMM + BIC": 1.0,
+  "k-means (given true K)": 1.0,
+  "Spectral (given true K)": 1.0
+ },
+ "real: fcps/tetra (3-D)": {
+  "Transformer, all dimensions": 1.0,
+  "Transformer, squashed to 2-D first": 0.5444318519569391,
+  "HDBSCAN": 0.4303425388513344,
+  "GMM + BIC": 1.0,
+  "k-means (given true K)": 1.0,
+  "Spectral (given true K)": 1.0
+ },
+ "real: uci/ecoli (7-D)": {
+  "Transformer, all dimensions": 0.7574452385230641,
+  "Transformer, squashed to 2-D first": 0.6913087561295503,
+  "HDBSCAN": 0.397571733208093,
+  "GMM + BIC": 0.6183756452632315,
+  "k-means (given true K)": 0.5067777745329064,
+  "Spectral (given true K)": 0.383532591735878
+ },
+ "real: uci/glass (9-D)": {
+  "Transformer, all dimensions": 0.20428618202547774,
+  "Transformer, squashed to 2-D first": 0.2523527396566012,
+  "HDBSCAN": 0.25018891956666867,
+  "GMM + BIC": 0.14407226470429746,
+  "k-means (given true K)": 0.15850644747486026,
+  "Spectral (given true K)": 0.15398785290408676
+ },
+ "real: uci/ionosphere (16-D)": {
+  "Transformer, all dimensions": 0.23917610533385278,
+  "Transformer, squashed to 2-D first": 0.07986834835518437,
+  "HDBSCAN": 0.08406835706291006,
+  "GMM + BIC": 0.391738705167261,
+  "k-means (given true K)": 0.16790201414259873,
+  "Spectral (given true K)": -0.027916292206958532
+ },
+ "real: uci/sonar (16-D)": {
+  "Transformer, all dimensions": 0.01766012973079977,
+  "Transformer, squashed to 2-D first": 0.019492965409320627,
+  "HDBSCAN": 0.0,
+  "GMM + BIC": 0.003714532943122424,
+  "k-means (given true K)": -0.0012251826281369964,
+  "Spectral (given true K)": -0.0024971477148162235
+ },
+ "real: uci/statlog (16-D)": {
+  "Transformer, all dimensions": 0.4377312730302012,
+  "Transformer, squashed to 2-D first": 0.3950946250116903,
+  "HDBSCAN": 0.23501670538111397,
+  "GMM + BIC": 0.4161590858183655,
+  "k-means (given true K)": 0.47788963240938376,
+  "Spectral (given true K)": 0.40834054128178837
+ },
+ "real: uci/wdbc (16-D)": {
+  "Transformer, all dimensions": 0.6247615821968074,
+  "Transformer, squashed to 2-D first": 0.6405429199534184,
+  "HDBSCAN": 0.0,
+  "GMM + BIC": 0.5198082277814328,
+  "k-means (given true K)": 0.7225921722520766,
+  "Spectral (given true K)": 0.7872146640140739
+ },
+ "real: uci/wine (13-D)": {
+  "Transformer, all dimensions": 0.5897859840653934,
+  "Transformer, squashed to 2-D first": 0.5038068315643339,
+  "HDBSCAN": 0.2631477150558928,
+  "GMM + BIC": 0.45381580978495634,
+  "k-means (given true K)": 0.8919911231963908,
+  "Spectral (given true K)": 0.8803997758776984
+ },
+ "real: uci/yeast (8-D)": {
+  "Transformer, all dimensions": 0.01275305665011788,
+  "Transformer, squashed to 2-D first": 0.01617110507445099,
+  "HDBSCAN": 0.0,
+  "GMM + BIC": 0.04967737408896689,
+  "k-means (given true K)": 0.1621082549074134,
+  "Spectral (given true K)": 0.12936395608782858
+ }
+}

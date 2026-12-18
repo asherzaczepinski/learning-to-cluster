@@ -165,7 +165,7 @@
       <li><b>Your router now beats the oracle.</b> On hard mixed scenes (touching blobs next to moons), router v2 scores 0.93 vs 0.80 for a cheating oracle that picks the best single algorithm, and 0.79 for the same network making one global choice. The trust map shows touching blobs trusting k-means, moons trusting HDBSCAN, rings trusting spectral.</li>
       <li><b>A paper outline is written</b> (<code>PAPER_DRAFT.md</code>): title, abstract, contributions, must-cite list, results table, limitations.</li>
       <li><b>Tried and failed (honestly):</b> context-aware zoom (keep neighbors in view while zoomed in) hurt on multi-scale data (0.92 &rarr; 0.71). Diagnosis and fix are in the log.</li>
-      <li><b>Running now:</b> your higher-dimensions idea. One model for 2&ndash;16 features, shapes warped in high-D, &ldquo;hidden clusters,&rdquo; and 12 real datasets.</li>
+      <li><b>Your higher-dimensions idea works.</b> Looking at all the dimensions beats squashing to 2-D first: 0.52 vs 0.41 on 12 real datasets (chainlink 0.29 &rarr; 0.74, tetra 0.54 &rarr; 1.00), and 0.93 on synthetic data vs 0.66 for HDBSCAN. Weak spot: plain round blobs in 10&ndash;16 dimensions.</li>
     </ol>
   </section>
 
@@ -475,8 +475,34 @@
     </div>
   </section>
 
+  <section id="hd">
+    <h2>Your higher-dimensions idea: it works</h2>
+    <p class="lede">One model now handles 2 to 16 features (wider data is reduced to 16 first). It practiced on blobs, on 2-D shapes (moons, rings, spirals) tilted into random directions of 16-D space and <b>bent there</b>, and on &ldquo;hidden clusters&rdquo; that overlap in flat views. The question from <em>Why Machines Learn</em>: is it better to look at all the dimensions, or to squash the data down to 2-D first?</p>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>Mean ARI</th><th class="num">All dimensions</th><th class="num">Squashed to 2-D first</th><th class="num">HDBSCAN</th><th class="num">GMM</th><th class="num">k-means (given K)</th><th class="num">Spectral (given K)</th></tr></thead>
+      <tbody>
+        <tr><td>Synthetic, 12 suites (3&ndash;16 dims)</td><td class="num best">0.93</td><td class="num">0.91</td><td class="num">0.66</td><td class="num">0.64</td><td class="num">0.83</td><td class="num">0.86</td></tr>
+        <tr><td>Shapes bent in high dimensions</td><td class="num best">0.92&ndash;0.97</td><td class="num">0.85&ndash;0.95</td><td class="num">0.68&ndash;0.73</td><td class="num">0.10&ndash;0.52</td><td class="num">0.55&ndash;0.64</td><td class="num">0.60&ndash;0.83</td></tr>
+        <tr><td>Hidden clusters</td><td class="num best">0.85&ndash;0.95</td><td class="num">0.84&ndash;0.89</td><td class="num">0.14&ndash;0.49</td><td class="num">0.00&ndash;0.89</td><td class="num">0.86&ndash;0.93</td><td class="num">0.83&ndash;0.93</td></tr>
+        <tr><td><b>12 real datasets (3&ndash;60 features)</b></td><td class="num best">0.52</td><td class="num">0.41</td><td class="num">0.38</td><td class="num">0.45</td><td class="num">0.44</td><td class="num">0.56</td></tr>
+      </tbody>
+    </table></div>
+    <div class="why">
+      <div><h3>What worked</h3><ul>
+        <li><b>Seeing all the dimensions beats squashing,</b> most clearly on real data (0.52 vs 0.41): chainlink 0.29 &rarr; 0.74, tetra 0.54 &rarr; 1.00, ionosphere 0.08 &rarr; 0.24.</li>
+        <li><b>Bent shapes in high dimensions:</b> 0.92&ndash;0.97, where HDBSCAN gets about 0.7 and GMM falls apart.</li>
+        <li><b>Best method on real data that finds K itself</b>; only spectral, which is handed the true K, is slightly higher.</li>
+      </ul></div>
+      <div><h3>What didn't</h3><ul>
+        <li><b>Plain round blobs at 10&ndash;16 dimensions:</b> 0.87&ndash;0.90 vs 1.00 for the classics. Squashing actually does better there.</li>
+        <li><b>The hidden clusters weren't hidden enough:</b> squashing still finds them (0.84&ndash;0.89). The next version should separate them along low-spread directions.</li>
+        <li><b>Only 12 real datasets and no error bars yet;</b> some (sonar, yeast) are near zero for every method.</li>
+      </ul></div>
+    </div>
+  </section>
+
   <section id="next">
-    <h2>Next: lifting into higher dimensions</h2>
+    <h2>Why higher dimensions help (the idea behind it)</h2>
     <p class="lede">Your idea, from <em>Why Machines Learn</em>: two rings can't be split by a straight line in 2-D, but add a third coordinate (distance from the center, squared) and a flat sheet separates them. That's the kernel trick. The transformer already does a version of this: each point enters as 66 random sine and cosine features (random Fourier features, Rahimi &amp; Recht 2007), and attention compares points in a 128-dimensional space it learns.</p>
     <ol class="ideas">
       <li><b>How much does the lift matter?</b>Turn the Fourier features off, or use 16, 64 or 256 of them, and measure.</li>

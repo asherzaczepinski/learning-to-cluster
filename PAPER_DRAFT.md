@@ -79,12 +79,15 @@ disagreement between "one lump" and "one Gaussian component" definitions of a cl
 | Real data (first clusterer) | 56 Gagolewski sets: HDBSCAN 0.589 > zoom 0.517 > one pass 0.508 > DipMeans 0.330 | `realdata/results.md` |
 | Real data (clusterer v2: + many clusters + overlap) | one pass 0.646, zoom 0.641 > HDBSCAN 0.589 > k-means given K 0.540 (spectral given K 0.690) | `realdata/results_v2.md` |
 
+| Higher dimensions (2-16 features, one model) | synthetic 0.93 (HDBSCAN 0.66); real 12 sets 0.52 vs 0.41 when squashed to 2-D first (HDBSCAN 0.38, spectral given K 0.56) | `proto/results/hd.md` |
+
 Related side results (could be a second paper or an appendix): Asher's **router** (local choice of classic algorithm
 per region beats a global choice, 0.84 vs 0.80; beats LWCA 2018, 0.74) in `router/results/router.md`.
 
 ## 5. Limitations (state them plainly)
 
-- 2-D only so far (TODO: 5-20-D prior, see `IDEAS_HIGHER_DIMENSIONS.md`).
+- Higher-D works up to 16 features (wider data via PCA); weak on plain high-D blobs (0.87-0.90 vs 1.00); zoom-in and
+  the clusterability test are still 2-D only.
 - Real-data gap: many clusters (15-50) and overlapping Gaussians labeled separate. The "one cluster = one lump without
   a gap" definition is a modeling choice; benchmarks often use a different one.
 - No exact 5% calibration on truly novel shapes (long thin curves with uneven density still fool the test).

@@ -118,3 +118,14 @@ localhost:4317 site after each milestone.
   model learned to be reluctant to split; multi-scale needs splitting a bundle of ~4 tight groups. Fix for later:
   train on zoom situations sampled from the real coarse pass (focus = actual coarse groups). Default zoom stays
   WITHOUT context.
+
+### 20:35 Higher dimensions DONE (Asher's idea): looking at all dimensions wins
+- `proto/results/hd.md`. Synthetic (12 suites, D = 3-16, 30 datasets each): all-dimensions transformer **0.93** vs
+  squashed-to-2-D 0.91, spectral given K 0.86, k-means given K 0.83, HDBSCAN 0.66, GMM 0.64.
+  Real (12 datasets, 3-60 features, 3 x 400 subsamples): all-dimensions **0.52** vs squashed 0.41, GMM 0.45,
+  k-means given K 0.44, HDBSCAN 0.38, spectral given K 0.56.
+- Wins: shapes warped in high-D 0.92-0.97 (HDBSCAN 0.68-0.73, GMM 0.10-0.52); hidden clusters 0.85-0.95 (HDBSCAN
+  0.14-0.49); real chainlink 0.29 -> 0.74, tetra 0.54 -> 1.00, ionosphere 0.08 -> 0.24 vs squashing.
+- Losses: plain blobs at D = 10-16: 0.87-0.90 vs 1.00 for classics (squashing even better, 0.96-0.98).
+  "Hidden" clusters not hidden enough (PCA-2 keeps the separating directions: 0.84-0.89). Make them separate along
+  LOW-variance directions next time. No CIs yet on the real 12; sonar/yeast ~0 for everyone.

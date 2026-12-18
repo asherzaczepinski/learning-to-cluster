@@ -6,7 +6,7 @@ publishing at workshop / student level after the steps below; not main-conferenc
 
 ## Must do before submitting anything (in order)
 
-1. **Higher dimensions** (biggest gap; also Asher's *Why Machines Learn* idea, see `IDEAS_HIGHER_DIMENSIONS.md`).
+1. **Higher dimensions** (FIRST VERSION DONE Dec 17: see proto/results/hd.md; next: zoom + test in high-D, harder hidden clusters, error bars) (biggest gap; also Asher's *Why Machines Learn* idea, see `IDEAS_HIGHER_DIMENSIONS.md`).
    - Make the model accept any number of features: random projection to a fixed width, or one token per feature.
    - Build the training generators in 3-20 dimensions (warp shapes in high-D).
    - Add "hidden clusters": overlap in 2-D, separate in 5-D.
