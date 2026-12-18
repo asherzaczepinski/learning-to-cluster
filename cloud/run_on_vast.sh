@@ -74,13 +74,13 @@ if [ "$DETACH" = 1 ]; then
 start=\$(date +%s)
 while [ ! -f /root/DONE2 ] && [ \$(( \$(date +%s) - start )) -lt $((MAX_HOURS*3600)) ]; do sleep 30; done
 sleep 120
-curl -s -X PUT -H "Authorization: Bearer $K" -H 'Content-Type: application/json' https://console.vast.ai/api/v0/instances/\$CONTAINER_ID/ -d '{"state":"stopped"}' > /root/stop_result.txt 2>&1
+curl -s -X PUT -H "Authorization: Bearer $K" -H 'Content-Type: application/json' https://console.vast.ai/api/v0/instances/$IID/ -d '{"state":"stopped"}' > /root/stop_result.txt 2>&1
 FS
   scp -q -o StrictHostKeyChecking=accept-new -P "$p" -i "$HOME/.ssh/id_ed25519" "$HERE/cloud/.finish_stop.tmp" "root@$h:/root/finish_stop.sh"; rm -f "$HERE/cloud/.finish_stop.tmp"
   SSH "setsid nohup bash /root/finish_stop.sh > /dev/null 2>&1 < /dev/null &" || true
   el "detached: box will STOP itself when done (or after $MAX_HOURS h); collect with cloud/collect.sh"
 else
-SSH "nohup bash -c 'sleep $((MAX_HOURS*3600)); curl -s -X DELETE -H \"Authorization: Bearer $K\" https://console.vast.ai/api/v0/instances/\$CONTAINER_ID/' >/dev/null 2>&1 &" || true
+SSH "nohup bash -c 'sleep $((MAX_HOURS*3600)); curl -s -X DELETE -H \"Authorization: Bearer $K\" https://console.vast.ai/api/v0/instances/$IID/' >/dev/null 2>&1 &" || true
 fi
 SSH "export DEBIAN_FRONTEND=noninteractive; (command -v rsync >/dev/null || (apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq rsync >/dev/null 2>&1)); command -v rsync" | tee -a "$LOG"
 COPIED=0

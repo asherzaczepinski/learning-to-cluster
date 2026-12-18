@@ -338,3 +338,10 @@ localhost:4317 site after each milestone.
    Caught within minutes: killed the upload, deleted the box (verified gone). Fix: HERE set correctly + a hard check
    (refuse to run unless HERE contains cloud/run_on_vast.sh and proto/). Verified with dry runs from two directories.
 - Credit after all of this: see cloud/vast-run.log. No instances running.
+
+### Dec 18 ~11:55 Real-data run collected
+- Box 66656265 (Korea) trained 60 min (81,442 steps): held-out REAL val loss 0.71 -> 0.60, synthetic 0.089.
+  Pulled ckpt_real.pt + log (sha256 verified), box deleted. Credit $9.13.
+- Bug: the box's self-STOP failed ("Not found"): $CONTAINER_ID is not set in ssh-started shells, so the request
+  went to /instances//. The box billed ~35 extra minutes. Fix: the launcher writes the instance id into the script.
+  collect.sh: ssh -n (don't eat the loop's input) + says "can't ssh" instead of a misleading "not finished".

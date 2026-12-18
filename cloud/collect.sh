@@ -41,8 +41,11 @@ print(d.get('actual_status') or '?', (d.get('public_ipaddr') or '?').strip(), (d
     done
     [ "$ST" = "running" ] || { el "instance $IID could not be started yet (GPU busy?); try again later"; continue; }
   fi
-  SSH(){ ssh -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=accept-new -i "$HOME/.ssh/id_ed25519" -p "$p" "root@$h" "$@" 2>/dev/null; }
-  if ! SSH "test -f /root/DONE2"; then el "instance $IID ($ST) not finished yet; leaving it"; continue; fi
+  SSH(){ ssh -n -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=accept-new -i "$HOME/.ssh/id_ed25519" -p "$p" "root@$h" "$@" 2>/dev/null; }
+  if ! SSH "test -f /root/DONE2"; then
+    SSH true || { el "instance $IID: can't ssh to $h:$p yet; try again in a minute"; continue; }
+    el "instance $IID ($ST) not finished yet; leaving it"; continue
+  fi
   ok_all=1
   for pat in $PULL; do
     mkdir -p "$HERE/$(dirname "$pat")"; ok=0
