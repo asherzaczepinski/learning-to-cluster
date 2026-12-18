@@ -1,0 +1,406 @@
+{
+ "reps": 100,
+ "tau": {
+  "Learned test v2 (rich prior)": 0.03210420161485672,
+  "Learned test v1": 0.13118372857570648
+ },
+ "per_family_tau": {
+  "gaussian": 0.003224453190341592,
+  "uniform_disk": 0.0013805318158119917,
+  "uniform_square": 0.0014514951035380363,
+  "heavy": 0.0017128157196566463,
+  "laplace": 0.0017335873562842607,
+  "skew": 0.005048767197877169,
+  "core_halo": 0.002204292453825474,
+  "unimodal_mix": 0.0032579218968749046,
+  "star_filled": 0.0022124964743852615,
+  "star_hollow": 0.003983721137046814,
+  "curve": 0.03210420161485672
+ },
+ "nulls": [
+  "[v1 train] Gaussian blob",
+  "[v1 train] Stretched blob",
+  "[v1 train] Arc",
+  "[v1 train] Ring",
+  "[v1 train] Line",
+  "[v1 train] Wave",
+  "[v1 train] Spiral arm",
+  "[v1 held-out] Uniform square",
+  "[v1 held-out] Uniform disk",
+  "[v1 held-out] Triangle outline",
+  "[v1 held-out] Heavy-tailed (t)",
+  "[v1 held-out] Skewed (log-normal)",
+  "[v1 held-out] L-shape",
+  "[v1 held-out] Cross",
+  "[v1 held-out] Uneven-density arc",
+  "[never seen by either] Rose curve",
+  "[never seen by either] Sierpinski gasket",
+  "[never seen by either] Letter S",
+  "[never seen by either] Core on a plateau",
+  "[never seen by either] Annulus, uneven density",
+  "[never seen by either] Square with a hole",
+  "[never seen by either] Thick Swiss roll",
+  "[never seen by either] Zigzag"
+ ],
+ "alts": [
+  "2 Gaussians, d=0",
+  "2 Gaussians, d=1",
+  "2 Gaussians, d=2",
+  "2 Gaussians, d=2.5",
+  "2 Gaussians, d=3",
+  "2 Gaussians, d=3.5",
+  "2 Gaussians, d=4",
+  "2 Gaussians, d=5",
+  "2 Gaussians, d=6",
+  "Mixed scene, K=2..6",
+  "Two moons",
+  "Concentric rings",
+  "Interlocking spirals",
+  "Held-out shapes, K=2..4",
+  "Never-seen shapes, K=2..4"
+ ],
+ "rows": {
+  "[v1 train] Gaussian blob": {
+   "Learned test v2 (rich prior)": 0.0,
+   "Learned test v1": 0.0,
+   "Dip test (PCA)": 0.0,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.09,
+   "GMM + BIC": 0.0,
+   "Gap statistic": 0.0
+  },
+  "[v1 train] Stretched blob": {
+   "Learned test v2 (rich prior)": 0.0,
+   "Learned test v1": 0.04,
+   "Dip test (PCA)": 0.0,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.77,
+   "GMM + BIC": 0.0,
+   "Gap statistic": 0.0
+  },
+  "[v1 train] Arc": {
+   "Learned test v2 (rich prior)": 0.0,
+   "Learned test v1": 0.01,
+   "Dip test (PCA)": 0.87,
+   "Dip test (distances)": 0.49,
+   "Hopkins > 0.75": 0.99,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 1.0
+  },
+  "[v1 train] Ring": {
+   "Learned test v2 (rich prior)": 0.0,
+   "Learned test v1": 0.0,
+   "Dip test (PCA)": 1.0,
+   "Dip test (distances)": 0.04,
+   "Hopkins > 0.75": 0.87,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.69
+  },
+  "[v1 train] Line": {
+   "Learned test v2 (rich prior)": 0.0,
+   "Learned test v1": 0.0,
+   "Dip test (PCA)": 0.05,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.79,
+   "GMM + BIC": 0.88,
+   "Gap statistic": 0.4
+  },
+  "[v1 train] Wave": {
+   "Learned test v2 (rich prior)": 0.0,
+   "Learned test v1": 0.0,
+   "Dip test (PCA)": 0.15,
+   "Dip test (distances)": 0.39,
+   "Hopkins > 0.75": 1.0,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.69
+  },
+  "[v1 train] Spiral arm": {
+   "Learned test v2 (rich prior)": 0.01,
+   "Learned test v1": 0.0,
+   "Dip test (PCA)": 0.94,
+   "Dip test (distances)": 0.12,
+   "Hopkins > 0.75": 1.0,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 1.0
+  },
+  "[v1 held-out] Uniform square": {
+   "Learned test v2 (rich prior)": 0.0,
+   "Learned test v1": 0.87,
+   "Dip test (PCA)": 0.05,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.13,
+   "GMM + BIC": 0.94,
+   "Gap statistic": 0.17
+  },
+  "[v1 held-out] Uniform disk": {
+   "Learned test v2 (rich prior)": 0.0,
+   "Learned test v1": 0.96,
+   "Dip test (PCA)": 0.03,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.0,
+   "GMM + BIC": 0.7,
+   "Gap statistic": 0.03
+  },
+  "[v1 held-out] Triangle outline": {
+   "Learned test v2 (rich prior)": 0.0,
+   "Learned test v1": 1.0,
+   "Dip test (PCA)": 0.16,
+   "Dip test (distances)": 0.37,
+   "Hopkins > 0.75": 1.0,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.3
+  },
+  "[v1 held-out] Heavy-tailed (t)": {
+   "Learned test v2 (rich prior)": 0.0,
+   "Learned test v1": 0.98,
+   "Dip test (PCA)": 0.0,
+   "Dip test (distances)": 0.04,
+   "Hopkins > 0.75": 0.97,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.0
+  },
+  "[v1 held-out] Skewed (log-normal)": {
+   "Learned test v2 (rich prior)": 0.0,
+   "Learned test v1": 1.0,
+   "Dip test (PCA)": 0.0,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.91,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.0
+  },
+  "[v1 held-out] L-shape": {
+   "Learned test v2 (rich prior)": 0.0,
+   "Learned test v1": 0.0,
+   "Dip test (PCA)": 0.08,
+   "Dip test (distances)": 0.1,
+   "Hopkins > 0.75": 1.0,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.63
+  },
+  "[v1 held-out] Cross": {
+   "Learned test v2 (rich prior)": 0.34,
+   "Learned test v1": 1.0,
+   "Dip test (PCA)": 0.0,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 1.0,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.0
+  },
+  "[v1 held-out] Uneven-density arc": {
+   "Learned test v2 (rich prior)": 0.95,
+   "Learned test v1": 0.99,
+   "Dip test (PCA)": 0.07,
+   "Dip test (distances)": 0.88,
+   "Hopkins > 0.75": 1.0,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 1.0
+  },
+  "[never seen by either] Rose curve": {
+   "Learned test v2 (rich prior)": 0.29,
+   "Learned test v1": 0.7,
+   "Dip test (PCA)": 0.36,
+   "Dip test (distances)": 0.42,
+   "Hopkins > 0.75": 0.78,
+   "GMM + BIC": 0.93,
+   "Gap statistic": 0.07
+  },
+  "[never seen by either] Sierpinski gasket": {
+   "Learned test v2 (rich prior)": 0.0,
+   "Learned test v1": 1.0,
+   "Dip test (PCA)": 0.09,
+   "Dip test (distances)": 0.19,
+   "Hopkins > 0.75": 0.96,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.09
+  },
+  "[never seen by either] Letter S": {
+   "Learned test v2 (rich prior)": 0.96,
+   "Learned test v1": 1.0,
+   "Dip test (PCA)": 0.99,
+   "Dip test (distances)": 0.05,
+   "Hopkins > 0.75": 1.0,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.3
+  },
+  "[never seen by either] Core on a plateau": {
+   "Learned test v2 (rich prior)": 0.0,
+   "Learned test v1": 0.03,
+   "Dip test (PCA)": 0.0,
+   "Dip test (distances)": 0.58,
+   "Hopkins > 0.75": 0.14,
+   "GMM + BIC": 0.99,
+   "Gap statistic": 0.0
+  },
+  "[never seen by either] Annulus, uneven density": {
+   "Learned test v2 (rich prior)": 0.0,
+   "Learned test v1": 0.46,
+   "Dip test (PCA)": 0.72,
+   "Dip test (distances)": 1.0,
+   "Hopkins > 0.75": 0.7,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 1.0
+  },
+  "[never seen by either] Square with a hole": {
+   "Learned test v2 (rich prior)": 0.39,
+   "Learned test v1": 1.0,
+   "Dip test (PCA)": 0.46,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.02,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.47
+  },
+  "[never seen by either] Thick Swiss roll": {
+   "Learned test v2 (rich prior)": 0.32,
+   "Learned test v1": 1.0,
+   "Dip test (PCA)": 0.35,
+   "Dip test (distances)": 0.03,
+   "Hopkins > 0.75": 0.0,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.19
+  },
+  "[never seen by either] Zigzag": {
+   "Learned test v2 (rich prior)": 0.05,
+   "Learned test v1": 0.0,
+   "Dip test (PCA)": 0.02,
+   "Dip test (distances)": 0.29,
+   "Hopkins > 0.75": 1.0,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.41
+  },
+  "2 Gaussians, d=0": {
+   "Learned test v2 (rich prior)": 0.0,
+   "Learned test v1": 0.0,
+   "Dip test (PCA)": 0.0,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.15,
+   "GMM + BIC": 0.0,
+   "Gap statistic": 0.0
+  },
+  "2 Gaussians, d=1": {
+   "Learned test v2 (rich prior)": 0.0,
+   "Learned test v1": 0.01,
+   "Dip test (PCA)": 0.0,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.15,
+   "GMM + BIC": 0.0,
+   "Gap statistic": 0.0
+  },
+  "2 Gaussians, d=2": {
+   "Learned test v2 (rich prior)": 0.0,
+   "Learned test v1": 0.96,
+   "Dip test (PCA)": 0.0,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.06,
+   "GMM + BIC": 0.0,
+   "Gap statistic": 0.11
+  },
+  "2 Gaussians, d=2.5": {
+   "Learned test v2 (rich prior)": 0.07,
+   "Learned test v1": 1.0,
+   "Dip test (PCA)": 0.05,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.06,
+   "GMM + BIC": 0.09,
+   "Gap statistic": 0.49
+  },
+  "2 Gaussians, d=3": {
+   "Learned test v2 (rich prior)": 0.79,
+   "Learned test v1": 1.0,
+   "Dip test (PCA)": 0.36,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.12,
+   "GMM + BIC": 0.67,
+   "Gap statistic": 0.87
+  },
+  "2 Gaussians, d=3.5": {
+   "Learned test v2 (rich prior)": 1.0,
+   "Learned test v1": 1.0,
+   "Dip test (PCA)": 0.83,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.18,
+   "GMM + BIC": 0.98,
+   "Gap statistic": 0.97
+  },
+  "2 Gaussians, d=4": {
+   "Learned test v2 (rich prior)": 1.0,
+   "Learned test v1": 1.0,
+   "Dip test (PCA)": 1.0,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.19,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 1.0
+  },
+  "2 Gaussians, d=5": {
+   "Learned test v2 (rich prior)": 1.0,
+   "Learned test v1": 1.0,
+   "Dip test (PCA)": 1.0,
+   "Dip test (distances)": 0.98,
+   "Hopkins > 0.75": 0.43,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 1.0
+  },
+  "2 Gaussians, d=6": {
+   "Learned test v2 (rich prior)": 1.0,
+   "Learned test v1": 1.0,
+   "Dip test (PCA)": 1.0,
+   "Dip test (distances)": 1.0,
+   "Hopkins > 0.75": 0.65,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 1.0
+  },
+  "Mixed scene, K=2..6": {
+   "Learned test v2 (rich prior)": 1.0,
+   "Learned test v1": 1.0,
+   "Dip test (PCA)": 0.98,
+   "Dip test (distances)": 0.96,
+   "Hopkins > 0.75": 0.99,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.86
+  },
+  "Two moons": {
+   "Learned test v2 (rich prior)": 1.0,
+   "Learned test v1": 1.0,
+   "Dip test (PCA)": 0.76,
+   "Dip test (distances)": 0.34,
+   "Hopkins > 0.75": 0.76,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.25
+  },
+  "Concentric rings": {
+   "Learned test v2 (rich prior)": 1.0,
+   "Learned test v1": 1.0,
+   "Dip test (PCA)": 0.5,
+   "Dip test (distances)": 0.96,
+   "Hopkins > 0.75": 0.15,
+   "GMM + BIC": 0.85,
+   "Gap statistic": 0.13
+  },
+  "Interlocking spirals": {
+   "Learned test v2 (rich prior)": 1.0,
+   "Learned test v1": 1.0,
+   "Dip test (PCA)": 0.75,
+   "Dip test (distances)": 0.97,
+   "Hopkins > 0.75": 1.0,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.61
+  },
+  "Held-out shapes, K=2..4": {
+   "Learned test v2 (rich prior)": 1.0,
+   "Learned test v1": 1.0,
+   "Dip test (PCA)": 1.0,
+   "Dip test (distances)": 1.0,
+   "Hopkins > 0.75": 1.0,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.91
+  },
+  "Never-seen shapes, K=2..4": {
+   "Learned test v2 (rich prior)": 1.0,
+   "Learned test v1": 1.0,
+   "Dip test (PCA)": 1.0,
+   "Dip test (distances)": 1.0,
+   "Hopkins > 0.75": 0.99,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.93
+  }
+ }
+}

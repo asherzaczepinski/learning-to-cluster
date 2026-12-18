@@ -1,0 +1,94 @@
+# Research log (while Asher is away, Dec 17, 2026)
+
+Rules: never rent the Vast GPU or spend money; never play audio in tests; report failures honestly; update the
+localhost:4317 site after each milestone.
+
+## Plan (in order)
+
+1. [x] **Fragment calibration for zoom-in** (the selection-bias risk): measure the "any clusters?" test's false alarms
+   on the actual pieces the clusterer cuts out, recalibrate the "sure" threshold on them, re-run the zoom benchmark.
+2. [x] **Ablation: swap the learned test for classic ones inside the same zoom loop** (dip test on the main direction,
+   dip on distances, G-means' Anderson-Darling test). Shows whether the learned test is what makes zoom-in work.
+3. [x] **Real benchmark datasets**: Gagolewski's clustering benchmark battery (2-D sets with reference labels, many
+   multi-scale). Score zoom-in, one pass, HDBSCAN, DipMeans-style, k-means.
+3b. [ ] **Clusterer v2 (many clusters + overlap)**: RUNNING, then re-run realdata/eval_real.py with ckpt2 (also zoom with merge off).
+4. [ ] **Context-aware zoom** (Asher's "knowing the density / surrounding groups"): zoom in but keep nearby points as
+   context tokens with a focus flag; short retraining.
+5. [x] **Router v2**: smoothness penalty so neighbors trust the same algorithm; harder mixed scenes (touching blobs
+   next to moons); retrain and re-score.
+6. [x] **Paper draft outline** (`PAPER_DRAFT.md`) with every result so far, honest limitations, must-cite list.
+7. [ ] Later / needs GPU or Asher's OK: error-bar repeats + leave-one-family-out on Vast; higher dimensions (v3 prior).
+
+## Done
+
+- Clustering transformer (`proto/`): avg ARI 0.97 vs HDBSCAN 0.80 (in-distribution).
+- Clusterability test v1 -> v2 (`clusterability/`): v2 25% false alarms on never-seen shapes vs 32-37% classic.
+- Router (`router/`, Asher's idea): local 0.84 > global 0.80; LWCA 0.74.
+- Zoom-in (`zoom/`, Asher's idea): multi-scale 0.61 -> 0.96; avg 0.92 -> 0.96; DipMeans-style 0.54; HDBSCAN 0.83.
+  Novelty check: the combination (learned clusterer + calibrated learned test in a zoom loop) appears new.
+
+## Entries
+
+### 18:00 Fragment calibration + classic-test ablation (plan items 1-2) DONE
+- Selection bias is real: on 2,328 true single-cluster pieces cut out by the clusterer, the "sure" threshold (1% on
+  clean clusters) false-alarmed 5.6%; the 5% threshold 13.2%. Recalibrated on pieces (99th pct -> 0.997).
+- Zoom ablation (`zoom/results/zoom2.md`, 40 datasets/suite): piece-calibrated learned test multi-scale 0.92, avg 0.95,
+  right K 84%; classic tests in the same loop: dip 0.88/0.95/81%, dip-dist 0.88/0.94/79%, G-means 0.90/0.93/73%;
+  one pass 0.57/0.91/76%. **The zoom loop does most of the work; the learned test adds a smaller gain.** Seed-to-seed
+  noise is ~0.05 on multi-scale, so running a paired test with 200 datasets + bootstrap CIs (`zoom/paired.py`).
+- Bug fixed: macOS segfault when scipy/sklearn load before torch (OpenMP clash). Import torch first.
+
+### 18:10 Real benchmark (plan item 3) RUNNING
+- Downloaded 60 sets from Gagolewski's battery (github.com/gagolews/clustering-data-v1), 2-D only, 3 x 400-pt subsamples.
+
+### 18:35 Real benchmark (plan item 3) DONE: humbling
+- 56 two-dimensional Gagolewski sets, 3 x 400-pt subsamples (`realdata/results.md`). Mean ARI: HDBSCAN 0.589, zoom-in
+  0.517, one pass 0.508, DipMeans-style 0.330 (spectral / k-means given true K: 0.690 / 0.540).
+- Wins: isolation 0.86 (HDBSCAN 0.13), z1 0.59 (0.01), windows, x2, jain, pathbased; zoom fixes zigzag 0.41->1.00,
+  unbalance 0.75->1.00, r15 0.30->0.69.
+- Failures: (a) many clusters (a1-a3, d31, s1-s4: trained on K<=8); (b) overlapping Gaussians labeled as separate
+  clusters (s3, s4, engytime): our "one cluster = one lump" definition disagrees with the benchmark's convention;
+  (c) merge step hurts on overlap (fuzzyx 0.77 -> 0.12).
+- Fix started: clusterer v2 (`proto/ckpt2.pt`), fine-tuned 35 min on a wider mix (`train2`: + 8-30 clusters,
+  + overlapping Gaussians labeled by component, n up to 560). Then re-run real + synthetic benchmarks, with and
+  without the merge step.
+
+### 18:45 Paired significance test DONE (`zoom/results/paired.md`): the learned test does matter
+- 200 multi-scale datasets, same data for every method, bootstrap 95% CIs. Learned (piece-calibrated) 0.929 vs dip
+  0.897 (+0.032 [+0.025, +0.039]), dip-dist 0.898 (+0.032), G-means 0.903 (+0.026): **significantly better than every
+  classic test**. Zoom vs no zoom: +0.349 [+0.336, +0.361].
+- Never-seen shapes (100): learned 0.986; beats dip-dist (+0.037) and G-means (+0.163), ties dip. Scenes / noisy:
+  ties everywhere, never significantly worse.
+
+### 19:00 Paper outline + site update DONE; overnight queue RUNNING
+- `PAPER_DRAFT.md`: title, abstract, contributions, method, must-cite list, results table, limitations, TODOs.
+- Site: "While you were away" summary at the top; zoom section now has the paired test and the real benchmark.
+- `run_queue.sh` (progress in `QUEUE_STATUS.txt`): clusterer v2 training -> real benchmark v2 -> router v2 data ->
+  router v2 (smooth=0.05) + global v2 training -> router v2 eval on harder scenes.
+
+### 18:55 Clusterer v2 on the real benchmark DONE: now beats HDBSCAN
+- `realdata/results_v2.md`: one pass v2 **0.646**, zoom v2 split-only 0.641, split+merge 0.631; HDBSCAN 0.589;
+  k-means given K 0.540; spectral given K 0.690. Zoom v2 beats HDBSCAN on 34/56 datasets.
+- Gains: r15 0.30->0.97, d31 0.01->0.84, engytime 0.00->0.82, a3 0.03->0.75, s3 0.02->0.64, wingnut 0->0.73.
+- Losses (over-splitting from the overlap training): windows 0.82->0.10, twodiamonds 0.99->0.73, lsun 0.93->0.66,
+  pathbased 0.82->0.61, z3 0.95->0.66.
+- Zoom adds nothing on this real benchmark (few multi-scale sets); its win stays on multi-scale data.
+- Caveat for the paper: the new "many blobs on a grid" generator resembles the SIPU A-sets in spirit (never trained on
+  benchmark data itself). Also v2's val loss on the ORIGINAL synthetic mix improved (0.092 -> 0.075).
+- Next idea: the zoom test (trained on "one lump = one cluster") and clusterer v2 (trained "overlapping Gaussians =
+  separate") disagree on overlap; retrain the test with the same convention, or make the convention a switch.
+
+### 19:15 Router v2 (plan item 5) DONE: beats the oracle on hard mixed scenes
+- `router/results/router_v2.md` (test_v2.npz, 60/suite): hard mixed scenes: router v2 **0.93** vs oracle best single
+  algorithm 0.80, global router v2 0.79, LWCA 0.76, end-to-end transformer 0.83. Average over 8 suites: router v2 0.83 =
+  oracle 0.83 > global 0.78 > LWCA 0.73 (end-to-end 0.93).
+- Trust map on hard scenes (`router/results/router_map_hard.png`): touching blobs -> k-means, moons/cores -> HDBSCAN,
+  rings -> spectral. Smoothness penalty 0.05 made whole blobs agree; moons still slightly mixed.
+- Caveat: hard scenes are in the router's training mix (in-distribution); the oracle and LWCA are training-free.
+
+### 19:25 Context-aware zoom (plan item 4) RUNNING
+- `proto/model.py`: optional focus channel (1 = cluster me, 0 = context). `proto/train_ctx.py`: focus = 1-3 neighboring
+  true clusters (20% of the time half a cluster, like a bad coarse cut) + nearest outside points as context; normalized
+  by the focus points (the zoom); graded only on focus pairs. Warm start from clusterer v2; 30 min.
+- `zoom/zoom.py`: `context=` option; refining a group shows the model its nearest outside points.
+- `zoom/eval_ctx.py`: paired with/without context on synthetic suites + the 56 real sets. Runs after training.

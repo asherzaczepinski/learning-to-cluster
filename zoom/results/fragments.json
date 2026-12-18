@@ -1,0 +1,8 @@
+{
+ "fragments": 2328,
+ "false_alarm_at_current_sure_threshold": 0.05627147766323024,
+ "false_alarm_at_5pct_threshold": 0.13187285223367698,
+ "current_sure_threshold": 0.658194899559021,
+ "fragment_calibrated_sure_threshold": 0.9967156010866165,
+ "fragment_calibrated_5pct_threshold": 0.784269779920578
+}

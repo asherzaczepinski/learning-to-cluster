@@ -1,0 +1,187 @@
+{
+ "rows": {
+  "Zoom-in, learned test, calibrated on pieces (99%)": {
+   "multiscale": 0.9169715339251336,
+   "scenes": 0.9598668656905577,
+   "noisy": 0.8451858463177826,
+   "moons": 0.9964589333123414,
+   "rings": 0.9720548277184049,
+   "spirals": 0.9990191067453977,
+   "unseen": 0.9928464117849147
+  },
+  "Zoom-in, learned test, calibrated on pieces (95%)": {
+   "multiscale": 0.9066175175136152,
+   "scenes": 0.9591070656160067,
+   "noisy": 0.8516803970939633,
+   "moons": 0.9850340016240408,
+   "rings": 0.9720548277184049,
+   "spirals": 0.9990191067453977,
+   "unseen": 0.9630502731843933
+  },
+  "Zoom-in, learned test, original threshold": {
+   "multiscale": 0.901856891504542,
+   "scenes": 0.9591070656160067,
+   "noisy": 0.8509789199026153,
+   "moons": 0.9850340016240408,
+   "rings": 0.9720548277184049,
+   "spirals": 0.9990191067453977,
+   "unseen": 0.9450424750469004
+  },
+  "Zoom-in, Dip test, main direction": {
+   "multiscale": 0.884345312208413,
+   "scenes": 0.9608548798612804,
+   "noisy": 0.8496839504587808,
+   "moons": 0.9850340016240408,
+   "rings": 0.972944363165458,
+   "spirals": 0.9990191067453977,
+   "unseen": 0.9956514009656245
+  },
+  "Zoom-in, Dip test, distances": {
+   "multiscale": 0.8830870416960703,
+   "scenes": 0.956891361237493,
+   "noisy": 0.8427186328372352,
+   "moons": 0.983641518795506,
+   "rings": 0.9720548277184049,
+   "spirals": 0.999323077091644,
+   "unseen": 0.9709415661897143
+  },
+  "Zoom-in, G-means (Anderson-Darling)": {
+   "multiscale": 0.9018874008273603,
+   "scenes": 0.9647111018030877,
+   "noisy": 0.8525018493656589,
+   "moons": 0.9850340016240408,
+   "rings": 0.972944363165458,
+   "spirals": 0.999323077091644,
+   "unseen": 0.80161517151436
+  },
+  "One pass (transformer)": {
+   "multiscale": 0.5708198263042048,
+   "scenes": 0.9621183553222785,
+   "noisy": 0.8508204181000896,
+   "moons": 0.9970309331404177,
+   "rings": 0.9936200620819747,
+   "spirals": 0.999323077091644,
+   "unseen": 0.9613125652756747
+  },
+  "HDBSCAN": {
+   "multiscale": 0.8454293693155884,
+   "scenes": 0.8005771203567591,
+   "noisy": 0.818211272947482,
+   "moons": 0.8024891904737845,
+   "rings": 0.515838419727378,
+   "spirals": 0.982489503666607,
+   "unseen": 0.9972882568499524
+  },
+  "Dip-test splitting with k-means (DipMeans-style)": {
+   "multiscale": 0.7638070920826057,
+   "scenes": 0.7188934386926373,
+   "noisy": 0.6275215659363318,
+   "moons": 0.17630421893132925,
+   "rings": 0.0011592550728970182,
+   "spirals": 0.3790589251264046,
+   "unseen": 0.921684093162958
+  }
+ },
+ "kacc": {
+  "Zoom-in, learned test, calibrated on pieces (99%)": {
+   "multiscale": 0.675,
+   "scenes": 0.825,
+   "noisy": 0.675,
+   "moons": 1.0,
+   "rings": 0.975,
+   "spirals": 0.95,
+   "unseen": 0.8
+  },
+  "Zoom-in, learned test, calibrated on pieces (95%)": {
+   "multiscale": 0.625,
+   "scenes": 0.775,
+   "noisy": 0.625,
+   "moons": 1.0,
+   "rings": 0.975,
+   "spirals": 0.95,
+   "unseen": 0.525
+  },
+  "Zoom-in, learned test, original threshold": {
+   "multiscale": 0.575,
+   "scenes": 0.775,
+   "noisy": 0.6,
+   "moons": 1.0,
+   "rings": 0.975,
+   "spirals": 0.95,
+   "unseen": 0.5
+  },
+  "Zoom-in, Dip test, main direction": {
+   "multiscale": 0.45,
+   "scenes": 0.725,
+   "noisy": 0.725,
+   "moons": 1.0,
+   "rings": 0.975,
+   "spirals": 0.95,
+   "unseen": 0.85
+  },
+  "Zoom-in, Dip test, distances": {
+   "multiscale": 0.45,
+   "scenes": 0.725,
+   "noisy": 0.7,
+   "moons": 0.975,
+   "rings": 0.975,
+   "spirals": 0.975,
+   "unseen": 0.725
+  },
+  "Zoom-in, G-means (Anderson-Darling)": {
+   "multiscale": 0.5,
+   "scenes": 0.725,
+   "noisy": 0.725,
+   "moons": 1.0,
+   "rings": 0.975,
+   "spirals": 0.975,
+   "unseen": 0.225
+  },
+  "One pass (transformer)": {
+   "multiscale": 0.025,
+   "scenes": 0.725,
+   "noisy": 0.725,
+   "moons": 1.0,
+   "rings": 1.0,
+   "spirals": 0.975,
+   "unseen": 0.875
+  },
+  "HDBSCAN": {
+   "multiscale": 0.4,
+   "scenes": 0.475,
+   "noisy": 0.45,
+   "moons": 0.45,
+   "rings": 0.2,
+   "spirals": 0.75,
+   "unseen": 0.9
+  },
+  "Dip-test splitting with k-means (DipMeans-style)": {
+   "multiscale": 0.175,
+   "scenes": 0.375,
+   "noisy": 0.3,
+   "moons": 0.375,
+   "rings": 0.175,
+   "spirals": 0.125,
+   "unseen": 0.65
+  }
+ },
+ "single": {
+  "Zoom-in, learned test, calibrated on pieces (99%)": 1.0,
+  "Zoom-in, learned test, calibrated on pieces (95%)": 1.0,
+  "Zoom-in, learned test, original threshold": 1.0,
+  "Zoom-in, Dip test, main direction": 1.0,
+  "Zoom-in, Dip test, distances": 1.0,
+  "Zoom-in, G-means (Anderson-Darling)": 1.0,
+  "One pass (transformer)": 1.0,
+  "HDBSCAN": 0.0,
+  "Dip-test splitting with k-means (DipMeans-style)": 0.7
+ },
+ "fragments": {
+  "fragments": 2328,
+  "false_alarm_at_current_sure_threshold": 0.05627147766323024,
+  "false_alarm_at_5pct_threshold": 0.13187285223367698,
+  "current_sure_threshold": 0.658194899559021,
+  "fragment_calibrated_sure_threshold": 0.9967156010866165,
+  "fragment_calibrated_5pct_threshold": 0.784269779920578
+ }
+}

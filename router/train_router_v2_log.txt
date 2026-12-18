@@ -1,0 +1,16 @@
+warm start; new params: ['gate.0.weight', 'gate.0.bias', 'gate.2.weight', 'gate.2.bias']
+step    250    1.9 min  train 0.3404  val 0.3179
+step    500    3.7 min  train 0.3032  val 0.3052
+step    750    5.6 min  train 0.3116  val 0.2957
+step   1000    7.4 min  train 0.2850  val 0.2982
+step   1250    9.5 min  train 0.2870  val 0.2876
+step   1500   11.2 min  train 0.2813  val 0.2813
+step   1750   12.9 min  train 0.2763  val 0.2776
+step   2000   14.6 min  train 0.2665  val 0.2734
+step   2250   16.3 min  train 0.2637  val 0.2703
+step   2500   18.0 min  train 0.2630  val 0.2698
+step   2750   19.6 min  train 0.2721  val 0.2679
+step   3000   21.2 min  train 0.2704  val 0.2687
+step   3250   22.9 min  train 0.2574  val 0.2687
+step   3500   24.5 min  train 0.2417  val 0.2687
+done: 3578 steps in 25.0 min

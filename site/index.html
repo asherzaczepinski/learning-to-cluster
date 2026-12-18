@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Learning to Cluster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,750;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #19213a; --ink2: #4a5573; --ink3: #8a93ad; --rule: #dde3ee; --wash: #f3f6fb; --paper: #fff;
+    --blue: #2f6feb; --rose: #e5407a; --amber: #e89a0c; --mint: #10a374; --violet: #7b5cfa; --cyan: #0b9bbe; --orange: #f2661f; --slate: #5b6683;
+    --display: "Bricolage Grotesque", "Figtree", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 "Figtree", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--display); letter-spacing: -0.025em; line-height: 1.08; margin: 0; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  p { margin: 0 0 14px; }
+
+  header.hero { padding: 64px 0 28px; }
+  .hero h1 { font-size: clamp(48px, 8vw, 104px); font-weight: 800; letter-spacing: -0.045em; line-height: 0.92; }
+  .hero .sub { font-size: clamp(19px, 2.1vw, 23px); color: var(--ink2); max-width: 760px; margin: 22px 0 0; line-height: 1.45; }
+  .verdict { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 36px; border-top: 2px solid var(--ink); }
+  .verdict > div { padding: 16px 22px 4px 0; }
+  .verdict > div + div { padding-left: 22px; border-left: 1px solid var(--rule); }
+  .verdict b { display: block; font-family: var(--display); font-size: 25px; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .verdict .q { font-size: 14.5px; font-weight: 700; color: var(--ink3); }
+  .verdict p { font-size: 15.5px; color: var(--ink2); margin: 0; }
+  .yes { color: var(--mint); } .no { color: var(--rose); } .maybe { color: var(--amber); }
+
+  section { padding: 56px 0 8px; }
+  section > h2 { font-size: clamp(32px, 4.2vw, 48px); margin-bottom: 10px; }
+  .lede { color: var(--ink2); max-width: 760px; font-size: 18px; }
+
+  /* demo */
+  .demo { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 22px; margin-top: 20px; }
+  .panel { border: 1px solid var(--rule); border-radius: 16px; padding: 12px; background: #fff; }
+  .panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 2px 4px 8px; }
+  .panel-head h3 { font-size: 19px; }
+  .panel-head span { font-size: 14px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+  canvas { display: block; width: 100%; border-radius: 10px; background: var(--wash); touch-action: none; }
+  #main { cursor: crosshair; aspect-ratio: 1; }
+  .side { display: grid; gap: 14px; align-content: start; }
+  .side .panel { padding: 10px; }
+  .side canvas { aspect-ratio: 1.6; }
+  .side .panel-head h3 { font-size: 16.5px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 14px; }
+  .chip { font: inherit; font-size: 14.5px; font-weight: 650; color: var(--ink2); background: #fff; border: 1.5px solid var(--rule); border-radius: 999px; padding: 4px 13px; cursor: pointer; }
+  .chip:hover { border-color: var(--ink3); }
+  .chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip.act { border-color: var(--ink); color: var(--ink); }
+  .hint { font-size: 14.5px; color: var(--ink2); margin-top: 10px; }
+  .hint kbd { font: 600 12.5px "Figtree"; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; background: var(--wash); }
+  .readout { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 12px; font-size: 15px; color: var(--ink2); }
+  .readout b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .err { color: var(--rose); font-weight: 600; }
+  .verdict-box { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--wash); font-size: 15px; color: var(--ink2); display: none; }
+  .verdict-box.show { display: block; }
+  .verdict-box b.v { font-family: var(--display); font-size: 21px; letter-spacing: -0.02em; display: block; margin-bottom: 2px; }
+  .vbar { height: 8px; border-radius: 99px; background: #e3e8f1; position: relative; margin: 8px 0 4px; }
+  .vbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; }
+  .vbar s { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); }
+
+  /* training chart */
+  .train { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 28px; align-items: center; margin-top: 18px; }
+  .chart { border: 1px solid var(--rule); border-radius: 16px; padding: 14px; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .big-n { font-family: var(--display); font-weight: 800; font-size: 54px; letter-spacing: -0.03em; line-height: 1; }
+  .train .lab { font-size: 14.5px; color: var(--ink3); font-weight: 650; margin-bottom: 4px; }
+  .train .stat + .stat { margin-top: 18px; }
+  .live { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; color: var(--mint); }
+  .live i { width: 9px; height: 9px; border-radius: 50%; background: var(--mint); animation: pulse 1.4s infinite; }
+  @keyframes pulse { 50% { opacity: 0.3; } }
+  @media (prefers-reduced-motion: reduce) { .live i { animation: none; } }
+
+  /* pipeline */
+  .pipe { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; counter-reset: s; }
+  .pipe li { counter-increment: s; border-top: 4px solid var(--c); padding-top: 12px; }
+  .pipe li::before { content: counter(s); font-family: var(--display); font-weight: 800; font-size: 30px; color: var(--c); display: block; line-height: 1; margin-bottom: 8px; }
+  .pipe h3 { font-size: 19px; margin-bottom: 6px; }
+  .pipe p { font-size: 15.5px; color: var(--ink2); margin: 0; }
+  .eq { font-family: var(--display); font-size: 22px; text-align: center; margin: 30px 0 6px; padding: 18px; background: var(--wash); border-radius: 14px; }
+  .eq .v { color: var(--violet); } .eq .b { color: var(--blue); }
+  .why { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 26px; }
+  .why h3 { font-size: 21px; margin-bottom: 8px; }
+  .why ul { margin: 0; padding-left: 20px; color: var(--ink2); }
+  .why li { margin-bottom: 8px; }
+  .why li b { color: var(--ink); }
+
+  /* tables */
+  table { border-collapse: collapse; width: 100%; font-size: 15.5px; margin-top: 18px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-size: 14px; color: var(--ink3); font-weight: 700; border-bottom: 2px solid var(--ink); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 1px 9px; border-radius: 6px; white-space: nowrap; }
+  .tag.done { background: #fde8ef; color: #b8245a; } .tag.open { background: #e5f6ef; color: #0b7a57; } .tag.part { background: #fdf1dc; color: #a56a00; }
+  .tbl-scroll { overflow-x: auto; }
+  .ideas { counter-reset: i; list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 32px; }
+  .ideas li { counter-increment: i; padding-left: 44px; position: relative; color: var(--ink2); }
+  .ideas li::before { content: counter(i); position: absolute; left: 0; top: -4px; font-family: var(--display); font-weight: 800; font-size: 30px; color: var(--mint); }
+  .ideas b { color: var(--ink); display: block; font-family: var(--display); font-size: 19.5px; letter-spacing: -0.015em; margin-bottom: 2px; }
+  .pick { margin-top: 22px; padding: 16px 20px; border-left: 4px solid var(--mint); background: #f1faf6; border-radius: 0 12px 12px 0; }
+  #results-body img { width: 100%; border: 1px solid var(--rule); border-radius: 14px; margin-top: 18px; }
+  .best { font-weight: 800; color: var(--mint); }
+  .h3 { font-size: 23px; margin: 26px 0 6px; }
+  .sys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+  .sys-card { position: relative; border: 1px solid var(--rule); border-top: 5px solid var(--c); border-radius: 14px; padding: 18px 20px 14px; }
+  .sys-n { position: absolute; right: 18px; top: 10px; font-family: var(--display); font-weight: 800; font-size: 34px; color: var(--c); opacity: 0.35; }
+  .sys-card h3 { font-size: 22px; }
+  .sys-what { color: var(--c); font-weight: 700; margin: 2px 0 10px; }
+  .sys-card p { font-size: 15.5px; color: var(--ink2); margin: 10px 0 0; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .flow span { font-size: 13.5px; font-weight: 650; background: var(--wash); border-radius: 8px; padding: 3px 9px; color: var(--ink); }
+  .flow i { width: 14px; height: 2px; background: var(--c); position: relative; }
+  .flow i::after { content: ""; position: absolute; right: -2px; top: -3px; border-left: 5px solid var(--c); border-top: 4px solid transparent; border-bottom: 4px solid transparent; }
+  .new-list { color: var(--ink2); padding-left: 20px; } .new-list li { margin-bottom: 10px; } .new-list b { color: var(--ink); }
+  .gloss { display: grid; grid-template-columns: 150px 1fr; gap: 8px 18px; margin: 12px 0 0; font-size: 15.5px; }
+  .gloss dt { font-weight: 750; font-family: var(--display); } .gloss dd { margin: 0; color: var(--ink2); }
+  @media (max-width: 760px) { .sys { grid-template-columns: 1fr; } .gloss { grid-template-columns: 1fr; } .gloss dd { margin-bottom: 8px; } }
+  .away { margin-top: 30px; padding: 26px 28px 18px; background: #f1faf6; border-left: 5px solid var(--mint); border-radius: 0 16px 16px 0; }
+  .away h2 { font-size: clamp(28px, 3.4vw, 38px); }
+  .away-list { margin: 14px 0 0; padding-left: 22px; color: var(--ink2); }
+  .away-list li { margin-bottom: 10px; }
+  .away-list b { color: var(--ink); }
+  img.fig { width: 100%; border: 1px solid var(--rule); border-radius: 14px; margin-top: 18px; background: #fff; }
+  footer { padding: 56px 0 64px; color: var(--ink3); font-size: 14.5px; }
+  footer code { font-size: 13.5px; background: var(--wash); padding: 1px 6px; border-radius: 5px; }
+
+  @media (max-width: 900px) {
+    .demo, .train, .why, .ideas { grid-template-columns: 1fr; }
+    .side { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .side .panel { padding: 6px; } .side .panel-head { flex-direction: column; gap: 0; } .side .panel-head h3 { font-size: 14px; }
+    .pipe { grid-template-columns: 1fr 1fr; }
+    .verdict { grid-template-columns: 1fr; }
+    .verdict > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
+  }
+  @media (max-width: 520px) { .side { grid-template-columns: 1fr; } .pipe { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>Learning to Cluster</h1>
+    <p class="sub">Can a transformer learn what a cluster <em>is</em>, just by seeing millions of made-up examples? A look at the idea from your ChatGPT chat: what's been done, how it works, and a model trained on this Mac that you can poke below.</p>
+    <div class="verdict">
+      <div><span class="q">Is it feasible?</span><b class="yes">Very</b><p>A small version trains on this MacBook in 25 minutes. The big published ones took 40 to 90 GPU-hours.</p></div>
+      <div><span class="q">Is it new?</span><b class="no">The core idea, no</b><p>Learned clustering papers go back to 2019. The best, TabClustPFN (2026), trained on about 5 million synthetic datasets.</p></div>
+      <div><span class="q">Is there room?</span><b class="maybe">Yes, in the corners</b><p>Outputting a whole hierarchy, saying &ldquo;there are no clusters,&rdquo; and honest tests on shapes the model never saw.</p></div>
+    </div>
+  </header>
+
+
+  <section id="away" class="away">
+    <h2>While you were away</h2>
+    <p class="lede" id="away-updated">Updated Dec 17, evening. Next steps: <code>NEXT_STEPS.md</code>. Full details: <code>RESEARCH_LOG.md</code> and <code>PAPER_DRAFT.md</code> in the project folder.</p>
+    <ol class="away-list">
+      <li><b>Zoom-in holds up statistically.</b> On 200 multi-scale datasets, zoom-in scores 0.929 vs 0.580 without zooming (+0.349, 95% interval +0.336 to +0.361).</li>
+      <li><b>The learned test is what makes it best.</b> Inside the same zoom loop, the learned test beats the dip test, dip-on-distances and G-means by +0.026 to +0.032. All three 95% intervals are above zero. It's never significantly worse anywhere.</li>
+      <li><b>Found and fixed a hidden bias.</b> Pieces cut out by the clusterer look &ldquo;splittable&rdquo; more often than clean clusters: the 1% threshold actually false-alarmed 5.6% of the time. Re-calibrating on real pieces fixed it, and the right-number-of-clusters rate rose from 77% to 84%.</li>
+      <li><b>Real data: humbling at first, then a win.</b> On 56 real benchmark datasets, HDBSCAN (0.589) first beat zoom-in (0.517): the model collapsed on datasets with 15&ndash;50 clusters and on overlapping blobs. I retrained it on exactly those cases (35 minutes on your Mac). <b>Now it beats HDBSCAN: 0.646 vs 0.589</b> (r15 0.30 &rarr; 0.97, d31 0.01 &rarr; 0.84). Some new over-splitting (windows 0.82 &rarr; 0.10) is the cost.</li>
+      <li><b>Your router now beats the oracle.</b> On hard mixed scenes (touching blobs next to moons), router v2 scores 0.93 vs 0.80 for a cheating oracle that picks the best single algorithm, and 0.79 for the same network making one global choice. The trust map shows touching blobs trusting k-means, moons trusting HDBSCAN, rings trusting spectral.</li>
+      <li><b>A paper outline is written</b> (<code>PAPER_DRAFT.md</code>): title, abstract, contributions, must-cite list, results table, limitations.</li>
+      <li><b>Next up:</b> fix the new clusterer's over-splitting, and context-aware zoom (keep neighbors in view while zoomed in).</li>
+    </ol>
+  </section>
+
+  <section id="system">
+    <h2>How the whole system works</h2>
+    <p class="lede">Four pieces, all built on the same small transformer (1.2 million numbers, trained on this MacBook). Each one reads a cloud of points the way GPT reads words: every point looks at every other point. None of them is told what a cluster is. They learn it from millions of made-up puzzles where the answer is known.</p>
+
+    <div class="sys">
+      <div class="sys-card" style="--c: var(--blue)">
+        <div class="sys-n">1</div>
+        <h3>The clusterer</h3>
+        <p class="sys-what">Groups points.</p>
+        <div class="flow"><span>points</span><i></i><span>transformer</span><i></i><span>&ldquo;same group?&rdquo; for every pair</span><i></i><span>groups</span></div>
+        <p>For every pair of points it outputs the probability they belong together, then merges points that probably belong together. The number of groups falls out on its own. v2 also practiced on 8&ndash;30 groups and overlapping blobs, and now beats HDBSCAN on 56 real datasets.</p>
+      </div>
+      <div class="sys-card" style="--c: var(--mint)">
+        <div class="sys-n">2</div>
+        <h3>The &ldquo;any clusters?&rdquo; test</h3>
+        <p class="sys-what">Answers: one group, or several?</p>
+        <div class="flow"><span>points</span><i></i><span>transformer</span><i></i><span>score 0&ndash;1</span><i></i><span>above the line = several</span></div>
+        <p>The line is set like a real statistical test, so at most a few percent of true single groups cross it. The key trick: its &ldquo;several groups&rdquo; practice examples are built from the <em>same shapes</em> as its single ones, pulled apart. That way it can't cheat by recognizing shapes; it has to look for gaps.</p>
+      </div>
+      <div class="sys-card" style="--c: var(--violet)">
+        <div class="sys-n">3</div>
+        <h3>Zoom-in (your idea)</h3>
+        <p class="sys-what">Finds groups at every scale.</p>
+        <div class="flow"><span>rough groups</span><i></i><span>zoom into one</span><i></i><span>test: really several?</span><i></i><span>only if sure: split, repeat</span><i></i><span>merge look-alike neighbors</span></div>
+        <p>From far away, tiny groups look like one dot. Zooming rescales each group to fill the view, and the test (piece 2) decides whether to split. It's calibrated on real pieces, not clean examples, because pieces fool the test more. A version that keeps the surroundings in view while zoomed in is being tested now.</p>
+      </div>
+      <div class="sys-card" style="--c: var(--rose)">
+        <div class="sys-n">4</div>
+        <h3>The router (your idea)</h3>
+        <p class="sys-what">Uses a different classic algorithm in each region.</p>
+        <div class="flow"><span>run 11 classic algorithms</span><i></i><span>transformer: who to trust, point by point</span><i></i><span>blend their answers</span><i></i><span>groups</span></div>
+        <p>Touching round blobs need k-means; moons need a density method; rings need spectral clustering. The router learns which one to trust where, and on scenes that mix them it beats even a cheating oracle that picks the best single algorithm.</p>
+      </div>
+    </div>
+
+    <h3 class="h3">What's actually new</h3>
+    <ul class="new-list">
+      <li><b>Zoom-in with a learned, calibrated stopping test.</b> Splitting while a test says &ldquo;several&rdquo; is old (X-means 2000, G-means 2003, Dip-means 2012), and transformers that cluster exist (2019&ndash;2026). Putting a learned clusterer and a calibrated learned test inside a zoom loop is the new part, and it significantly beats the classic tests in the same loop.</li>
+      <li><b>A pitfall and its fix.</b> Learned clusterability tests trained on too few shapes fail on new ones (85% false alarms). A shape-neutral training set fixes most of it, and pieces cut out by the clusterer need their own calibration (the 1% line was really 5.6%).</li>
+      <li><b>Per-region routing between different algorithms,</b> trained once and used on new data with no retraining, with a trust map you can read.</li>
+    </ul>
+
+    <h3 class="h3">Mini glossary</h3>
+    <dl class="gloss">
+      <dt>ARI</dt><dd>Adjusted Rand Index: how well a clustering matches the true groups. 1.00 = perfect, 0 = random guessing. It doesn't care what the groups are named.</dd>
+      <dt>Calibrated</dt><dd>The &ldquo;yes&rdquo; line is set from data, so you know how often it's wrong on true single groups (about 1&ndash;5%).</dd>
+      <dt>Prior / generator</dt><dd>The code that makes the practice puzzles. Whatever it makes is what the model believes a cluster is.</dd>
+      <dt>Amortized / PFN</dt><dd>Pay once to train on millions of puzzles, then solve each new dataset instantly in one pass, with no per-dataset fitting.</dd>
+      <dt>Oracle</dt><dd>A cheating baseline that peeks at the answer (here: always picks the best algorithm). A real method beating it is a strong result.</dd>
+      <dt>95% CI</dt><dd>Confidence interval: the range the true difference probably lies in. If it doesn't include 0, the difference is real, not luck.</dd>
+    </dl>
+  </section>
+
+  <section id="demo">
+    <h2>Try the model</h2>
+    <p class="lede">Pick a puzzle or paint your own points. The big panel is the transformer; on the right, three classic algorithms get the same points. Hover over any point to see what the model thinks: everything it believes belongs with that point lights up.</p>
+    <div class="controls" id="presets"></div>
+    <div class="demo">
+      <div class="panel">
+        <div class="panel-head"><h3>Transformer (ours)</h3><span id="ours-score"></span></div>
+        <canvas id="main" aria-label="Points colored by the transformer's clusters. Click and drag to add points."></canvas>
+        <div class="readout" id="readout"></div>
+        <div class="verdict-box" id="structure"></div>
+      </div>
+      <div class="side">
+        <div class="panel"><div class="panel-head"><h3>k-means</h3><span id="kmeans-score"></span></div><canvas id="c-kmeans" aria-label="k-means clusters"></canvas></div>
+        <div class="panel"><div class="panel-head"><h3>HDBSCAN</h3><span id="hdbscan-score"></span></div><canvas id="c-hdbscan" aria-label="HDBSCAN clusters"></canvas></div>
+        <div class="panel"><div class="panel-head"><h3>Spectral</h3><span id="spectral-score"></span></div><canvas id="c-spectral" aria-label="Spectral clustering clusters"></canvas></div>
+      </div>
+    </div>
+    <p class="hint">Click and drag on the big panel to paint points. Hold <kbd>Shift</kbd> for a tight brush, <kbd>Alt</kbd> to erase. Gray points are ones the model calls noise. k-means and spectral are handed the number of clusters the transformer found; the transformer and HDBSCAN work it out themselves. ARI scores compare to the true grouping (1.00 = perfect) and disappear once you edit.</p>
+  </section>
+
+  <section id="training">
+    <h2>Watching it learn</h2>
+    <p class="lede">The model trains on an endless stream of fresh random puzzles, so it can't memorize answers. The line is its error on puzzles it never trains on. The demo above always uses the newest checkpoint, so it gets better while you watch.</p>
+    <div class="train">
+      <div class="chart"><svg id="chart" viewBox="0 0 640 316" role="img" aria-label="Validation loss over training steps"></svg></div>
+      <div>
+        <div class="stat"><div class="lab">Status</div><div id="t-status">Loading</div></div>
+        <div class="stat"><div class="lab">Training steps</div><div class="big-n" id="t-steps">0</div></div>
+        <div class="stat"><div class="lab">Puzzles seen</div><div class="big-n" id="t-puzzles">0</div></div>
+        <div class="stat"><div class="lab">Error on unseen puzzles (pair cross-entropy)</div><div class="big-n" id="t-loss">&mdash;</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <p class="lede">The same trick as GPT. GPT is never taught grammar; it reads enough text that it learns it. This model is never told &ldquo;clusters are dense blobs&rdquo; or &ldquo;follow the curve.&rdquo; It sees enough puzzles with answers that it figures out what people mean by a cluster.</p>
+    <ol class="pipe">
+      <li style="--c: var(--amber)"><h3>Make puzzles</h3><p>A generator scatters blobs, arcs, rings, lines, spiral arms and noise, and remembers which shape made each point. This generator <em>is</em> the model's idea of a cluster.</p></li>
+      <li style="--c: var(--blue)"><h3>Points become tokens</h3><p>Each point's coordinates (plus sine and cosine features) become one token. No positional encoding: the points are a set, so order means nothing.</p></li>
+      <li style="--c: var(--violet)"><h3>Attention</h3><p>Six layers where every point looks at every other point. Early layers find neighbors; later ones chain neighbors into whole curves.</p></li>
+      <li style="--c: var(--rose)"><h3>Predict pairs</h3><p>For every pair of points: the probability they're in the same cluster. Pairs dodge the &ldquo;which cluster is #1?&rdquo; naming problem and never fix the number of clusters.</p></li>
+      <li style="--c: var(--mint)"><h3>Cut the graph</h3><p>Keep merging groups while their average &ldquo;same cluster&rdquo; probability stays above one half. The number of clusters falls out on its own.</p></li>
+    </ol>
+    <div class="eq"><span class="b">S<sub>ij</sub></span> = &sigma;( <span class="v">t</span> &middot; cos(<span class="v">u<sub>i</sub></span>, <span class="v">u<sub>j</sub></span>) + <span class="v">b</span> ) &nbsp;&asymp;&nbsp; P(point i and point j are in the same cluster)</div>
+    <p class="hint" style="text-align:center">u<sub>i</sub> is the transformer's output vector for point i. Training loss: binary cross-entropy against the true same-cluster matrix.</p>
+    <div class="why">
+      <div>
+        <h3>Why it could beat the classics</h3>
+        <ul>
+          <li><b>k-means</b> assumes round blobs and has to be told K.</li>
+          <li><b>DBSCAN / HDBSCAN</b> follow density, but need a density setting and struggle when densities differ.</li>
+          <li><b>A learned clusterer</b> can learn <em>when</em> to act like each one, from the context of the whole dataset. That automatic choice is the real prize.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Why it might not</h3>
+        <ul>
+          <li><b>It only knows its generator.</b> Real data (customers, genes, text embeddings) looks nothing like 2-D spirals.</li>
+          <li><b>Attention is N&sup2;.</b> 1,000 points means a million scores per layer. A million points is out of reach without tricks.</li>
+          <li><b>&ldquo;Correct&rdquo; is fuzzy.</b> Two touching blobs: one cluster or two? Your generator's answer becomes the model's opinion.</li>
+          <li><b>The classics are tough.</b> A 2026 benchmark of 131 real datasets found tuned deep clustering no better on average than k-means and spectral.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="prior">
+    <h2>What's already been done</h2>
+    <p class="lede">Checked against the papers themselves. Every paper the ChatGPT chat cited is real, but the obvious version of the idea is well covered.</p>
+    <div class="tbl-scroll">
+    <table>
+      <thead><tr><th>Idea</th><th>Status</th><th>Who</th></tr></thead>
+      <tbody>
+        <tr><td>Train on synthetic datasets, cluster new data in one pass, unknown K</td><td><span class="tag done">Done</span></td><td>DAC (2019), Neural Clustering Processes (2020), Cluster-PFN (2025), TabClustPFN (2026)</td></tr>
+        <tr><td>Attention outputs a pairwise &ldquo;same cluster&rdquo; matrix, then cut it</td><td><span class="tag done">Done</span></td><td><a href="https://arxiv.org/abs/2010.01040">Attention-Based Clustering</a> (2020): basically this prototype's design</td></tr>
+        <tr><td>Prove transformers can run k-means inside</td><td><span class="tag done">Done</span></td><td><a href="https://arxiv.org/abs/2506.19125">ICML 2026</a> and <a href="https://arxiv.org/abs/2610.09760">NeurIPS 2026</a> (IBM group)</td></tr>
+        <tr><td>Scale to huge datasets</td><td><span class="tag part">Partly</span></td><td>Inducing points (Set Transformer), local neighborhoods (face clustering GNNs), Cluster-PFN up to 20k points</td></tr>
+        <tr><td>Output a whole hierarchy in one pass, trained on synthetic data</td><td><span class="tag open">Open?</span></td><td>Only learned merge rules so far (2019, 2021, 2026)</td></tr>
+        <tr><td>Reliably say &ldquo;there are no clusters,&rdquo; tested against statistical clusterability tests</td><td><span class="tag open">Open?</span></td><td>TabClustPFN can't output K=1 at all; others never report it separately</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <table>
+      <thead><tr><th>Closest papers</th><th>What they did</th><th class="num">Compute</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://arxiv.org/abs/2601.21656"><b>TabClustPFN</b></a> (2026)</td><td>5.1M synthetic datasets (500 to 1000 points, up to 64 dimensions, 2 to 10 clusters). Learned cluster prototypes plus a second network that picks K. Best median rank on 44 real datasets, but not significantly better than tuned k-means or agglomerative.</td><td class="num">4&times; RTX 5090, ~92 GPU-hrs</td></tr>
+        <tr><td><a href="https://arxiv.org/abs/2510.24318"><b>Cluster-PFN</b></a> (2025)</td><td>Gaussian mixtures only, K from 1 to 10. Picks the right K far more often than BIC (64% vs 42% on easy 2-D data) and is ~50&times; faster than variational inference.</td><td class="num">1&times; L40, ~40 GPU-hrs</td></tr>
+        <tr><td><a href="https://arxiv.org/abs/1909.13433"><b>Deep Amortized Clustering</b></a> (2019)</td><td>Set Transformer that finds one cluster, removes it, repeats. ARI 0.97 on 3000 points / 12 clusters, 20&times; faster than the Bayesian baseline.</td><td class="num">not stated</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="room">
+    <h2>Where you could do something new</h2>
+    <ol class="ideas">
+      <li><b>&ldquo;There are no clusters&rdquo;</b>Train with plenty of single-blob and uniform data, then race the model against the dip test and other clusterability tests. Small, clean, laptop-sized.</li>
+      <li><b>Honest generalization tests</b>Everyone tests on data that looks like their generator. Build a benchmark of shapes the generator never makes and measure how badly learned clusterers break.</li>
+      <li><b>Hierarchy in one pass</b>Predict P(same cluster) at several zoom levels at once, so one forward pass gives the whole tree. Nobody seems to have done this PFN-style.</li>
+      <li><b>Scale</b>Inducing points or local neighborhoods to get from 1,000 points to 100,000 without the N&sup2; blowup.</li>
+    </ol>
+    <p class="pick"><b>My pick for you:</b> idea 1 or 2. The prototype in this folder already has K=1 data and a never-seen-shapes test, so you'd be extending working code, and the baselines are clear.</p>
+  </section>
+
+  <section id="results">
+    <h2>Prototype vs the classics</h2>
+    <div id="results-body"><p class="lede">Scores appear here when training finishes and the evaluation has run.</p></div>
+  </section>
+
+
+  <section id="test">
+    <h2>Direction 1: &ldquo;Are there any clusters at all?&rdquo;</h2>
+    <p class="lede">Before clustering anything, you'd like to know if there's structure to find. Classic tests answer this, but they get fooled by single clusters with odd shapes. A ring, for example, looks like &ldquo;two lumps&rdquo; when squashed onto a line. So we trained the transformer to answer yes or no, and calibrated it like a real statistical test: at most 5% false alarms on every shape it trained on.</p>
+    <h3 class="h3">Version 1 learned a cheat</h3>
+    <p class="lede">It practiced on 7 single-cluster shapes. It learned &ldquo;if it's one of my 7 shapes, it's one cluster; anything else is several.&rdquo; Perfect on familiar shapes, but a plain uniform square got called &ldquo;several clusters&rdquo; 87% of the time.</p>
+    <h3 class="h3">Version 2: shapes can't give the answer away</h3>
+    <p class="lede">v2 practices on 11 families of single clusters (uniform, heavy-tailed, lopsided, hollow and filled random outlines, curves, merged blobs), all randomly bent and warped. Its &ldquo;several clusters&rdquo; examples are built from <em>the same pieces, pulled apart with a gap</em>. The shape now tells it nothing, so it has to look for gaps.</p>
+    <img class="fig" src="/img/prior2_samples.png" alt="Rows of example datasets: single clusters from the training families, multi-cluster datasets built from them, and the held-out shapes">
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>False alarms on ONE-cluster data (lower is better, target ~5%)</th><th class="num">v2</th><th class="num">v1</th><th class="num">Dip test (distances)</th><th class="num">Dip test (PCA)</th><th class="num">Gap statistic</th></tr></thead>
+      <tbody>
+        <tr><td>Rings, arcs, spirals, waves</td><td class="num best">0&ndash;1%</td><td class="num">0&ndash;4%</td><td class="num">4&ndash;49%</td><td class="num">15&ndash;100%</td><td class="num">69&ndash;100%</td></tr>
+        <tr><td>v1's held-out shapes (average of 8)</td><td class="num">16%</td><td class="num">85%</td><td class="num">17%</td><td class="num best">5%</td><td class="num">27%</td></tr>
+        <tr><td><b>8 shapes never seen by either version</b> (average)</td><td class="num best">25%</td><td class="num">65%</td><td class="num">32%</td><td class="num">37%</td><td class="num">32%</td></tr>
+        <tr><td>Worst never-seen shape</td><td class="num">96% (letter S)</td><td class="num">100%</td><td class="num">100%</td><td class="num">99%</td><td class="num">100%</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>Detection on data WITH clusters (higher is better)</th><th class="num">v2</th><th class="num">Dip test (distances)</th><th class="num">Dip test (PCA)</th><th class="num">Gap statistic</th></tr></thead>
+      <tbody>
+        <tr><td>Two moons</td><td class="num best">100%</td><td class="num">34%</td><td class="num">76%</td><td class="num">25%</td></tr>
+        <tr><td>Concentric rings</td><td class="num best">100%</td><td class="num">96%</td><td class="num">50%</td><td class="num">13%</td></tr>
+        <tr><td>Interlocking spirals</td><td class="num best">100%</td><td class="num">97%</td><td class="num">75%</td><td class="num">61%</td></tr>
+        <tr><td>Two blobs 3 standard deviations apart</td><td class="num">79%</td><td class="num">0%</td><td class="num">36%</td><td class="num best">87%</td></tr>
+        <tr><td>Two blobs 3.5 standard deviations apart</td><td class="num best">100%</td><td class="num">0%</td><td class="num">83%</td><td class="num">97%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="pick"><b>What it means.</b> v2 has the fewest false alarms of any method on brand-new shapes <em>and</em> catches 100% of moons, rings and spirals. No classic test does both. But nothing hits the 5% target on truly new shapes: long, thin curves with uneven density still fool it. That gives a three-part paper story: (1) learned tests overfit their idea of &ldquo;one cluster&rdquo; (something prior work never checked); (2) a diverse, shape-neutral training set fixes most of it; (3) exact calibration on new shapes is still open, and here are the shapes that break it.</p>
+  </section>
+
+  <section id="router">
+    <h2>Direction 2 (your idea): the router</h2>
+    <p class="lede">Instead of one algorithm for the whole dataset, the transformer looks at every point and decides which classic algorithm to trust <em>there</em>: k-means for round blobs, HDBSCAN for moons, and so on. It blends their answers pair by pair and cuts the result into clusters. Nobody we could find has a transformer trained across many datasets that routes between <em>different algorithms</em> region by region. The blending math itself is from 2014 (Gönen &amp; Margolin), and learned ensemble weights from 2023 (MetaWCE).</p>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>Mean ARI (1.00 = perfect), 60 fresh datasets each</th><th class="num">Mixed-type scenes</th><th class="num">Moons</th><th class="num">Rings</th><th class="num">Average of 7 tests</th></tr></thead>
+      <tbody>
+        <tr><td><b>Your router (decides per region)</b></td><td class="num best">0.88</td><td class="num best">0.84</td><td class="num best">0.53</td><td class="num">0.84</td></tr>
+        <tr><td>Same network, one choice per dataset</td><td class="num">0.84</td><td class="num">0.72</td><td class="num">0.45</td><td class="num">0.80</td></tr>
+        <tr><td>Perfect single-algorithm picker (cheats: knows the answer)</td><td class="num">0.87</td><td class="num best">0.84</td><td class="num">0.52</td><td class="num best">0.86</td></tr>
+        <tr><td>LWCA 2018 ensemble (given true K)</td><td class="num">0.77</td><td class="num">0.65</td><td class="num">0.07</td><td class="num">0.74</td></tr>
+        <tr><td>Equal blend of all 11 algorithms (given true K)</td><td class="num">0.77</td><td class="num">0.58</td><td class="num">0.11</td><td class="num">0.73</td></tr>
+        <tr><td>Best real single algorithm (HDBSCAN)</td><td class="num">0.78</td><td class="num">0.63</td><td class="num">0.31</td><td class="num">0.73</td></tr>
+        <tr><td style="color:var(--ink3)">End-to-end transformer (not limited to classic algorithms)</td><td class="num" style="color:var(--ink3)">0.87</td><td class="num" style="color:var(--ink3)">1.00</td><td class="num" style="color:var(--ink3)">0.99</td><td class="num" style="color:var(--ink3)">0.95</td></tr>
+      </tbody>
+    </table></div>
+    <img class="fig" src="/img/router_map.png" alt="Three mixed scenes: truth, best single algorithm, which algorithm each point trusts (blue k-means, pink HDBSCAN, green spectral), and the router's result">
+    <div class="why">
+      <div><h3>What worked</h3><ul>
+        <li><b>Local beats global.</b> Same network, same training time: 0.84 vs 0.80, biggest on moons (0.84 vs 0.72). That's the core claim of your idea.</li>
+        <li><b>Matches a cheating oracle without cheating</b> (0.84 vs 0.86), edging it on mixed scenes.</li>
+        <li><b>Beats published ensembles</b> (LWCA 2018) even when they're handed the true number of clusters.</li>
+      </ul></div>
+      <div><h3>What to fix next</h3><ul>
+        <li><b>The trust map is noisy:</b> some single moons are half k-means, half HDBSCAN. Add a smoothness penalty so neighbors agree.</li>
+        <li><b>Its ceiling is its tools:</b> no classic algorithm handles rings well, so the router can't either. Add better experts, or let it use its own opinion.</li>
+        <li><b>Harder mixed scenes:</b> touching blobs (where k-means is needed) next to moons (where density methods are needed), so no single algorithm can win.</li>
+      </ul></div>
+    </div>
+  
+    <h3 class="h3">Router v2: where no single algorithm can win</h3>
+    <p class="lede">Two changes: neighboring points are now encouraged to trust the same algorithm (a smoothness penalty), and training adds <b>hard mixed scenes</b>. These are touching round blobs, which need k-means (density methods merge them), next to interleaved moons, which need density methods (k-means cuts them wrong), plus rings around cores.</p>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>Mean ARI, 60 fresh datasets each</th><th class="num">Hard mixed scenes</th><th class="num">Average of 8 tests</th></tr></thead>
+      <tbody>
+        <tr><td><b>Router v2 (decides per region)</b></td><td class="num best">0.93</td><td class="num best">0.83</td></tr>
+        <tr><td>Global router v2 (one choice per dataset)</td><td class="num">0.79</td><td class="num">0.78</td></tr>
+        <tr><td>Perfect single-algorithm picker (cheats: knows the answer)</td><td class="num">0.80</td><td class="num best">0.83</td></tr>
+        <tr><td>LWCA 2018 (given true K)</td><td class="num">0.76</td><td class="num">0.73</td></tr>
+        <tr><td style="color:var(--ink3)">End-to-end transformer</td><td class="num" style="color:var(--ink3)">0.83</td><td class="num" style="color:var(--ink3)">0.93</td></tr>
+      </tbody>
+    </table></div>
+    <img class="fig" src="/img/router_map_hard.png" alt="Hard mixed scenes: touching blobs trust k-means, moons and cores trust HDBSCAN, rings trust spectral; the router beats the best single algorithm">
+    <p class="pick"><b>The headline for your idea:</b> on scenes where different regions need different algorithms, the router beats even a cheating oracle that picks the best single algorithm for each dataset (0.93 vs 0.80), and the same network forced to make one global choice (0.79). Here it also beats the end-to-end transformer (0.83). The trust map shows exactly why: touching blobs trust k-means, moons and cores trust HDBSCAN, rings trust spectral.</p>
+  </section>
+
+
+  <section id="zoom">
+    <h2>Direction 3 (your idea): zoom in, then decide</h2>
+    <p class="lede">First the transformer finds rough groups. Then it <b>zooms into each group</b>, re-centering and re-scaling it so small details become big, and asks the &ldquo;any clusters?&rdquo; test whether that group really holds separate groups. It splits only when the test is <b>sure</b> (at most 1% false alarms on every single-cluster training shape), and repeats inside the pieces. Finally, neighboring groups are tested together and merged if they look like one. No new training: it combines the clusterer and the v2 test, so your two directions become one system, and its output is naturally a hierarchy.</p>
+    <img class="fig" src="/img/zoom_examples.png" alt="Three multi-scale datasets zoomed onto four tiny groups: one pass lumps them into one cluster, zoom-in separates them">
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>Mean ARI (1.00 = perfect), 40 fresh datasets each</th><th class="num">Multi-scale</th><th class="num">Random scenes</th><th class="num">Moons</th><th class="num">Rings</th><th class="num">Never-seen shapes</th><th class="num">Average of 7</th></tr></thead>
+      <tbody>
+        <tr><td><b>Zoom-in (split + merge)</b></td><td class="num best">0.96</td><td class="num best">0.94</td><td class="num">0.99</td><td class="num">0.97</td><td class="num">0.97</td><td class="num best">0.96</td></tr>
+        <tr><td>One pass (same transformer)</td><td class="num">0.61</td><td class="num">0.93</td><td class="num best">1.00</td><td class="num best">0.99</td><td class="num">0.97</td><td class="num">0.92</td></tr>
+        <tr><td>HDBSCAN</td><td class="num">0.89</td><td class="num">0.81</td><td class="num">0.76</td><td class="num">0.51</td><td class="num best">1.00</td><td class="num">0.83</td></tr>
+        <tr><td>Dip-test splitting (DipMeans-style, the classic version of this idea)</td><td class="num">0.83</td><td class="num">0.68</td><td class="num">0.18</td><td class="num">0.00</td><td class="num">0.97</td><td class="num">0.54</td></tr>
+        <tr><td>k-means (given true K)</td><td class="num">0.46</td><td class="num">0.85</td><td class="num">0.18</td><td class="num">0.00</td><td class="num best">1.00</td><td class="num">0.56</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="h3">Is it the zoom, or the learned test? (paired test, 200 multi-scale datasets)</h3>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>Split rule inside the same zoom loop</th><th class="num">Mean ARI</th><th class="num">Learned test better by [95% CI]</th></tr></thead>
+      <tbody>
+        <tr><td><b>Learned test, calibrated on real pieces</b></td><td class="num best">0.929</td><td class="num">(reference)</td></tr>
+        <tr><td>Dip test, main direction</td><td class="num">0.897</td><td class="num">+0.032 [+0.025, +0.039]</td></tr>
+        <tr><td>Dip test, distances</td><td class="num">0.898</td><td class="num">+0.032 [+0.025, +0.038]</td></tr>
+        <tr><td>G-means (Anderson-Darling)</td><td class="num">0.903</td><td class="num">+0.026 [+0.019, +0.034]</td></tr>
+        <tr><td>No zoom at all</td><td class="num">0.580</td><td class="num">+0.349 [+0.336, +0.361]</td></tr>
+      </tbody>
+    </table></div>
+    <p class="hint">Both matter: zooming gives the big jump, and the learned test adds a smaller but statistically significant gain over every classic test. On never-seen shapes it also beats dip-on-distances (+0.037) and G-means (+0.163).</p>
+    <h3 class="h3">Real benchmark: 56 datasets (Gagolewski's battery)</h3>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>Method</th><th class="num">Mean ARI</th><th class="num">Best on # datasets</th></tr></thead>
+      <tbody>
+        <tr><td>HDBSCAN</td><td class="num best">0.589</td><td class="num best">28</td></tr>
+        <tr><td>Zoom-in</td><td class="num">0.517</td><td class="num">19&ndash;20</td></tr>
+        <tr><td>One pass (transformer)</td><td class="num">0.508</td><td class="num">19</td></tr>
+        <tr><td>DipMeans-style splitting</td><td class="num">0.330</td><td class="num">6</td></tr>
+        <tr><td style="color:var(--ink3)">Spectral / k-means (handed the true K)</td><td class="num" style="color:var(--ink3)">0.690 / 0.540</td><td class="num" style="color:var(--ink3)">n/a</td></tr>
+      </tbody>
+    </table></div>
+    <p class="hint">Wins: isolation (0.86 vs HDBSCAN 0.13), z1 (0.59 vs 0.01), windows, jain, pathbased; zoom fixes zigzag (0.41 &rarr; 1.00) and unbalance (0.75 &rarr; 1.00). Losses: sets with 15&ndash;50 clusters, and overlapping blobs that these benchmarks count as separate clusters.</p>
+    <h3 class="h3">After retraining on many clusters + overlapping blobs (clusterer v2)</h3>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>Method (56 real datasets)</th><th class="num">Mean ARI</th><th class="num">Best on # datasets</th></tr></thead>
+      <tbody>
+        <tr><td><b>One pass, clusterer v2</b></td><td class="num best">0.646</td><td class="num best">25</td></tr>
+        <tr><td>Zoom-in, clusterer v2 (split only)</td><td class="num">0.641</td><td class="num">16</td></tr>
+        <tr><td>Zoom-in, clusterer v2 (split + merge)</td><td class="num">0.631</td><td class="num">18</td></tr>
+        <tr><td>HDBSCAN</td><td class="num">0.589</td><td class="num">10</td></tr>
+        <tr><td>One pass, original clusterer</td><td class="num">0.508</td><td class="num">13</td></tr>
+        <tr><td style="color:var(--ink3)">Spectral / k-means (handed the true K)</td><td class="num" style="color:var(--ink3)">0.690 / 0.540</td><td class="num" style="color:var(--ink3)">n/a</td></tr>
+      </tbody>
+    </table></div>
+    <p class="hint">Big gains on many-cluster and overlapping sets (r15 0.30 &rarr; 0.97, d31 0.01 &rarr; 0.84, engytime 0 &rarr; 0.82, a3 0.03 &rarr; 0.75). New losses from over-splitting (windows 0.82 &rarr; 0.10, twodiamonds 0.99 &rarr; 0.73, lsun 0.93 &rarr; 0.66). Zoom-in adds nothing here, because few of these sets are multi-scale. Caveat: the new &ldquo;grid of many blobs&rdquo; training data resembles some benchmark sets in spirit (it never saw the benchmark data itself).</p>
+    <div class="why">
+      <div><h3>What worked</h3><ul>
+        <li><b>Multi-scale data: 0.61 &rarr; 0.96.</b> One pass lumps tiny groups into one dot; zooming finds them. It finds the right number of clusters 68% of the time vs 2% for one pass.</li>
+        <li><b>It doesn't break anything else:</b> average 0.92 &rarr; 0.96, and it still says &ldquo;one cluster&rdquo; on 100% of single blobs.</li>
+        <li><b>Beats the classic version</b> of the same idea (DipMeans-style splitting: 0.54) and HDBSCAN (0.83).</li>
+        <li><b>No retraining:</b> the transformer never saw multi-scale data. Zooming gives it a new skill for free.</li>
+      </ul></div>
+      <div><h3>What to fix next</h3><ul>
+        <li><b>Sometimes over-splits:</b> a tiny group gets chopped into crumbs, or one small arc gets cut in two. On never-seen shapes, the cluster count was right 70% of the time vs 92% for one pass.</li>
+        <li><b>Zooming forgets the surroundings.</b> Your full idea includes context (&ldquo;knowing about the density and surrounding groups&rdquo;). Next: zoom in but keep neighbors as faint context tokens, which needs a short retraining with a &ldquo;focus&rdquo; flag.</li>
+        <li><b>The multi-scale test data is my own design,</b> so it needs real multi-scale datasets too.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section id="next">
+    <h2>Next: lifting into higher dimensions</h2>
+    <p class="lede">Your idea, from <em>Why Machines Learn</em>: two rings can't be split by a straight line in 2-D, but add a third coordinate (distance from the center, squared) and a flat sheet separates them. That's the kernel trick. The transformer already does a version of this: each point enters as 66 random sine and cosine features (random Fourier features, Rahimi &amp; Recht 2007), and attention compares points in a 128-dimensional space it learns.</p>
+    <ol class="ideas">
+      <li><b>How much does the lift matter?</b>Turn the Fourier features off, or use 16, 64 or 256 of them, and measure.</li>
+      <li><b>Learn the lift</b>Let the network choose which directions to lift into, instead of random ones.</li>
+      <li><b>Warps in 3 to 10 dimensions</b>Build and bend shapes in higher dimensions, so the tests answer &ldquo;does this only work in 2-D?&rdquo;</li>
+      <li><b>Hidden clusters</b>Clusters that overlap when squashed to 2-D but are clearly apart in 5-D. Classic tests should fail; a lifted model might not.</li>
+    </ol>
+    <p class="hint">Full note: <code>IDEAS_HIGHER_DIMENSIONS.md</code>. Watch out: in very high dimensions all distances start to look alike (the curse of dimensionality), so the lift has to be selective.</p>
+  </section>
+
+  <section id="gpu">
+    <h2>Ready to run on a rented GPU</h2>
+    <p class="lede">The paper needs error bars (5 repeat trainings) and the &ldquo;leave one family out&rdquo; test (11 trainings, each missing one shape family). That's about a day on this Mac, or about 75 minutes on a rented RTX 4090: roughly $0.44 of your $1.95 Vast credit, capped at $0.70. The script rents the GPU, runs everything, brings the results home and deletes the machine. Nothing has been rented yet.</p>
+  </section>
+
+  <footer>Everything lives in <code>~/Desktop/Learning to Cluster</code>. The write-ups are <code>README.md</code>, <code>HOW_IT_WORKS.md</code> and <code>PRIOR_WORK.md</code>; the code is in <code>proto/</code>. Restart this page with <code>.venv/bin/python site/server.py</code>.</footer>
+</div>
+
+<script>
+const PAL = ["#2F6FEB", "#E5407A", "#10A374", "#E89A0C", "#7B5CFA", "#0B9BBE", "#F2661F", "#5B6683", "#B8860B", "#8E44AD", "#16A085", "#C0392B"];
+const NOISE = "#C2C8D4";
+const PRESETS = [
+  ["scenes", "Mixed shapes"], ["moons", "Two moons"], ["rings", "Rings"], ["spirals", "Spirals"],
+  ["noisy", "With noise"], ["unseen", "Never-seen shapes"], ["one", "Just one blob"],
+];
+let R = 3.2; // view: [-R, R] square in data units (refit to each puzzle)
+let pts = [], truth = null, result = null, hover = -1, preset = "spirals", seed = 1, busy = false, queued = false;
+
+const $ = (id) => document.getElementById(id);
+const main = $("main");
+const sides = { kmeans: $("c-kmeans"), hdbscan: $("c-hdbscan"), spectral: $("c-spectral") };
+
+// presets
+const bar = $("presets");
+PRESETS.forEach(([k, label]) => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.textContent = label; b.dataset.k = k;
+  b.onclick = () => { preset = k; seed = 1; loadPreset(); };
+  bar.appendChild(b);
+});
+const again = document.createElement("button");
+again.className = "chip act"; again.textContent = "New example";
+again.onclick = () => { seed++; loadPreset(); };
+const clear = document.createElement("button");
+clear.className = "chip act"; clear.textContent = "Clear";
+clear.onclick = () => { pts = []; R = 3.2; truth = null; result = null; preset = null; markPreset(); drawAll(); readout(); };
+bar.append(again, clear);
+function markPreset() { bar.querySelectorAll("[data-k]").forEach((b) => b.classList.toggle("on", b.dataset.k === preset)); }
+
+async function loadPreset() {
+  markPreset();
+  const r = await fetch(`/api/preset?kind=${preset}&seed=${seed}&n=260`).then((r) => r.json());
+  pts = r.points; truth = r.truth; result = null; hover = -1;
+  R = Math.max(1.6, 1.12 * Math.max(...pts.map((p) => Math.max(Math.abs(p[0]), Math.abs(p[1])))));
+  drawAll(); cluster();
+}
+
+async function cluster() {
+  if (busy) { queued = true; return; }
+  if (pts.length < 3) { result = null; drawAll(); readout(); return; }
+  busy = true;
+  try {
+    const r = await fetch("/api/cluster", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ points: pts, truth }) }).then((r) => r.json());
+    result = r.error ? { error: r.error } : r;
+  } catch (e) { result = { error: "Can't reach the server. Is server.py running?" }; }
+  busy = false;
+  drawAll(); readout();
+  if (queued) { queued = false; cluster(); }
+}
+
+function structure() {
+  const el = $("structure"), st = result && result.structure;
+  if (!st) { el.className = "verdict-box"; return; }
+  el.className = "verdict-box show";
+  const pct = (v) => (100 * v).toFixed(v > 0.999 || v < 0.001 ? 2 : 1) + "%";
+  const col = st.clusters ? "var(--rose)" : "var(--mint)";
+  el.innerHTML = `<span style="font-size:13.5px;font-weight:700;color:var(--ink3)">Learned clusterability test: is there more than one cluster?</span>` +
+    `<b class="v" style="color:${col}">${st.clusters ? "Yes, more than one cluster" : "No, this is one cluster"}</b>` +
+    `<div class="vbar"><i style="width:${100 * st.p}%;background:${col}"></i><s style="left:${100 * st.tau}%" title="threshold"></s></div>` +
+    `Score ${pct(st.p)}; says &ldquo;yes&rdquo; above the black line (${pct(st.tau)}). ` +
+    (st.calibrated ? "The line is set so that at most 5% of one-cluster datasets of every training shape cross it." : "Threshold is a placeholder 50% until the benchmark calibrates it.");
+}
+function readout() {
+  structure();
+  const el = $("readout");
+  for (const k of ["ours", "kmeans", "hdbscan", "spectral"]) $(k + "-score").textContent = result && result.ari ? `ARI ${result.ari[k].toFixed(2)}` : "";
+  if (!result) { el.innerHTML = pts.length ? "" : "<span>Paint some points, or pick a puzzle above.</span>"; return; }
+  if (result.error) { el.innerHTML = `<span class="err">${result.error}</span>`; return; }
+  const noise = result.labels.ours.filter((v) => v < 0).length;
+  const t = truth ? new Set(truth.filter((v) => v >= 0)).size : null;
+  el.innerHTML = `<span>Found <b>${result.kUsed}</b> cluster${result.kUsed === 1 ? "" : "s"}${t ? ` (truth: <b>${t}</b>)` : ""}</span>` +
+    `<span><b>${noise}</b> noise point${noise === 1 ? "" : "s"}</span><span><b>${pts.length}</b> points</span>` +
+    `<span>Checkpoint at step <b>${result.step.toLocaleString()}</b></span>`;
+}
+
+// drawing
+function fit(c) {
+  const dpr = window.devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+  if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+  const ctx = c.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const s = Math.min(w, h) / (2 * R);
+  return { ctx, w, h, X: (x) => w / 2 + x * s, Y: (y) => h / 2 - y * s, inv: (px, py) => [(px - w / 2) / s, (h / 2 - py) / s], s };
+}
+function heat(p) { // light gray -> violet -> deep ink
+  const a = [226, 231, 240], b = [123, 92, 250], c = [40, 22, 110];
+  const m = p < 0.5 ? a.map((v, i) => v + (b[i] - v) * p * 2) : b.map((v, i) => v + (c[i] - v) * (p - 0.5) * 2);
+  return `rgb(${m.map(Math.round).join(",")})`;
+}
+function draw(c, labels, big) {
+  const v = fit(c), ctx = v.ctx;
+  ctx.clearRect(0, 0, v.w, v.h);
+  const r = big ? 4.6 : 2.6;
+  const P = result && result.P && hover >= 0 && big ? result.P[hover] : null;
+  const order = P ? pts.map((_, i) => i).sort((i, j) => P[i] - P[j]) : pts.map((_, i) => i);
+  for (const i of order) {
+    const [x, y] = pts[i];
+    let col = "#9AA3B8";
+    if (P) col = heat(P[i]);
+    else if (labels) col = labels[i] < 0 ? NOISE : PAL[labels[i] % PAL.length];
+    ctx.beginPath(); ctx.arc(v.X(x), v.Y(y), r, 0, 7); ctx.fillStyle = col; ctx.fill();
+    if (big) { ctx.lineWidth = 1; ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.stroke(); }
+  }
+  if (P) {
+    const [x, y] = pts[hover];
+    ctx.beginPath(); ctx.arc(v.X(x), v.Y(y), 9, 0, 7); ctx.lineWidth = 3; ctx.strokeStyle = "#19213A"; ctx.stroke();
+    ctx.font = "600 13px Figtree"; ctx.fillStyle = "#19213A";
+    ctx.fillText("Dark = model is sure it belongs with the ringed point", 12, v.h - 12);
+  }
+}
+function drawAll() {
+  const L = result && result.labels;
+  draw(main, L && L.ours, true);
+  for (const k in sides) draw(sides[k], L && L[k], false);
+}
+
+// painting
+let painting = false, last = 0;
+function pos(e) { const b = main.getBoundingClientRect(); return fit(main).inv(e.clientX - b.left, e.clientY - b.top); }
+function paint(e) {
+  const now = performance.now(); if (now - last < 28) return; last = now;
+  const [x, y] = pos(e);
+  if (e.altKey) {
+    const keep = pts.map((p, i) => Math.hypot(p[0] - x, p[1] - y) > 0.35);
+    if (keep.every(Boolean)) return;
+    pts = pts.filter((_, i) => keep[i]); result = null;
+  } else {
+    const rad = e.shiftKey ? 0.05 : 0.16;
+    for (let k = 0; k < 2; k++) { const a = Math.random() * 6.283, d = rad * Math.sqrt(Math.random()); pts.push([x + d * Math.cos(a), y + d * Math.sin(a)]); }
+    if (result && result.labels) result = null;
+  }
+  if (truth) { truth = null; preset = null; markPreset(); }
+  hover = -1; drawAll();
+}
+main.addEventListener("pointerdown", (e) => { painting = true; try { main.setPointerCapture(e.pointerId); } catch {} paint(e); });
+main.addEventListener("pointermove", (e) => {
+  if (painting) return paint(e);
+  if (!result || !result.P) return;
+  const [x, y] = pos(e);
+  let best = -1, bd = 0.3;
+  pts.forEach((p, i) => { const d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; best = i; } });
+  if (best !== hover) { hover = best; draw(main, result.labels.ours, true); }
+});
+main.addEventListener("pointerup", () => { if (painting) { painting = false; cluster(); } });
+main.addEventListener("pointerleave", () => { if (!painting && hover >= 0) { hover = -1; drawAll(); } });
+window.addEventListener("resize", drawAll);
+
+// training status
+let lastStep = -1;
+async function status() {
+  let s;
+  try { s = await fetch("/api/status").then((r) => r.json()); } catch { return; }
+  const p = s.points;
+  if (p.length) {
+    const l = p[p.length - 1];
+    $("t-steps").textContent = l[0].toLocaleString();
+    $("t-puzzles").textContent = (l[0] * 32).toLocaleString();
+    $("t-loss").textContent = l[3].toFixed(3);
+    chart(p);
+    if (l[0] !== lastStep && lastStep >= 0 && pts.length && !painting) cluster(); // newer checkpoint: re-run the demo
+    lastStep = l[0];
+  }
+  $("t-status").innerHTML = s.done ? "<b>Finished.</b> 25 minutes on the M4 GPU." : `<span class="live"><i></i>Training now</span> &nbsp;${p.length ? p[p.length - 1][1].toFixed(1) + " of 25 min" : ""}`;
+  if (s.done && s.scores && !$("results-body").dataset.done) showResults(s);
+}
+function chart(p) {
+  const W = 640, H = 300, L = 52, B = 34, T = 14, Rr = 14;
+  const xs = p.map((q) => q[0]), ys = p.map((q) => q[3]);
+  const x1 = Math.max(...xs), y0 = 0, y1 = Math.max(0.75, Math.max(...ys) * 1.05);
+  const X = (v) => L + (v / x1) * (W - L - Rr), Y = (v) => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B);
+  let g = "";
+  for (let t = 0; t <= y1 + 1e-9; t += 0.1) g += `<line x1="${L}" x2="${W - Rr}" y1="${Y(t)}" y2="${Y(t)}" stroke="#DDE3EE"/><text x="${L - 8}" y="${Y(t) + 4}" text-anchor="end" font-size="12" fill="#8A93AD">${t.toFixed(1)}</text>`;
+  const step = Math.pow(10, Math.floor(Math.log10(x1))) * (x1 / Math.pow(10, Math.floor(Math.log10(x1))) > 4 ? 1 : 0.5);
+  for (let t = 0; t <= x1; t += step) g += `<text x="${X(t)}" y="${H - 12}" text-anchor="middle" font-size="12" fill="#8A93AD">${t >= 1000 ? t / 1000 + "k" : t}</text>`;
+  const ln = (k, col, w) => `<polyline fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" points="${p.map((q) => X(q[0]) + "," + Y(q[k])).join(" ")}"/>`;
+  const l = p[p.length - 1];
+  $("chart").innerHTML = g + `<line x1="${L}" x2="${L}" y1="${T}" y2="${H - B}" stroke="#19213A"/>` +
+    `<line x1="${L}" x2="${W - Rr}" y1="${Y(0.693)}" y2="${Y(0.693)}" stroke="#E5407A" stroke-dasharray="4 4"/><text x="${W - Rr}" y="${Y(0.693) - 6}" text-anchor="end" font-size="12" fill="#E5407A">coin flip (0.69)</text>` +
+    ln(3, "#2F6FEB", 3) + `<circle cx="${X(l[0])}" cy="${Y(l[3])}" r="5" fill="#2F6FEB"/>` +
+    `<text x="${(L + W) / 2}" y="${H + 12}" text-anchor="middle" font-size="12" fill="#4A5573">training steps</text>`;
+}
+function showResults(s) {
+  const el = $("results-body");
+  el.dataset.done = "1";
+  const lines = s.scores.split("\n");
+  let html = "", i = 0;
+  while (i < lines.length) {
+    const ln = lines[i];
+    if (ln.startsWith("|")) {
+      const rows = [];
+      while (i < lines.length && lines[i].startsWith("|")) { rows.push(lines[i]); i++; }
+      const cells = (r) => r.split("|").slice(1, -1).map((c) => c.trim().replace(/\*\*/g, ""));
+      const head = cells(rows[0]), body = rows.slice(2).map(cells);
+      const best = head.map((_, c) => c === 0 ? null : Math.max(...body.map((r) => parseFloat(r[c])).filter((v) => !isNaN(v))));
+      html += `<div class="tbl-scroll"><table><thead><tr>${head.map((h, c) => `<th class="${c ? "num" : ""}">${h}</th>`).join("")}</tr></thead><tbody>` +
+        body.map((r) => `<tr>${r.map((v, c) => `<td class="${c ? "num" : ""}${c && parseFloat(v) === best[c] ? " best" : ""}">${v}</td>`).join("")}</tr>`).join("") + "</tbody></table></div>";
+      continue;
+    }
+    if (ln.startsWith("# ")) html += `<p class="lede">${ln.slice(2)}</p>`;
+    else if (ln.startsWith("## ")) html += `<h3 style="font-size:24px;margin-top:30px">${ln.slice(3)}</h3>`;
+    else if (ln.startsWith("- ")) html += `<div style="color:var(--ink2);font-size:15.5px">${ln.slice(2)}</div>`;
+    else if (ln.trim()) html += `<p style="color:var(--ink2);font-size:15.5px">${ln}</p>`;
+    i++;
+  }
+  if (s.gallery) html += `<h3 style="font-size:24px;margin-top:30px">Side by side</h3><p style="color:var(--ink2);font-size:15.5px">Each row is a fresh puzzle. The third column shows the model's view: how strongly it thinks each point belongs with the starred one.</p><img src="/gallery.png?${Date.now()}" alt="Gallery comparing the transformer with HDBSCAN, GMM and k-means on six kinds of puzzles">`;
+  el.innerHTML = html;
+}
+
+preset = "spirals"; loadPreset();
+status(); setInterval(status, 5000);
+</script>
+</body>
+</html>

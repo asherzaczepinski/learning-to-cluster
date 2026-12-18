@@ -1,0 +1,331 @@
+{
+ "n": 250,
+ "reps": 100,
+ "tau_max": 0.13118372857570648,
+ "tau_pool": 0.004433775320649147,
+ "nulls": [
+  "[train] Gaussian blob",
+  "[train] Stretched blob",
+  "[train] Arc",
+  "[train] Ring",
+  "[train] Line",
+  "[train] Wave",
+  "[train] Spiral arm",
+  "[held-out] Uniform square",
+  "[held-out] Uniform disk",
+  "[held-out] Triangle outline",
+  "[held-out] Heavy-tailed (t)",
+  "[held-out] Skewed (log-normal)",
+  "[held-out] L-shape",
+  "[held-out] Cross",
+  "[held-out] Uneven-density arc"
+ ],
+ "alts": [
+  "2 Gaussians, d=0",
+  "2 Gaussians, d=1",
+  "2 Gaussians, d=2",
+  "2 Gaussians, d=2.5",
+  "2 Gaussians, d=3",
+  "2 Gaussians, d=3.5",
+  "2 Gaussians, d=4",
+  "2 Gaussians, d=5",
+  "2 Gaussians, d=6",
+  "Mixed scene, K=2..6",
+  "Two moons",
+  "Concentric rings",
+  "Interlocking spirals",
+  "Held-out shapes, K=2..4"
+ ],
+ "rows": {
+  "[train] Gaussian blob": {
+   "Learned test": 0.0,
+   "Learned test (pooled cal.)": 0.1,
+   "Learned clusterer K>1": 0.0,
+   "Dip test (PCA)": 0.0,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.09,
+   "GMM + BIC": 0.0,
+   "Gap statistic": 0.0
+  },
+  "[train] Stretched blob": {
+   "Learned test": 0.04,
+   "Learned test (pooled cal.)": 0.25,
+   "Learned clusterer K>1": 0.01,
+   "Dip test (PCA)": 0.0,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.77,
+   "GMM + BIC": 0.0,
+   "Gap statistic": 0.0
+  },
+  "[train] Arc": {
+   "Learned test": 0.01,
+   "Learned test (pooled cal.)": 0.01,
+   "Learned clusterer K>1": 0.0,
+   "Dip test (PCA)": 0.87,
+   "Dip test (distances)": 0.49,
+   "Hopkins > 0.75": 0.99,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 1.0
+  },
+  "[train] Ring": {
+   "Learned test": 0.0,
+   "Learned test (pooled cal.)": 0.0,
+   "Learned clusterer K>1": 0.0,
+   "Dip test (PCA)": 1.0,
+   "Dip test (distances)": 0.04,
+   "Hopkins > 0.75": 0.87,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.69
+  },
+  "[train] Line": {
+   "Learned test": 0.0,
+   "Learned test (pooled cal.)": 0.0,
+   "Learned clusterer K>1": 0.0,
+   "Dip test (PCA)": 0.05,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.79,
+   "GMM + BIC": 0.88,
+   "Gap statistic": 0.4
+  },
+  "[train] Wave": {
+   "Learned test": 0.0,
+   "Learned test (pooled cal.)": 0.0,
+   "Learned clusterer K>1": 0.0,
+   "Dip test (PCA)": 0.15,
+   "Dip test (distances)": 0.39,
+   "Hopkins > 0.75": 1.0,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.69
+  },
+  "[train] Spiral arm": {
+   "Learned test": 0.0,
+   "Learned test (pooled cal.)": 0.0,
+   "Learned clusterer K>1": 0.0,
+   "Dip test (PCA)": 0.94,
+   "Dip test (distances)": 0.12,
+   "Hopkins > 0.75": 1.0,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 1.0
+  },
+  "[held-out] Uniform square": {
+   "Learned test": 0.87,
+   "Learned test (pooled cal.)": 1.0,
+   "Learned clusterer K>1": 0.65,
+   "Dip test (PCA)": 0.05,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.13,
+   "GMM + BIC": 0.94,
+   "Gap statistic": 0.17
+  },
+  "[held-out] Uniform disk": {
+   "Learned test": 0.96,
+   "Learned test (pooled cal.)": 1.0,
+   "Learned clusterer K>1": 0.82,
+   "Dip test (PCA)": 0.03,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.0,
+   "GMM + BIC": 0.7,
+   "Gap statistic": 0.03
+  },
+  "[held-out] Triangle outline": {
+   "Learned test": 1.0,
+   "Learned test (pooled cal.)": 1.0,
+   "Learned clusterer K>1": 0.95,
+   "Dip test (PCA)": 0.16,
+   "Dip test (distances)": 0.37,
+   "Hopkins > 0.75": 1.0,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.3
+  },
+  "[held-out] Heavy-tailed (t)": {
+   "Learned test": 0.98,
+   "Learned test (pooled cal.)": 1.0,
+   "Learned clusterer K>1": 0.28,
+   "Dip test (PCA)": 0.0,
+   "Dip test (distances)": 0.04,
+   "Hopkins > 0.75": 0.97,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.0
+  },
+  "[held-out] Skewed (log-normal)": {
+   "Learned test": 1.0,
+   "Learned test (pooled cal.)": 1.0,
+   "Learned clusterer K>1": 0.98,
+   "Dip test (PCA)": 0.0,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.91,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.0
+  },
+  "[held-out] L-shape": {
+   "Learned test": 0.0,
+   "Learned test (pooled cal.)": 0.0,
+   "Learned clusterer K>1": 0.0,
+   "Dip test (PCA)": 0.08,
+   "Dip test (distances)": 0.1,
+   "Hopkins > 0.75": 1.0,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.63
+  },
+  "[held-out] Cross": {
+   "Learned test": 1.0,
+   "Learned test (pooled cal.)": 1.0,
+   "Learned clusterer K>1": 1.0,
+   "Dip test (PCA)": 0.0,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 1.0,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.0
+  },
+  "[held-out] Uneven-density arc": {
+   "Learned test": 0.99,
+   "Learned test (pooled cal.)": 1.0,
+   "Learned clusterer K>1": 0.94,
+   "Dip test (PCA)": 0.07,
+   "Dip test (distances)": 0.88,
+   "Hopkins > 0.75": 1.0,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 1.0
+  },
+  "2 Gaussians, d=0": {
+   "Learned test": 0.0,
+   "Learned test (pooled cal.)": 0.09,
+   "Learned clusterer K>1": 0.0,
+   "Dip test (PCA)": 0.0,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.15,
+   "GMM + BIC": 0.0,
+   "Gap statistic": 0.0
+  },
+  "2 Gaussians, d=1": {
+   "Learned test": 0.01,
+   "Learned test (pooled cal.)": 0.38,
+   "Learned clusterer K>1": 0.0,
+   "Dip test (PCA)": 0.0,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.15,
+   "GMM + BIC": 0.0,
+   "Gap statistic": 0.0
+  },
+  "2 Gaussians, d=2": {
+   "Learned test": 0.96,
+   "Learned test (pooled cal.)": 1.0,
+   "Learned clusterer K>1": 0.72,
+   "Dip test (PCA)": 0.0,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.06,
+   "GMM + BIC": 0.0,
+   "Gap statistic": 0.11
+  },
+  "2 Gaussians, d=2.5": {
+   "Learned test": 1.0,
+   "Learned test (pooled cal.)": 1.0,
+   "Learned clusterer K>1": 0.99,
+   "Dip test (PCA)": 0.05,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.06,
+   "GMM + BIC": 0.09,
+   "Gap statistic": 0.49
+  },
+  "2 Gaussians, d=3": {
+   "Learned test": 1.0,
+   "Learned test (pooled cal.)": 1.0,
+   "Learned clusterer K>1": 1.0,
+   "Dip test (PCA)": 0.36,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.12,
+   "GMM + BIC": 0.67,
+   "Gap statistic": 0.87
+  },
+  "2 Gaussians, d=3.5": {
+   "Learned test": 1.0,
+   "Learned test (pooled cal.)": 1.0,
+   "Learned clusterer K>1": 1.0,
+   "Dip test (PCA)": 0.83,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.18,
+   "GMM + BIC": 0.98,
+   "Gap statistic": 0.97
+  },
+  "2 Gaussians, d=4": {
+   "Learned test": 1.0,
+   "Learned test (pooled cal.)": 1.0,
+   "Learned clusterer K>1": 1.0,
+   "Dip test (PCA)": 1.0,
+   "Dip test (distances)": 0.0,
+   "Hopkins > 0.75": 0.19,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 1.0
+  },
+  "2 Gaussians, d=5": {
+   "Learned test": 1.0,
+   "Learned test (pooled cal.)": 1.0,
+   "Learned clusterer K>1": 1.0,
+   "Dip test (PCA)": 1.0,
+   "Dip test (distances)": 0.98,
+   "Hopkins > 0.75": 0.43,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 1.0
+  },
+  "2 Gaussians, d=6": {
+   "Learned test": 1.0,
+   "Learned test (pooled cal.)": 1.0,
+   "Learned clusterer K>1": 1.0,
+   "Dip test (PCA)": 1.0,
+   "Dip test (distances)": 1.0,
+   "Hopkins > 0.75": 0.65,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 1.0
+  },
+  "Mixed scene, K=2..6": {
+   "Learned test": 1.0,
+   "Learned test (pooled cal.)": 1.0,
+   "Learned clusterer K>1": 0.99,
+   "Dip test (PCA)": 0.98,
+   "Dip test (distances)": 0.96,
+   "Hopkins > 0.75": 0.99,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.86
+  },
+  "Two moons": {
+   "Learned test": 1.0,
+   "Learned test (pooled cal.)": 1.0,
+   "Learned clusterer K>1": 0.97,
+   "Dip test (PCA)": 0.76,
+   "Dip test (distances)": 0.34,
+   "Hopkins > 0.75": 0.76,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.25
+  },
+  "Concentric rings": {
+   "Learned test": 1.0,
+   "Learned test (pooled cal.)": 1.0,
+   "Learned clusterer K>1": 1.0,
+   "Dip test (PCA)": 0.5,
+   "Dip test (distances)": 0.96,
+   "Hopkins > 0.75": 0.15,
+   "GMM + BIC": 0.85,
+   "Gap statistic": 0.13
+  },
+  "Interlocking spirals": {
+   "Learned test": 1.0,
+   "Learned test (pooled cal.)": 1.0,
+   "Learned clusterer K>1": 1.0,
+   "Dip test (PCA)": 0.75,
+   "Dip test (distances)": 0.97,
+   "Hopkins > 0.75": 1.0,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.61
+  },
+  "Held-out shapes, K=2..4": {
+   "Learned test": 1.0,
+   "Learned test (pooled cal.)": 1.0,
+   "Learned clusterer K>1": 1.0,
+   "Dip test (PCA)": 1.0,
+   "Dip test (distances)": 1.0,
+   "Hopkins > 0.75": 1.0,
+   "GMM + BIC": 1.0,
+   "Gap statistic": 0.91
+  }
+ }
+}

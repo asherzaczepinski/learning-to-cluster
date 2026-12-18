@@ -1,0 +1,17 @@
+[
+ {
+  "path": "lofo_curve.pt",
+  "exclude": "curve",
+  "seed": 0,
+  "tau": 0.48849672079086304,
+  "FA on excluded family": 0.0,
+  "FA never-seen (avg of 8)": 0.0,
+  "FA v1 held-out (avg of 8)": 0.015625,
+  "Detect 2 Gaussians d=2": 0.0,
+  "Detect 2 Gaussians d=3": 0.0,
+  "Detect 2 Gaussians d=4": 0.0,
+  "Detect moons": 0.125,
+  "Detect rings": 0.0,
+  "Detect never-seen multi": 0.0
+ }
+]

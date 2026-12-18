@@ -1,0 +1,8 @@
+suite mixed (60, 200, 2)
+suite scenes (60, 200, 2)
+suite noisy (60, 200, 2)
+suite moons (60, 200, 2)
+suite rings (60, 200, 2)
+suite spirals (60, 200, 2)
+suite unseen (60, 200, 2)
+saved test.npz

@@ -1,0 +1,7 @@
+[18:06] queue started
+[18:39] clusterer v2 trained: done: 11970 steps in 35.0 min
+[18:41] real benchmark v2 done
+[18:45] router v2 data built
+[19:10] router v2 trained
+[19:10] router v2 evaluated -> router/results/router_v2.md
+[19:10] queue finished

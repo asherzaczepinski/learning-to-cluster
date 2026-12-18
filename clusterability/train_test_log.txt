@@ -1,0 +1,24 @@
+warm start from /Users/asherzaczepinski/Desktop/Learning to Cluster/clusterability/../proto/ckpt.pt | new params: ['head.0.weight', 'head.0.bias', 'head.2.weight', 'head.2.bias']
+step    250    1.6 min  train 0.1156  val 0.0246  val acc 1.000
+step    500    2.7 min  train 0.0734  val 0.0128  val acc 1.000
+step    750    3.4 min  train 0.0613  val 0.0476  val acc 0.984
+step   1000    4.1 min  train 0.0457  val 0.0357  val acc 0.990
+step   1250    4.7 min  train 0.0363  val 0.0185  val acc 0.995
+step   1500    5.4 min  train 0.0355  val 0.0018  val acc 1.000
+step   1750    6.0 min  train 0.0551  val 0.0069  val acc 1.000
+step   2000    6.6 min  train 0.0376  val 0.0026  val acc 1.000
+step   2250    7.2 min  train 0.0300  val 0.0062  val acc 0.995
+step   2500    7.8 min  train 0.0387  val 0.0031  val acc 1.000
+step   2750    8.3 min  train 0.0363  val 0.0112  val acc 0.990
+step   3000    9.0 min  train 0.0265  val 0.0011  val acc 1.000
+step   3250    9.6 min  train 0.0377  val 0.0029  val acc 1.000
+step   3500   10.2 min  train 0.0275  val 0.0018  val acc 1.000
+step   3750   10.8 min  train 0.0295  val 0.0028  val acc 1.000
+step   4000   11.3 min  train 0.0269  val 0.0038  val acc 1.000
+step   4250   11.8 min  train 0.0243  val 0.0009  val acc 1.000
+step   4500   12.3 min  train 0.0256  val 0.0015  val acc 1.000
+step   4750   12.9 min  train 0.0202  val 0.0026  val acc 1.000
+step   5000   13.4 min  train 0.0256  val 0.0021  val acc 1.000
+step   5250   14.0 min  train 0.0220  val 0.0010  val acc 1.000
+step   5500   14.6 min  train 0.0195  val 0.0014  val acc 1.000
+done: 5675 steps in 15.0 min

@@ -1,0 +1,70 @@
+#!/bin/bash
+# Rent one GPU on Vast.ai, run cloud/experiments.sh, bring the results home, delete the box.
+#
+#   bash cloud/run_on_vast.sh            # DRY RUN: shows the cheapest matching GPU and the cost. Rents nothing.
+#   bash cloud/run_on_vast.sh --go       # actually rents it (spends Vast credit)
+#
+# Safety: price cap, hard time limit, the box is deleted when this script exits
+# (verified), and the box deletes itself after the time limit even if this Mac
+# goes to sleep (same pattern as the Race Hawks render boxes).
+set -u
+MAX_DPH=${MAX_DPH:-0.50}      # $/hour cap
+MAX_HOURS=${MAX_HOURS:-2}     # hard limit
+MIN_TFLOPS=${MIN_TFLOPS:-60}  # GPU speed floor (RTX 4090 is about 80; 3090 about 35; 4060 Ti about 22)
+GO=0; [ "${1:-}" = "--go" ] && GO=1
+HERE="$(cd "$(dirname "$0")/.." && pwd)"
+K=$(tr -d '\n ' < "$HOME/.config/vastai/vast_api_key")
+LOG="$HERE/cloud/vast-run.log"
+el(){ echo "[$(date '+%H:%M:%S')] $*" | tee -a "$LOG"; }
+vast(){ curl -s --retry 3 --max-time 40 -H "Authorization: Bearer $K" "$@"; }
+
+Q='{"rentable":{"eq":true},"rented":{"eq":false},"num_gpus":{"eq":1},"verified":{"eq":true},"gpu_ram":{"gte":16000},"total_flops":{"gte":'"$MIN_TFLOPS"'},"cpu_cores_effective":{"gte":16},"inet_down":{"gte":200},"reliability2":{"gte":0.97},"disk_space":{"gte":30},"dph_total":{"lte":'"$MAX_DPH"'},"cuda_max_good":{"gte":12.4},"type":"on-demand","order":[["dph_total","asc"]],"limit":5}'
+read -r OID GPU PRICE CORES LOC < <(vast -G "https://console.vast.ai/api/v0/bundles/" --data-urlencode "q=$Q" | python3 -c "
+import json,sys
+o=json.load(sys.stdin)['offers'][0]
+print(o['id'], o['gpu_name'].replace(' ','_'), round(o['dph_total'],3), int(o.get('cpu_cores_effective',0)), (o.get('geolocation') or '?').replace(' ','_'))")
+[ -z "${OID:-}" ] && { el "no offer under \$$MAX_DPH/hr right now"; exit 1; }
+CREDIT=$(vast "https://console.vast.ai/api/v0/users/current/" | python3 -c "import json,sys; print(round(float(json.load(sys.stdin).get('credit',0)),2))")
+el "cheapest match: $GPU, $CORES CPU cores, \$$PRICE/hr, $LOC (offer $OID). Credit \$$CREDIT."
+el "expected run ~75 min => about \$$(python3 -c "print(round($PRICE*1.25,2))"); hard cap $MAX_HOURS h => at most \$$(python3 -c "print(round($PRICE*$MAX_HOURS,2))")"
+[ $GO = 1 ] || { el "dry run only. Re-run with --go to rent it."; exit 0; }
+
+IID=""
+cleanup(){ [ -n "$IID" ] || return; for i in 1 2 3 4 5 6; do vast -X DELETE "https://console.vast.ai/api/v0/instances/$IID/" >/dev/null; sleep 5
+  left=$(vast "https://console.vast.ai/api/v0/instances/" | python3 -c "import json,sys
+try: print(sum(1 for x in json.load(sys.stdin).get('instances',[]) if str(x.get('id'))=='$IID'))
+except Exception: print('?')"); [ "$left" = "0" ] && { el "instance $IID deleted (verified gone)"; IID=""; return; }; done
+  el "!! instance $IID may still be running - delete it at https://cloud.vast.ai/instances/"; }
+trap cleanup EXIT INT TERM
+
+IID=$(vast -X PUT -H 'Content-Type: application/json' "https://console.vast.ai/api/v0/asks/$OID/" -d '{"client_id":"me","image":"pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime","disk":30,"runtype":"ssh_direct ssh_proxy"}' | python3 -c "import json,sys; print(json.load(sys.stdin).get('new_contract',''))")
+[ -z "$IID" ] && { el "rent failed"; exit 1; }
+el "rented instance $IID"
+for i in $(seq 1 90); do read -r ST h p < <(vast "https://console.vast.ai/api/v0/instances/$IID/" | python3 -c "
+import json,sys
+d=json.load(sys.stdin); d=d.get('instances',d)
+print(d.get('actual_status') or '?', d.get('public_ipaddr') or d.get('ssh_host') or '?', (d.get('ports') or {}).get('22/tcp',[{}])[0].get('HostPort') or d.get('ssh_port') or '?')")
+  [ "$ST" = "running" ] && [ "$h" != "?" ] && [ "$p" != "?" ] && break; sleep 10; done
+[ "$ST" = "running" ] || { el "box never came up ($ST)"; exit 1; }
+h=$(echo "$h" | tr -d ' ')
+SSH(){ ssh -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 -o StrictHostKeyChecking=accept-new -i "$HOME/.ssh/id_ed25519" -p "$p" "root@$h" "$@"; }
+for i in $(seq 1 30); do SSH true 2>/dev/null && break; sleep 10; done
+el "ssh ok ($h:$p)"
+# self-delete after the time limit, even if this Mac disconnects
+SSH "nohup bash -c 'sleep $((MAX_HOURS*3600)); curl -s -X DELETE -H \"Authorization: Bearer $K\" https://console.vast.ai/api/v0/instances/\$CONTAINER_ID/' >/dev/null 2>&1 &" || true
+rsync -a -e "ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -p $p -i $HOME/.ssh/id_ed25519" \
+  --exclude .venv --exclude '*.npz' --exclude site --exclude 'router' --exclude '__pycache__' --exclude 'results/*.png' \
+  "$HERE/" "root@$h:/root/ltc/" && el "code copied"
+SSH "pip install -q scikit-learn scipy diptest matplotlib 2>&1 | tail -1; nvidia-smi --query-gpu=name --format=csv,noheader; nproc"
+SSH "cd /root/ltc && nohup bash cloud/experiments.sh > /root/exp.log 2>&1 &"
+el "experiments started; polling"
+DEADLINE=$(( $(date +%s) + MAX_HOURS*3600 - 300 ))
+while [ "$(date +%s)" -lt $DEADLINE ]; do
+  SSH "test -f /root/DONE" 2>/dev/null && break
+  SSH "tail -1 /root/exp.log" 2>/dev/null | sed 's/^/   remote: /' | tee -a "$LOG"; sleep 60
+done
+mkdir -p "$HERE/clusterability/runs" "$HERE/clusterability/results"
+scp -q -P "$p" -i "$HOME/.ssh/id_ed25519" "root@$h:/root/ltc/clusterability/runs/*.pt" "$HERE/clusterability/runs/" 2>/dev/null
+scp -q -P "$p" -i "$HOME/.ssh/id_ed25519" "root@$h:/root/ltc/clusterability/results/runs.*" "$HERE/clusterability/results/" 2>/dev/null
+scp -q -P "$p" -i "$HOME/.ssh/id_ed25519" "root@$h:/root/exp.log" "$HERE/cloud/exp.log" 2>/dev/null
+el "results pulled into clusterability/runs and clusterability/results"

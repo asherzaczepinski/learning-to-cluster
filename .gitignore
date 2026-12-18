@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# big regenerable data (router: make_data.py; realdata: download.sh)
+*.npz
+realdata/data/
+# cloud run artifacts
+cloud/vast-run.log
+cloud/exp.log
+clusterability/runs/
