@@ -129,3 +129,10 @@ localhost:4317 site after each milestone.
 - Losses: plain blobs at D = 10-16: 0.87-0.90 vs 1.00 for classics (squashing even better, 0.96-0.98).
   "Hidden" clusters not hidden enough (PCA-2 keeps the separating directions: 0.84-0.89). Make them separate along
   LOW-variance directions next time. No CIs yet on the real 12; sonar/yeast ~0 for everyone.
+
+### 20:50 Router on never-practiced mixed scenes (NEXT_STEPS #3) DONE: the oracle win does NOT transfer
+- `router/results/router_unseen.md` (100 scenes: stretched touching blobs + interlocking spirals + uniform square).
+  Router v2 0.764 < oracle best single algorithm 0.801 (-0.037 [-0.053, -0.023]); ties best fixed algorithm k-means
+  K=5 0.757 and global router 0.747; beats LWCA 0.742 (+0.022, CI > 0) and end-to-end transformer 0.733 (+0.031).
+- So "router beats the oracle" holds only on scene types in its training mix (0.93 vs 0.80). Same lesson as the
+  clusterability test: needs a much more varied mixed-scene prior. State it as a limitation.

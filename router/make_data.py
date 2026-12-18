@@ -100,6 +100,38 @@ def mixed_hard(n, r):
     return normalize(x[p]).astype(np.float32), y[p]
 
 
+def mixed_unseen(n, r):
+    """Mixed scene built from pieces the router never trained on together:
+    2-3 touching STRETCHED blobs at different angles, a pair of interlocking
+    spirals, and a uniform square, with different spacing and scales."""
+    parts = []
+    nb = int(r.integers(2, 4))
+    m = int(n * 0.13)
+    base_ang = r.uniform(0, np.pi)
+    for j in range(nb):
+        a = r.normal(0, 1, (m, 2)) * np.array([0.9, 0.25])
+        a = a @ _rot(base_ang + r.uniform(-0.4, 0.4)).T + np.array([0, (j - nb / 2) * r.uniform(0.75, 1.0)])
+        parts.append((a, np.full(m, j)))
+    blobs = (np.concatenate([p[0] for p in parts]), np.concatenate([p[1] for p in parts]))
+    sp, sl = classic(int(n * 0.36), r, "spirals")
+    sq_n = n - len(blobs[0]) - len(sp)
+    sq = (r.uniform(-0.8, 0.8, (sq_n, 2)), np.zeros(sq_n, int))
+    groups = [blobs, (sp * 1.8, sl), sq]
+    spacing = r.uniform(5.5, 8.0)
+    offsets = [np.zeros(2), np.array([spacing, 0.3]), np.array([spacing / 2, spacing * 0.9])]
+    order = r.permutation(3)
+    xs, ys, nxt = [], [], 0
+    for gi, off in zip(order, offsets):
+        x, y = groups[gi]
+        xs.append(x + off)
+        ys.append(y + nxt)
+        nxt = ys[-1].max() + 1
+    x, y = np.concatenate(xs)[:n], np.concatenate(ys)[:n]
+    x = x @ _rot(r.uniform(0, 2 * np.pi)).T
+    p = r.permutation(len(x))
+    return normalize(x[p]).astype(np.float32), y[p]
+
+
 def one(args):
     seed, mode = args
     r = np.random.default_rng(seed)
@@ -110,6 +142,8 @@ def one(args):
         x, y = mixed(N, r)
     elif mode == "mixed_hard":
         x, y = mixed_hard(N, r)
+    elif mode == "mixed_unseen":
+        x, y = mixed_unseen(N, r)
     else:
         x, y = task(N, r, mode)
     return x, y, run_all(x)
@@ -130,6 +164,10 @@ if __name__ == "__main__":
         out = sys.argv[3] if len(sys.argv) > 3 else "train.npz"
         np.savez_compressed(os.path.join(HERE, out), X=X, Y=Y, E=E)
         print("saved", out, X.shape, E.shape)
+    elif what == "unseen":
+        X, Y, E = build("mixed_unseen", count, 7_000_000)
+        np.savez_compressed(os.path.join(HERE, "test_unseen.npz"), mixed_unseen_X=X, mixed_unseen_Y=Y, mixed_unseen_E=E)
+        print("saved test_unseen.npz", X.shape)
     else:
         suites = ["mixed_hard", "mixed", "scenes", "noisy", "moons", "rings", "spirals", "unseen"]
         out = {}
