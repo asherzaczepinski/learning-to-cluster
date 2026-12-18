@@ -66,9 +66,23 @@ while [ "$(date +%s)" -lt $DEADLINE ]; do
   SSH "test -f /root/DONE2 || (test -f /root/DONE && ! test -f /root/retry.sh)" 2>/dev/null && break
   SSH "tail -1 /root/exp.log" 2>/dev/null | sed 's/^/   remote: /' | tee -a "$LOG"; sleep 60
 done
+# Pull every file with retries and VERIFY it (sha256 must match the box) before anything gets deleted.
+ALL_OK=1
 for pat in $PULL; do
   mkdir -p "$HERE/$(dirname "$pat")"
-  scp -q -P "$p" -i "$HOME/.ssh/id_ed25519" "root@$h:/root/ltc/$pat" "$HERE/$(dirname "$pat")/" 2>/dev/null && el "pulled $pat"
+  ok=0
+  for try in 1 2 3 4 5; do
+    rsync -a --partial --timeout=120 -e "ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -p $p -i $HOME/.ssh/id_ed25519" "root@$h:/root/ltc/$pat" "$HERE/$(dirname "$pat")/" 2>/dev/null || { sleep 10; continue; }
+    remote=$(SSH "cd /root/ltc && sha256sum $pat 2>/dev/null" | awk '{print $1}' | sort | tr '\n' ' ')
+    local=$(cd "$HERE" && for f in $(SSH "cd /root/ltc && ls $pat 2>/dev/null"); do shasum -a 256 "$f" | awk '{print $1}'; done | sort | tr '\n' ' ')
+    [ -n "$remote" ] && [ "$remote" = "$local" ] && { ok=1; break; }
+    sleep 10
+  done
+  [ $ok = 1 ] && el "pulled + verified $pat" || { el "!! FAILED to pull/verify $pat"; ALL_OK=0; }
 done
+if [ $ALL_OK != 1 ]; then
+  el "!! not deleting the box so the files can be recovered (it self-deletes at the time limit)"
+  IID=""   # disarm the cleanup trap
+fi
 scp -q -P "$p" -i "$HOME/.ssh/id_ed25519" "root@$h:/root/exp.log" "$HERE/cloud/exp.log" 2>/dev/null
 el "results pulled"

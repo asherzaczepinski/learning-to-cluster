@@ -198,3 +198,18 @@ localhost:4317 site after each milestone.
 - Replaced parallel waiters with `night_queue.sh`: one job at a time, `nice -n 15`, max 4 threads per job, nothing
   new after 7 AM. Order: wait for the universal model + 16-D test -> eval_universal -> calibrate_hd -> eval_zoom_hd.
 - Heartbeat updated with the same rules. Then: fill the paper's [TBD]s, site, push.
+
+### 00:15 Universal run #1 LOST (my bug) -> re-run
+- Run #1 trained fine (70 min, val loss falling to ~0.09) but the download failed mid-transfer (3.6 MB of ~26 MB) and
+  the launcher deleted the box anyway; the model is unrecoverable. Cost $0.48 (credit $11.65 -> $11.17).
+- Fix: launcher now pulls with rsync --partial + retries and VERIFIES sha256 against the box; it refuses to delete the
+  box if any file fails (the 2 h self-delete still caps cost). Night queue now checks the checkpoint loads.
+- Re-run (same job Asher approved; extra ~$0.45): instance 66576245, RTX 4090, $0.356/h, training since 00:05,
+  ~1,300 puzzles/s (16-core box). Ends ~01:15, then verified pull, delete, and the night queue.
+
+### 01:25 Universal re-run DONE + home safely
+- 90,785 steps, 5,810,240 puzzles in 70 min; final training pair loss 0.081; val mean ~0.09. All 3 files pulled +
+  sha256-verified; instance 66576245 deleted (verified on v1). Re-run cost $0.51; credit $10.66.
+- `paper/figs/universal_training.png`: every problem type keeps improving; hardest: hidden clusters, overlap, chains
+  (esp. lifted to 10-D); easiest: many clusters, single clusters, density.
+- Night queue: eval_universal running (nice, 4 threads), then calibrate_hd, then eval_zoom_hd.

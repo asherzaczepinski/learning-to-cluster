@@ -1,0 +1,7 @@
+done scenes
+done noisy
+done moons
+done rings
+done spirals
+done unseen
+done multiscale

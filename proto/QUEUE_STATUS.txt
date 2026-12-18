@@ -1,0 +1,3 @@
+[00:01] start: ../.venv/bin/python -u eval_universal.py ckpt_universal.pt
+[00:01] done: ../.venv/bin/python -u eval_universal.py ckpt_universal.pt
+[01:20] start: ../.venv/bin/python -u eval_universal.py ckpt_universal.pt

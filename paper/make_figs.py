@@ -38,8 +38,10 @@ def training_curves():
         ax[panel].set_yscale("log")
         ax[panel].spines[["top", "right"]].set_visible(False)
     ax[0].set_ylabel("validation pair loss (log scale)")
-    ax[1].legend(fontsize=7.5, frameon=False, ncol=2)
-    plt.tight_layout()
+    names = {"hd_blobs": "high-D blobs", "hidden": "hidden clusters (high-D)"}
+    handles = [plt.Line2D([], [], color=COL[i % len(COL)], lw=2) for i in range(len(kinds))]
+    fig.legend(handles, [names.get(k, k) for k in kinds], fontsize=8, frameon=False, ncol=6, loc="lower center")
+    plt.tight_layout(rect=(0, 0.1, 1, 1))
     plt.savefig(os.path.join(HERE, "figs", "universal_training.png"), dpi=150)
     print("saved figs/universal_training.png")
 

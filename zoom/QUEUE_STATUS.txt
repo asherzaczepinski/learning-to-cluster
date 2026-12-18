@@ -1,0 +1,4 @@
+[00:01] start: ../.venv/bin/python -u calibrate_hd.py ckpt_universal.pt
+[00:01] done: ../.venv/bin/python -u calibrate_hd.py ckpt_universal.pt
+[00:01] start: ../.venv/bin/python -u eval_zoom_hd.py ckpt_universal.pt
+[00:01] done: ../.venv/bin/python -u eval_zoom_hd.py ckpt_universal.pt

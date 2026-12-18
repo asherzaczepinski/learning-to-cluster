@@ -9,7 +9,7 @@ run(){ late && { st "skipped (after 7 AM): $*"; return 1; }; st "start: $*"; nic
 st "night queue started"
 # 1. wait for the universal model to come home (launcher deletes the box after pulling it)
 while pgrep -f "run_on_vast.sh --go" >/dev/null; do sleep 30; done
-[ -f proto/ckpt_universal.pt ] || { st "universal checkpoint missing; stopping"; exit 1; }
+.venv/bin/python -c "import torch; torch.load('proto/ckpt_universal.pt', map_location='cpu')" 2>/dev/null || { st "universal checkpoint missing or corrupt; stopping"; exit 1; }
 # 2. wait for the 16-D clusterability test
 until grep -q "^done" clusterability/train_test_hd_log.txt 2>/dev/null; do sleep 30; done
 # 3. full universal evaluation, then multi-dimensional zoom-in
