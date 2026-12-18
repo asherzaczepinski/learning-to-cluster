@@ -11,6 +11,7 @@ set -u
 MAX_DPH=${MAX_DPH:-0.50}      # $/hour cap
 MAX_HOURS=${MAX_HOURS:-2}     # hard limit
 EXP=${EXP:-cloud/experiments.sh}   # which experiment script to run on the box
+DETACH=${DETACH:-0}   # 1 = start the job and exit; the Mac can turn off. Bring results home later with cloud/collect.sh
 PULL=${PULL:-"clusterability/runs/*.pt clusterability/results/runs.*"}   # what to bring home
 MIN_TFLOPS=${MIN_TFLOPS:-60}  # GPU speed floor (RTX 4090 is about 80; 3090 about 35; 4060 Ti about 22)
 GO=0; [ "${1:-}" = "--go" ] && GO=1
@@ -71,6 +72,11 @@ done
 SSH "pip install -q scikit-learn scipy diptest matplotlib 2>&1 | tail -1; nvidia-smi --query-gpu=name --format=csv,noheader; nproc"
 SSH "cd /root/ltc && setsid nohup bash $EXP > /root/exp.log 2>&1 < /dev/null &"
 el "experiments started; polling"
+if [ "$DETACH" = 1 ]; then
+  el "DETACHED: box $IID keeps running; results wait on the box until 'bash cloud/collect.sh' (it self-deletes after $MAX_HOURS h)"
+  IID=""   # disarm the cleanup trap: the box stays up for collect.sh
+  exit 0
+fi
 DEADLINE=$(( $(date +%s) + MAX_HOURS*3600 - 300 ))
 while [ "$(date +%s)" -lt $DEADLINE ]; do
   SSH "test -f /root/DONE2 || (test -f /root/DONE && ! test -f /root/retry.sh)" 2>/dev/null && break

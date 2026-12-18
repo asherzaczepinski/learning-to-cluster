@@ -304,3 +304,13 @@ localhost:4317 site after each milestone.
 - TO RESTART (Mac must stay on ~80 min): `EXP=cloud/realmix.sh MAX_HOURS=2 PULL="proto/ckpt_real.pt proto/realmix_log.txt" bash cloud/run_on_vast.sh --go`
 - Merge judge (Asher's idea) was training on the Mac; checkpoint saves every 250 steps (proto/merge_judge.pt).
   Evaluate with `cd proto && OMP_NUM_THREADS=4 nice -n 15 ../.venv/bin/python eval_merge.py`.
+
+### Dec 18 ~08:50 Cloud run unstuck + detached mode
+- The real-data cloud run trained nothing for ~40 min: 14 data workers x 16 BLAS threads each = load ~60 on 16 cores.
+  Restarted on the same box with OMP_NUM_THREADS=1 (cloud/realmix2.sh, 45 min): 96% GPU, ~1,200 puzzles/s.
+  First held-out REAL validation loss 0.71 (synthetic 0.10): real data is much harder.
+- Mac-free runs: a GitHub deploy key (box pushes results itself) was blocked by the permission system; Asher can
+  set that up himself if he wants it. Built a no-new-credential alternative instead: `DETACH=1` (launcher starts the job
+  and exits; the Mac can turn off) + `cloud/collect.sh` (later: pull + sha256-verify + delete every finished box).
+  Cost of waiting: the box bills ~$0.35/h until collected (it self-deletes at MAX_HOURS).
+- Evaluating the merge judge (eval_merge.py) on the Mac meanwhile.
