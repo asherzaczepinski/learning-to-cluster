@@ -1,0 +1,646 @@
+6 cached
+28 cached
+30 cached
+32 cached
+60 cached
+375 cached
+1459 cached
+1475 cached
+1476 cached
+1477 cached
+1497 cached
+1531 cached
+1532 cached
+1533 cached
+1534 cached
+1535 cached
+1536 cached
+1537 cached
+1538 cached
+1539 cached
+1540 cached
+1541 cached
+4538 cached
+40499 cached
+41082 cached
+41671 cached
+41972 cached
+45449 cached
+45450 cached
+45451 cached
+45452 cached
+45453 cached
+45454 cached
+45455 cached
+45456 cached
+45457 cached
+45458 cached
+45459 cached
+45460 cached
+45461 cached
+45462 cached
+45463 cached
+45464 cached
+45465 cached
+45466 cached
+45467 cached
+45468 cached
+45469 cached
+45470 cached
+45471 cached
+45472 cached
+45473 cached
+45474 cached
+45475 cached
+45476 cached
+45477 cached
+45478 cached
+45479 cached
+45480 cached
+45481 cached
+45482 cached
+45483 cached
+45484 cached
+45485 cached
+45486 cached
+45487 cached
+45488 cached
+45489 cached
+45490 cached
+45491 cached
+45492 cached
+45493 cached
+45494 cached
+45495 cached
+45496 cached
+45497 cached
+45498 cached
+45499 cached
+45500 cached
+45501 cached
+45502 cached
+45504 cached
+45505 cached
+45506 cached
+45507 cached
+45508 cached
+45509 cached
+45510 cached
+45511 cached
+45512 cached
+45513 cached
+45514 cached
+45515 cached
+45516 cached
+45517 cached
+45518 cached
+45519 cached
+45520 cached
+45521 cached
+45522 cached
+45523 cached
+45524 cached
+45525 cached
+45526 cached
+45527 cached
+45528 cached
+45529 cached
+45530 cached
+45531 cached
+45532 cached
+45533 cached
+45534 cached
+45535 cached
+46372 cached
+46652 cached
+46745 cached
+46762 cached
+46806 cached
+40497 cached
+46764 cached
+1527 cached
+46420 cached
+46435 cached
+46566 cached
+36 cached
+1466 cached
+46863 cached
+46597 cached
+46525 cached
+46549 cached
+46571 cached
+12 cached
+14 cached
+16 cached
+18 cached
+22 cached
+40979 cached
+44513 cached
+44514 cached
+44515 cached
+44516 cached
+44517 cached
+44518 cached
+44519 cached
+44520 cached
+44521 cached
+44522 cached
+44623 cached
+44624 cached
+44625 cached
+44626 cached
+44627 cached
+44633 cached
+44634 cached
+44635 cached
+44636 cached
+44637 cached
+44663 cached
+44664 cached
+44665 cached
+44666 cached
+44667 cached
+44668 cached
+44669 cached
+44670 cached
+44671 cached
+44672 cached
+44698 cached
+44699 cached
+44700 cached
+44701 cached
+44702 cached
+44718 cached
+44719 cached
+44720 cached
+44721 cached
+44722 cached
+44733 cached
+44734 cached
+44735 cached
+44736 cached
+44737 cached
+44738 cached
+44739 cached
+44740 cached
+44741 cached
+44742 cached
+44743 cached
+44744 cached
+44745 cached
+44746 cached
+44747 cached
+46752 cached
+44503 cached
+44504 cached
+44505 cached
+44506 cached
+44507 cached
+1528 cached
+1501 cached
+1529 cached
+1530 cached
+46850 cached
+1544 cached
+1545 cached
+1542 ok volcanoes-e1 (1183, 3) 5 classes
+46264 ok mabbob_ela_as_2d_classify (1120, 45) 5 classes
+46270 ok mabbob_ela_as_5d_classify (1120, 45) 4 classes
+1546 ok volcanoes-e5 (1112, 3) 5 classes
+1543 ok volcanoes-e2 (1080, 3) 5 classes
+44603 ok cnae-9_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (1080, 100) 9 classes
+44604 ok cnae-9_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (1080, 100) 9 classes
+44605 ok cnae-9_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (1080, 100) 9 classes
+44606 ok cnae-9_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (1080, 100) 9 classes
+44607 ok cnae-9_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (1080, 100) 9 classes
+679 ok rmftsa_sleepdata (1024, 2) 4 classes
+46600 ok maternal_health_risk (1014, 6) 3 classes
+48185 ok TabClustPFN-openml-16-v1-6c4e5550 (1000, 64) 10 classes
+48186 ok TabClustPFN-openml-18-v1-c1ab62f4 (1000, 6) 10 classes
+48187 ok TabClustPFN-openml-22-v1-e6cc806a (1000, 47) 10 classes
+48198 ok TabClustPFN-uci-segment-v1-8636f4b9 (1000, 18) 7 classes
+48301 ok opengames-mulberry32-seed42 (1000, 7) 10 classes
+47154 ok vowel (990, 10) 11 classes
+54 ok vehicle (846, 18) 4 classes
+44153 ok vehicle_reproduced (846, 18) 4 classes
+44553 ok vehicle_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (846, 18) 4 classes
+44554 ok vehicle_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (846, 18) 4 classes
+44555 ok vehicle_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (846, 18) 4 classes
+44556 ok vehicle_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (846, 18) 4 classes
+44557 ok vehicle_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (846, 18) 4 classes
+48201 ok TabClustPFN-uci-vehicle-v1-c3814bf0 (846, 18) 4 classes
+458 ok analcatdata_authorship (841, 70) 4 classes
+47155 ok waveform (800, 21) 3 classes
+46827 ok QSAR_Bioconcentration_classification (779, 9) 3 classes
+46382 ok company_quality_and_valuation_finance (719, 9) 6 classes
+46505 ok total_score (719, 10) 4 classes
+11 ok balance-scale (625, 4) 3 classes
+377 ok synthetic_control (600, 60) 6 classes
+44583 ok micro-mass_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (571, 81) 20 classes
+44584 ok micro-mass_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (571, 84) 20 classes
+44585 ok micro-mass_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (571, 79) 20 classes
+44586 ok micro-mass_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (571, 80) 20 classes
+44587 ok micro-mass_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (571, 82) 20 classes
+46761 ok mental_health_detection (540, 15) 10 classes
+41919 ok CPMP-2015-runtime-classification (527, 22) 4 classes
+40496 ok LED-display-domain-7digit (500, 7) 10 classes
+1508 ok user-knowledge (403, 5) 5 classes
+4340 ok Engine1 (383, 5) 3 classes
+1482 ok leaf (340, 15) 30 classes
+694 ok diggle_table_a2 (310, 8) 9 classes
+1523 ok vertebra-column (310, 6) 3 classes
+310 ok mammography (5000, 6) 2 classes
+722 ok pol (5000, 26) 2 classes
+725 ok bank8FM (5000, 8) 2 classes
+734 ok ailerons (5000, 40) 2 classes
+735 ok cpu_small (5000, 12) 2 classes
+752 ok puma32H (5000, 32) 2 classes
+761 ok cpu_act (5000, 21) 2 classes
+803 ok delta_ailerons (5000, 5) 2 classes
+807 ok kin8nm (5000, 8) 2 classes
+816 ok puma8NH (5000, 8) 2 classes
+819 ok delta_elevators (5000, 6) 2 classes
+821 ok house_16H (5000, 16) 2 classes
+823 ok houses (5000, 8) 2 classes
+833 ok bank32nh (5000, 32) 2 classes
+843 ok house_8L (5000, 8) 2 classes
+846 ok elevators (5000, 16) 2 classes
+847 ok wind (5000, 14) 2 classes
+1040 ok sylva_prior (5000, 102) 2 classes
+1046 ok mozilla4 (5000, 5) 2 classes
+1056 ok mc1 (5000, 38) 2 classes
+1069 ok pc2 (5000, 36) 2 classes
+1120 ok MagicTelescope (5000, 11) 2 classes
+1460 ok banana (5000, 2) 2 classes
+1471 ok eeg-eye-state (5000, 14) 2 classes
+1489 ok phoneme (5000, 5) 2 classes
+1496 ok ringnorm (5000, 20) 2 classes
+1507 ok twonorm (5000, 20) 2 classes
+4154 ok CreditCardSubset (5000, 30) 2 classes
+40666 ok clean2 (5000, 168) 2 classes
+40900 ok Satellite (5000, 36) 2 classes
+41145 ok philippine (5000, 308) 2 classes
+41146 ok sylvine (5000, 20) 2 classes
+42178 ok telco-customer-churn (5000, 3) 2 classes
+42477 ok default-of-credit-card-clients (5000, 24) 2 classes
+43979 ok california (5000, 8) 2 classes
+44089 ok credit (5000, 10) 2 classes
+44115 ok kdd_ipums_la_97-small (5000, 20) 2 classes
+44117 ok bank-marketing (5000, 7) 2 classes
+44130 ok eye_movements (5000, 20) 2 classes
+45023 ok heloc (5000, 22) 2 classes
+45037 ok BitcoinHeist_Ransomware (5000, 7) 2 classes
+45558 ok Pulsar-Dataset-HTRU2 (5000, 8) 2 classes
+45578 ok California-Housing-Classification (5000, 8) 2 classes
+46298 ok electrical_grid_stability_simulated_classification (5000, 12) 2 classes
+46369 ok Is_fraud (5000, 9) 2 classes
+46455 ok Credit_Card_Fraud_Classification (5000, 30) 2 classes
+46543 ok dataset_credit (5000, 10) 2 classes
+46548 ok dataset_default_of_credit_card_clients (5000, 23) 2 classes
+46568 ok Credit_Card_Fraud (5000, 30) 2 classes
+46868 ok Phishing_Legitimate_full (5000, 47) 2 classes
+46962 ok taiwanese_bankruptcy_prediction (5000, 94) 2 classes
+47151 ok aztrees3 (5000, 21) 2 classes
+47152 ok aztrees4 (5000, 21) 2 classes
+40983 ok wilt (4839, 5) 2 classes
+48184 ok NovAsia_Property_Listing_Dedup_Synthetic (4800, 8) 2 classes
+44 ok spambase (4601, 57) 2 classes
+44095 ok spambase_reproduced (4601, 57) 2 classes
+47153 ok spam (4601, 57) 2 classes
+41156 ok ada (4147, 46) 2 classes
+728 ok analcatdata_supreme (4052, 7) 2 classes
+871 ok pollen (3848, 5) 2 classes
+41946 ok Sick_numeric (3772, 27) 2 classes
+40910 ok Speech (3686, 400) 2 classes
+45019 ok Bioresponse (3434, 419) 2 classes
+44232 ok UCI_churn (3333, 16) 2 classes
+41144 ok madeline (3140, 259) 2 classes
+737 ok space_ga (3107, 6) 2 classes
+1485 ok madelon (2600, 500) 2 classes
+1487 ok ozone-level-8hr (2534, 72) 2 classes
+46951 ok Pumpkin_Seeds (2500, 12) 2 classes
+46930 ok hazelnut-spread-contaminant-detection (2400, 30) 2 classes
+40704 ok Titanic (2201, 3) 2 classes
+772 ok quake (2178, 3) 2 classes
+1067 ok kc1 (2109, 21) 2 classes
+44347 ok credit_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 10) 2 classes
+44349 ok credit_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 10) 2 classes
+44350 ok credit_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 10) 2 classes
+44351 ok credit_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 10) 2 classes
+44352 ok credit_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 10) 2 classes
+44362 ok california_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 8) 2 classes
+44363 ok california_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 8) 2 classes
+44364 ok california_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 8) 2 classes
+44365 ok california_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 8) 2 classes
+44366 ok california_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 8) 2 classes
+44372 ok electricity_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 7) 2 classes
+44373 ok electricity_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 7) 2 classes
+44374 ok electricity_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 7) 2 classes
+44375 ok electricity_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 7) 2 classes
+44376 ok electricity_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 7) 2 classes
+44377 ok covertype_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 10) 2 classes
+44378 ok covertype_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 10) 2 classes
+44379 ok covertype_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 10) 2 classes
+44380 ok covertype_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 10) 2 classes
+44381 ok covertype_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 10) 2 classes
+44382 ok pol_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 26) 2 classes
+44383 ok pol_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 26) 2 classes
+44384 ok pol_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 26) 2 classes
+44385 ok pol_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 26) 2 classes
+44386 ok pol_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 26) 2 classes
+44387 ok house_16H_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 16) 2 classes
+44388 ok house_16H_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 16) 2 classes
+44389 ok house_16H_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 16) 2 classes
+44390 ok house_16H_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 16) 2 classes
+44391 ok house_16H_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 16) 2 classes
+44392 ok kdd_ipums_la_97-small_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 20) 2 classes
+44393 ok kdd_ipums_la_97-small_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 20) 2 classes
+44394 ok kdd_ipums_la_97-small_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 20) 2 classes
+44395 ok kdd_ipums_la_97-small_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 20) 2 classes
+44396 ok kdd_ipums_la_97-small_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 20) 2 classes
+44397 ok MagicTelescope_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 10) 2 classes
+44398 ok MagicTelescope_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 10) 2 classes
+44399 ok MagicTelescope_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 10) 2 classes
+44400 ok MagicTelescope_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 10) 2 classes
+44401 ok MagicTelescope_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 10) 2 classes
+44402 ok bank-marketing_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 7) 2 classes
+44403 ok bank-marketing_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 7) 2 classes
+44404 ok bank-marketing_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 7) 2 classes
+44405 ok bank-marketing_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 7) 2 classes
+44406 ok bank-marketing_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 7) 2 classes
+44407 ok phoneme_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 5) 2 classes
+44408 ok phoneme_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 5) 2 classes
+44409 ok phoneme_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 5) 2 classes
+44410 ok phoneme_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 5) 2 classes
+44411 ok phoneme_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 5) 2 classes
+44412 ok MiniBooNE_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 50) 2 classes
+44413 ok MiniBooNE_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 50) 2 classes
+44414 ok MiniBooNE_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 50) 2 classes
+44415 ok MiniBooNE_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 50) 2 classes
+44416 ok MiniBooNE_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 50) 2 classes
+44417 ok Higgs_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 24) 2 classes
+44418 ok Higgs_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 24) 2 classes
+44419 ok Higgs_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 24) 2 classes
+44420 ok Higgs_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 24) 2 classes
+44421 ok Higgs_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 24) 2 classes
+44423 ok eye_movements_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 20) 2 classes
+44424 ok eye_movements_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 20) 2 classes
+44425 ok eye_movements_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 20) 2 classes
+44426 ok eye_movements_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 20) 2 classes
+44427 ok eye_movements_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 20) 2 classes
+44428 ok jannis_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 54) 2 classes
+44429 ok jannis_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 54) 2 classes
+44430 ok jannis_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 54) 2 classes
+44431 ok jannis_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 54) 2 classes
+44432 ok jannis_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 54) 2 classes
+44488 ok wilt_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 5) 2 classes
+44489 ok wilt_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 5) 2 classes
+44490 ok wilt_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 5) 2 classes
+44491 ok wilt_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 5) 2 classes
+44492 ok wilt_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 5) 2 classes
+44493 ok numerai28.6_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 21) 2 classes
+44494 ok numerai28.6_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 21) 2 classes
+44495 ok numerai28.6_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 21) 2 classes
+44496 ok numerai28.6_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 21) 2 classes
+44497 ok numerai28.6_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 21) 2 classes
+44543 ok gina_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44544 ok gina_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44545 ok gina_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44546 ok gina_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44547 ok gina_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44548 ok ozone-level-8hr_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 72) 2 classes
+44549 ok ozone-level-8hr_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 72) 2 classes
+44550 ok ozone-level-8hr_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 72) 2 classes
+44551 ok ozone-level-8hr_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 72) 2 classes
+44552 ok ozone-level-8hr_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 72) 2 classes
+44558 ok madeline_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44559 ok madeline_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44560 ok madeline_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44561 ok madeline_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44562 ok madeline_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44563 ok philippine_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44564 ok philippine_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44565 ok philippine_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44566 ok philippine_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44567 ok philippine_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44568 ok ada_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 45) 2 classes
+44569 ok ada_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 45) 2 classes
+44570 ok ada_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 46) 2 classes
+44571 ok ada_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 45) 2 classes
+44572 ok ada_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 45) 2 classes
+44628 ok kc1_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 21) 2 classes
+44629 ok kc1_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 21) 2 classes
+44630 ok kc1_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 21) 2 classes
+44631 ok kc1_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 21) 2 classes
+44632 ok kc1_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 21) 2 classes
+44653 ok Bioresponse_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44654 ok Bioresponse_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 99) 2 classes
+44655 ok Bioresponse_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44656 ok Bioresponse_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44657 ok Bioresponse_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44678 ok sylvine_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 20) 2 classes
+44679 ok sylvine_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 20) 2 classes
+44680 ok sylvine_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 20) 2 classes
+44681 ok sylvine_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 20) 2 classes
+44682 ok sylvine_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 20) 2 classes
+44686 ok christine_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44693 ok Satellite_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 36) 2 classes
+44694 ok Satellite_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 36) 2 classes
+44695 ok Satellite_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 36) 2 classes
+44696 ok Satellite_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 36) 2 classes
+44697 ok Satellite_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 36) 2 classes
+44748 ok guillermo_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44749 ok guillermo_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 98) 2 classes
+44750 ok guillermo_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 99) 2 classes
+44751 ok guillermo_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44752 ok guillermo_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 98) 2 classes
+44753 ok riccardo_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44754 ok riccardo_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 98) 2 classes
+44755 ok riccardo_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44756 ok riccardo_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 100) 2 classes
+44757 ok riccardo_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 98) 2 classes
+44791 ok KDDCup09-Upselling_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (2000, 67) 2 classes
+1504 ok steel-plates-fault (1941, 33) 2 classes
+41720 ok FOREX_eurusd-day-High (1837, 10) 2 classes
+41731 ok FOREX_eursek-day-High (1837, 10) 2 classes
+41791 ok FOREX_eurusd-day-Close (1837, 10) 2 classes
+41812 ok FOREX_eurnok-day-Close (1837, 10) 2 classes
+41846 ok FOREX_eursek-day-Close (1837, 10) 2 classes
+41863 ok FOREX_eurnok-day-High (1837, 10) 2 classes
+41783 ok FOREX_eurdkk-day-Close (1836, 10) 2 classes
+41847 ok FOREX_eurdkk-day-High (1836, 10) 2 classes
+41722 ok FOREX_usdjpy-day-Close (1835, 10) 2 classes
+41730 ok FOREX_usdchf-day-High (1835, 10) 2 classes
+41766 ok FOREX_eurgbp-day-High (1835, 10) 2 classes
+41797 ok FOREX_usdjpy-day-High (1835, 10) 2 classes
+41844 ok FOREX_eurgbp-day-Close (1835, 10) 2 classes
+41858 ok FOREX_usdchf-day-Close (1835, 10) 2 classes
+41716 ok FOREX_eurcad-day-Close (1834, 10) 2 classes
+41721 ok FOREX_audcad-day-High (1834, 10) 2 classes
+41725 ok FOREX_eurcad-day-High (1834, 10) 2 classes
+41726 ok FOREX_audusd-day-High (1834, 10) 2 classes
+41737 ok FOREX_audusd-day-Close (1834, 10) 2 classes
+41750 ok FOREX_eurhuf-day-Close (1834, 10) 2 classes
+41760 ok FOREX_eurhuf-day-High (1834, 10) 2 classes
+41764 ok FOREX_gbpusd-day-High (1834, 10) 2 classes
+41769 ok FOREX_audcad-day-Close (1834, 10) 2 classes
+41784 ok FOREX_gbpusd-day-Close (1834, 10) 2 classes
+41790 ok FOREX_cadjpy-day-Close (1834, 10) 2 classes
+41818 ok FOREX_euraud-day-Close (1834, 10) 2 classes
+41839 ok FOREX_cadjpy-day-High (1834, 10) 2 classes
+41866 ok FOREX_euraud-day-High (1834, 10) 2 classes
+41740 ok FOREX_audchf-day-Close (1833, 10) 2 classes
+41753 ok FOREX_usdcad-day-High (1833, 10) 2 classes
+41803 ok FOREX_eurchf-day-High (1833, 10) 2 classes
+41834 ok FOREX_usdcad-day-Close (1833, 10) 2 classes
+41875 ok FOREX_audchf-day-High (1833, 10) 2 classes
+41894 ok FOREX_eurchf-day-Close (1833, 10) 2 classes
+41707 ok FOREX_usddkk-day-High (1832, 10) 2 classes
+41713 ok FOREX_eurnzd-day-High (1832, 10) 2 classes
+41719 ok FOREX_eurjpy-day-High (1832, 10) 2 classes
+41724 ok FOREX_chfjpy-day-Close (1832, 10) 2 classes
+41733 ok FOREX_eurhkd-day-High (1832, 10) 2 classes
+41744 ok FOREX_eurrub-day-High (1832, 10) 2 classes
+41754 ok FOREX_eurjpy-day-Close (1832, 10) 2 classes
+41756 ok FOREX_audsgd-day-High (1832, 10) 2 classes
+41765 ok FOREX_eurtry-day-Close (1832, 10) 2 classes
+41785 ok FOREX_eurtry-day-High (1832, 10) 2 classes
+41788 ok FOREX_audnzd-day-High (1832, 10) 2 classes
+41801 ok FOREX_eursgd-day-High (1832, 10) 2 classes
+41815 ok FOREX_eurrub-day-Close (1832, 10) 2 classes
+41821 ok FOREX_eurpln-day-Close (1832, 10) 2 classes
+41826 ok FOREX_eurnzd-day-Close (1832, 10) 2 classes
+41841 ok FOREX_chfsgd-day-Close (1832, 10) 2 classes
+41848 ok FOREX_chfjpy-day-High (1832, 10) 2 classes
+41849 ok FOREX_audsgd-day-Close (1832, 10) 2 classes
+41857 ok FOREX_audjpy-day-Close (1832, 10) 2 classes
+41864 ok FOREX_chfsgd-day-High (1832, 10) 2 classes
+41867 ok FOREX_audnzd-day-Close (1832, 10) 2 classes
+41868 ok FOREX_eurpln-day-High (1832, 10) 2 classes
+41872 ok FOREX_eurhkd-day-Close (1832, 10) 2 classes
+41874 ok FOREX_eursgd-day-Close (1832, 10) 2 classes
+41882 ok FOREX_audjpy-day-High (1832, 10) 2 classes
+41897 ok FOREX_usddkk-day-Close (1832, 10) 2 classes
+41746 ok FOREX_cadchf-day-High (1831, 10) 2 classes
+41811 ok FOREX_cadchf-day-Close (1831, 10) 2 classes
+41829 ok FOREX_nzdusd-day-Close (1828, 10) 2 classes
+41830 ok FOREX_nzdusd-day-High (1828, 10) 2 classes
+1050 ok pc3 (1563, 37) 2 classes
+47150 ok CanadaFiresD (1491, 47) 2 classes
+43893 ok ibm-employee-attrition (1470, 24) 2 classes
+43895 ok ibm-employee-performance (1470, 23) 2 classes
+1049 ok pc4 (1458, 37) 2 classes
+44608 ok pc4_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (1458, 37) 2 classes
+44609 ok pc4_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (1458, 37) 2 classes
+44610 ok pc4_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (1458, 37) 2 classes
+44611 ok pc4_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (1458, 37) 2 classes
+44612 ok pc4_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (1458, 37) 2 classes
+1462 ok banknote-authentication (1372, 4) 2 classes
+1479 ok hill-valley (1212, 100) 2 classes
+1068 ok pc1 (1109, 21) 2 classes
+1453 ok PieChart3 (1077, 37) 2 classes
+1494 ok qsar-biodeg (1055, 41) 2 classes
+44598 ok qsar-biodeg_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (1055, 41) 2 classes
+44599 ok qsar-biodeg_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (1055, 41) 2 classes
+44600 ok qsar-biodeg_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (1055, 41) 2 classes
+44601 ok qsar-biodeg_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (1055, 41) 2 classes
+44602 ok qsar-biodeg_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (1055, 41) 2 classes
+1444 ok PizzaCutter3 (1043, 37) 2 classes
+715 ok fri_c3_1000_25 (1000, 25) 2 classes
+718 ok fri_c4_1000_100 (1000, 100) 2 classes
+723 ok fri_c4_1000_25 (1000, 25) 2 classes
+740 ok fri_c3_1000_10 (1000, 10) 2 classes
+743 ok fri_c1_1000_5 (1000, 5) 2 classes
+751 ok fri_c4_1000_10 (1000, 10) 2 classes
+797 ok fri_c4_1000_50 (1000, 50) 2 classes
+799 ok fri_c0_1000_5 (1000, 5) 2 classes
+806 ok fri_c3_1000_50 (1000, 50) 2 classes
+813 ok fri_c3_1000_5 (1000, 5) 2 classes
+837 ok fri_c1_1000_50 (1000, 50) 2 classes
+845 ok fri_c0_1000_10 (1000, 10) 2 classes
+849 ok fri_c0_1000_25 (1000, 25) 2 classes
+866 ok fri_c2_1000_50 (1000, 50) 2 classes
+903 ok fri_c2_1000_25 (1000, 25) 2 classes
+904 ok fri_c0_1000_50 (1000, 50) 2 classes
+910 ok fri_c1_1000_10 (1000, 10) 2 classes
+912 ok fri_c2_1000_5 (1000, 5) 2 classes
+913 ok fri_c2_1000_10 (1000, 10) 2 classes
+917 ok fri_c1_1000_25 (1000, 25) 2 classes
+1547 ok autoUniv-au1-1000 (1000, 20) 2 classes
+43097 ok students_scores (1000, 3) 2 classes
+45604 ok dummy (1000, 6) 2 classes
+45748 ok StudentsPerformance (1000, 3) 2 classes
+46365 ok Credit_Approval_Classification (1000, 7) 2 classes
+46416 ok Creditability-German-Credit-Data (1000, 20) 2 classes
+46421 ok German-Credit-Data-Creditability (1000, 3) 2 classes
+46482 ok German-Credit-Data-Creditability-2 (1000, 20) 2 classes
+46532 ok dataset_credit-g (1000, 20) 2 classes
+46562 ok German-Credit-Data-Creditability-Preprocessed-Dataset (1000, 33) 2 classes
+48188 ok TabClustPFN-uci-banknote-v1-b35c1796 (1000, 4) 2 classes
+48189 ok TabClustPFN-uci-biodeg-v1-d2ff223c (1000, 41) 2 classes
+48199 ok TabClustPFN-uci-spambase-v1-b86e2301 (1000, 57) 2 classes
+841 ok stock (950, 9) 2 classes
+311 ok oil_spill (937, 48) 2 classes
+46846 ok glioma_grading_clinical_and_mutation_features (839, 22) 2 classes
+37 ok diabetes (768, 8) 2 classes
+48196 ok TabClustPFN-pima-maxscaled-v1-2ce3e55c (768, 8) 2 classes
+1464 ok blood-transfusion-service-center (748, 4) 2 classes
+44593 ok blood-transfusion-service-center_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True (748, 4) 2 classes
+44594 ok blood-transfusion-service-center_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True (748, 4) 2 classes
+44595 ok blood-transfusion-service-center_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True (748, 4) 2 classes
+44596 ok blood-transfusion-service-center_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True (748, 4) 2 classes
+44597 ok blood-transfusion-service-center_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True (748, 4) 2 classes
+1452 ok PieChart2 (745, 36) 2 classes
+1451 ok PieChart1 (705, 37) 2 classes
+48204 ok TabClustPFN-uci-wisc-v1-d4dc6a1e (699, 9) 2 classes
+774 ok disclosure_x_bias (662, 3) 2 classes
+795 ok disclosure_x_tampered (662, 3) 2 classes
+827 ok disclosure_x_noise (662, 3) 2 classes
+931 ok disclosure_z (662, 3) 2 classes
+1443 ok PizzaCutter1 (661, 37) 2 classes
+770 ok strikes (625, 6) 2 classes
+41945 ok ilpd-numeric (583, 10) 2 classes
+1467 ok climate-model-simulation-crashes (540, 20) 2 classes
+1063 ok kc2 (522, 21) 2 classes
+717 ok rmftsa_ladata (508, 10) 2 classes
+742 ok fri_c4_500_100 (500, 100) 2 classes
+749 ok fri_c3_500_5 (500, 5) 2 classes
+750 ok pm10 (500, 7) 2 classes
+766 ok fri_c1_500_50 (500, 50) 2 classes
+779 ok fri_c1_500_25 (500, 25) 2 classes
+792 ok fri_c2_500_5 (500, 5) 2 classes
+805 ok fri_c4_500_50 (500, 50) 2 classes
+824 ok fri_c1_500_10 (500, 10) 2 classes
+838 ok fri_c4_500_25 (500, 25) 2 classes
+855 ok fri_c4_500_10 (500, 10) 2 classes
+869 ok fri_c2_500_10 (500, 10) 2 classes
+870 ok fri_c1_500_5 (500, 5) 2 classes
+879 ok fri_c2_500_25 (500, 25) 2 classes
+884 ok fri_c0_500_5 (500, 5) 2 classes
+886 ok no2 (500, 7) 2 classes
+888 skip (URLError)
+896 ok fri_c3_500_25 (500, 25) 2 classes
+920 ok fri_c2_500_50 (500, 50) 2 classes
+926 ok fri_c0_500_25 (500, 25) 2 classes
+936 ok fri_c3_500_10 (500, 10) 2 classes
+937 ok fri_c3_500_50 (500, 50) 2 classes
+943 ok fri_c0_500_10 (500, 10) 2 classes
+40665 ok clean1 (476, 168) 2 classes
+46595 ok Thoracic_Surgery_Data (470, 3) 2 classes
+814 ok chscase_vine2 (468, 2) 2 classes
+1065 ok kc3 (458, 39) 2 classes
+48202 ok TabClustPFN-uci-vote-v1-5bf3a6de (435, 16) 2 classes
+1071 ok mw1 (403, 37) 2 classes
+900 ok chscase_census6 (400, 6) 2 classes
+906 ok chscase_census5 (400, 7) 2 classes
+907 ok chscase_census4 (400, 7) 2 classes
+908 ok chscase_census3 (400, 7) 2 classes
+909 ok chscase_census2 (400, 7) 2 classes
+860 ok vinnie (380, 2) 2 classes
+1048 ok jEdit_4.2_4.3 (369, 8) 2 classes
+48193 ok TabClustPFN-uci-iono-v1-664472db (351, 33) 2 classes
+337 ok SPECTF (349, 44) 2 classes
+1447 ok CastMetal1 (327, 37) 2 classes
+925 ok visualizing_galaxy (323, 4) 2 classes
+48192 ok TabClustPFN-uci-heart-v1-291653e5 (303, 13) 2 classes
+datasets in pool: 644

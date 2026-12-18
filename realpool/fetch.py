@@ -20,7 +20,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, "cache")
 os.makedirs(CACHE, exist_ok=True)
 BAN = ["wine", "breast", "wdbc", "ecoli", "glass", "yeast", "sonar", "ionosphere", "statlog", "satimage", "landsat", "iris",
-       "hepta", "atom", "chainlink", "tetra", "lsun", "target", "engytime", "wingnut", "twodiamond"]
+       "hepta", "atom", "chainlink", "tetra", "lsun", "target", "engytime", "wingnut", "twodiamond",
+       # 2-D benchmark sets too (sipu / wut / graves / chameleon), in case any are on OpenML
+       "aggregation", "compound", "pathbased", "flame", "jain", "spiral", "r15", "d31", "unbalance", "chameleon",
+       "labirynth", "olympic", "tabclustpfn", "wisc", "iono", "segment", "trapped", "twosplashes", "zigzag", "parabolic", "fuzzyx", "smile", "hdbscan"]
 
 
 def get(url, timeout=60):
@@ -79,7 +82,7 @@ def fetch(did):
 
 if __name__ == "__main__":
     want = int(sys.argv[1]) if len(sys.argv) > 1 else 150
-    keep = json.load(open(sys.argv[2] if len(sys.argv) > 2 else "/tmp/claude-501/openml_keep.json"))
+    keep = json.load(open(sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "openml_keep.json")))
     ids = [t[0] for t in keep]
     got = 0
     with ThreadPoolExecutor(4) as ex:

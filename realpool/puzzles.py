@@ -67,3 +67,100 @@ def puzzle(n, r, pool, D=None):
     _, lab = np.unique(ys, return_inverse=True)
     p = r.permutation(n)
     return out[p], lab[p], D
+
+
+def is_clean(x, lab, k=8, purity_min=0.85, conn_min=0.85):
+    """Do these labels look like CLUSTERS (in the space the model sees)?
+    1. neighbors agree: on average >= purity_min of each point's k nearest neighbors share its label
+       (rejects overlapping classes);
+    2. each label is one piece: in a within-label nearest-neighbor graph, the largest connected piece
+       holds >= conn_min of the label's points (rejects a class made of several separate blobs)."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from sklearn.neighbors import NearestNeighbors
+
+    nn = NearestNeighbors(n_neighbors=k + 1).fit(x)
+    idx = nn.kneighbors(x, return_distance=False)[:, 1:]
+    if (lab[idx] == lab[:, None]).mean() < purity_min:
+        return False
+    for c in np.unique(lab):
+        pts = x[lab == c]
+        if len(pts) < 8:
+            continue
+        kk = min(6, len(pts) - 1)
+        j = NearestNeighbors(n_neighbors=kk + 1).fit(pts).kneighbors(pts, return_distance=False)[:, 1:]
+        g = coo_matrix((np.ones(j.size), (np.repeat(np.arange(len(pts)), kk), j.ravel())), shape=(len(pts),) * 2)
+        _, comp = connected_components(g, directed=False)
+        if np.bincount(comp).max() < conn_min * len(pts):
+            return False
+    return True
+
+
+def clean_puzzle(n, r, pool, D=None, tries=60):
+    """A real puzzle whose labels pass is_clean (retry with other datasets / classes / dims). None if none found."""
+    for _ in range(tries):
+        x, lab, d = puzzle(n, r, pool, D)
+        if is_clean(x[:, :d], lab):
+            return x, lab, d
+    return None
+
+
+def repair(x, lab, k=6, min_piece=8):
+    """Make class labels follow the COMPONENT convention: a class that falls apart into separate
+    pieces (in a within-class nearest-neighbor graph) becomes one cluster per big piece; stray
+    points in tiny pieces become noise (-1)."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from sklearn.neighbors import NearestNeighbors
+
+    out = np.full(len(lab), -1)
+    nxt = 0
+    for c in np.unique(lab):
+        ii = np.where(lab == c)[0]
+        if len(ii) < min_piece:
+            continue
+        kk = min(k, len(ii) - 1)
+        j = NearestNeighbors(n_neighbors=kk + 1).fit(x[ii]).kneighbors(x[ii], return_distance=False)[:, 1:]
+        g = coo_matrix((np.ones(j.size), (np.repeat(np.arange(len(ii)), kk), j.ravel())), shape=(len(ii),) * 2)
+        _, comp = connected_components(g, directed=False)
+        for p in np.unique(comp):
+            if (comp == p).sum() >= max(min_piece, 0.05 * len(ii)):
+                out[ii[comp == p]] = nxt
+                nxt += 1
+    return out
+
+
+def repaired_puzzle(n, r, pool, D=None, tries=60, purity_min=0.85, noise_max=0.10):
+    """A real puzzle with repaired labels that pass the neighbor-agreement check (and <= noise_max
+    noise, >= 2 clusters). None if nothing passes in `tries` attempts."""
+    from sklearn.neighbors import NearestNeighbors
+
+    for _ in range(tries):
+        x, lab, d = puzzle(n, r, pool, D)
+        y = repair(x[:, :d], lab)
+        keep = y >= 0
+        if keep.mean() < 1 - noise_max or len(np.unique(y[keep])) < 2:
+            continue
+        idx = NearestNeighbors(n_neighbors=9).fit(x[keep, :d]).kneighbors(x[keep, :d], return_distance=False)[:, 1:]
+        yk = y[keep]
+        if (yk[idx] == yk[:, None]).mean() >= purity_min:
+            return x, y, d
+    return None
+
+
+def quality_weights(pool):
+    """Sampling weights over pool datasets from quality.json (share of each dataset's puzzles that
+    pass the repaired-labels check). Datasets that never pass get weight 0. Uniform if no file."""
+    import json
+
+    path = os.path.join(HERE, "quality.json")
+    if not os.path.exists(path):
+        return None
+    q = json.load(open(path))
+    import collections
+    import re
+
+    base = [re.split(r"_seed_\d", name)[0].lower() for name, _, _ in pool]  # resampled copies of one dataset
+    cnt = collections.Counter(base)
+    w = np.array([q.get(name, 0.0) / cnt[b] for (name, _, _), b in zip(pool, base)])  # each original counts once
+    return w / w.sum() if w.sum() > 0 else None

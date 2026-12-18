@@ -353,3 +353,20 @@ localhost:4317 site after each milestone.
   classes often overlap or split into several blobs, so "group by class" teaches a different notion of a cluster than
   the clustering benchmark uses. Keep s1 as the main model. Paper: report as a negative result (labels != clusters).
 - Results: proto/results/eval_real.md.
+
+### Dec 18 ~12:30-13:30 Adaptive training data (goal: beat HDBSCAN on the real benchmark)
+- Labels -> clusters: `realpool/puzzles.py` `repair()` splits a class that falls apart into separate pieces
+  (component convention), stray bits -> noise; `repaired_puzzle()` keeps puzzles whose neighbors agree (>= 85%).
+  Only 7% of raw OpenML puzzles had cluster-like labels; with repair 10%.
+- Bigger pool: fetched the rest of the 645 OpenML candidates -> 630 datasets after purging. `quality.py` scores
+  each (share of its puzzles that pass): 347 of 522 train datasets pass at least once; training samples datasets
+  in proportion, resampled copies (`_seed_N`) counted once.
+- LEAKS FOUND AND REMOVED: TabClustPFN's uploads (incl. uci-iono = benchmark ionosphere, uci-segment = benchmark
+  statlog) and `segment` + 5 `segment_seed_*` copies (= benchmark statlog). The `segment` family WAS in the pool
+  for the earlier ckpt_real run (it scored worse anyway, so no claim was inflated; noted for the paper).
+  New `realpool/leak_check.py` (identical rows + precise-value column matching), validated on the banned copies
+  (catches all 8 known copies, 0 false alarms), 0 hits in the pool. The cloud job refuses to train if it finds any.
+- Curriculum (`proto/curriculum.py`): 17 puzzle kinds (12 synthetic families, 4 convention kinds, repaired real);
+  sampling = half base mix + half LEARNING PROGRESS (|fast - slow loss average|; Graves et al. 2017). Model
+  selection by held-out synthetic + held-out clean-real loss only; the benchmark is run once at the end.
+- Smoke test (Mac, 4 min): works; mix moves on its own (touching_hd, single, real up).

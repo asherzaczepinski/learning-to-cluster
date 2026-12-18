@@ -86,7 +86,7 @@ SSH "export DEBIAN_FRONTEND=noninteractive; (command -v rsync >/dev/null || (apt
 COPIED=0
 for try in 1 2 3; do
   rsync -a --partial --timeout=120 -e "ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -p $p -i $HOME/.ssh/id_ed25519" \
-  --exclude .venv --include 'realpool/' --include 'realpool/cache/***' --exclude '*.npz' --exclude site --exclude 'router' --exclude '__pycache__' --exclude 'results/*.png' --exclude 'runs' --exclude '.git' --exclude 'baselines' --exclude 'paper' --exclude 'ckpt_conv.pt' --exclude 'ckpt_conv2.pt' --exclude 'ckpt_ctx.pt' --exclude 'ckpt2.pt' --exclude 'ckpt_hd.pt' \
+  --exclude .venv --include 'realpool/' --include 'realpool/cache/***' --exclude '*.npz' --exclude site --exclude 'router' --exclude '__pycache__' --exclude 'results/*.png' --exclude 'runs' --exclude '.git' --exclude 'baselines' --exclude 'paper' --exclude 'ckpt_real.pt' --exclude 'ckpt_conv.pt' --exclude 'ckpt_conv2.pt' --exclude 'ckpt_ctx.pt' --exclude 'ckpt2.pt' --exclude 'ckpt_hd.pt' \
   "$HERE/" "root@$h:/root/ltc/" && { el "code copied"; COPIED=1; break; }
   el "upload attempt $try failed; retrying"; sleep 15
 done

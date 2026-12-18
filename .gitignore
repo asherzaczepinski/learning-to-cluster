@@ -14,3 +14,4 @@ paper/*.aux
 
 # third-party baseline repos (cloned separately; see baselines/README)
 baselines/*/
+realpool/cache_banned/
