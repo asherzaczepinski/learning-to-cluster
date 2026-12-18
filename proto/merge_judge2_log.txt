@@ -1,1 +1,13 @@
 continuing from merge_judge.pt
+device mps | training the merge judge | batch 24
+step    250    0.3 min  loss 0.2206  val acc 0.922
+step    500    0.6 min  loss 0.2414  val acc 0.917
+step    750    0.8 min  loss 0.2349  val acc 0.943
+step   1000    1.1 min  loss 0.2065  val acc 0.932
+step   1250    1.4 min  loss 0.2001  val acc 0.948
+step   1500    1.7 min  loss 0.2146  val acc 0.906
+step   1750    1.9 min  loss 0.1954  val acc 0.917
+step   2000    2.2 min  loss 0.1893  val acc 0.911
+step   2250    2.5 min  loss 0.2051  val acc 0.917
+step   2500    2.7 min  loss 0.1979  val acc 0.927
+step   2750    3.0 min  loss 0.2024  val acc 0.932

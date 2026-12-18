@@ -20,6 +20,19 @@ import json,sys
 for x in json.load(sys.stdin).get('instances',[]):
     p=(x.get('ports') or {}).get('22/tcp',[{}])[0].get('HostPort') or x.get('ssh_port')
     print(x['id'], x.get('public_ipaddr','').strip() or x.get('ssh_host'), p, x.get('actual_status'))" | while read -r IID h p ST; do
+  if [ "$ST" != "running" ]; then  # a box that stopped itself after training: start it again to read its disk
+    el "instance $IID is $ST; starting it to collect results"
+    vast -X PUT -H 'Content-Type: application/json' "https://console.vast.ai/api/v0/instances/$IID/" -d '{"state":"running"}' >/dev/null
+    for i in $(seq 1 80); do
+      read -r ST h p < <(vast "https://console.vast.ai/api/v0/instances/$IID/" | python3 -c "
+import json,sys
+d=json.load(sys.stdin); d=d.get('instances',d)
+print(d.get('actual_status') or '?', (d.get('public_ipaddr') or '?').strip(), (d.get('ports') or {}).get('22/tcp',[{}])[0].get('HostPort') or d.get('ssh_port') or '?')")
+      [ "$ST" = "running" ] && ssh -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=accept-new -i "$HOME/.ssh/id_ed25519" -p "$p" "root@$h" true 2>/dev/null && break
+      sleep 15
+    done
+    [ "$ST" = "running" ] || { el "instance $IID could not be started yet (GPU busy?); try again later"; continue; }
+  fi
   SSH(){ ssh -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=accept-new -i "$HOME/.ssh/id_ed25519" -p "$p" "root@$h" "$@" 2>/dev/null; }
   if ! SSH "test -f /root/DONE2"; then el "instance $IID ($ST) not finished yet; leaving it"; continue; fi
   ok_all=1

@@ -323,3 +323,9 @@ localhost:4317 site after each milestone.
   never saw as "same cluster".
 - v2: practice pairs from 2-8 irregular k-means scraps per cluster (neighbors within vs across clusters); continue
   from v1, 60 min on the Mac (OMP 1, nice) -> merge_judge2.pt, then eval_merge again (results/eval_merge_v2.md).
+
+### Dec 18 ~09:00 Results wait ON VAST (Asher can't keep the Mac on)
+- Box 66636941: removed the 2-h self-DELETE timer; added /root/finish_stop.sh: after training (DONE2) wait 10 min,
+  then STOP the box (disk kept, GPU billing stops; only small storage cost). Safety: stops after 3 h regardless.
+- To collect later: `PULL="proto/ckpt_real.pt proto/realmix_log.txt" bash cloud/collect.sh` (restarts a stopped box,
+  pulls + sha256-verifies, then deletes it). If the GPU is busy when restarting, try again later; the disk persists.
