@@ -185,3 +185,11 @@ localhost:4317 site after each milestone.
 - Instance 66565677 ($0.306/h). Launcher fixed: generic EXP/PULL, setsid so it no longer hangs, waits for DONE2.
 - Then `proto/eval_universal.py` (full eval: 2-D classics, multi-scale, new types, single-cluster rate, D = 3-16, 68
   real datasets; universal vs zoom-in vs specialists vs HDBSCAN/GMM/k-means/spectral; paired CIs). Then the paper.
+
+### 23:10 Zoom-in for multi-dimensional data (Mac, while the universal model trains) RUNNING
+- `clusterability/prior_hd.py` + `train_test_hd.py`: shape-neutral clusterability test for 2-16 dims (single clusters
+  lifted/bent into D dims or native D-dim; multi = the same pieces pulled apart with a gap, or separated Gaussians);
+  encoder warm-started from the 16-wide clusterer; 25 min on the Mac.
+- `zoom/zoom.py`: pluggable test + thresholds, pads to the test's width. `zoom/calibrate_hd.py`: merge threshold on
+  clean singles, "sure" threshold on fragments from the universal clusterer's coarse pass (selection-bias fix).
+- `zoom/eval_zoom_hd.py`: multi-scale and nested data in 3/5/10 dims + ordinary high-D data; paired CIs.

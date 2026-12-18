@@ -89,7 +89,8 @@ def batch(bs, n, r):
 
 def load(path, dev):
     ck = torch.load(path, map_location="cpu")
-    m = StructNet(d=ck["args"]["d"], layers=ck["args"]["layers"])
+    extra = {k: ck["args"][k] for k in ("in_dim", "sigma", "heads") if k in ck["args"]}
+    m = StructNet(d=ck["args"]["d"], layers=ck["args"]["layers"], **extra)
     m.load_state_dict(ck["model"], strict=False)
     return m.to(dev).eval()
 

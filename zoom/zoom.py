@@ -37,7 +37,7 @@ class Zoomer:
     """decide: optional function x -> (split?: bool, score: float) that replaces the
     learned test in the split step (used for the classic-test ablation)."""
 
-    def __init__(self, sure_q=0.99, decide=None, tau_sure=None, clusterer="ckpt.pt", context=None):
+    def __init__(self, sure_q=0.99, decide=None, tau_sure=None, clusterer="ckpt.pt", context=None, test="struct2.pt", thresholds=None):
         from train_test import load as load_test
 
         ck = torch.load(os.path.join(ROOT, "proto", clusterer), map_location="cpu")
@@ -45,7 +45,7 @@ class Zoomer:
         self.clu = PairClusterer(**kw)
         self.clu.load_state_dict(ck["model"])
         self.clu = self.clu.to(DEV).eval()
-        self.test = load_test(os.path.join(ROOT, "clusterability", "struct2.pt"), DEV)
+        self.test = load_test(os.path.join(ROOT, "clusterability", test), DEV)
         self.ctx = None  # context-aware refiner: sees nearby outside points, flagged as context
         self.ctx_radius = 4.0  # in units of the group's own spread
         if context:
@@ -53,7 +53,11 @@ class Zoomer:
             self.ctx = PairClusterer(d=ckc["args"]["d"], layers=ckc["args"]["layers"], focus=True)
             self.ctx.load_state_dict(ckc["model"])
             self.ctx = self.ctx.to(DEV).eval()
-        self.tau_merge, self.tau_sure = self._thresholds(sure_q)
+        if thresholds:  # e.g. the high-D test's own calibration: {"merge": ..., "sure": ...}
+            t = json.load(open(os.path.join(HERE, thresholds)))
+            self.tau_merge, self.tau_sure = t["merge"], t["sure"]
+        else:
+            self.tau_merge, self.tau_sure = self._thresholds(sure_q)
         if tau_sure is not None:
             self.tau_sure = tau_sure
         self.decide = decide
@@ -80,6 +84,9 @@ class Zoomer:
 
     @torch.no_grad()
     def p_struct_batch(self, xs):
+        need = self.test.B.shape[0]  # pad to the test's input width (2 or 16)
+        if xs.shape[-1] < need:
+            xs = np.concatenate([xs, np.zeros(xs.shape[:-1] + (need - xs.shape[-1],), np.float32)], -1)
         return torch.sigmoid(self.test(torch.from_numpy(xs).to(DEV))[0]).float().cpu().numpy()
 
     def p_struct(self, x):

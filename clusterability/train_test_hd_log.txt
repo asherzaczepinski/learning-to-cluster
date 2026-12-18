@@ -1,0 +1,3 @@
+warm start: ['head.0.weight', 'head.0.bias', 'head.2.weight', 'head.2.bias']
+step    250    0.5 min  train 0.0823  val acc 0.988
+step    500    0.9 min  train 0.0573  val acc 0.969

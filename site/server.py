@@ -188,6 +188,16 @@ class H(SimpleHTTPRequestHandler):
                 self.wfile.write(b)
                 return
             return self.send_json({"error": "not found"}, 404)
+        if u.path == "/paper.pdf":
+            pp = os.path.join(HERE, "..", "paper", "paper.pdf")
+            if os.path.exists(pp):
+                b = open(pp, "rb").read()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/pdf")
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(b)
+                return
         if u.path == "/gallery.png":
             p = os.path.join(PROTO, "results", "gallery.png")
             if os.path.exists(p):
