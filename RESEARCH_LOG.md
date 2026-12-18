@@ -174,3 +174,14 @@ localhost:4317 site after each milestone.
   star_hollow 53.5% (thin / hollow shapes = consistent weak spot).
 - Bugs fixed: DataLoader "Too many open files" (file_system sharing strategy); launcher deleted the box before the
   retry finished (now waits for DONE2); the v0 instance list can look empty while a box is alive (verify on v1).
+
+### 22:55 UNIVERSAL model on Vast (Asher: "use vast", "30x more training", "I want it great") RUNNING
+- `proto/universal.py`: one training mix with every puzzle type: scenes, classic hard layouts, 8-30 clusters,
+  overlapping Gaussians, multi-scale, very different densities, unbalanced sizes, nested clusters, chains, single
+  clusters (11 families + warps), noise/outliers; all optionally lifted into 3-16 dims and bent there; plus high-D
+  blobs and hidden clusters separated along LOW-variance directions (fixes "not hidden enough").
+- `proto/train_universal.py`: 6.5M-parameter model (256 wide, 8 layers, 8 heads), from scratch, bf16, batch 64,
+  n 128-512, 70 min on an RTX 4090 (~1,600 puzzles/s => ~6-7M puzzles), checkpoint + per-type validation every 5 min.
+- Instance 66565677 ($0.306/h). Launcher fixed: generic EXP/PULL, setsid so it no longer hangs, waits for DONE2.
+- Then `proto/eval_universal.py` (full eval: 2-D classics, multi-scale, new types, single-cluster rate, D = 3-16, 68
+  real datasets; universal vs zoom-in vs specialists vs HDBSCAN/GMM/k-means/spectral; paired CIs). Then the paper.

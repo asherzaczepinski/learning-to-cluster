@@ -10,6 +10,8 @@
 set -u
 MAX_DPH=${MAX_DPH:-0.50}      # $/hour cap
 MAX_HOURS=${MAX_HOURS:-2}     # hard limit
+EXP=${EXP:-cloud/experiments.sh}   # which experiment script to run on the box
+PULL=${PULL:-"clusterability/runs/*.pt clusterability/results/runs.*"}   # what to bring home
 MIN_TFLOPS=${MIN_TFLOPS:-60}  # GPU speed floor (RTX 4090 is about 80; 3090 about 35; 4060 Ti about 22)
 GO=0; [ "${1:-}" = "--go" ] && GO=1
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
@@ -26,7 +28,7 @@ print(o['id'], o['gpu_name'].replace(' ','_'), round(o['dph_total'],3), int(o.ge
 [ -z "${OID:-}" ] && { el "no offer under \$$MAX_DPH/hr right now"; exit 1; }
 CREDIT=$(vast "https://console.vast.ai/api/v0/users/current/" | python3 -c "import json,sys; print(round(float(json.load(sys.stdin).get('credit',0)),2))")
 el "cheapest match: $GPU, $CORES CPU cores, \$$PRICE/hr, $LOC (offer $OID). Credit \$$CREDIT."
-el "expected run ~75 min => about \$$(python3 -c "print(round($PRICE*1.25,2))"); hard cap $MAX_HOURS h => at most \$$(python3 -c "print(round($PRICE*$MAX_HOURS,2))")"
+el "expected run (75 min estimate) => about \$$(python3 -c "print(round($PRICE*1.25,2))"); hard cap $MAX_HOURS h => at most \$$(python3 -c "print(round($PRICE*$MAX_HOURS,2))")"
 [ $GO = 1 ] || { el "dry run only. Re-run with --go to rent it."; exit 0; }
 
 IID=""
@@ -57,15 +59,16 @@ rsync -a -e "ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -p $p -i $
   --exclude .venv --exclude '*.npz' --exclude site --exclude 'router' --exclude '__pycache__' --exclude 'results/*.png' --exclude 'runs' --exclude '.git' \
   "$HERE/" "root@$h:/root/ltc/" && el "code copied"
 SSH "pip install -q scikit-learn scipy diptest matplotlib 2>&1 | tail -1; nvidia-smi --query-gpu=name --format=csv,noheader; nproc"
-SSH "cd /root/ltc && nohup bash cloud/experiments.sh > /root/exp.log 2>&1 &"
+SSH "cd /root/ltc && setsid nohup bash $EXP > /root/exp.log 2>&1 < /dev/null &"
 el "experiments started; polling"
 DEADLINE=$(( $(date +%s) + MAX_HOURS*3600 - 300 ))
 while [ "$(date +%s)" -lt $DEADLINE ]; do
   SSH "test -f /root/DONE2 || (test -f /root/DONE && ! test -f /root/retry.sh)" 2>/dev/null && break
   SSH "tail -1 /root/exp.log" 2>/dev/null | sed 's/^/   remote: /' | tee -a "$LOG"; sleep 60
 done
-mkdir -p "$HERE/clusterability/runs" "$HERE/clusterability/results"
-scp -q -P "$p" -i "$HOME/.ssh/id_ed25519" "root@$h:/root/ltc/clusterability/runs/*.pt" "$HERE/clusterability/runs/" 2>/dev/null
-scp -q -P "$p" -i "$HOME/.ssh/id_ed25519" "root@$h:/root/ltc/clusterability/results/runs.*" "$HERE/clusterability/results/" 2>/dev/null
+for pat in $PULL; do
+  mkdir -p "$HERE/$(dirname "$pat")"
+  scp -q -P "$p" -i "$HOME/.ssh/id_ed25519" "root@$h:/root/ltc/$pat" "$HERE/$(dirname "$pat")/" 2>/dev/null && el "pulled $pat"
+done
 scp -q -P "$p" -i "$HOME/.ssh/id_ed25519" "root@$h:/root/exp.log" "$HERE/cloud/exp.log" 2>/dev/null
-el "results pulled into clusterability/runs and clusterability/results"
+el "results pulled"

@@ -102,6 +102,7 @@ if __name__ == "__main__":
     ap.add_argument("--bs", type=int, default=32)
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--prior", default="v1", choices=["v1", "v2"])
+    ap.add_argument("--seed", type=int, default=None, help="seed for repeat runs (default keeps the original fixed seeds)")
     args = ap.parse_args()
     if args.prior == "v2":
         from prior2 import sample as sample2
@@ -109,14 +110,14 @@ if __name__ == "__main__":
         SAMPLER = sample2
 
     dev = "mps" if torch.backends.mps.is_available() else "cpu"
-    torch.manual_seed(1)
+    torch.manual_seed(1 if args.seed is None else 100 + args.seed)
     ck = torch.load(args.init, map_location="cpu")
     model = StructNet(d=ck["args"]["d"], layers=ck["args"]["layers"])
     missing = model.load_state_dict(ck["model"], strict=False)
     print("warm start from", args.init, "| new params:", missing.missing_keys, flush=True)
     model.to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
-    r = np.random.default_rng(7)
+    r = np.random.default_rng(7 if args.seed is None else 700 + args.seed)
     vr = np.random.default_rng(99)
     val = [batch(64, 250, vr) for _ in range(3)]
     t0, step, ema = time.time(), 0, None

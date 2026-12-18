@@ -1,0 +1,260 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small}
+\newcommand{\TBD}{\textcolor{red}{\textbf{[TBD]}}}
+
+\title{Zoom In, Then Decide: Multi-Scale Amortized Clustering\\with a Calibrated Learned Clusterability Test}
+\author{Asher Zaczepinski\\\small{(affiliation)}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Transformers trained on millions of synthetic datasets can cluster new data in a single forward pass, but they see
+each dataset at a single scale: after normalization, small tight groups next to large structures collapse into what
+looks like one point. We propose \emph{zoom-in clustering}: a coarse pass with an amortized pairwise clusterer,
+followed by recursive refinement in which every group is re-normalized (``zoomed in'') and split only when a learned
+clusterability test is confident that it contains more than one cluster. On multi-scale data, zoom-in raises the
+adjusted Rand index (ARI) from 0.58 to 0.93 without any retraining, and inside the same loop the learned test beats
+the dip test, dip-on-distances and the G-means test (+0.026 to +0.032 ARI; all 95\% bootstrap intervals above zero).
+Along the way we report three findings about learned clusterability tests: (i) a test trained on a narrow family of
+single-cluster shapes learns to recognize shapes rather than gaps, with 85\% false alarms on unseen shapes; a
+shape-neutral prior, in which multi-cluster examples are built from the same pieces as single-cluster ones, fixes most
+of this; (ii) applied to fragments produced by the clusterer, a test calibrated on clean clusters false-alarms 5.6$\times$
+more often, which we correct by calibrating on fragments; (iii) the training recipe sets a trade-off between power and
+out-of-distribution false alarms. Finally, a single 6.5M-parameter model trained on a broad mixture of clustering
+problems in 2 to 16 dimensions reaches \TBD{} mean ARI on 56 real two-dimensional benchmark datasets and \TBD{} on 12
+higher-dimensional ones (HDBSCAN: \TBD{} and \TBD{}).
+\end{abstract}
+
+\section{Introduction}
+
+Every classical clustering algorithm encodes one definition of a cluster: $k$-means prefers round blobs of similar
+size, DBSCAN and HDBSCAN prefer dense regions separated by sparse ones, spectral clustering prefers well-connected
+graphs. Amortized clustering replaces the hand-written definition with a learned one: a network is trained on many
+synthetic datasets with known groupings and then clusters new data in one forward pass
+\cite{lee2019set,lee2019dac,pakman2020ncp,coward2020abc,bhaskaran2025clusterpfn,zhao2026tabclustpfn}.
+
+A single forward pass, however, looks at the data at one resolution. Figure~\ref{fig:zoom} shows the failure: four
+tiny groups near large structures are normalized into a single dot, and the clusterer labels them as one cluster.
+Humans handle this by zooming in. We turn that into an algorithm.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{Zoom-in clustering} (Section~\ref{sec:zoom}): a coarse amortized pass, then test-gated recursive
+refinement on re-normalized groups, plus test-gated merging of neighbors. It needs no retraining.
+\item \textbf{A calibrated learned clusterability test} (Section~\ref{sec:test}) with a shape-neutral training prior,
+and three findings about its failure modes: shape memorization, selection bias on fragments, and recipe-dependent
+calibration.
+\item \textbf{A universal amortized clusterer} for 2--16 features trained on a broad mixture of clustering problems,
+evaluated on 68 real datasets (Section~\ref{sec:universal}).
+\item \textbf{Honest evaluation}: paired bootstrap confidence intervals, ablations against classical split tests,
+leave-one-family-out tests, and negative results (context-aware zooming; per-region algorithm routing on unseen
+scene types, Appendix~\ref{app:router}).
+\end{enumerate}
+
+\section{Related work}
+
+\paragraph{Amortized clustering.} The Set Transformer \cite{lee2019set} introduced attention over sets and amortized
+mixture-model fitting; DAC \cite{lee2019dac} extracts one cluster per pass; Neural Clustering Processes
+\cite{pakman2020ncp} assign points sequentially; Attention-Based Clustering \cite{coward2020abc} predicts a pairwise
+similarity matrix, the design closest to our clusterer. Prior-fitted networks extend this to Bayesian clustering
+(Cluster-PFN \cite{bhaskaran2025clusterpfn}), tabular data (TabClustPFN \cite{zhao2026tabclustpfn}), and cluster-count
+estimation (TabK \cite{tabk2026}). All of them produce one partition at one resolution.
+
+\paragraph{Splitting while a test rejects.} X-means \cite{pelleg2000xmeans}, G-means \cite{hamerly2003gmeans} and
+Dip-means \cite{kalogeratos2012dipmeans} split clusters recursively while a statistical criterion rejects a single
+cluster; UniForCE \cite{vardakas2023uniforce} merges neighboring pieces whose union passes a unimodality test. Our loop
+has the same shape, but both the splitter and the test are learned, and the test is calibrated on the fragments it
+actually judges.
+
+\paragraph{Clusterability.} Adolfsson et al.\ \cite{adolfsson2019} showed that classical clusterability tests are fooled
+by single non-convex clusters and recommend the dip test on pairwise distances. Learned clusterability classifiers
+exist \cite{reunanen2022,actgnn2025}, but are not calibrated as tests and were not evaluated on held-out single-cluster
+shapes. Testing clusters chosen from the same data inflates false alarms \cite{gao2022selective}; our fragment
+calibration addresses the same issue empirically.
+
+\section{Method}
+
+\subsection{Pairwise amortized clusterer}
+Each point is a token; there is no positional encoding, so the network is permutation-equivariant. Coordinates are
+lifted with random Fourier features \cite{rahimi2007rff} ($2 \to 66$ dimensions in 2-D), processed by a pre-norm
+transformer, and mapped to unit vectors $u_i$. The same-cluster probability is
+$S_{ij} = \sigma(\tau\, u_i^\top u_j + b)$, trained with binary cross-entropy against the true co-assignment matrix,
+which sidesteps label switching. A second head flags noise points. To decode, we merge groups by average linkage while
+their mean $S$ exceeds $1/2$, so the number of clusters is not fixed in advance. Models: 1.2M parameters (128 wide,
+6 layers) for the 2-D experiments; 6.5M (256 wide, 8 layers) for the universal model.
+
+\subsection{Learned clusterability test}\label{sec:test}
+The test shares the encoder and adds a pooled head that outputs $p(\text{more than one cluster})$. Its threshold is set
+like a statistical test: the maximum over single-cluster training families of each family's 95th percentile score.
+
+\paragraph{Shape-neutral prior (v2).} Single clusters come from 11 families (Gaussian, uniform disk and square,
+heavy-tailed, Laplace, skewed, core-plus-halo, unimodal mixtures, filled and hollow random outlines, random curves),
+60\% of them passed through random smooth warps $x \mapsto x + A\tanh(Wx + c)$ (a continuous warp of a connected set
+stays connected). Multi-cluster examples are 2--5 pieces drawn from the \emph{same} generator and pulled apart with a
+gap, plus well-separated Gaussians and classic layouts. Because both classes use the same pieces, shape carries no
+information; only gaps do.
+
+\subsection{Zoom-in clustering}\label{sec:zoom}
+(1) Run the clusterer on the whole dataset. (2) For every group with at least 24 points (depth $\le 3$), re-normalize
+it to zero mean and unit spread (the zoom) and compute the test score; split with the clusterer only if the score
+exceeds $\tau_{\text{sure}}$, then recurse into the pieces. (3) Merge neighboring groups (gap below three times their
+internal nearest-neighbor spacing) when their union scores below the 5\% threshold.
+
+\paragraph{Fragment calibration.} The test is applied to groups the clusterer carved out, not to clean prior samples.
+We collect 2{,}328 true single-cluster fragments from the coarse pass on held-out multi-cluster data and set
+$\tau_{\text{sure}}$ to the 99th percentile of their scores.
+
+\section{Experiments}
+
+All results use fresh random seeds never seen in training. ARI is computed on non-noise points. Paired comparisons
+evaluate every method on the same datasets; intervals are bootstrap 95\% CIs of the mean difference.
+
+\subsection{The learned clusterability test}
+Table~\ref{tab:test} compares false alarms (single-cluster data, lower is better) and detection (multi-cluster data).
+The first version (v1), trained on 7 single-cluster shapes, false-alarms on 85\% of held-out single shapes: it learned
+\emph{which shapes} are single clusters. The shape-neutral prior (v2) brings this to 16\% and to 25\% on 8 shapes
+never seen by either version (rose curves, a Sierpinski gasket, a thick letter S, Swiss roll, and others), against
+32--37\% for the classical tests. v2 detects moons, concentric rings and interlocking spirals 100\% of the time, where
+the classical tests range from 13\% to 97\%.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lrrrrr}\toprule
+ & \textbf{v2 (ours)} & v1 & Dip (dist.) & Dip (PCA) & Gap \\\midrule
+False alarms, v1 held-out shapes (avg of 8) & 16\% & 85\% & 17\% & 5\% & 27\% \\
+False alarms, never-seen shapes (avg of 8) & 25\% & 65\% & 32\% & 37\% & 32\% \\
+Detect two moons & 100\% & 100\% & 34\% & 76\% & 25\% \\
+Detect concentric rings & 100\% & 100\% & 96\% & 50\% & 13\% \\
+Detect two Gaussians, 3 sd apart & 79\% & 100\% & 0\% & 36\% & 87\% \\\bottomrule
+\end{tabular}
+\caption{Clusterability tests, 100 fresh datasets of 250 points per row.}\label{tab:test}
+\end{table}
+
+\paragraph{Robustness.} Five repeat trainings with a faster recipe (batch 256, 1.5M puzzles each) give
+$34.3\% \pm 2.7\%$ never-seen false alarms with higher power ($87.7\% \pm 5.0\%$ at 3 sd); the original recipe scores
+23.3\% and 70.0\% under the same protocol. The recipe therefore trades power against out-of-distribution false alarms,
+and the advantage over classical tests on unseen shapes is recipe-dependent. Detection of moons, rings and
+multi-cluster data was 100\% in every run. Leave-one-family-out: false alarms on the held-out family were 0--6.5\% for
+9 of 11 families; thin curves (85\%) and hollow outlines (54\%) remain failure modes.
+
+\subsection{Zoom-in clustering}
+\begin{figure}[t]\centering
+\includegraphics[width=0.9\linewidth]{figs/zoom_examples.png}
+\caption{Multi-scale datasets, zoomed on four tiny groups (rightmost: the whole dataset). One pass labels the tiny
+groups as a single cluster; zoom-in separates them.}\label{fig:zoom}
+\end{figure}
+
+\paragraph{Selection bias.} On fragments, the threshold calibrated to 1\% false alarms on clean single clusters
+false-alarmed 5.6\% of the time, and the 5\% threshold 13.2\%. Calibrating on fragments raised the share of datasets
+with the right number of clusters from 77\% to 84\%.
+
+\paragraph{Main result.} Table~\ref{tab:zoom} reports a paired comparison on 200 multi-scale datasets. Zooming improves
+ARI by $+0.349$ $[+0.336, +0.361]$. Inside the same loop, the learned, fragment-calibrated test beats every classical
+split rule. On never-seen shapes it also beats dip-on-distances ($+0.037$) and G-means ($+0.163$) and ties the dip
+test; on ordinary scenes and noisy data all rules tie, and the learned test is never significantly worse.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lrr}\toprule
+Split rule inside the zoom loop & Mean ARI & Learned minus this [95\% CI] \\\midrule
+\textbf{Learned test, fragment-calibrated} & \textbf{0.929} & --- \\
+Dip test, main direction & 0.897 & $+0.032$ $[+0.025, +0.039]$ \\
+Dip test, pairwise distances & 0.898 & $+0.032$ $[+0.025, +0.038]$ \\
+G-means (Anderson--Darling) & 0.903 & $+0.026$ $[+0.019, +0.034]$ \\
+No zoom (one pass) & 0.580 & $+0.349$ $[+0.336, +0.361]$ \\\bottomrule
+\end{tabular}
+\caption{Paired comparison on 200 multi-scale datasets (300 points each).}\label{tab:zoom}
+\end{table}
+
+\paragraph{Negative result: context.} Showing the refiner nearby points outside the zoomed group (flagged as context)
+\emph{hurt} on multi-scale data (0.92 $\to$ 0.71; limiting context to nearby points did not help) and improved real
+data only marginally ($+0.008$). We attribute this to a mismatch between training and inference: the context model was
+trained on focus groups of 1--3 clusters, 20\% of them half-clusters whose correct answer is ``do not split''.
+
+\subsection{A universal clusterer for 2--16 features}\label{sec:universal}
+We train one 6.5M-parameter model on a mixture of: separated shapes, moons/rings/spirals, 8--30 clusters, overlapping
+Gaussians labeled by component, multi-scale scenes, very different densities, unbalanced sizes, nested clusters,
+chains, single clusters, noise and outliers. 2-D problems are also tilted into random planes of 3--16-dimensional space
+and warped there, and native high-dimensional problems include Gaussians with random covariances and clusters
+separated only along low-variance directions. Inputs are zero-padded to 16 features and randomly rotated. Training:
+\TBD{} puzzles on one RTX 4090 in 70 minutes (cost under \$1).
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lrrrrrr}\toprule
+Mean ARI & Universal & Univ.+zoom & HDBSCAN & GMM & $k$-means$^*$ & Spectral$^*$ \\\midrule
+2-D classic suites & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD \\
+Multi-scale & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD \\
+New problem types (2-D) & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD \\
+3--16 dimensions & \TBD & --- & \TBD & \TBD & \TBD & \TBD \\
+Real, 2-D (56 datasets) & \TBD & \TBD & \TBD & \TBD & \TBD & \TBD \\
+Real, 3--60 features (12) & \TBD & --- & \TBD & \TBD & \TBD & \TBD \\\bottomrule
+\end{tabular}
+\caption{Universal model. $^*$Given the true number of clusters. Real datasets from the benchmark battery of
+Gagolewski \cite{gagolewski2022}, three 400-point subsamples each; wider datasets reduced to 16 features with PCA.}
+\label{tab:universal}
+\end{table}
+
+\TBD{} (discussion of Table~\ref{tab:universal}, paired CIs vs HDBSCAN and vs the specialist models, and
+looking at all dimensions vs squashing to two.)
+
+\section{Limitations}
+Synthetic priors encode a definition of ``cluster''; benchmarks disagree on whether overlapping Gaussians are one
+cluster or several, and our results depend on that choice. Calibration of the learned test on truly novel shapes is
+not exact (thin curves and hollow outlines remain hard), and depends on the training recipe. Zoom-in is about 6$\times$
+slower than one pass, and the clusterability test is 2-D only. Attention cost grows quadratically with the number of
+points (we use up to 560). Most real-data comparisons use subsamples of 400 points.
+
+\section{Conclusion}
+Zooming in turns a fixed-resolution amortized clusterer into a multi-scale one, and a learned test calibrated on the
+fragments it actually judges is a better stopping rule than classical unimodality tests. Learned clusterability tests
+need shape-neutral priors and fragment-level calibration to be trusted.
+
+\paragraph{Code and data.} All code, trained models and result tables: \TBD{} (repository to be made public).
+
+\appendix
+\section{Per-region algorithm routing}\label{app:router}
+We also trained a router that, for every point, predicts trust weights over 11 classical clusterings ($k$-means with
+$K \in \{2,3,4,5,6,8\}$, HDBSCAN at two settings, spectral with $K \in \{2,3,4\}$) and blends their co-association
+matrices pairwise with $w^a_{ij} \propto \sqrt{g^a_i g^a_j}$ (the localized form of \cite{gonen2014localized}).
+On scenes mixing touching blobs with moons and rings, the router scores 0.93 ARI, above a per-dataset oracle that picks
+the best single algorithm (0.80), the same network forced to one global choice (0.79), and LWCA \cite{huang2018lwca}
+given the true $K$ (0.76) (Figure~\ref{fig:router}). On mixed scenes built from pieces never combined in training,
+however, the router (0.764) falls below the oracle (0.801, difference $-0.037$ $[-0.053, -0.023]$), and training on a
+more varied mix made it worse (0.734). We report this as a limitation: experts run on the whole scene, so the router can
+only choose among globally tuned answers. Running experts locally inside zoomed regions is future work.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.85\linewidth]{figs/router_map_hard.png}
+\caption{Router trust maps (third column): touching blobs trust $k$-means (blue), moons and cores HDBSCAN (pink),
+rings spectral clustering (green).}\label{fig:router}
+\end{figure}
+
+\begin{thebibliography}{99}\small
+\bibitem{lee2019set} J.~Lee, Y.~Lee, J.~Kim, A.~Kosiorek, S.~Choi, Y.~W.~Teh. Set Transformer. ICML 2019. arXiv:1810.00825.
+\bibitem{lee2019dac} J.~Lee, Y.~Lee, Y.~W.~Teh. Deep Amortized Clustering. arXiv:1909.13433, 2019.
+\bibitem{pakman2020ncp} A.~Pakman, Y.~Wang, C.~Mitelut, J.~Lee, L.~Paninski. Neural Clustering Processes. ICML 2020. arXiv:1901.00409.
+\bibitem{coward2020abc} Coward et al. Attention-Based Clustering: Learning a Kernel from Context. arXiv:2010.01040, 2020.
+\bibitem{bhaskaran2025clusterpfn} P.~Bhaskaran, T.~Viering. Transformers can do Bayesian Clustering. arXiv:2510.24318, 2025.
+\bibitem{zhao2026tabclustpfn} T.~Zhao, G.~Wang, Y.~S.~Tan, Q.~Zhang. TabClustPFN: A Prior-Fitted Network for Tabular Data Clustering. arXiv:2601.21656, 2026.
+\bibitem{tabk2026} TabK. arXiv:2611.28335, 2026.
+\bibitem{pelleg2000xmeans} D.~Pelleg, A.~Moore. X-means. ICML 2000.
+\bibitem{hamerly2003gmeans} G.~Hamerly, C.~Elkan. Learning the k in k-means. NIPS 2003.
+\bibitem{kalogeratos2012dipmeans} A.~Kalogeratos, A.~Likas. Dip-means: an incremental clustering method for estimating the number of clusters. NIPS 2012.
+\bibitem{vardakas2023uniforce} G.~Vardakas, A.~Kalogeratos, A.~Likas. UniForCE. arXiv:2312.11323, 2023.
+\bibitem{adolfsson2019} A.~Adolfsson, M.~Ackerman, N.~C.~Brownstein. To cluster, or not to cluster: An analysis of clusterability methods. Pattern Recognition 88, 2019. arXiv:1808.08317.
+\bibitem{reunanen2022} N.~Reunanen, T.~R\"aty, T.~Lintonen, J.~Jokinen. Assessment of the clusterability of data using a multimodal convolutional neural network. IEEE Trans.\ AI 3(3), 2022.
+\bibitem{actgnn2025} Y.~Luo, E.~Papalexakis. ACTGNN: Assessment of Clustering Tendency with Synthetically-Trained Graph Neural Networks. arXiv:2501.18112, 2025.
+\bibitem{gao2022selective} L.~L.~Gao, J.~Bien, D.~Witten. Selective inference for hierarchical clustering. JASA, 2022. arXiv:2012.02936.
+\bibitem{rahimi2007rff} A.~Rahimi, B.~Recht. Random features for large-scale kernel machines. NIPS 2007.
+\bibitem{gonen2014localized} M.~G\"onen, A.~A.~Margolin. Localized data fusion for kernel k-means clustering. NIPS 2014.
+\bibitem{huang2018lwca} D.~Huang, C.-D.~Wang, J.-H.~Lai. Locally weighted ensemble clustering. IEEE Trans.\ Cybernetics, 2018. arXiv:1605.05011.
+\bibitem{gagolewski2022} M.~Gagolewski. A framework for benchmarking clustering algorithms. SoftwareX 20, 2022.
+\end{thebibliography}
+\end{document}

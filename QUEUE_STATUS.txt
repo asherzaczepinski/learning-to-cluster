@@ -8,3 +8,5 @@
 [20:54] mac error-bar runs started
 [21:14] seed 0 done: done: 6056 steps, 193,792 puzzles in 20.0 min -> runs/v2_s0.pt
 [21:26] mac runs stopped (moving to Vast at Asher's request)
+[22:33] original-recipe seeds started
+[22:41] original-recipe seeds paused (universal model takes priority)

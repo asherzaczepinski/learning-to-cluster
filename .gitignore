@@ -9,3 +9,5 @@ realdata/data/
 cloud/vast-run.log
 cloud/exp.log
 clusterability/runs/
+runs_orig/
+paper/*.aux

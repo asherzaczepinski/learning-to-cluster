@@ -41,7 +41,8 @@ class Zoomer:
         from train_test import load as load_test
 
         ck = torch.load(os.path.join(ROOT, "proto", clusterer), map_location="cpu")
-        self.clu = PairClusterer(d=ck["args"]["d"], layers=ck["args"]["layers"])
+        kw = {k: ck["args"][k] for k in ("d", "layers", "heads", "in_dim", "sigma") if k in ck["args"]}
+        self.clu = PairClusterer(**kw)
         self.clu.load_state_dict(ck["model"])
         self.clu = self.clu.to(DEV).eval()
         self.test = load_test(os.path.join(ROOT, "clusterability", "struct2.pt"), DEV)
@@ -86,7 +87,11 @@ class Zoomer:
 
     @torch.no_grad()
     def flat(self, x, use_noise=True):
-        z = torch.from_numpy(normalize(x).astype(np.float32)[None]).to(DEV)
+        xn = normalize(x).astype(np.float32)
+        need = self.clu.B.shape[0]  # a universal (16-wide) clusterer gets zero-padded input
+        if xn.shape[1] < need:
+            xn = np.concatenate([xn, np.zeros((len(xn), need - xn.shape[1]), np.float32)], 1)
+        z = torch.from_numpy(xn[None]).to(DEV)
         lg, nl = self.clu(z)
         P = torch.sigmoid(lg[0]).cpu().numpy()
         noise = (torch.sigmoid(nl[0]).cpu().numpy() > 0.5) if use_noise else np.zeros(len(x), bool)
