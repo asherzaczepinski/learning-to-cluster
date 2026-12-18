@@ -1,5 +1,7 @@
 # Learning to Cluster
 
+**Paper draft:** [`paper/paper.pdf`](paper/paper.pdf), *Zoom In, Then Decide: Multi-Scale Amortized Clustering with a Calibrated Learned Clusterability Test* (Asher Zaczepinski, 2026). **Start here:** [`MORNING_SUMMARY.md`](MORNING_SUMMARY.md) for the latest results, [`RESEARCH_LOG.md`](RESEARCH_LOG.md) for everything. Code is MIT-licensed. Real benchmark data comes from [Gagolewski's clustering benchmarks](https://clustering-benchmarks.gagolewski.com) (`realdata/download.sh`).
+
 Exploring the idea from the ChatGPT chat (Dec 17, 2026): **train a transformer on millions of random clustering
 puzzles so it learns what a cluster is, then cluster brand-new data in one forward pass**, possibly beating k-means,
 DBSCAN and friends without being told which one to act like.

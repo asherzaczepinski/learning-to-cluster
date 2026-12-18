@@ -11,3 +11,6 @@ cloud/exp.log
 clusterability/runs/
 runs_orig/
 paper/*.aux
+
+# third-party baseline repos (cloned separately; see baselines/README)
+baselines/*/
