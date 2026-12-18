@@ -377,3 +377,15 @@ localhost:4317 site after each milestone.
   only storage is billed. A watcher polls every 2 min and runs collect.sh once the box is running.
 - Lesson: stop-and-keep can strand results for a while. Next time: keep the box running ~30 min after DONE2
   (costs ~$0.17) before stopping, or set up the deploy key so the box pushes results itself.
+
+### Dec 18 ~16:05 Adaptive-data model on the real benchmark (run once, model chosen by held-out loss)
+- ckpt_adapt_best.pt (step 67,250 of 77,921; held-out clean-real loss 0.60 -> 0.50):
+  real 2-D 0.599 (HDBSCAN 0.603; diff -0.004 [-0.098, +0.086]); real higher-D 0.533 (HDBSCAN 0.400;
+  +0.133 [-0.002, +0.272], CI just touches 0). Synthetic suites unchanged.
+- vs the old switch model s1 (0.599 / 0.536): same averages, but 54 of 71 datasets changed (big swings both ways,
+  e.g. atom +0.32, wine +0.25, a1 +0.23; parabolic -0.55, z2 -0.27, wdbc -0.22). Repaired, quality-weighted real data
+  no longer HURTS (raw labels gave 0.552), but it does not help on average either.
+- Did NOT beat HDBSCAN: tie on 2-D, ahead on higher-D but not significant (15 datasets).
+- Next (to avoid tuning on the test set): build a separate DEV benchmark of clustering datasets not in the 71
+  and tune on that; test-time augmentation (average pair probabilities over rotations/reflections) is a generic
+  candidate decided before any test-set look.
