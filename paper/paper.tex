@@ -316,6 +316,28 @@ Gaussian blobs / hidden clusters, 5/10-D & 0.928 & 0.928 & $0.000$ to $+0.001$ \
 \caption{Zoom-in with the 2--16-D clusterability test and the universal clusterer.}\label{tab:zoomhd}
 \end{table}
 
+\subsection{What did not help}\label{sec:negative}
+\paragraph{A learned merge judge.} Instead of joining groups while their average pair probability exceeds $1/2$, we
+over-split (pairs with $P>0.9$) and let a second transformer judge, from the shapes of two neighboring fragments
+(points tagged by fragment), whether they belong together, merging the most confident pair first. Trained on true
+clusters cut in two, the judge was worse than averaging on every suite (real 2-D $-0.023$ [$-0.081$, $+0.036$]; real
+higher-D $-0.084$ [$-0.144$, $-0.034$]; touching shapes $-0.126$). It under-merges: on touching shapes the over-split
+gives 14.6 fragments for 2.6 true clusters, averaging ends at 2.8, the judge at 5.1. Retraining on realistic
+fragments (2--8 irregular pieces per cluster) did not fix it (real 2-D $-0.042$, higher-D $-0.104$): decisions made
+one pair at a time compound their errors, while averaging pools evidence from every pair of points.
+
+\paragraph{Real labeled data, as is.} Continuing training with 35\% of puzzles drawn from OpenML classification
+datasets (class $=$ cluster; benchmark datasets excluded by name) improved the loss on held-out OpenML datasets
+($0.71\to0.60$) but lowered real-benchmark agreement (2-D $0.599\to0.552$, higher-D $0.536\to0.514$). Classification
+labels are mostly not clusters: only 7\% of such puzzles pass a simple check (85\% of each point's 8 nearest
+neighbors share its label, and each label forms one connected piece).
+
+\paragraph{Data hygiene.} Dataset names are not enough to keep test data out of a scraped training pool. We found
+benchmark sets under other names (an upload of \emph{ionosphere}, and \emph{segment} with five resampled copies,
+which is the benchmark's \emph{statlog}); \emph{segment} was in the pool of the run above. We now compare every
+pool dataset with every benchmark set by identical rows and by columns of matching precise values; the check catches
+all eight known copies, flags no other dataset, and training refuses to start if it finds one.
+
 \section{Limitations}
 Synthetic priors encode a definition of ``cluster''; benchmarks disagree on whether overlapping Gaussians are one
 cluster or several, and our results depend on that choice. Calibration of the learned test on truly novel shapes is
