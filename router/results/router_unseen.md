@@ -6,6 +6,7 @@ Stretched touching blobs + interlocking spirals + a uniform square. Router v2 mi
 |---|---:|---:|
 | Best single algorithm (oracle) | 0.801 | -0.037 [-0.053, -0.023] |
 | Best fixed algorithm overall (k-means K=5) | 0.757 | +0.007 [-0.013, +0.025] |
+| Router v3 (varied training) | 0.734 | +0.030 [+0.011, +0.049] |
 | Router v2 | 0.764 | (reference) |
 | Global router v2 | 0.747 | +0.017 [-0.002, +0.034] |
 | Router v1 | 0.753 | +0.011 [-0.001, +0.023] |

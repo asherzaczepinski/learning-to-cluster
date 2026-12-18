@@ -136,3 +136,16 @@ localhost:4317 site after each milestone.
   K=5 0.757 and global router 0.747; beats LWCA 0.742 (+0.022, CI > 0) and end-to-end transformer 0.733 (+0.031).
 - So "router beats the oracle" holds only on scene types in its training mix (0.93 vs 0.80). Same lesson as the
   clusterability test: needs a much more varied mixed-scene prior. State it as a limitation.
+
+### 20:55 Router v3 (varied mixed-scene training) RUNNING
+- `router/make_data.py mixed_varied`: 2-4 regions, each a random kind from touching round blobs / moons / ring+core /
+  many small blobs / nested arcs / wave pairs / big blob, random scale + spacing. Held-out test pieces (stretched
+  touching blobs, spiral pairs, uniform squares) are NOT in the menu, so `test_unseen.npz` stays unseen.
+- Chain: data (24k) -> router v3 (smooth 0.05, 25 min) -> `eval_unseen.py` (log: router/eval_unseen_v3_log.txt).
+
+### 21:25 Router v3 (varied training) DONE: negative
+- On never-practiced scenes: router v3 0.734 < router v2 0.764 (v2 minus v3 +0.030 [+0.011, +0.049]) < oracle 0.801.
+  More variety in mixed scenes did not fix generalization; it hurt.
+- Diagnosis: experts run on the WHOLE scene (k-means must pick one K, HDBSCAN one density for everything), so the
+  router can only pick among globally-tuned answers. Next idea: **zoom + router**: coarse pass, then run the classic
+  experts LOCALLY inside each zoomed region and let the router choose per region.

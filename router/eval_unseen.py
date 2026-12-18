@@ -16,7 +16,7 @@ per_exp = np.array([[ari(Y[d], E[d, a]) for a in range(len(EXPERTS))] for d in r
 res = {"Best single algorithm (oracle)": per_exp.max(1), "Best fixed algorithm overall": per_exp[:, per_exp.mean(0).argmax()]}
 best_name = EXPERTS[per_exp.mean(0).argmax()]
 with torch.no_grad():
-    for name, f in (("Router v2", "router_v2.pt"), ("Global router v2", "router_global_v2.pt"), ("Router v1", "router.pt")):
+    for name, f in (("Router v3 (varied training)", "router_v3.pt"), ("Router v2", "router_v2.pt"), ("Global router v2", "router_global_v2.pt"), ("Router v1", "router.pt")):
         m = load(os.path.join(HERE, f), dev)
         sc = []
         for d in range(len(X)):

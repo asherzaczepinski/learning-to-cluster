@@ -132,9 +132,79 @@ def mixed_unseen(n, r):
     return normalize(x[p]).astype(np.float32), y[p]
 
 
+def _region(kind, n, r):
+    """One region of a varied mixed scene -> (points, labels 0..k-1)."""
+    if kind == "touching_round":
+        nb = int(r.integers(2, 4))
+        m = n // nb
+        sep = r.uniform(2.4, 3.4)
+        xs = [r.normal(0, 0.5, (m, 2)) + sep * 0.5 * np.array([np.cos(2 * np.pi * j / nb), np.sin(2 * np.pi * j / nb)]) for j in range(nb)]
+        return np.concatenate(xs), np.concatenate([np.full(m, j) for j in range(nb)])
+    if kind == "moons":
+        x, y = classic(n, r, "moons")
+        return x * 1.6, y
+    if kind == "ring_core":
+        a = n // 2
+        th = r.uniform(0, 2 * np.pi, n - a)
+        ring = np.c_[np.cos(th), np.sin(th)] * r.uniform(1.8, 2.6) + r.normal(0, 0.08, (n - a, 2))
+        return np.concatenate([r.normal(0, 0.35, (a, 2)), ring]), np.r_[np.zeros(a, int), np.ones(n - a, int)]
+    if kind == "many_small":
+        k = int(r.integers(4, 8))
+        m = n // k
+        c = r.uniform(-1.6, 1.6, (k, 2))
+        return np.concatenate([r.normal(0, 0.12, (m, 2)) + c[j] for j in range(k)]), np.concatenate([np.full(m, j) for j in range(k)])
+    if kind == "arcs":
+        k = int(r.integers(2, 4))
+        m = n // k
+        xs = [_prim("arc", m, r) * (0.8 + 0.7 * j) for j in range(k)]  # nested arcs at different radii
+        return np.concatenate(xs), np.concatenate([np.full(m, j) for j in range(k)])
+    if kind == "waves":
+        m = n // 2
+        a = _prim("wave", m, r)
+        return np.concatenate([a, a[:, ::-1] * 0 + a + np.array([0, r.uniform(0.6, 0.9)])]), np.r_[np.zeros(m, int), np.ones(m, int)]
+    if kind == "big_blob":
+        return r.normal(0, 0.8, (n, 2)), np.zeros(n, int)
+    raise ValueError(kind)
+
+
+TRAIN_REGIONS = ["touching_round", "moons", "ring_core", "many_small", "arcs", "waves", "big_blob"]
+
+
+def mixed_varied(n, r):
+    """2-4 regions, each a random kind (never the held-out test pieces:
+    stretched touching blobs, spiral pairs, uniform squares), random scale/spacing."""
+    k = int(r.integers(2, 5))
+    sizes = np.full(k, n // k)
+    sizes[0] += n - sizes.sum()
+    xs, ys, nxt, centers = [], [], 0, []
+    spread = 3.5 + 2.0 * k
+    for s in sizes:
+        x, y = _region(TRAIN_REGIONS[r.integers(len(TRAIN_REGIONS))], int(s), r)
+        x = x @ _rot(r.uniform(0, 2 * np.pi)).T * r.uniform(0.7, 1.4)
+        for _ in range(80):
+            c = r.uniform(-spread, spread, 2)
+            if all(np.linalg.norm(c - q) > r.uniform(5.0, 7.0) for q in centers):
+                break
+        centers.append(c)
+        xs.append(x + c)
+        ys.append(y + nxt)
+        nxt = ys[-1].max() + 1
+    x, y = np.concatenate(xs), np.concatenate(ys)
+    if len(x) < n:
+        e = n - len(x)
+        x = np.concatenate([x, x[-e:] + r.normal(0, 0.02, (e, 2))])
+        y = np.concatenate([y, y[-e:]])
+    p = r.permutation(n)
+    return normalize(x[p][:n]).astype(np.float32), y[p][:n]
+
+
 def one(args):
     seed, mode = args
     r = np.random.default_rng(seed)
+    if mode == "train_varied":
+        u = r.random()
+        x, y = mixed_varied(N, r) if u < 0.6 else mixed_hard(N, r) if u < 0.75 else task(N, r, "train")
+        return x, y, run_all(x)
     if mode == "train":
         u = r.random()
         x, y = mixed(N, r) if u < 0.2 else mixed_hard(N, r) if u < 0.45 else task(N, r, "train")
@@ -159,8 +229,8 @@ def build(mode, count, base):
 if __name__ == "__main__":
     what = sys.argv[1]
     count = int(sys.argv[2])
-    if what == "train":
-        X, Y, E = build("train", count, 1_000_000)
+    if what in ("train", "train_varied"):
+        X, Y, E = build(what, count, 1_000_000 if what == "train" else 3_000_000)
         out = sys.argv[3] if len(sys.argv) > 3 else "train.npz"
         np.savez_compressed(os.path.join(HERE, out), X=X, Y=Y, E=E)
         print("saved", out, X.shape, E.shape)
