@@ -245,3 +245,12 @@ localhost:4317 site after each milestone.
   (+0.129 [+0.056, +0.215]) -> the switch itself does the work, not just extra training.
 - Synthetic unchanged at both settings (0.92-0.98), single-cluster answers still 100%.
 - Paper updated (abstract, new "definition switch" paragraph, conclusion) and rebuilt.
+
+### 03:55 Real higher-D breakdown + count fix
+- Count fix: the higher-D real group has 15 datasets (12 downloaded + wut mk3/mk4/trapped_lovers from the first batch;
+  hepta duplicated -> counted once), so 71 real datasets total. Fixed in paper, site, scripts, log.
+- Per dataset (universal / switch / high-D specialist / HDBSCAN): failures: chainlink 0.00/0.00/0.63/1.00 (two
+  interlocked rings in 3-D), tetra 0.27/0.25/1.00/0.43 (four touching blobs), wdbc 0.22/0.00/0.61/0.00. Wins:
+  mk3 0.84 and mk4 0.88 (specialist 0.57/0.42), ecoli 0.69, trapped_lovers 0.76 with the switch. 3-D interlocked
+  rings (chainlink) are a clear gap in the universal prior: add interlocked 3-D shapes next time.
+- Paper: switch-examples figure added (twodiamonds fixed 0.00->0.94; a1 hurt 0.75->0.34).
