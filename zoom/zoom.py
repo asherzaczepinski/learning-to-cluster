@@ -46,6 +46,7 @@ class Zoomer:
         self.clu = self.clu.to(DEV).eval()
         self.test = load_test(os.path.join(ROOT, "clusterability", "struct2.pt"), DEV)
         self.ctx = None  # context-aware refiner: sees nearby outside points, flagged as context
+        self.ctx_radius = 4.0  # in units of the group's own spread
         if context:
             ckc = torch.load(os.path.join(ROOT, "proto", context), map_location="cpu")
             self.ctx = PairClusterer(d=ckc["args"]["d"], layers=ckc["args"]["layers"], focus=True)
@@ -102,6 +103,8 @@ class Zoomer:
         if len(others):
             d = np.linalg.norm(X[others] - g.mean(0), axis=1)
             c = others[np.argsort(d)[: min(len(idx), 560 - len(idx), len(others))]]
+            # only show context that is actually nearby at this zoom level
+            c = c[np.linalg.norm(X[c] - g.mean(0), axis=1) < self.ctx_radius * (g.std() + 1e-8) * np.sqrt(X.shape[1])]
         else:
             c = others
         sel = np.concatenate([idx, c])

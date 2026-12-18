@@ -1,0 +1,5 @@
+warm start (body only): ['B', 'inp.0.weight', 'inp.0.bias']
+step    250    0.8 min  train 0.4072  val 0.3319
+step    500    1.5 min  train 0.2972  val 0.2682
+step    750    2.2 min  train 0.2561  val 0.2199
+step   1000    2.9 min  train 0.2254  val 0.2044

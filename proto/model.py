@@ -16,13 +16,13 @@ from sklearn.cluster import AgglomerativeClustering
 
 
 class PairClusterer(nn.Module):
-    def __init__(self, d=128, layers=6, heads=4, fourier=32, sigma=2.0, seed=0, focus=False):
+    def __init__(self, d=128, layers=6, heads=4, fourier=32, sigma=2.0, seed=0, focus=False, in_dim=2):
         super().__init__()
         self.focus = focus  # extra input channel: 1 = point to cluster, 0 = context only
         g = torch.Generator().manual_seed(seed)
         # Random Fourier features let attention see fine local structure from raw coordinates.
-        self.register_buffer("B", torch.randn(2, fourier, generator=g) * sigma)
-        self.inp = nn.Sequential(nn.Linear(2 + 2 * fourier + int(focus), d), nn.GELU(), nn.Linear(d, d))
+        self.register_buffer("B", torch.randn(in_dim, fourier, generator=g) * sigma)
+        self.inp = nn.Sequential(nn.Linear(in_dim + 2 * fourier + int(focus), d), nn.GELU(), nn.Linear(d, d))
         layer = nn.TransformerEncoderLayer(d, heads, 4 * d, dropout=0.0, batch_first=True, norm_first=True, activation="gelu")
         self.enc = nn.TransformerEncoder(layer, layers, enable_nested_tensor=False)
         self.norm = nn.LayerNorm(d)

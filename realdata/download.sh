@@ -9,4 +9,5 @@ for spec in sipu:a1,a2,a3,aggregation,compound,d31,flame,jain,pathbased,r15,s1,s
     curl -s -f -o "${b}__$d.data.gz" "$B/$b/$d.data.gz" && curl -s -f -o "${b}__$d.labels0.gz" "$B/$b/$d.labels0.gz"
   done
 done
+for spec in uci:ecoli,glass,ionosphere,sonar,statlog,wdbc,wine,yeast fcps:atom,chainlink,hepta,tetra; do b=${spec%%:*}; for d in $(echo "${spec#*:}" | tr , " "); do curl -s -f -o "hd_${b}__$d.data.gz" "$B/$b/$d.data.gz" && curl -s -f -o "hd_${b}__$d.labels0.gz" "$B/$b/$d.labels0.gz"; done; done
 ls | wc -l

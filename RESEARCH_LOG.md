@@ -92,3 +92,29 @@ localhost:4317 site after each milestone.
   by the focus points (the zoom); graded only on focus pairs. Warm start from clusterer v2; 30 min.
 - `zoom/zoom.py`: `context=` option; refining a group shows the model its nearest outside points.
 - `zoom/eval_ctx.py`: paired with/without context on synthetic suites + the 56 real sets. Runs after training.
+
+### 19:40 Notes + site + GitHub
+- `NEXT_STEPS.md`: must-dos (higher dimensions, seeds/LOFO on GPU, router on unseen scene types, over-splitting fix,
+  related-work reading), nice-to-haves, paper plan, how to run.
+- Site: new "How the whole system works" section (4 parts, flows, what's new, glossary).
+- Pushed to a PRIVATE GitHub repo `learning-to-cluster` (commit 6743f6f). Big regenerable data (*.npz, realdata/data)
+  is gitignored; `realdata/download.sh` re-downloads the benchmark.
+
+### 19:55 Higher dimensions (Asher asked) QUEUED
+- `proto/hd.py`: puzzles in 2-16 dims, zero-padded to 16 + random rotation: blobs with random covariances; 2-D shapes
+  tilted into a random plane of D-dim space and warped there ("bend/warp in higher dimensions"); hidden clusters
+  (separated along 3-5 directions, overlapping in 2-D views); many blobs.
+- `proto/model.py`: `in_dim` option. `proto/train_hd.py`: body warm-started from clusterer v2, new 16-wide input, 40 min.
+- `proto/eval_hd.py`: all-dimensions model vs "squash to 2-D with PCA first" vs HDBSCAN / GMM / k-means / spectral, on
+  synthetic D = 3, 5, 10, 16 and 12 real datasets (8 UCI, 4 FCPS 3-D) downloaded from Gagolewski's battery.
+- Order: context training -> (context eval + HD training) -> HD eval.
+
+### 20:10 Context-aware zoom (plan item 4) DONE: negative result
+- `zoom/results/ctx.md` (paired, bootstrap CIs): multi-scale WITH context 0.705 vs WITHOUT 0.921 (-0.216
+  [-0.243, -0.188]); scenes / unseen / noisy +0.001-0.002; real 56 sets 0.648 vs 0.641 (+0.008 [+0.003, +0.014]).
+- Limiting context to nearby points (radius 1.5-4 group spreads, `zoom/results/ctx_radius.md`) barely helps (-0.17 to
+  -0.19), so far-away context is not the main cause.
+- Likely cause: training focus groups held 1-3 clusters and 20% were HALF a cluster (answer: don't split), so the
+  model learned to be reluctant to split; multi-scale needs splitting a bundle of ~4 tight groups. Fix for later:
+  train on zoom situations sampled from the real coarse pass (focus = actual coarse groups). Default zoom stays
+  WITHOUT context.

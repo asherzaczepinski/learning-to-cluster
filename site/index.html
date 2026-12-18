@@ -164,7 +164,8 @@
       <li><b>Real data: humbling at first, then a win.</b> On 56 real benchmark datasets, HDBSCAN (0.589) first beat zoom-in (0.517): the model collapsed on datasets with 15&ndash;50 clusters and on overlapping blobs. I retrained it on exactly those cases (35 minutes on your Mac). <b>Now it beats HDBSCAN: 0.646 vs 0.589</b> (r15 0.30 &rarr; 0.97, d31 0.01 &rarr; 0.84). Some new over-splitting (windows 0.82 &rarr; 0.10) is the cost.</li>
       <li><b>Your router now beats the oracle.</b> On hard mixed scenes (touching blobs next to moons), router v2 scores 0.93 vs 0.80 for a cheating oracle that picks the best single algorithm, and 0.79 for the same network making one global choice. The trust map shows touching blobs trusting k-means, moons trusting HDBSCAN, rings trusting spectral.</li>
       <li><b>A paper outline is written</b> (<code>PAPER_DRAFT.md</code>): title, abstract, contributions, must-cite list, results table, limitations.</li>
-      <li><b>Next up:</b> fix the new clusterer's over-splitting, and context-aware zoom (keep neighbors in view while zoomed in).</li>
+      <li><b>Tried and failed (honestly):</b> context-aware zoom (keep neighbors in view while zoomed in) hurt on multi-scale data (0.92 &rarr; 0.71). Diagnosis and fix are in the log.</li>
+      <li><b>Running now:</b> your higher-dimensions idea. One model for 2&ndash;16 features, shapes warped in high-D, &ldquo;hidden clusters,&rdquo; and 12 real datasets.</li>
     </ol>
   </section>
 
@@ -192,7 +193,7 @@
         <h3>Zoom-in (your idea)</h3>
         <p class="sys-what">Finds groups at every scale.</p>
         <div class="flow"><span>rough groups</span><i></i><span>zoom into one</span><i></i><span>test: really several?</span><i></i><span>only if sure: split, repeat</span><i></i><span>merge look-alike neighbors</span></div>
-        <p>From far away, tiny groups look like one dot. Zooming rescales each group to fill the view, and the test (piece 2) decides whether to split. It's calibrated on real pieces, not clean examples, because pieces fool the test more. A version that keeps the surroundings in view while zoomed in is being tested now.</p>
+        <p>From far away, tiny groups look like one dot. Zooming rescales each group to fill the view, and the test (piece 2) decides whether to split. It's calibrated on real pieces, not clean examples, because pieces fool the test more. We also tried a version that keeps the surroundings in view while zoomed in (your &ldquo;knowing the density / surrounding groups&rdquo;). As trained so far, it <b>hurt</b> on multi-scale data (0.92 &rarr; 0.71) and helped only slightly on real data (+0.008), so the default stays without it. The likely reason: it practiced on zoom situations that don't look like the real ones. That's on the next-steps list.</p>
       </div>
       <div class="sys-card" style="--c: var(--rose)">
         <div class="sys-n">4</div>

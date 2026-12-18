@@ -1,0 +1,13 @@
+multiscale {'Zoom-in with context': 0.7051239016474241, 'Zoom-in without context': 0.921444150338772, 'One pass': 0.5788004381645244, 'ctx_minus_noctx': (-0.21632024869134792, -0.242820705813075, -0.18820827658883965)}
+scenes {'Zoom-in with context': 0.9630643258803999, 'Zoom-in without context': 0.9619957684712271, 'One pass': 0.9618004740761683, 'ctx_minus_noctx': (0.0010685574091727668, 0.0003866845494337183, 0.0018816818201924425)}
+unseen {'Zoom-in with context': 0.9571268756353416, 'Zoom-in without context': 0.9560170904496474, 'One pass': 0.9590192705668595, 'ctx_minus_noctx': (0.0011097851856940156, 0.00045681820814439316, 0.001944233823284487)}
+noisy {'Zoom-in with context': 0.8971927171584955, 'Zoom-in without context': 0.8951952979843882, 'One pass': 0.895735953137894, 'ctx_minus_noctx': (0.0019974191741072155, 0.0007133080216954694, 0.003699053489324613)}
+# Context-aware zoom (paired; bootstrap 95% CI for 'with context' minus 'without')
+
+| Data | With context | Without context | One pass | Difference [95% CI] |
+|---|---:|---:|---:|---:|
+| multiscale | 0.705 | 0.921 | 0.579 | -0.216 [-0.243, -0.188] |
+| scenes | 0.963 | 0.962 | 0.962 | +0.001 [+0.000, +0.002] |
+| unseen | 0.957 | 0.956 | 0.959 | +0.001 [+0.000, +0.002] |
+| noisy | 0.897 | 0.895 | 0.896 | +0.002 [+0.001, +0.004] |
+| real (56 datasets) | 0.648 | 0.641 | 0.646 | +0.008 [+0.003, +0.014] |
