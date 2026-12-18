@@ -113,7 +113,7 @@ def main():
     out.append(f"| Says 'one cluster' on single clusters | 100% | {one['switch=0']:.0%} | {one['switch=1']:.0%} |")
     out += ["", "## Real benchmarks (switch = component, fixed in advance)", "", "| Data | Switch model | Universal | 2-D / high-D specialist | HDBSCAN | Switch minus universal [95% CI] | Switch minus HDBSCAN [95% CI] |", "|---|---:|---:|---:|---:|---:|---:|"]
     summary = {}
-    for g, ks in (("Real, 2-D (56)", [k for k in real if "(2-D)" in k]), ("Real, 3-60 features (12)", [k for k in real if "(2-D)" not in k])):
+    for g, ks in (("Real, 2-D (56)", [k for k in real if "(2-D)" in k]), ("Real, 3-60 features (15)", [k for k in real if "(2-D)" not in k])):
         sw = np.array([res[k]["switch=1"] for k in ks])
         un = np.array([U[k]["Universal (one pass)"] for k in ks])
         hd = np.array([U[k]["HDBSCAN"] for k in ks])

@@ -219,7 +219,7 @@ localhost:4317 site after each milestone.
   in ONE pass (2-D specialist 0.572), new types 0.958, 3-16 dims 0.925 (HDBSCAN 0.624, high-D specialist 0.687);
   says "one cluster" on 100% of single clusters (HDBSCAN 10%).
 - Real: WORSE than the narrower 2-D specialist: 2-D 0.511 vs 0.637 (-0.126 [-0.195, -0.064]); vs HDBSCAN 0.603 n.s.
-  (-0.092 [-0.196, +0.010]); 12 high-D sets 0.463 (ties HDBSCAN 0.437 and high-D specialist 0.541). Cause: it predicts
+  (-0.092 [-0.196, +0.010]); 15 high-D sets 0.463 (ties HDBSCAN 0.437 and high-D specialist 0.541). Cause: it predicts
   ONE cluster on touching/overlapping/tiny-cluster sets (mean P up to 0.99); decode threshold doesn't help (0.40-0.50,
   `proto/results/universal_threshold_sensitivity.txt`). Its gap-based definition of a cluster disagrees with benchmark
   labels.
@@ -240,7 +240,7 @@ localhost:4317 site after each milestone.
 ### 03:15 Definition switch DONE: closes most of the real-data gap
 - `proto/results/eval_convention.md` (paired, same subsamples). Switch fixed in advance to "component" for real data.
   Real 2-D (56): 0.511 -> **0.588** (+0.077 [+0.022, +0.142]); now tied with HDBSCAN 0.603 (-0.015 [-0.103, +0.071])
-  and the 2-D specialist 0.637 (-0.049 [-0.114, +0.016]). Real high-D (12): 0.434 vs 0.463 (n.s., no help).
+  and the 2-D specialist 0.637 (-0.049 [-0.114, +0.016]). Real high-D (15): 0.434 vs 0.463 (n.s., no help).
 - Ablation (`proto/results/convention_switch_ablation.txt`): SAME model, switch=gap 0.458 vs switch=component 0.588
   (+0.129 [+0.056, +0.215]) -> the switch itself does the work, not just extra training.
 - Synthetic unchanged at both settings (0.92-0.98), single-cluster answers still 100%.

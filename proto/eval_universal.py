@@ -197,11 +197,11 @@ def main():
         "New puzzle types (2-D)": [k for k in res if k.startswith("new type")],
         "Higher dimensions (3-16)": [k for k in res if "-D: " in k and not k.startswith("2-D") and not k.startswith("real")],
         "Real, 2-D (56)": [k for k in real_names if "(2-D)" in k],
-        "Real, 3-60 features (12)": [k for k in real_names if "(2-D)" not in k],
+        "Real, 3-60 features (15)": [k for k in real_names if "(2-D)" not in k],
     }
     # paired CIs on real data: universal vs others (per-dataset means)
     cis = {}
-    for gname in ("Real, 2-D (56)", "Real, 3-60 features (12)"):
+    for gname in ("Real, 2-D (56)", "Real, 3-60 features (15)"):
         ks = groups[gname]
         u = np.array([res[k]["Universal (one pass)"] for k in ks])
         for m in ("HDBSCAN", "2-D specialist (clusterer v2)", "High-D specialist", "Spectral (given K)"):

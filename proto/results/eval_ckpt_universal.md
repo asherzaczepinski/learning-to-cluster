@@ -9,7 +9,7 @@
 | **New puzzle types (2-D)** | 0.958 | 0.956 | 0.891 | 0.854 | 0.844 | 0.808 | 0.913 | 0.848 |
 | **Higher dimensions (3-16)** | 0.925 | n/a | n/a | 0.687 | 0.624 | 0.621 | 0.539 | 0.627 |
 | **Real, 2-D (56)** | 0.511 | 0.509 | 0.637 | 0.590 | 0.603 | 0.533 | 0.538 | 0.696 |
-| **Real, 3-60 features (12)** | 0.463 | n/a | n/a | 0.541 | 0.437 | 0.507 | 0.481 | 0.643 |
+| **Real, 3-60 features (15)** | 0.463 | n/a | n/a | 0.541 | 0.437 | 0.507 | 0.481 | 0.643 |
 
 ## Real data: universal minus other method (bootstrap 95% CI over datasets)
 
@@ -19,9 +19,9 @@
 | Real, 2-D (56) | 2-D specialist (clusterer v2) | -0.126 [-0.195, -0.064] |
 | Real, 2-D (56) | High-D specialist | -0.079 [-0.175, +0.019] |
 | Real, 2-D (56) | Spectral (given K) | -0.185 [-0.304, -0.064] |
-| Real, 3-60 features (12) | HDBSCAN | +0.026 [-0.156, +0.168] |
-| Real, 3-60 features (12) | High-D specialist | -0.078 [-0.223, +0.054] |
-| Real, 3-60 features (12) | Spectral (given K) | -0.180 [-0.358, -0.026] |
+| Real, 3-60 features (15) | HDBSCAN | +0.026 [-0.156, +0.168] |
+| Real, 3-60 features (15) | High-D specialist | -0.078 [-0.223, +0.054] |
+| Real, 3-60 features (15) | Spectral (given K) | -0.180 [-0.358, -0.026] |
 
 ## Says &ldquo;one cluster&rdquo; on single-cluster data
 
