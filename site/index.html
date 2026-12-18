@@ -163,21 +163,16 @@
 
 
   <section id="away" class="away">
-    <h2>While you were away</h2>
+    <h2>Good morning: what happened overnight</h2>
     <p class="lede"><a href="/paper.pdf" style="font-weight:750">Read the paper draft (PDF)</a>: <em>Zoom In, Then Decide: Multi-Scale Amortized Clustering with a Calibrated Learned Clusterability Test</em>. Red [TBD] marks fill in when the universal model's results arrive.</p>
     <p class="lede" id="away-updated">Updated Dec 18, early morning. Next steps: <code>NEXT_STEPS.md</code>. Full details: <code>RESEARCH_LOG.md</code> and <code>PAPER_DRAFT.md</code> in the project folder.</p>
     <ol class="away-list">
-      <li><b>Zoom-in holds up statistically.</b> On 200 multi-scale datasets, zoom-in scores 0.929 vs 0.580 without zooming (+0.349, 95% interval +0.336 to +0.361).</li>
-      <li><b>The learned test is what makes it best.</b> Inside the same zoom loop, the learned test beats the dip test, dip-on-distances and G-means by +0.026 to +0.032. All three 95% intervals are above zero. It's never significantly worse anywhere.</li>
-      <li><b>Found and fixed a hidden bias.</b> Pieces cut out by the clusterer look &ldquo;splittable&rdquo; more often than clean clusters: the 1% threshold actually false-alarmed 5.6% of the time. Re-calibrating on real pieces fixed it, and the right-number-of-clusters rate rose from 77% to 84%.</li>
-      <li><b>Real data: humbling at first, then a win.</b> On 56 real benchmark datasets, HDBSCAN (0.589) first beat zoom-in (0.517): the model collapsed on datasets with 15&ndash;50 clusters and on overlapping blobs. I retrained it on exactly those cases (35 minutes on your Mac). <b>Now it beats HDBSCAN: 0.646 vs 0.589</b> (r15 0.30 &rarr; 0.97, d31 0.01 &rarr; 0.84). Some new over-splitting (windows 0.82 &rarr; 0.10) is the cost.</li>
-      <li><b>Your router beats the oracle, but only on scene types it practiced on</b> (on brand-new mixed scenes it drops below the oracle, 0.764 vs 0.801). On hard mixed scenes (touching blobs next to moons), router v2 scores 0.93 vs 0.80 for a cheating oracle that picks the best single algorithm, and 0.79 for the same network making one global choice. The trust map shows touching blobs trusting k-means, moons trusting HDBSCAN, rings trusting spectral.</li>
-      <li><b>Error bars from a rented GPU ($0.25):</b> detection is rock solid (100% on moons and rings in all 5 repeats), but the &ldquo;fewest false alarms on new shapes&rdquo; claim depends on the training recipe (23% vs 34%). Thin and hollow shapes are the consistent weak spot.</li>
-      <li><b>The paper is drafted</b> (<a href="/paper.pdf">PDF</a>, LaTeX in <code>paper/</code>): abstract, related work with 19 checked references, method, results with confidence intervals, figures, limitations, and your router as an appendix.</li>
-      <li><b>The universal model (rented GPU):</b> best on <em>every</em> synthetic test, including 16-D data (0.925 vs HDBSCAN 0.624), and solves multi-scale data in one pass. But on real benchmarks it's worse than the narrower model (0.51 vs 0.64): it learned a strict &ldquo;gap = new cluster&rdquo; definition that real labels don't always follow. Honest finding, in the paper.</li>
-      <li><b>Fixed most of it with a &ldquo;definition switch&rdquo;</b> (one extra input: gap vs component). On real 2-D benchmarks: 0.51 &rarr; 0.59, now tied with HDBSCAN and the specialist, with no loss on synthetic data.</li>
-      <li><b>Tried and failed (honestly):</b> context-aware zoom (keep neighbors in view while zoomed in) hurt on multi-scale data (0.92 &rarr; 0.71). Diagnosis and fix are in the log.</li>
-      <li><b>Your higher-dimensions idea works.</b> Looking at all the dimensions beats squashing to 2-D first: 0.52 vs 0.41 on 12 real datasets (chainlink 0.29 &rarr; 0.74, tetra 0.54 &rarr; 1.00), and 0.93 on synthetic data vs 0.66 for HDBSCAN. Weak spot: plain round blobs in 10&ndash;16 dimensions.</li>
+      <li><b>Universal model (rented RTX 4090):</b> best on every synthetic test, including 16-D data (0.93 vs HDBSCAN 0.62), multi-scale in one pass, and 100% right on &ldquo;just one cluster.&rdquo;</li>
+      <li><b>Real data:</b> at first worse than the narrower model (0.51 vs 0.64), because it learned &ldquo;a gap = a new cluster.&rdquo;</li>
+      <li><b>Fixed with a &ldquo;definition switch&rdquo;:</b> real 2-D 0.51 &rarr; 0.59&ndash;0.60 in two independent runs, tied with HDBSCAN, no loss on synthetic data.</li>
+      <li><b>Zoom-in now works on multi-dimensional data</b> (new 16-D test). It isn't needed on top of the universal model, which already handles multi-scale data.</li>
+      <li><b>Paper complete</b> (<a href="/paper.pdf">PDF</a>, 10 pages), with honest caveats and trade-off figures. Full night summary: <code>MORNING_SUMMARY.md</code>.</li>
+      <li><b>Money:</b> $10.66 Vast credit left. One run was lost to a download bug (now fixed with checksums).</li>
     </ol>
   </section>
 
