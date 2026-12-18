@@ -267,3 +267,7 @@ localhost:4317 site after each milestone.
 - CAVEAT: the new shapes were designed AFTER seeing chainlink/tetra fail -> biased. Excluding them (13 sets): v2 0.480
   vs universal 0.472 (+0.008 [-0.036, +0.056]); vs HDBSCAN 0.351 (+0.129 [-0.003, +0.241]); vs specialist 0.463.
 - Real 2-D 0.586 and synthetic 0.92-0.98 unchanged; single-cluster answers 100%. Paper: "Targeted additions" paragraph.
+
+### 05:05 Paper proofread
+- Read all pages; numbers consistent with result files. Fixed float placement (figures had drifted past the
+  references): placeins [section] + [htbp] + FloatBarrier; 10 pages, figures inside their sections.

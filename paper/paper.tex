@@ -6,6 +6,7 @@
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 \usepackage{caption}
+\usepackage[section]{placeins}  % keep figures inside their own section
 \captionsetup{font=small}
 \newcommand{\TBD}{\textcolor{red}{\textbf{[TBD]}}}
 
@@ -149,7 +150,7 @@ multi-cluster data was 100\% in every run. Leave-one-family-out: false alarms on
 9 of 11 families; thin curves (85\%) and hollow outlines (54\%) remain failure modes.
 
 \subsection{Zoom-in clustering}
-\begin{figure}[t]\centering
+\begin{figure}[htbp]\centering
 \includegraphics[width=0.9\linewidth]{figs/zoom_examples.png}
 \caption{Multi-scale datasets, zoomed on four tiny groups (rightmost: the whole dataset). One pass labels the tiny
 groups as a single cluster; zoom-in separates them.}\label{fig:zoom}
@@ -176,7 +177,7 @@ No zoom (one pass) & 0.580 & $+0.349$ $[+0.336, +0.361]$ \\\bottomrule
 \caption{Paired comparison on 200 multi-scale datasets (300 points each).}\label{tab:zoom}
 \end{table}
 
-\begin{figure}[t]\centering
+\begin{figure}[htbp]\centering
 \includegraphics[width=0.7\linewidth]{figs/zoom_split_rules.png}
 \caption{Split rules inside the same zoom loop (Table~\ref{tab:zoom}).}\label{fig:splitrules}
 \end{figure}
@@ -247,8 +248,8 @@ change is negligible (0.480 vs 0.472, $+0.008$ $[-0.036, +0.056]$), while the mo
 $+0.129$ $[-0.003, +0.241]$) and level with the 16-feature model (0.463). Two-dimensional and synthetic results are
 unchanged (real 2-D 0.586; synthetic 0.92--0.98).
 
-\begin{figure}[t]\centering
-\includegraphics[width=0.92\linewidth]{figs/switch_examples.png}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.72\linewidth]{figs/switch_examples.png}
 \caption{Real benchmark datasets (400-point subsamples). The definition switch fixes touching regions
 (\texttt{twodiamonds}) but can merge small neighbouring clusters (\texttt{a1}).}\label{fig:switch}
 \end{figure}
@@ -257,7 +258,7 @@ Because this model was trained on multi-scale problems, zoom-in adds nothing on 
 fixes a fixed-resolution clusterer \emph{without retraining}, while training on multi-scale data fixes it \emph{with}
 retraining.
 
-\begin{figure}[t]\centering
+\begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{figs/universal_training.png}
 \caption{Validation loss of the universal model per problem type during training. Left: 2-D (or native high-dimensional)
 problems; right: the same problems lifted into 10 dimensions.}\label{fig:training}
@@ -313,12 +314,13 @@ however, the router (0.764) falls below the oracle (0.801, difference $-0.037$ $
 more varied mix made it worse (0.734). We report this as a limitation: experts run on the whole scene, so the router can
 only choose among globally tuned answers. Running experts locally inside zoomed regions is future work.
 
-\begin{figure}[h]\centering
-\includegraphics[width=0.85\linewidth]{figs/router_map_hard.png}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.75\linewidth]{figs/router_map_hard.png}
 \caption{Router trust maps (third column): touching blobs trust $k$-means (blue), moons and cores HDBSCAN (pink),
 rings spectral clustering (green).}\label{fig:router}
 \end{figure}
 
+\FloatBarrier
 \begin{thebibliography}{99}\small
 \bibitem{lee2019set} J.~Lee, Y.~Lee, J.~Kim, A.~Kosiorek, S.~Choi, Y.~W.~Teh. Set Transformer. ICML 2019. arXiv:1810.00825.
 \bibitem{lee2019dac} J.~Lee, Y.~Lee, Y.~W.~Teh. Deep Amortized Clustering. arXiv:1909.13433, 2019.
