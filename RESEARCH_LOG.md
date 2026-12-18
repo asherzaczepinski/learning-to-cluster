@@ -329,3 +329,12 @@ localhost:4317 site after each milestone.
   then STOP the box (disk kept, GPU billing stops; only small storage cost). Safety: stops after 3 h regardless.
 - To collect later: `PULL="proto/ckpt_real.pt proto/realmix_log.txt" bash cloud/collect.sh` (restarts a stopped box,
   pulls + sha256-verifies, then deletes it). If the GPU is busy when restarting, try again later; the disk persists.
+
+### Dec 18 ~09:35-09:50 Two launcher bugs (my fault)
+1. Editing run_on_vast.sh while it was running scrambled the running launcher: it deleted box 66636941 at 09:33
+   WITHOUT pulling the trained real-data model (lost, ~$0.50). Fix: the launcher now runs from a private copy.
+2. That fix itself had a bug: a text replacement hit the wrong line, so the copied launcher took its "project folder"
+   from the temp-file location and started uploading the Mac's temp/cache folder (/var/folders/...) to box 66651471.
+   Caught within minutes: killed the upload, deleted the box (verified gone). Fix: HERE set correctly + a hard check
+   (refuse to run unless HERE contains cloud/run_on_vast.sh and proto/). Verified with dry runs from two directories.
+- Credit after all of this: see cloud/vast-run.log. No instances running.

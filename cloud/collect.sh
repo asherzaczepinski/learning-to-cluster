@@ -8,7 +8,15 @@
 # file's sha256 against the box, and only then delete the box (verified on the v1 list).
 # A box that isn't done yet is left alone (it still self-deletes at its time limit).
 set -u
-HERE="$(cd "$(dirname "$0")/.." && pwd)"
+# Run from a private copy: bash reads scripts from disk as it goes, so editing this file while a job
+# is running used to scramble the running launcher (Dec 18: it deleted a box without pulling the model).
+if [ -z "${LTC_COLLECT_COPY:-}" ]; then
+  tmp=$(mktemp -t ltc_collect); cp "$0" "$tmp"
+  LTC_COLLECT_COPY=1 LTC_HERE="${LTC_HERE:-$(cd "$(dirname "$0")/.." && pwd)}" exec bash "$tmp" "$@"
+fi
+HERE="${LTC_HERE:-$(cd "$(dirname "$0")/.." && pwd)}"
+# safety: never upload or touch anything unless HERE really is the project folder
+[ -f "$HERE/cloud/run_on_vast.sh" ] && [ -d "$HERE/proto" ] || { echo "refusing to run: project folder not found (HERE=$HERE)"; exit 1; }
 PULL=${PULL:-"proto/ckpt_real.pt proto/realmix_log.txt"}
 K=$(tr -d '\n ' < "$HOME/.config/vastai/vast_api_key")
 LOG="$HERE/cloud/vast-run.log"

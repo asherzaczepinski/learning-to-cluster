@@ -8,6 +8,12 @@
 # (verified), and the box deletes itself after the time limit even if this Mac
 # goes to sleep (same pattern as the Race Hawks render boxes).
 set -u
+# Run from a private copy: bash reads scripts from disk as it goes, so editing this file while a job
+# is running used to scramble the running launcher (Dec 18: it deleted a box without pulling the model).
+if [ -z "${LTC_LAUNCHER_COPY:-}" ]; then
+  tmp=$(mktemp -t ltc_launcher); cp "$0" "$tmp"
+  LTC_LAUNCHER_COPY=1 LTC_HERE="${LTC_HERE:-$(cd "$(dirname "$0")/.." && pwd)}" exec bash "$tmp" "$@"
+fi
 MAX_DPH=${MAX_DPH:-0.50}      # $/hour cap
 MAX_HOURS=${MAX_HOURS:-2}     # hard limit
 EXP=${EXP:-cloud/experiments.sh}   # which experiment script to run on the box
@@ -15,7 +21,9 @@ DETACH=${DETACH:-0}   # 1 = start the job and exit; the Mac can turn off. Bring 
 PULL=${PULL:-"clusterability/runs/*.pt clusterability/results/runs.*"}   # what to bring home
 MIN_TFLOPS=${MIN_TFLOPS:-60}  # GPU speed floor (RTX 4090 is about 80; 3090 about 35; 4060 Ti about 22)
 GO=0; [ "${1:-}" = "--go" ] && GO=1
-HERE="$(cd "$(dirname "$0")/.." && pwd)"
+HERE="${LTC_HERE:-$(cd "$(dirname "$0")/.." && pwd)}"
+# safety: never upload or touch anything unless HERE really is the project folder
+[ -f "$HERE/cloud/run_on_vast.sh" ] && [ -d "$HERE/proto" ] || { echo "refusing to run: project folder not found (HERE=$HERE)"; exit 1; }
 K=$(tr -d '\n ' < "$HOME/.config/vastai/vast_api_key")
 LOG="$HERE/cloud/vast-run.log"
 el(){ echo "[$(date '+%H:%M:%S')] $*" | tee -a "$LOG"; }
@@ -59,7 +67,21 @@ SSH(){ ssh -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 -o St
 for i in $(seq 1 30); do SSH true 2>/dev/null && break; sleep 10; done
 el "ssh ok ($h:$p)"
 # self-delete after the time limit, even if this Mac disconnects
+if [ "$DETACH" = 1 ]; then
+  # detached: when the job finishes (or after MAX_HOURS), STOP the box (disk kept, GPU billing stops); collect.sh later
+  cat > "$HERE/cloud/.finish_stop.tmp" <<FS
+#!/bin/bash
+start=\$(date +%s)
+while [ ! -f /root/DONE2 ] && [ \$(( \$(date +%s) - start )) -lt $((MAX_HOURS*3600)) ]; do sleep 30; done
+sleep 120
+curl -s -X PUT -H "Authorization: Bearer $K" -H 'Content-Type: application/json' https://console.vast.ai/api/v0/instances/\$CONTAINER_ID/ -d '{"state":"stopped"}' > /root/stop_result.txt 2>&1
+FS
+  scp -q -o StrictHostKeyChecking=accept-new -P "$p" -i "$HOME/.ssh/id_ed25519" "$HERE/cloud/.finish_stop.tmp" "root@$h:/root/finish_stop.sh"; rm -f "$HERE/cloud/.finish_stop.tmp"
+  SSH "setsid nohup bash /root/finish_stop.sh > /dev/null 2>&1 < /dev/null &" || true
+  el "detached: box will STOP itself when done (or after $MAX_HOURS h); collect with cloud/collect.sh"
+else
 SSH "nohup bash -c 'sleep $((MAX_HOURS*3600)); curl -s -X DELETE -H \"Authorization: Bearer $K\" https://console.vast.ai/api/v0/instances/\$CONTAINER_ID/' >/dev/null 2>&1 &" || true
+fi
 SSH "export DEBIAN_FRONTEND=noninteractive; (command -v rsync >/dev/null || (apt-get update -qq >/dev/null 2>&1 && apt-get install -y -qq rsync >/dev/null 2>&1)); command -v rsync" | tee -a "$LOG"
 COPIED=0
 for try in 1 2 3; do
