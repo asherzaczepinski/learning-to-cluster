@@ -314,3 +314,12 @@ localhost:4317 site after each milestone.
   and exits; the Mac can turn off) + `cloud/collect.sh` (later: pull + sha256-verify + delete every finished box).
   Cost of waiting: the box bills ~$0.35/h until collected (it self-deletes at MAX_HOURS).
 - Evaluating the merge judge (eval_merge.py) on the Mac meanwhile.
+
+### Dec 18 ~09:00 Merge judge v1: NEGATIVE result, diagnosed; v2 training
+- `proto/results/eval_merge_v1.md`: judge worse than probability averaging nearly everywhere: touching shapes -0.126,
+  10-D hidden -0.279, never-seen -0.055, real 2-D -0.023 (n.s.), real high-D -0.084 (all CIs below 0 except real 2-D).
+- Diagnosis: it UNDER-merges (touching: true K 2.6, fragments 14.6, averaging 2.8, judge 5.1). Trained "merge"
+  examples were clusters cut once into two clean halves; real fragments are 15-20 small irregular scraps, which it
+  never saw as "same cluster".
+- v2: practice pairs from 2-8 irregular k-means scraps per cluster (neighbors within vs across clusters); continue
+  from v1, 60 min on the Mac (OMP 1, nice) -> merge_judge2.pt, then eval_merge again (results/eval_merge_v2.md).

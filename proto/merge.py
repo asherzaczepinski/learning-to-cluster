@@ -42,6 +42,22 @@ def _cut(idx, x, r):
     return idx[proj <= q], idx[proj > q]
 
 
+def _pieces(idx, x, r):
+    """Chop a cluster into 2-8 irregular pieces (k-means inside it), like the scraps an
+    over-splitting clusterer really produces. Returns a list of index arrays."""
+    from sklearn.cluster import KMeans
+
+    k = int(min(r.integers(2, 9), max(2, len(idx) // 6)))
+    lab = KMeans(k, n_init=1, max_iter=20, random_state=int(r.integers(1 << 30))).fit_predict(x[idx])
+    return [idx[lab == j] for j in range(k) if (lab == j).sum() >= 4]
+
+
+def _nearest(p, others, x):
+    sub = p[:: max(1, len(p) // 40)]
+    d = [np.min(np.linalg.norm(x[sub][:, None] - x[o[:: max(1, len(o) // 40)]][None], axis=-1)) for o in others]
+    return int(np.argmin(d))
+
+
 def _resample(a, b, m, r):
     """Pick m points from A and B, keeping their size ratio."""
     na = int(np.clip(round(m * len(a) / (len(a) + len(b))), 4, m - 4))
@@ -83,6 +99,23 @@ def pair_example(r, m):
             continue
         c = ids[r.integers(len(ids))]
         idx_c = np.where(y == c)[0]
+        if FRAGMENTS and r.random() < 0.75:  # v2: realistic irregular scraps, neighbors within / across clusters
+            pc = _pieces(idx_c, x, r)
+            if len(pc) < 2:
+                continue
+            a = pc[r.integers(len(pc))]
+            if r.random() < 0.5:  # positive: a neighboring scrap of the SAME cluster
+                rest = [p for p in pc if p is not a]
+                b = rest[_nearest(a, rest, x)]
+                return (*pack(x[a], x[b], m, r), 1.0)
+            others = [o for o in np.unique(y) if o >= 0 and o != c and (y == o).sum() >= 8]
+            if not others:
+                continue
+            cand = [p for o in others for p in _pieces(np.where(y == o)[0], x, r)] if r.random() < 0.6 else [np.where(y == o)[0] for o in others]
+            if not cand:
+                continue
+            b = cand[_nearest(a, cand, x)]  # the nearest scrap/cluster of a DIFFERENT cluster
+            return (*pack(x[a], x[b], m, r), 0.0)
         if r.random() < 0.5:  # positive: one true cluster cut in two
             a, b = _cut(idx_c, x, r)
             if min(len(a), len(b)) < 8:
@@ -103,11 +136,16 @@ def pair_example(r, m):
         return (*pack(x[a], x[b], m, r), 0.0)
 
 
+FRAGMENTS = False  # set True for judge v2 (--fragments)
+
+
 class Pairs(IterableDataset):
-    def __init__(self, bs, seed):
-        self.bs, self.seed = bs, seed
+    def __init__(self, bs, seed, fragments=False):
+        self.bs, self.seed, self.fragments = bs, seed, fragments
 
     def __iter__(self):
+        global FRAGMENTS
+        FRAGMENTS = self.fragments  # worker processes need the flag too
         info = torch.utils.data.get_worker_info()
         r = np.random.default_rng([self.seed, info.id if info else 0])
         while True:
@@ -135,7 +173,11 @@ def main():
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--out", default=os.path.join(HERE, "merge_judge.pt"))
+    ap.add_argument("--fragments", action="store_true", help="v2: train on realistic irregular scraps")
+    ap.add_argument("--init", default="", help="continue from a judge checkpoint")
     args = ap.parse_args()
+    global FRAGMENTS
+    FRAGMENTS = args.fragments
     dev = "mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu"
     torch.manual_seed(41)
     ck = torch.load(os.path.join(HERE, "..", "clusterability", "struct_hd.pt"), map_location="cpu")
@@ -145,9 +187,12 @@ def main():
     w = sd["inp.0.weight"]
     sd["inp.0.weight"] = torch.cat([w, torch.zeros(w.shape[0], 1)], 1)  # the A/B tag starts with no effect
     model.load_state_dict(sd)
+    if args.init:
+        model.load_state_dict(torch.load(args.init, map_location="cpu")["model"])
+        print("continuing from", args.init, flush=True)
     model.to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
-    dl = DataLoader(Pairs(args.bs, 4), batch_size=None, num_workers=args.workers, persistent_workers=True, prefetch_factor=4)
+    dl = DataLoader(Pairs(args.bs, 4 + 100 * int(args.fragments), args.fragments), batch_size=None, num_workers=args.workers, persistent_workers=True, prefetch_factor=4)
     vr = np.random.default_rng(404)
     val = []
     for _ in range(6):
