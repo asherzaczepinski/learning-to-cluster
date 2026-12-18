@@ -88,6 +88,43 @@ def tiny_many(n, r):
     return x[:n], y[:n]
 
 
+def interlocked(n, r, D):
+    """2-3 rings linked like a chain in 3-D (like the FCPS chainlink set), then placed in D dims.
+    Separate clusters under both conventions (there is a real gap between rings in 3-D)."""
+    k = int(r.integers(2, 4))
+    sizes = _sizes(k, n, r, min_pts=30)
+    xs, ys = [], []
+    for i, s in enumerate(sizes):
+        t = r.uniform(0, 2 * np.pi, s)
+        ring = np.c_[np.cos(t), np.sin(t), np.zeros(s)] + r.normal(0, r.uniform(0.03, 0.1), (s, 3))
+        if i % 2 == 1:  # rotate every other ring 90 degrees about x and shift so the rings link
+            ring = ring[:, [0, 2, 1]]
+        xs.append(ring + np.array([i * 1.0, 0, 0]))
+        ys.append(np.full(s, i))
+    x = np.concatenate(xs)
+    if D > 3:
+        x = x @ _orth(D, 3, r).T + r.normal(0, 0.03, (len(x), D))
+    return x[:, :D] if D >= 3 else x[:, :2], np.concatenate(ys)
+
+
+def touching_hd(n, r, D):
+    """2-4 balls in D dims that touch (like FCPS tetra). One cluster (c=0) or several (c=1)."""
+    k = int(r.integers(2, 5))
+    sizes = _sizes(k, n, r, min_pts=20)
+    centers = [np.zeros(D)]
+    while len(centers) < k:
+        v = r.normal(size=D)
+        v /= np.linalg.norm(v)
+        centers.append(centers[r.integers(len(centers))] + v * r.uniform(1.7, 2.1))
+    xs, ys = [], []
+    for i, (c, s) in enumerate(zip(centers, sizes)):
+        z = r.normal(size=(s, D))
+        z = z / np.linalg.norm(z, axis=1, keepdims=True) * r.uniform(0, 1, (s, 1)) ** (1 / D)
+        xs.append(z * r.uniform(0.8, 1.0) + c)
+        ys.append(np.full(s, i))
+    return np.concatenate(xs), np.concatenate(ys)
+
+
 def _finish(x, y, D, r):
     x = x @ _rot(r.uniform(0, 2 * np.pi)).T
     if D > 2:
@@ -105,12 +142,24 @@ def _finish(x, y, D, r):
 def sample(n, r, D, c):
     """-> (points [n,16], labels [n]) under convention c (0 = gap, 1 = component)."""
     u = r.random()
-    if u < 0.22:
+    if D >= 3 and u < 0.18:  # higher-D gaps found on real data: interlocked rings, touching balls
+        if r.random() < 0.5:
+            x, y = interlocked(n, r, D)
+        else:
+            x, y = touching_hd(n, r, D)
+            if c == 0:
+                y = np.zeros_like(y)
+        x = (x - x.mean(0)) / (x.std() + 1e-9)
+        out = np.zeros((len(x), DMAX), np.float32)
+        out[:, :D] = x @ _orth(D, D, r)
+        p = r.permutation(len(x))
+        return out[p], y[p]
+    if u < 0.22 + (0.18 if D >= 3 else 0):
         x, y = touching(n, r)
         if c == 0:
             y = np.zeros_like(y)  # gap convention: touching shapes are one cluster
         return _finish(x, y, D, r)
-    if u < 0.32:
+    if u < 0.32 + (0.18 if D >= 3 else 0):
         return _finish(*tiny_many(n, r), D, r)
     x, y, _, _ = uni_sample(n, r, D)
     return x, y

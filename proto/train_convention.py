@@ -52,16 +52,21 @@ def main():
     ap.add_argument("--lr", type=float, default=1.5e-4)
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--out", default=os.path.join(HERE, "ckpt_conv.pt"))
+    ap.add_argument("--init", default="", help="continue from a switch checkpoint (already has the switch input)")
     args = ap.parse_args()
     dev = "mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu"
     torch.manual_seed(31)
     ck = torch.load(os.path.join(HERE, "ckpt_universal.pt"), map_location="cpu")
     a = ck["args"]
     model = PairClusterer(d=a["d"], layers=a["layers"], heads=a["heads"], in_dim=a["in_dim"], sigma=a["sigma"], focus=True)
-    sd = dict(ck["model"])
-    w = sd["inp.0.weight"]
-    sd["inp.0.weight"] = torch.cat([w, torch.zeros(w.shape[0], 1)], 1)  # switch starts with no effect
-    model.load_state_dict(sd)
+    if args.init:
+        model.load_state_dict(torch.load(args.init, map_location="cpu")["model"])
+        print("continuing from", args.init, flush=True)
+    else:
+        sd = dict(ck["model"])
+        w = sd["inp.0.weight"]
+        sd["inp.0.weight"] = torch.cat([w, torch.zeros(w.shape[0], 1)], 1)  # switch starts with no effect
+        model.load_state_dict(sd)
     model.to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.02, betas=(0.9, 0.95))
     dl = DataLoader(Stream(args.bs, 7), batch_size=None, num_workers=args.workers, persistent_workers=True, prefetch_factor=4)

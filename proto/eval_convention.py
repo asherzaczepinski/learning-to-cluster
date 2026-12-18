@@ -33,7 +33,9 @@ from universal import sample  # noqa: E402
 
 warnings.filterwarnings("ignore")
 dev = "mps" if torch.backends.mps.is_available() else "cpu"
-M = load_conv(os.path.join(HERE, "ckpt_conv.pt"), dev)
+CK = os.environ.get("CONV_CKPT", "ckpt_conv.pt")
+TAG = "" if CK == "ckpt_conv.pt" else "_" + os.path.splitext(CK)[0].replace("ckpt_", "")
+M = load_conv(os.path.join(HERE, CK), dev)
 U = json.load(open(os.path.join(HERE, "results", "eval_ckpt_universal.json")))["res"]
 
 
@@ -100,7 +102,7 @@ def main():
         name = f"real: {f.replace('.data.gz', '').replace('hd_', '').replace('__', '/')} ({x.shape[1]}-D)"
         res[name] = {"switch=1": float(np.mean(sc))}
         real.append(name)
-    out = ["# Definition switch: universal model fine-tuned with a gap/component switch", ""]
+    out = [f"# Definition switch: universal model fine-tuned with a gap/component switch ({CK})", ""]
     groups = {
         "2-D classics": [k for k in res if k.startswith("2-D:") and "multiscale" not in k],
         "Multi-scale": ["2-D: multiscale"],
@@ -123,8 +125,8 @@ def main():
         out.append(f"| {g} | {sw.mean():.3f} | {un.mean():.3f} | {sp.mean():.3f} | {hd.mean():.3f} | {a[0]:+.3f} [{a[1]:+.3f}, {a[2]:+.3f}] | {b[0]:+.3f} [{b[1]:+.3f}, {b[2]:+.3f}] |")
     out += ["", "Switch minus specialist: " + "; ".join(f"{g}: {v['vs_specialist'][0]:+.3f} [{v['vs_specialist'][1]:+.3f}, {v['vs_specialist'][2]:+.3f}]" for g, v in summary.items())]
     os.makedirs(os.path.join(HERE, "results"), exist_ok=True)
-    open(os.path.join(HERE, "results", "eval_convention.md"), "w").write("\n".join(out) + "\n")
-    json.dump({"res": res, "summary": summary, "one": one}, open(os.path.join(HERE, "results", "eval_convention.json"), "w"), indent=1)
+    open(os.path.join(HERE, "results", f"eval_convention{TAG}.md"), "w").write("\n".join(out) + "\n")
+    json.dump({"res": res, "summary": summary, "one": one}, open(os.path.join(HERE, "results", f"eval_convention{TAG}.json"), "w"), indent=1)
     print("\n".join(out))
 
 

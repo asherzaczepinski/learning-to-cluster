@@ -254,3 +254,9 @@ localhost:4317 site after each milestone.
   mk3 0.84 and mk4 0.88 (specialist 0.57/0.42), ecoli 0.69, trapped_lovers 0.76 with the switch. 3-D interlocked
   rings (chainlink) are a clear gap in the universal prior: add interlocked 3-D shapes next time.
 - Paper: switch-examples figure added (twodiamonds fixed 0.00->0.94; a1 hurt 0.75->0.34).
+
+### 03:20 (real clock) Switch v2: add the higher-D shapes the real data exposed RUNNING
+- `proto/convention.py`: + "interlocked" (2-3 rings linked like a chain in 3-D, like FCPS chainlink) and
+  "touching_hd" (2-4 balls touching in D dims, like FCPS tetra; one cluster under gap, several under component).
+- Continue from ckpt_conv.pt, 95 min on the Mac (nice, 2 workers) -> ckpt_conv2.pt; then eval_convention with
+  CONV_CKPT=ckpt_conv2.pt (paired, same subsamples). Done ~05:00, well before 7 AM.
