@@ -238,6 +238,15 @@ Synthetic performance is unchanged (0.92--0.98 at either setting; 100\% correct 
 datasets: the switch separates two touching diamonds (0.00 $\to$ 0.94, HDBSCAN 0.85) but merges neighbouring small
 clusters in \texttt{a1} (0.75 $\to$ 0.34), and neither setting resolves the line-drawing \texttt{graph} set.
 
+\paragraph{Targeted additions (reported with a caveat).} Inspecting the higher-dimensional failures, we added two
+problem families \emph{after} seeing them: rings linked like a chain in 3-D (as in FCPS \texttt{chainlink}) and touching
+balls in $D$ dimensions (as in \texttt{tetra}), and fine-tuned for another 95 minutes. On those two datasets ARI rises
+from 0.00 to 0.77 and from 0.27 to 0.98, and the higher-dimensional mean from 0.463 to 0.562; but because the additions
+were designed after seeing these datasets, these gains are biased. On the other 13 higher-dimensional datasets the
+change is negligible (0.480 vs 0.472, $+0.008$ $[-0.036, +0.056]$), while the model remains ahead of HDBSCAN (0.351;
+$+0.129$ $[-0.003, +0.241]$) and level with the 16-feature model (0.463). Two-dimensional and synthetic results are
+unchanged (real 2-D 0.586; synthetic 0.92--0.98).
+
 \begin{figure}[t]\centering
 \includegraphics[width=0.92\linewidth]{figs/switch_examples.png}
 \caption{Real benchmark datasets (400-point subsamples). The definition switch fixes touching regions

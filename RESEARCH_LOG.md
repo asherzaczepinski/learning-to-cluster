@@ -260,3 +260,10 @@ localhost:4317 site after each milestone.
   "touching_hd" (2-4 balls touching in D dims, like FCPS tetra; one cluster under gap, several under component).
 - Continue from ckpt_conv.pt, 95 min on the Mac (nice, 2 workers) -> ckpt_conv2.pt; then eval_convention with
   CONV_CKPT=ckpt_conv2.pt (paired, same subsamples). Done ~05:00, well before 7 AM.
+
+### 04:55 Switch v2 DONE: targeted fixes work, general high-D gain does not
+- `proto/results/eval_convention_conv2.md`. Real high-D (15): 0.562 (universal 0.463, HDBSCAN 0.437, high-D specialist
+  0.541). chainlink 0.00 -> 0.77, tetra 0.27 -> 0.98, ecoli 0.69 -> 0.73, statlog 0.36 -> 0.42, mk4 0.88 -> 0.70.
+- CAVEAT: the new shapes were designed AFTER seeing chainlink/tetra fail -> biased. Excluding them (13 sets): v2 0.480
+  vs universal 0.472 (+0.008 [-0.036, +0.056]); vs HDBSCAN 0.351 (+0.129 [-0.003, +0.241]); vs specialist 0.463.
+- Real 2-D 0.586 and synthetic 0.92-0.98 unchanged; single-cluster answers 100%. Paper: "Targeted additions" paragraph.

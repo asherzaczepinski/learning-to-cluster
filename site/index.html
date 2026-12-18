@@ -625,6 +625,7 @@
     <p class="pick"><b>Result:</b> one input flips which definition the model uses. The same model goes from 0.458 (gap) to 0.588 (component) on real benchmarks, a significant +0.129. It's now statistically tied with HDBSCAN and the specialist, and it kept every synthetic strength. It didn't help on the higher-dimensional real data.</p>
     <img class="fig" src="/img/switch_examples.png" alt="Real datasets: truth, universal (gap definition), definition switch set to component, HDBSCAN">
     <p class="hint">Honest trade-off: the switch separates the two touching diamonds (0.00 &rarr; 0.94, better than HDBSCAN's 0.85) but merges neighboring small clusters in a1 (0.75 &rarr; 0.34). Neither setting solves the line drawing in &ldquo;graph.&rdquo;</p>
+    <p class="hint"><b>Switch v2 (overnight):</b> after seeing the model fail on two 3-D datasets (interlocked rings in &ldquo;chainlink,&rdquo; touching balls in &ldquo;tetra&rdquo;), I added those shapes to training. Those two jumped (0.00 &rarr; 0.77 and 0.27 &rarr; 0.98), and the higher-D average rose from 0.463 to 0.562. <b>Honest caveat:</b> the shapes were designed after seeing those datasets, so that gain is biased. On the other 13 higher-D datasets there's essentially no change (0.480 vs 0.472), though it stays ahead of HDBSCAN (0.351).</p>
   </section>
 
   <section id="next">
