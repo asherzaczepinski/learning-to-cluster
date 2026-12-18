@@ -1,4 +1,22 @@
-# Next steps (written Dec 17, 2026)
+# Next steps (written Dec 17, 2026; updated Dec 18, 03:40)
+
+## Update after the overnight run (Dec 18)
+- DONE: universal model (6.5M params, 5.8M puzzles, 2-16 dims) on a rented 4090. Best on every synthetic suite;
+  real 2-D 0.511 (below the narrower model 0.637).
+- DONE: definition switch (gap vs component). Real 2-D 0.588, tied with HDBSCAN and the specialist; the switch itself is
+  worth +0.129. Trade-off: fixes touching regions, can merge small neighboring clusters (a1).
+- DONE: zoom-in for 2-16-D data (16-D clusterability test, calibrated on 1,530 fragments). Adds nothing on top of the
+  universal model (it already solves multi-scale in one pass); useful for clusterers not trained on multi-scale data.
+- DONE: error bars for the clusterability test (5 seeds + 11 leave-one-family-out on Vast, $0.25).
+- Paper: complete draft, `paper/paper.pdf` (no placeholders). Vast credit left: $10.66.
+
+## Best next steps now
+1. Real high-D data is the weak spot (universal 0.46, switch 0.43, high-D specialist 0.54). Look at which of the 12
+   sets fail and why (PCA to 16 features? class labels that aren't clusters?).
+2. Make the switch learnable from a few labeled examples (or predict the convention from the data) instead of fixed.
+3. Repeat the universal + switch training with 2-3 seeds (about $1.50 on Vast) for error bars on the main model.
+4. Get a teacher/mentor to read `paper/paper.pdf`; find an arXiv endorser; pick a workshop deadline.
+
 
 Where the project stands: zoom-in (Asher's idea) + the learned clusterability test + Asher's router are working,
 with significance tests on synthetic data and a real-data win over HDBSCAN (0.646 vs 0.589). Honest verdict: worth
