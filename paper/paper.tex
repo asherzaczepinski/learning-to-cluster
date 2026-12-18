@@ -234,7 +234,8 @@ uniform shapes; we also add scenes of 20--50 tiny clusters. The switch's input w
 begins from the universal model. Fixing $c=1$ in advance for the real benchmarks (their labelling convention), mean ARI
 on the 56 two-dimensional datasets rises from 0.511 to 0.588 ($+0.077$ $[+0.022, +0.142]$), now statistically tied
 with HDBSCAN ($-0.015$ $[-0.103, +0.071]$) and the narrower model ($-0.049$ $[-0.114, +0.016]$). The switch itself is
-responsible: the same fine-tuned model scores 0.458 with $c=0$ and 0.588 with $c=1$ ($+0.129$ $[+0.056, +0.215]$).
+responsible: the same fine-tuned model scores 0.458 with $c=0$ and 0.588 with $c=1$ ($+0.129$ $[+0.056, +0.215]$). An independent repeat (different seed, trained from the universal model on the final
+mixture) gives 0.599 ($+0.088$ $[+0.031, +0.155]$ over the universal model), so the gain is not a one-run accident.
 Synthetic performance is unchanged (0.92--0.98 at either setting; 100\% correct ``one cluster'' answers). On the 15 higher-dimensional datasets the switch does not help (0.434 vs 0.463, n.s.). Figure~\ref{fig:switch} shows the trade-off on individual
 datasets: the switch separates two touching diamonds (0.00 $\to$ 0.94, HDBSCAN 0.85) but merges neighbouring small
 clusters in \texttt{a1} (0.75 $\to$ 0.34), and neither setting resolves the line-drawing \texttt{graph} set.

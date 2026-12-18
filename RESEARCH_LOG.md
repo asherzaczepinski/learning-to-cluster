@@ -271,3 +271,13 @@ localhost:4317 site after each milestone.
 ### 05:05 Paper proofread
 - Read all pages; numbers consistent with result files. Fixed float placement (figures had drifted past the
   references): placeins [section] + [htbp] + FloatBarrier; 10 pages, figures inside their sections.
+
+### 04:52 (real clock) Repeat of the definition-switch training RUNNING
+- Independent run: from the universal model, --seed 1, the FINAL training mix (incl. interlocked rings / touching
+  balls), 90 min on the Mac (nice) -> ckpt_conv_s1.pt; then eval_convention (paired). Purpose: is the +0.077 real-2-D
+  gain from the switch robust across runs? Done ~06:30.
+
+### 06:20 Repeat switch run DONE: the gain is robust
+- `proto/results/eval_convention_conv_s1.md`: independent run (seed 1, final mix, 90 min): real 2-D 0.599 (+0.088
+  [+0.031, +0.155] vs universal; vs HDBSCAN -0.004 [-0.097, +0.088]); real high-D 0.565 (+0.102 [+0.005, +0.222]);
+  synthetic 0.92-0.97; single-cluster answers 100%. Run 1 was 0.588 (+0.077). Added to the paper.
