@@ -1,0 +1,13 @@
+# Size test: deviations from final3/PREREGISTRATION.md (written before any result exists)
+
+1. **Runs on Asher's Mac (Apple M-series, 10 cores, 16 GB, MPS), not a rented GPU.** Dec 19: four rented boxes
+   could not receive the 260 MB of model files over the travel connection (about 0.05-0.07 MB/s), and Asher asked
+   for the run to move to the Mac. Consequences, all fixed now:
+   - The 60-minute grid training runs on MPS, so it gets fewer steps than a 4090 would. The dev rule still decides
+     between ckpt_grid2.pt and ckpt_grid.pt, so this can only lose the extra training, not bias the test.
+     If batch 3 with up to 1,024 cubes runs out of memory, training restarts at batch 2 (same 60 minutes).
+   - HDBSCAN and nearest neighbour use 6 CPU cores (NJOBS=6), at low priority, so the laptop does not overheat.
+     The 900-second HDBSCAN limit is unchanged, so more runs may be DNF than on a 25-core box. Speeds are those of a
+     6-core laptop for every method (our models on the Mac GPU).
+   - HDBSCAN runs in a spawned (not forked) child on macOS; its time is now measured inside the child, so the
+     child's start-up is not counted against HDBSCAN.

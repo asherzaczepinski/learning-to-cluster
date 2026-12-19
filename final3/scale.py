@@ -34,6 +34,7 @@ from run import DMAX, ari, load_file  # noqa: E402
 GAG = os.path.join(ROOT, "testsets", "gagolewski")
 T2 = os.path.join(ROOT, "testsets2")
 HDB_LIMIT = int(os.environ.get("HDB_LIMIT", 900))  # seconds per HDBSCAN run
+NJOBS = int(os.environ.get("NJOBS", -1))  # CPU cores for HDBSCAN and nearest neighbour (-1 = all)
 G = "grid model (all points)"
 W = "winner, 400 pts + nearest neighbour"
 HD = "HDBSCAN default (mcs=10, all points)"
@@ -110,33 +111,38 @@ def items():
 # ------------------------------------------------------------------ methods
 def hdb_child(x, mcs, q):
     try:
+        t = time.time()
         try:
             import hdbscan
 
-            lab = hdbscan.HDBSCAN(min_cluster_size=mcs, core_dist_n_jobs=-1).fit_predict(x)
+            lab = hdbscan.HDBSCAN(min_cluster_size=mcs, core_dist_n_jobs=NJOBS).fit_predict(x)
         except ImportError:
             from sklearn.cluster import HDBSCAN
 
-            lab = HDBSCAN(min_cluster_size=mcs, n_jobs=-1).fit_predict(x)
-        q.put(lab.astype(np.int32))
+            lab = HDBSCAN(min_cluster_size=mcs, n_jobs=NJOBS).fit_predict(x)
+        q.put((lab.astype(np.int32), time.time() - t))  # timed inside the child: process start-up is not counted
     except Exception as e:  # a crash is not a time-out: report it
         q.put(f"error: {e!r}")
 
 
 def hdbscan_timed(x, mcs):
     """-> (labels or None if past HDB_LIMIT, seconds)."""
-    ctx = mp.get_context("fork")
+    ctx = mp.get_context("spawn" if sys.platform == "darwin" else "fork")  # macOS: fork after torch/MPS is unsafe
     q = ctx.Queue()
     p = ctx.Process(target=hdb_child, args=(x, mcs, q))
     t = time.time()
     p.start()
     try:
-        lab = q.get(timeout=HDB_LIMIT)
+        lab = q.get(timeout=HDB_LIMIT + 60)
     except Exception:
         lab = None
     sec = time.time() - t
     if isinstance(lab, str):
         raise RuntimeError("HDBSCAN " + lab)
+    if lab is not None:
+        lab, sec = lab
+        if sec > HDB_LIMIT:
+            lab = None
     p.join(5)
     if p.is_alive():
         p.kill()
@@ -160,7 +166,7 @@ class WinnerNN:
         keep = lab >= 0
         if keep.sum() == 0:
             return np.zeros(len(x), int)
-        return KNeighborsClassifier(1, n_jobs=-1).fit(xs[keep], lab[keep]).predict(x)
+        return KNeighborsClassifier(1, n_jobs=NJOBS).fit(xs[keep], lab[keep]).predict(x)
 
 
 def run():
@@ -180,8 +186,8 @@ def run():
     else:
         todo = items()
     out_path = os.path.join(HERE, "raw_scale_smoke.json" if smoke else "raw_scale.json")
-    out = {"_meta": {"grid_ckpt": grid_ck, "hdbscan_impl": impl, "hdb_limit_s": HDB_LIMIT, "cpus": os.cpu_count(),
-                     "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "none"}}
+    out = {"_meta": {"grid_ckpt": grid_ck, "hdbscan_impl": impl, "hdb_limit_s": HDB_LIMIT, "cpus": os.cpu_count(), "njobs": NJOBS,
+                     "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "none")}}
     x0 = standardize(gmix(2000, 2, 1)[0])  # warm up the GPU so the first timed call is fair
     g.auto(x0), w(x0, 0)
     t0 = time.time()

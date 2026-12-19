@@ -31,13 +31,14 @@ el(){ echo "[$(date '+%H:%M:%S')] $*" | tee -a "$LOG"; }
 vast(){ curl -s --retry 3 --max-time 40 -H "Authorization: Bearer $K" "$@"; }
 
 AVOID=""; [ -f "$HERE/cloud/avoid_machines.txt" ] && for m in $(cat "$HERE/cloud/avoid_machines.txt"); do AVOID="$AVOID\"machine_id\":{\"neq\":$m},"; done
-Q='{"rentable":{"eq":true},"rented":{"eq":false},"num_gpus":{"eq":1},"verified":{"eq":true},"gpu_ram":{"gte":16000},"total_flops":{"gte":'"$MIN_TFLOPS"'},"cpu_cores_effective":{"gte":16},"inet_down":{"gte":200},"reliability2":{"gte":0.97},"disk_space":{"gte":30},"dph_total":{"lte":'"$MAX_DPH"'},'"$AVOID"'"cuda_max_good":{"gte":12.4},"type":"on-demand","order":[["dph_total","asc"]],"limit":5}'
+Q='{"rentable":{"eq":true},"rented":{"eq":false},"num_gpus":{"eq":1},"verified":{"eq":true},"gpu_ram":{"gte":16000},"total_flops":{"gte":'"$MIN_TFLOPS"'},"cpu_cores_effective":{"gte":16},"inet_down":{"gte":200},"reliability2":{"gte":0.97},"disk_space":{"gte":30},"dph_total":{"lte":'"$MAX_DPH"'},'"$AVOID"'"cuda_max_good":{"gte":12.4},"type":"on-demand","order":[["dph_total","asc"]],"limit":40}'
 export AVOID_IPS="$HERE/cloud/avoid_ips.txt"
 read -r OID GPU PRICE CORES LOC < <(vast -G "https://console.vast.ai/api/v0/bundles/" --data-urlencode "q=$Q" | python3 -c "
 import json,sys
 import os
+NEAR={'US','CA','MX','GB','IE','FR','DE','NL','BE','LU','CH','AT','IT','ES','PT','DK','SE','NO','FI','IS','PL','CZ','SK','HU','SI','HR','RO','BG','EE','LV','LT','GR'}
 bad=set(open(os.environ['AVOID_IPS']).read().split()) if os.path.exists(os.environ.get('AVOID_IPS','')) else set()
-offers=[x for x in json.load(sys.stdin)['offers'] if (x.get('public_ipaddr') or '').strip() not in bad]
+offers=[x for x in json.load(sys.stdin)['offers'] if (x.get('public_ipaddr') or '').strip() not in bad and (x.get('geolocation') or '').split(',')[-1].strip() in NEAR]  # North America + Europe only: uploads to Asia crawled (Dec 19)
 o=offers[0]
 print(o['id'], o['gpu_name'].replace(' ','_'), round(o['dph_total'],3), int(o.get('cpu_cores_effective',0)), (o.get('geolocation') or '?').replace(' ','_'))")
 [ -z "${OID:-}" ] && { el "no offer under \$$MAX_DPH/hr right now"; exit 1; }
