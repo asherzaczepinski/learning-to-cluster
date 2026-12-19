@@ -455,3 +455,14 @@ better. 3+ features (28): vs HDBSCAN +0.190 better, vs GMM / TabClustPFN n.s., v
 than HDBSCAN, GMM, TabClustPFN; tie with s1. Given K: winner best of all (0.801). ELKI (3 families, 100 clusters in
 400 points): GMM best. Asher's grid model: 0.654 (above HDBSCAN 0.587, GMM 0.621, TabClustPFN 0.541; below s1).
 Caveat: 72 of 99 sets are Barton artificial benchmarks (shapes), which suit our prior.
+
+### Dec 19 ~06:10 Paper updated with the second pre-registered test (paper/paper.tex, arxiv_source.zip, arxiv_abstract.txt)
+Title now "Two Pre-Registered Evaluations". New sections: "Between the tests: a new model" (exploration, big model,
+committed selection rules, Table 6; grid tokens) and "Second pre-registered test" (protocol, deviation, H1-H4 table,
+per-group table incl. given K and grid). Honest framing: H4 n.s.; 72/99 Barton (48/66 families); real-only ties GMM
+and TabClustPFN. One analysis NOT pre-registered, labelled as such in the paper: dropping all Barton sets (27 datasets,
+18 families, analysis on saved results only, no model run): vs HDBSCAN +0.311 [+0.180, +0.448], vs TabClustPFN +0.170
+[+0.050, +0.306], vs GMM +0.033 [-0.086, +0.156] (tie). Secondary bootstrap CIs also added for given K (vs spectral
++0.065 [+0.023, +0.109]; k-means, Genie, TabClustPFN given K all above 0) and the grid model (vs HDBSCAN +0.067
+[+0.011, +0.124], vs TabClustPFN +0.113 [+0.038, +0.186], vs GMM +0.033 [-0.028, +0.095]). Abstract 1,713 characters
+(arXiv limit 1,920). arxiv_source.zip compiles standalone (tectonic).
