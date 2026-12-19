@@ -1,0 +1,51 @@
+continuing from ckpt_adapt_best.pt 
+device mps | fine-tuning universal with a definition switch | batch 16
+step    250    0.8 min  train 0.1197  val synthetic 0.1068  val held-out REAL 0.5004
+step    500    1.6 min  train 0.1527  val synthetic 0.1052  val held-out REAL 0.5618
+step    750    2.4 min  train 0.1324  val synthetic 0.1027  val held-out REAL 0.5098
+step   1000    3.3 min  train 0.1170  val synthetic 0.1022  val held-out REAL 0.5610
+   practice mix: real 15%  nested 10%  many 8%  density 8%  scene 8%  single 7%  unbalanced 7%  touching 5%
+step   1250    4.2 min  train 0.1339  val synthetic 0.1833  val held-out REAL 0.6237
+step   1500    4.9 min  train 0.1399  val synthetic 0.0901  val held-out REAL 0.5707
+step   1750    5.7 min  train 0.1147  val synthetic 0.0973  val held-out REAL 0.5466
+step   2000    6.5 min  train 0.1260  val synthetic 0.1090  val held-out REAL 0.5312
+   practice mix: real 16%  many 10%  unbalanced 8%  nested 8%  touching 7%  single 6%  density 6%  classic 6%
+step   2250    7.2 min  train 0.1217  val synthetic 0.1120  val held-out REAL 0.5520
+step   2500    8.0 min  train 0.1290  val synthetic 0.0989  val held-out REAL 0.5167
+step   2750    8.8 min  train 0.1257  val synthetic 0.1436  val held-out REAL 0.5018
+step   3000    9.6 min  train 0.1467  val synthetic 0.1040  val held-out REAL 0.4920
+   practice mix: real 15%  single 14%  scene 11%  many 10%  touching_hd 6%  hidden 5%  nested 5%  chains 4%
+step   3250   10.4 min  train 0.1436  val synthetic 0.0942  val held-out REAL 0.5274
+step   3500   11.2 min  train 0.1534  val synthetic 0.1092  val held-out REAL 0.5067
+step   3750   11.9 min  train 0.1484  val synthetic 0.0966  val held-out REAL 0.5704
+step   4000   12.7 min  train 0.1433  val synthetic 0.1020  val held-out REAL 0.5388
+   practice mix: real 16%  touching 10%  tiny 10%  classic 8%  density 7%  chains 7%  many 6%  scene 5%
+step   4250   13.5 min  train 0.1315  val synthetic 0.1328  val held-out REAL 0.5432
+step   4500   14.3 min  train 0.1276  val synthetic 0.1078  val held-out REAL 0.5673
+step   4750   15.1 min  train 0.1155  val synthetic 0.1032  val held-out REAL 0.5448
+step   5000   16.0 min  train 0.1354  val synthetic 0.1001  val held-out REAL 0.5629
+   practice mix: real 16%  single 12%  unbalanced 8%  classic 8%  many 8%  touching 6%  nested 5%  multiscale 5%
+step   5250   16.9 min  train 0.1186  val synthetic 0.1285  val held-out REAL 0.5364
+step   5500   17.8 min  train 0.1295  val synthetic 0.1121  val held-out REAL 0.5180
+step   5750   18.9 min  train 0.1225  val synthetic 0.0954  val held-out REAL 0.5220
+step   6000   20.1 min  train 0.1347  val synthetic 0.1286  val held-out REAL 0.5074
+   practice mix: real 18%  single 13%  touching_hd 12%  overlap 7%  hidden 6%  many 6%  interlocked 5%  hd_blobs 4%
+step   6250   21.3 min  train 0.1292  val synthetic 0.1058  val held-out REAL 0.5213
+step   6500   22.7 min  train 0.1263  val synthetic 0.0983  val held-out REAL 0.5254
+step   6750   23.9 min  train 0.1094  val synthetic 0.1089  val held-out REAL 0.5471
+step   7000   25.3 min  train 0.1220  val synthetic 0.1063  val held-out REAL 0.5302
+   practice mix: real 18%  single 14%  touching_hd 9%  touching 8%  overlap 6%  density 5%  unbalanced 5%  scene 5%
+step   7250   26.7 min  train 0.0973  val synthetic 0.1161  val held-out REAL 0.5123
+step   7500   28.0 min  train 0.0949  val synthetic 0.1118  val held-out REAL 0.5524
+step   7750   29.3 min  train 0.1143  val synthetic 0.1000  val held-out REAL 0.5016
+step   8000   30.6 min  train 0.1184  val synthetic 0.1025  val held-out REAL 0.5094
+   practice mix: real 18%  touching_hd 13%  multiscale 10%  touching 10%  unbalanced 7%  nested 7%  density 4%  single 4%
+step   8250   31.8 min  train 0.1425  val synthetic 0.1042  val held-out REAL 0.5212
+step   8500   33.1 min  train 0.1296  val synthetic 0.0997  val held-out REAL 0.5154
+step   8750   34.4 min  train 0.1153  val synthetic 0.0994  val held-out REAL 0.5222
+step   9000   35.7 min  train 0.1348  val synthetic 0.1061  val held-out REAL 0.5065
+   practice mix: real 16%  tiny 14%  nested 9%  multiscale 7%  touching_hd 7%  single 6%  overlap 6%  density 5%
+step   9250   37.0 min  train 0.0916  val synthetic 0.1054  val held-out REAL 0.5183
+step   9500   38.2 min  train 0.1363  val synthetic 0.0994  val held-out REAL 0.5169
+step   9750   39.5 min  train 0.1042  val synthetic 0.1011  val held-out REAL 0.5173
+done: 9854 steps in 40.0 min
