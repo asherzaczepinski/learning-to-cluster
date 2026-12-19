@@ -1,0 +1,37 @@
+{
+ "s1": {
+  "dev": 0.5913832506206904,
+  "2-D": 0.614656456281713,
+  "hi-D": 0.5681100449596678,
+  "one-cluster": 0.85,
+  "spec": "ckpt_conv_s1.pt"
+ },
+ "big": {
+  "dev": 0.6124858804754333,
+  "2-D": 0.6214915135546698,
+  "hi-D": 0.6034802473961968,
+  "one-cluster": 0.975,
+  "spec": "ckpt_big.pt"
+ },
+ "ens3-new": {
+  "dev": 0.5754898320100714,
+  "2-D": 0.5960312440259348,
+  "hi-D": 0.5549484199942081,
+  "one-cluster": 0.9,
+  "spec": "ckpt_ens1.pt+ckpt_ens2.pt+ckpt_ens3.pt"
+ },
+ "ens-all": {
+  "dev": 0.5955361608897518,
+  "2-D": 0.5919380594740336,
+  "hi-D": 0.5991342623054702,
+  "one-cluster": 0.9,
+  "spec": "ckpt_conv_s1.pt+ckpt_gauss.pt+ckpt_ab_control.pt+ckpt_ens1.pt+ckpt_ens2.pt+ckpt_ens3.pt"
+ },
+ "big + ens-all": {
+  "dev": 0.6081678259937406,
+  "2-D": 0.6110821289430387,
+  "hi-D": 0.6052535230444425,
+  "one-cluster": 0.975,
+  "spec": "ckpt_big.pt|ckpt_conv_s1.pt+ckpt_gauss.pt+ckpt_ab_control.pt+ckpt_ens1.pt+ckpt_ens2.pt+ckpt_ens3.pt"
+ }
+}
