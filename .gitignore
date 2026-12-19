@@ -15,3 +15,6 @@ paper/*.aux
 # third-party baseline repos (cloned separately; see baselines/README)
 baselines/*/
 realpool/cache_banned/
+final/subsamples_*.npz
+testsets/**/*.gz
+testsets/**/*.npz

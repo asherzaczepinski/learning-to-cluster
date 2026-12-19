@@ -38,7 +38,7 @@ import numpy as np
 warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
-NPZ = os.path.join(HERE, "subsamples.npz")
+NPZ = os.environ.get("SUBSAMPLES") or os.path.join(HERE, "subsamples.npz")  # final/run.py groups: SUBSAMPLES=../final/subsamples_<group>.npz
 DMAX = 16  # proto/hd.py
 
 
@@ -111,6 +111,8 @@ def run_method(tag, variants):
         print(f"{time.time() - t0:7.1f}s  {m['name']:<40} trueK={rec['true_k']}  " +
               "  ".join(f"{v}: {np.mean(rec['ari'][v]):.3f} k={rec['k'][v]}" for v in variants), flush=True)
     suffix = "_2d" if os.environ.get("ONLY2D") == "1" else ""
+    if os.environ.get("RAW_TAG"):
+        suffix += "_" + os.environ["RAW_TAG"]
     path = os.path.join(HERE, f"raw_{tag}{suffix}.json")
     json.dump(raw, open(path, "w"), indent=1)
     print("saved", path, f"total {time.time() - t0:.0f}s")

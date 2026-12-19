@@ -80,7 +80,7 @@ class Stream(IterableDataset):
 def load_conv(path, dev):
     ck = torch.load(path, map_location="cpu")
     a = ck["args"]
-    m = PairClusterer(d=a["d"], layers=a["layers"], heads=a["heads"], in_dim=a["in_dim"], sigma=a["sigma"], focus=True)
+    m = PairClusterer(d=a["d"], layers=a["layers"], heads=a["heads"], in_dim=a["in_dim"], sigma=a["sigma"], focus=True, density=ck.get("density", False))
     m.load_state_dict(ck["model"])
     return m.to(dev).eval()
 
@@ -95,16 +95,22 @@ def main():
     ap.add_argument("--init", default="", help="continue from a switch checkpoint (already has the switch input)")
     ap.add_argument("--seed", type=int, default=0, help="repeat runs (0 = the original run's seeds)")
     ap.add_argument("--real-frac", type=float, default=0.0, help="share of batches made from real OpenML datasets")
+    ap.add_argument("--density", action="store_true", help="add local-density inputs (3 channels, start at zero weight)")
     ap.add_argument("--adaptive", action="store_true", help="curriculum: practise more of what the model is still learning (curriculum.py); real data = repaired + quality-weighted")
     args = ap.parse_args()
     dev = "mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu"
     torch.manual_seed(31 + 1000 * args.seed)
     ck = torch.load(os.path.join(HERE, "ckpt_universal.pt"), map_location="cpu")
     a = ck["args"]
-    model = PairClusterer(d=a["d"], layers=a["layers"], heads=a["heads"], in_dim=a["in_dim"], sigma=a["sigma"], focus=True)
+    model = PairClusterer(d=a["d"], layers=a["layers"], heads=a["heads"], in_dim=a["in_dim"], sigma=a["sigma"], focus=True, density=args.density)
     if args.init:
-        model.load_state_dict(torch.load(args.init, map_location="cpu")["model"])
-        print("continuing from", args.init, flush=True)
+        ick = torch.load(args.init, map_location="cpu")
+        sd = dict(ick["model"])
+        if args.density and not ick.get("density", False):  # new density inputs start with no effect
+            w = sd["inp.0.weight"]
+            sd["inp.0.weight"] = torch.cat([w, torch.zeros(w.shape[0], len(PairClusterer.DENSITY_K))], 1)
+        model.load_state_dict(sd)
+        print("continuing from", args.init, "| density inputs" if args.density else "", flush=True)
     else:
         sd = dict(ck["model"])
         w = sd["inp.0.weight"]
@@ -175,15 +181,15 @@ def main():
                 vl = np.mean([loss_fn(*model(torch.from_numpy(xx).to(dev), torch.full(xx.shape[:2], float(cc), device=dev)), torch.from_numpy(yy).to(dev))[1] for xx, yy, cc in val])
                 vr_l = np.mean([loss_fn(*model(torch.from_numpy(xx).to(dev), torch.full(xx.shape[:2], 1.0, device=dev)), torch.from_numpy(yy).to(dev))[1] for xx, yy, _ in val_real]) if val_real else float("nan")
             print(f"step {step:6d}  {el / 60:5.1f} min  train {ema:.4f}  val synthetic {vl:.4f}  val held-out REAL {vr_l:.4f}", flush=True)
-            torch.save({"model": model.state_dict(), "args": a, "focus": True, "step": step}, args.out)
+            torch.save({"model": model.state_dict(), "args": a, "focus": True, "density": args.density, "step": step}, args.out)
             score = vl + (vr_l if val_real else 0.0)  # model selection on held-out data only, never the benchmark
             if score < best:
                 best = score
-                torch.save({"model": model.state_dict(), "args": a, "focus": True, "step": step}, args.out.replace(".pt", "_best.pt"))
+                torch.save({"model": model.state_dict(), "args": a, "focus": True, "density": args.density, "step": step}, args.out.replace(".pt", "_best.pt"))
             if tracker is not None and step % 1000 == 0:
                 w = tracker.weights()
                 print("   practice mix: " + "  ".join(f"{k} {w[k]:.0%}" for k in sorted(w, key=w.get, reverse=True)[:8]), flush=True)
-    torch.save({"model": model.state_dict(), "args": a, "focus": True, "step": step}, args.out)
+    torch.save({"model": model.state_dict(), "args": a, "focus": True, "density": args.density, "step": step}, args.out)
     print(f"done: {step} steps in {(time.time() - t0) / 60:.1f} min", flush=True)
 
 
