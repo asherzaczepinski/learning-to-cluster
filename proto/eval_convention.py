@@ -32,7 +32,7 @@ from train_convention import load_conv  # noqa: E402
 from universal import sample  # noqa: E402
 
 warnings.filterwarnings("ignore")
-dev = "mps" if torch.backends.mps.is_available() else "cpu"
+dev = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
 CK = os.environ.get("CONV_CKPT", "ckpt_conv.pt")
 TAG = "" if CK == "ckpt_conv.pt" else "_" + os.path.splitext(CK)[0].replace("ckpt_", "")
 # CONV_CKPT may name an ensemble: groups separated by "|", members by "+"; pair probabilities are averaged within

@@ -117,7 +117,7 @@ class Ours:
     def __init__(self, ckpt, tta=1):
         from train_convention import load_conv
 
-        self.dev = "mps" if torch.backends.mps.is_available() else "cpu"
+        self.dev = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
         self.m = load_conv(os.path.join(ROOT, "proto", ckpt), self.dev)
         self.tta = tta
 

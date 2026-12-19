@@ -18,15 +18,16 @@ from sklearn.cluster import AgglomerativeClustering
 class PairClusterer(nn.Module):
     DENSITY_K = (4, 12, 32)
 
-    def __init__(self, d=128, layers=6, heads=4, fourier=32, sigma=2.0, seed=0, focus=False, in_dim=2, density=False):
+    def __init__(self, d=128, layers=6, heads=4, fourier=32, sigma=2.0, seed=0, focus=False, in_dim=2, density=False, extra=0):
         super().__init__()
         self.focus = focus  # extra input channel: 1 = point to cluster, 0 = context only
         # Asher's density idea (Dec 18): give every point "how crowded is my neighborhood" at three scales.
         self.density = density
+        self.extra = extra  # caller-supplied per-token features (grid.py: how many points a grid square holds)
         g = torch.Generator().manual_seed(seed)
         # Random Fourier features let attention see fine local structure from raw coordinates.
         self.register_buffer("B", torch.randn(in_dim, fourier, generator=g) * sigma)
-        self.inp = nn.Sequential(nn.Linear(in_dim + 2 * fourier + int(focus) + len(self.DENSITY_K) * int(density), d), nn.GELU(), nn.Linear(d, d))
+        self.inp = nn.Sequential(nn.Linear(in_dim + 2 * fourier + int(focus) + len(self.DENSITY_K) * int(density) + extra, d), nn.GELU(), nn.Linear(d, d))
         layer = nn.TransformerEncoderLayer(d, heads, 4 * d, dropout=0.0, batch_first=True, norm_first=True, activation="gelu")
         self.enc = nn.TransformerEncoder(layer, layers, enable_nested_tensor=False)
         self.norm = nn.LayerNorm(d)
@@ -35,16 +36,19 @@ class PairClusterer(nn.Module):
         self.bias = nn.Parameter(torch.tensor(0.0))
         self.noise = nn.Linear(d, 1)
 
-    def encode(self, x, f=None):
-        """x: [B, N, 2] (f: [B, N] focus flags if focus=True) -> per-point features [B, N, d]."""
+    def encode(self, x, f=None, e=None, pad=None):
+        """x: [B, N, 2] (f: [B, N] focus flags if focus=True; e: [B, N, extra]; pad: [B, N] True = padding token)
+        -> per-point features [B, N, d]."""
         z = x @ self.B
         parts = [x, torch.sin(z), torch.cos(z)]
         if self.focus:
             parts.append((torch.ones_like(x[..., :1]) if f is None else f.unsqueeze(-1)).to(x.dtype))
         if self.density:
             parts.append(self.local_density(x))
+        if self.extra:
+            parts.append(e.to(x.dtype))
         h = self.inp(torch.cat(parts, -1))
-        return self.norm(self.enc(h))
+        return self.norm(self.enc(h, src_key_padding_mask=pad))
 
     def local_density(self, x):
         """-> [B, N, 3]: log distance to the 4th / 12th / 32nd nearest neighbor, minus its average over the
