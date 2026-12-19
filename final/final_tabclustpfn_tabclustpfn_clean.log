@@ -1,0 +1,28 @@
+Loading checkpoint from: /Users/asherzaczepinski/Desktop/Learning to Cluster/baselines/TabClustPFN/checkpoints/step-10000.ckpt
+Model (TabClusterIMAB) loaded successfully.
+TabClustPFN on mps | max_classes 10
+    4.2s  breast (9-D)                             trueK=[2, 2, 2]  auto K: 0.192 k=[2, 2, 2]  given K: 0.192 k=[2, 2, 2]  auto K, no re-norm: 0.192 k=[2, 2, 2]
+    8.6s  dermatology (16-D)                       trueK=[6, 6, 6]  auto K: 0.383 k=[2, 2, 2]  given K: 0.762 k=[6, 6, 6]  auto K, no re-norm: 0.791 k=[7, 7, 7]
+   12.2s  haberman (14-D)                          trueK=[2, 2, 2]  auto K: 0.090 k=[2, 2, 2]  given K: 0.090 k=[2, 2, 2]  auto K, no re-norm: 0.090 k=[2, 2, 2]
+   15.8s  heart (13-D)                             trueK=[2, 2, 2]  auto K: 0.387 k=[2, 2, 2]  given K: 0.387 k=[2, 2, 2]  auto K, no re-norm: 0.387 k=[2, 2, 2]
+   17.6s  iris (4-D)                               trueK=[3, 3, 3]  auto K: 0.648 k=[4, 4, 4]  given K: 0.627 k=[3, 3, 3]  auto K, no re-norm: 0.648 k=[4, 4, 4]
+   20.1s  seeds (7-D)                              trueK=[3, 3, 3]  auto K: 0.714 k=[4, 4, 4]  given K: 0.616 k=[3, 3, 3]  auto K, no re-norm: 0.714 k=[4, 4, 4]
+   22.9s  thyroid (5-D)                            trueK=[3, 3, 3]  auto K: 0.413 k=[2, 2, 2]  given K: 0.826 k=[3, 3, 3]  auto K, no re-norm: 0.413 k=[2, 2, 2]
+   27.8s  vote (16-D)                              trueK=[2, 2, 2]  auto K: 0.585 k=[3, 3, 3]  given K: 0.003 k=[2, 2, 2]  auto K, no re-norm: 0.584 k=[3, 3, 3]
+   32.5s  wisc (9-D)                               trueK=[2, 2, 2]  auto K: 0.772 k=[3, 4, 3]  given K: 0.864 k=[2, 2, 2]  auto K, no re-norm: 0.772 k=[3, 4, 3]
+   34.3s  zoo (16-D)                               trueK=[7, 7, 7]  auto K: 0.821 k=[6, 6, 6]  given K: 0.835 k=[6, 6, 6]  auto K, no re-norm: 0.821 k=[6, 6, 6]
+   38.1s  openml-51 (16-D)                         trueK=[2, 2, 2]  auto K: 0.025 k=[2, 2, 2]  given K: 0.025 k=[2, 2, 2]  auto K, no re-norm: 0.128 k=[10, 10, 10]
+   41.6s  openml-53 (13-D)                         trueK=[2, 2, 2]  auto K: 0.367 k=[2, 2, 2]  given K: 0.367 k=[2, 2, 2]  auto K, no re-norm: 0.367 k=[2, 2, 2]
+   44.4s  openml-481 (14-D)                        trueK=[2, 2, 2]  auto K: 0.198 k=[10, 10, 10]  given K: 0.512 k=[2, 2, 2]  auto K, no re-norm: 0.198 k=[10, 10, 10]
+   47.7s  openml-721 (10-D)                        trueK=[2, 2, 2]  auto K: 0.062 k=[10, 10, 10]  given K: 0.054 k=[2, 2, 2]  auto K, no re-norm: 0.062 k=[10, 10, 10]
+   50.4s  openml-733 (6-D)                         trueK=[2, 2, 2]  auto K: 0.658 k=[2, 2, 2]  given K: 0.658 k=[2, 2, 2]  auto K, no re-norm: 0.658 k=[2, 2, 2]
+   52.8s  openml-756 (15-D)                        trueK=[2, 2, 2]  auto K: 0.213 k=[10, 10, 10]  given K: 0.450 k=[2, 2, 2]  auto K, no re-norm: 0.213 k=[10, 10, 10]
+   55.7s  openml-796 (16-D)                        trueK=[2, 2, 2]  auto K: 0.029 k=[10, 10, 10]  given K: -0.011 k=[2, 2, 2]  auto K, no re-norm: 0.040 k=[10, 10, 10]
+   58.7s  openml-820 (12-D)                        trueK=[2, 2, 2]  auto K: 0.384 k=[2, 2, 2]  given K: 0.384 k=[2, 2, 2]  auto K, no re-norm: 0.384 k=[2, 2, 2]
+   61.6s  openml-840 (16-D)                        trueK=[2, 2, 2]  auto K: 0.110 k=[10, 10, 10]  given K: 0.060 k=[2, 2, 2]  auto K, no re-norm: 0.203 k=[10, 10, 10]
+   63.9s  openml-854 (15-D)                        trueK=[2, 2, 2]  auto K: 0.196 k=[9, 9, 9]  given K: 0.212 k=[2, 2, 2]  auto K, no re-norm: 0.196 k=[9, 9, 9]
+   67.1s  openml-1495 (16-D)                       trueK=[2, 2, 2]  auto K: 0.188 k=[10, 10, 10]  given K: 0.651 k=[2, 2, 2]  auto K, no re-norm: 0.200 k=[10, 10, 10]
+   72.1s  openml-40705 (16-D)                      trueK=[2, 2, 2]  auto K: 0.298 k=[2, 10, 2]  given K: 0.367 k=[2, 2, 2]  auto K, no re-norm: 0.377 k=[5, 5, 2]
+   77.1s  openml-40981 (16-D)                      trueK=[2, 2, 2]  auto K: 0.024 k=[10, 2, 2]  given K: 0.003 k=[2, 2, 2]  auto K, no re-norm: 0.139 k=[2, 2, 2]
+   81.3s  openml-42585 (11-D)                      trueK=[3, 3, 3]  auto K: 0.543 k=[5, 5, 5]  given K: 0.606 k=[3, 3, 3]  auto K, no re-norm: 0.543 k=[5, 5, 5]
+saved /Users/asherzaczepinski/Desktop/Learning to Cluster/baselines/raw_tabclustpfn_tabclustpfn_clean.json total 81s

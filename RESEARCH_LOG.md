@@ -389,3 +389,18 @@ localhost:4317 site after each milestone.
 - Next (to avoid tuning on the test set): build a separate DEV benchmark of clustering datasets not in the 71
   and tune on that; test-time augmentation (average pair probabilities over rotations/reflections) is a generic
   candidate decided before any test-set look.
+
+### Dec 18 evening: PRE-REGISTERED FINAL TEST (final/RESULTS.md; plan committed in 16b1dfb before any run)
+Model s1 + TTA (8 views), chosen on dev by the committed rules. 193 untouched datasets; pooled real = 47.
+- H1 vs HDBSCAN (pooled real 47): +0.084 [+0.010, +0.162] -> BETTER (0.416 vs 0.331).
+  Higher-D part (32): +0.107 [+0.014, +0.209] better; 2-D part (15): +0.036 n.s.
+- H3 vs Cluster-PFN auto (pooled real): +0.101 [+0.011, +0.188] -> BETTER.
+- H2 vs TabClustPFN auto on ITS OWN clean benchmark (24): -0.113 [-0.225, +0.010] -> n.s., leaning worse.
+  Pooled real: TabClustPFN auto 0.415 vs ours 0.416 (tie). TabClustPFN much better on g2mg (0.568 vs 0.305), the
+  Gaussian-mixture battery that matches its MixSim prior; ours better on 2-D shape data. Complementary priors.
+- H4 given K vs Spectral -0.025 n.s., vs Genie -0.046 n.s. k-means given the true K is best on pooled real (0.576).
+- h2mg: worse than HDBSCAN (-0.056 [-0.104, -0.000]). g2mg: better than HDBSCAN (+0.105).
+- One-cluster test: single synthetic 92% (HDBSCAN/GMM 48%), single real 32% (HDBSCAN 33%), multi -> >=2 100% all;
+  balanced 81% vs 70% / 66%. TabClustPFN etc. cannot answer "one".
+- Asher's density inputs: not adopted on dev (0.560 vs 0.569); on the final data density+TTA auto 0.400 vs s1+TTA 0.416.
+- Deviations (bugs only): final/DEVIATIONS.md.

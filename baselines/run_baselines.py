@@ -195,11 +195,14 @@ def clusterpfn():
     print("Cluster-PFN on", dev)
 
     def to_input(xs):
-        """2-D -> 2-D model. D>5 -> PCA to 5 then 5-D model. D=3,4 -> zero-pad to 5 (no 3/4-D checkpoint exists)."""
+        """2-D -> 2-D model. D>5 -> PCA to 5 then 5-D model. D=3,4 -> zero-pad to 5 (no 3/4-D checkpoint exists).
+        D=1 (g2mg/h2mg) -> a constant zero column added: the 2-D model sees the same points on a line."""
+        if xs.shape[1] == 1:
+            xs = np.pad(xs, ((0, 0), (0, 1)))
         D = xs.shape[1]
         if D > 5:
             xs = PCA(5).fit_transform(xs)
-        x = MinMaxScaler().fit_transform(xs)  # their prior + demo: per-feature min-max to [0, 1]
+        x = np.nan_to_num(MinMaxScaler().fit_transform(xs))  # constant column -> 0; their prior + demo: per-feature min-max to [0, 1]
         if 2 < D < 5:
             x = np.pad(x, ((0, 0), (0, 5 - D)))
         return x, (2 if D == 2 else 5)

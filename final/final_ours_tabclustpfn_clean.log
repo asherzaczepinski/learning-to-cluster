@@ -1,0 +1,25 @@
+      1s breast (9-D)                                  s1 + TTA (auto 0.17  s1 + TTA (give 0.15  s1 (auto K) 0.17  s1 (given K) 0.16
+      3s dermatology (16-D)                            s1 + TTA (auto 0.77  s1 + TTA (give 0.66  s1 (auto K) 0.73  s1 (given K) 0.86
+      4s haberman (14-D)                               s1 + TTA (auto -0.02  s1 + TTA (give 0.01  s1 (auto K) 0.02  s1 (given K) 0.02
+      6s heart (13-D)                                  s1 + TTA (auto 0.12  s1 + TTA (give 0.12  s1 (auto K) 0.06  s1 (given K) 0.06
+      7s iris (4-D)                                    s1 + TTA (auto 0.55  s1 + TTA (give 0.56  s1 (auto K) 0.54  s1 (given K) 0.56
+      9s seeds (7-D)                                   s1 + TTA (auto 0.00  s1 + TTA (give 0.50  s1 (auto K) 0.00  s1 (given K) 0.50
+     11s thyroid (5-D)                                 s1 + TTA (auto 0.00  s1 + TTA (give 0.05  s1 (auto K) 0.00  s1 (given K) 0.05
+     13s vote (16-D)                                   s1 + TTA (auto 0.40  s1 + TTA (give 0.18  s1 (auto K) 0.28  s1 (given K) 0.34
+     15s wisc (9-D)                                    s1 + TTA (auto 0.65  s1 + TTA (give 0.82  s1 (auto K) 0.71  s1 (given K) 0.83
+     16s zoo (16-D)                                    s1 + TTA (auto 0.57  s1 + TTA (give 0.81  s1 (auto K) 0.47  s1 (given K) 0.61
+     17s openml-51 (16-D)                              s1 + TTA (auto 0.01  s1 + TTA (give 0.01  s1 (auto K) 0.05  s1 (given K) 0.00
+     19s openml-53 (13-D)                              s1 + TTA (auto 0.01  s1 + TTA (give 0.01  s1 (auto K) 0.04  s1 (given K) 0.04
+     20s openml-481 (14-D)                             s1 + TTA (auto 0.00  s1 + TTA (give 0.00  s1 (auto K) 0.01  s1 (given K) 0.01
+     22s openml-721 (10-D)                             s1 + TTA (auto 0.00  s1 + TTA (give 0.09  s1 (auto K) 0.00  s1 (given K) 0.17
+     23s openml-733 (6-D)                              s1 + TTA (auto 0.00  s1 + TTA (give 0.02  s1 (auto K) 0.00  s1 (given K) 0.27
+     25s openml-756 (15-D)                             s1 + TTA (auto 0.18  s1 + TTA (give -0.04  s1 (auto K) 0.45  s1 (given K) 0.70
+     26s openml-796 (16-D)                             s1 + TTA (auto 0.07  s1 + TTA (give 0.34  s1 (auto K) 0.21  s1 (given K) 0.02
+     28s openml-820 (12-D)                             s1 + TTA (auto 0.35  s1 + TTA (give 0.35  s1 (auto K) 0.45  s1 (given K) 0.35
+     30s openml-840 (16-D)                             s1 + TTA (auto 0.19  s1 + TTA (give 0.06  s1 (auto K) 0.13  s1 (given K) -0.02
+     31s openml-854 (15-D)                             s1 + TTA (auto 0.13  s1 + TTA (give 0.15  s1 (auto K) 0.19  s1 (given K) 0.35
+     32s openml-1495 (16-D)                            s1 + TTA (auto 0.97  s1 + TTA (give 0.97  s1 (auto K) 0.93  s1 (given K) 0.92
+     34s openml-40705 (16-D)                           s1 + TTA (auto 0.18  s1 + TTA (give 0.03  s1 (auto K) 0.19  s1 (given K) 0.13
+     36s openml-40981 (16-D)                           s1 + TTA (auto 0.00  s1 + TTA (give 0.00  s1 (auto K) -0.01  s1 (given K) -0.01
+     38s openml-42585 (11-D)                           s1 + TTA (auto 0.28  s1 + TTA (give 0.47  s1 (auto K) 0.32  s1 (given K) 0.35
+saved /Users/asherzaczepinski/Desktop/Learning to Cluster/final/raw_tabclustpfn_clean_ours.json

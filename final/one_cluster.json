@@ -1,0 +1,26 @@
+{
+ "s1 + TTA": {
+  "one: synthetic": 0.925,
+  "one: real": 0.31666666666666665,
+  "many: says >= 2": 1.0,
+  "balanced": 0.8104166666666667
+ },
+ "HDBSCAN (default)": {
+  "one: synthetic": 0.475,
+  "one: real": 0.3333333333333333,
+  "many: says >= 2": 1.0,
+  "balanced": 0.7020833333333334
+ },
+ "GMM + BIC": {
+  "one: synthetic": 0.48333333333333334,
+  "one: real": 0.15,
+  "many: says >= 2": 1.0,
+  "balanced": 0.6583333333333333
+ },
+ "_counts": {
+  "one synthetic": 120,
+  "one real": 60,
+  "many": 120
+ },
+ "_note": "TabClustPFN predicts K in 2..10 and Cluster-PFN/k-means/spectral/Genie need or assume K >= 2: they cannot say one."
+}

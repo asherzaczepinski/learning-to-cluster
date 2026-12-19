@@ -1,0 +1,24 @@
+Loading checkpoint from: /Users/asherzaczepinski/Desktop/Learning to Cluster/baselines/TabClustPFN/checkpoints/step-10000.ckpt
+Model (TabClusterIMAB) loaded successfully.
+TabClustPFN on mps | max_classes 10
+    4.7s  cdc/DS1 (2-D)                            trueK=[10, 10, 10]  auto K: 0.700 k=[8, 10, 10]  given K: 0.731 k=[9, 10, 9]  auto K, no re-norm: 0.547 k=[2, 10, 10]
+    8.9s  cdc/DS10 (2-D)                           trueK=[2, 2, 2]  auto K: 0.303 k=[8, 8, 9]  given K: 0.574 k=[2, 2, 2]  auto K, no re-norm: 0.317 k=[8, 9, 6]
+   13.1s  cdc/DS11 (2-D)                           trueK=[5, 5, 5]  auto K: 0.447 k=[10, 9, 2]  given K: 0.387 k=[5, 5, 5]  auto K, no re-norm: 0.467 k=[10, 8, 2]
+   17.3s  cdc/DS12 (2-D)                           trueK=[7, 7, 7]  auto K: 0.892 k=[8, 8, 9]  given K: 0.817 k=[7, 7, 7]  auto K, no re-norm: 0.848 k=[8, 6, 9]
+   21.5s  cdc/DS13 (2-D)                           trueK=[5, 5, 5]  auto K: 0.838 k=[7, 7, 7]  given K: 0.817 k=[5, 5, 5]  auto K, no re-norm: 0.278 k=[2, 2, 2]
+   25.7s  cdc/DS15 (2-D)                           trueK=[3, 3, 3]  auto K: 0.074 k=[9, 10, 10]  given K: 0.006 k=[3, 3, 3]  auto K, no re-norm: 0.080 k=[10, 10, 10]
+   29.9s  cdc/DS16 (2-D)                           trueK=[7, 7, 7]  auto K: 0.530 k=[3, 3, 3]  given K: 0.558 k=[6, 6, 6]  auto K, no re-norm: 0.607 k=[3, 3, 3]
+   34.3s  cdc/DS17 (2-D)                           trueK=[5, 5, 5]  auto K: 0.766 k=[7, 7, 7]  given K: 0.652 k=[5, 5, 5]  auto K, no re-norm: 0.163 k=[2, 2, 2]
+   38.6s  cdc/DS4 (2-D)                            trueK=[8, 8, 8]  auto K: 0.972 k=[10, 10, 10]  given K: 0.825 k=[7, 7, 8]  auto K, no re-norm: 0.992 k=[10, 10, 10]
+   43.0s  cdc/DS6 (2-D)                            trueK=[7, 7, 7]  auto K: 0.623 k=[4, 3, 2]  given K: 0.771 k=[6, 7, 7]  auto K, no re-norm: 0.000 k=[2, 2, 2]
+   47.3s  cdc/DS7 (2-D)                            trueK=[3, 3, 3]  auto K: 0.958 k=[2, 2, 2]  given K: 0.997 k=[3, 3, 3]  auto K, no re-norm: 0.958 k=[2, 2, 2]
+   51.7s  cdc/DS8 (2-D)                            trueK=[9, 9, 9]  auto K: 0.714 k=[10, 7, 10]  given K: 0.720 k=[9, 8, 9]  auto K, no re-norm: 0.707 k=[10, 9, 9]
+   56.6s  mnist/digits10k (16-D)                   trueK=[10, 10, 10]  auto K: 0.196 k=[2, 10, 10]  given K: 0.287 k=[10, 10, 10]  auto K, no re-norm: 0.138 k=[2, 10, 2]
+   61.4s  mnist/digits70k (16-D)                   trueK=[10, 10, 10]  auto K: 0.222 k=[10, 10, 10]  given K: 0.222 k=[10, 10, 10]  auto K, no re-norm: 0.257 k=[10, 10, 10]
+   64.1s  other/iris (4-D)                         trueK=[3, 3, 3]  auto K: 0.657 k=[4, 4, 4]  given K: 0.627 k=[3, 3, 3]  auto K, no re-norm: 0.657 k=[4, 4, 4]
+   66.3s  other/iris5 (4-D)                        trueK=[3, 3, 3]  auto K: 0.141 k=[2, 2, 2]  given K: 0.475 k=[3, 3, 3]  auto K, no re-norm: 0.141 k=[2, 2, 2]
+   70.9s  sipu/birch1 (2-D)                        trueK=[96, 98, 100]  auto K: 0.115 k=[10, 9, 10]  given K: 0.120 k=[10, 10, 10]  auto K, no re-norm: 0.116 k=[10, 9, 10]
+   75.5s  sipu/birch2 (2-D)                        trueK=[95, 97, 96]  auto K: 0.136 k=[10, 10, 10]  given K: 0.136 k=[10, 9, 10]  auto K, no re-norm: 0.046 k=[4, 4, 3]
+   79.9s  sipu/worms_2 (2-D)                       trueK=[35, 35, 35]  auto K: 0.165 k=[9, 2, 8]  given K: 0.209 k=[10, 10, 9]  auto K, no re-norm: 0.165 k=[9, 2, 9]
+   84.8s  sipu/worms_64 (16-D)                     trueK=[25, 25, 25]  auto K: 0.001 k=[2, 2, 2]  given K: 0.094 k=[10, 10, 10]  auto K, no re-norm: 0.001 k=[2, 2, 2]
+saved /Users/asherzaczepinski/Desktop/Learning to Cluster/baselines/raw_tabclustpfn_real_untouched_gagolewski.json total 85s

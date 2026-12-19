@@ -1,0 +1,8 @@
+Loading checkpoint from: /Users/asherzaczepinski/Desktop/Learning to Cluster/baselines/TabClustPFN/checkpoints/step-10000.ckpt
+Model (TabClusterIMAB) loaded successfully.
+TabClustPFN on mps | max_classes 10
+    2.1s  gls1 (3-D)                               trueK=[3, 3, 3]  auto K: 0.727 k=[6, 6, 6]  given K: 0.689 k=[3, 3, 3]  auto K, no re-norm: 0.727 k=[6, 6, 6]
+    4.0s  gls2 (5-D)                               trueK=[3, 3, 3]  auto K: 0.584 k=[9, 9, 9]  given K: 0.634 k=[3, 3, 3]  auto K, no re-norm: 0.584 k=[9, 9, 9]
+    6.1s  gls3 (5-D)                               trueK=[3, 3, 3]  auto K: 0.739 k=[2, 2, 2]  given K: 0.759 k=[3, 3, 3]  auto K, no re-norm: 0.739 k=[2, 2, 2]
+   10.8s  rna (16-D)                               trueK=[5, 5, 5]  auto K: 0.366 k=[2, 2, 2]  given K: 0.441 k=[5, 5, 5]  auto K, no re-norm: 0.584 k=[5, 5, 6]
+saved /Users/asherzaczepinski/Desktop/Learning to Cluster/baselines/raw_tabclustpfn_clusterpfn.json total 11s

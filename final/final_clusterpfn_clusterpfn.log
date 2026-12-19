@@ -1,0 +1,6 @@
+Cluster-PFN on mps
+    0.1s  gls1 (3-D)                               trueK=[3, 3, 3]  auto K (hard): 0.407 k=[10, 10, 10]  given K (hard): -0.034 k=[3, 3, 3]  auto K (easy): 0.754 k=[6, 6, 6]  given K (easy): 0.260 k=[3, 3, 3]
+    0.2s  gls2 (5-D)                               trueK=[3, 3, 3]  auto K (hard): 0.293 k=[10, 10, 10]  given K (hard): 0.295 k=[3, 3, 3]  auto K (easy): 0.078 k=[7, 7, 7]  given K (easy): 0.193 k=[3, 3, 3]
+    0.2s  gls3 (5-D)                               trueK=[3, 3, 3]  auto K (hard): 0.527 k=[10, 10, 10]  given K (hard): 0.794 k=[3, 3, 3]  auto K (easy): 0.582 k=[2, 2, 2]  given K (easy): 0.603 k=[3, 3, 3]
+    0.3s  rna (16-D)                               trueK=[5, 5, 5]  auto K (hard): 0.452 k=[5, 4, 5]  given K (hard): 0.452 k=[5, 5, 5]  auto K (easy): 0.392 k=[4, 2, 3]  given K (easy): 0.404 k=[5, 5, 5]
+saved /Users/asherzaczepinski/Desktop/Learning to Cluster/baselines/raw_clusterpfn_clusterpfn.json total 0s

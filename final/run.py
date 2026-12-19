@@ -181,6 +181,8 @@ def classical():
             return KMeans(k, n_init=4, random_state=0).fit_predict(x)
 
     def genie(x, k):
+        if x.shape[1] == 1:  # its MST code rejects one column; a constant second column keeps every distance
+            x = np.c_[x, np.zeros(len(x))]
         return np.zeros(len(x), int) if k < 2 else genieclust.Genie(n_clusters=k, verbose=False).fit_predict(x)
 
     def hdbscan_oracle(x, y):

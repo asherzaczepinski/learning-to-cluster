@@ -1,0 +1,57 @@
+{
+ "H1": {
+  "a": "s1 + TTA (auto K)",
+  "b": "HDBSCAN (default, min_cluster_size=10)",
+  "diff": 0.08444948741718936,
+  "ci": [
+   0.009539974650398419,
+   0.16164011706201348
+  ],
+  "verdict": "**better**",
+  "n": 47
+ },
+ "H3": {
+  "a": "s1 + TTA (auto K)",
+  "b": "Cluster-PFN auto K (hard)",
+  "diff": 0.10096876410268507,
+  "ci": [
+   0.01060996456745738,
+   0.18830896605425332
+  ],
+  "verdict": "**better**",
+  "n": 47
+ },
+ "H4a": {
+  "a": "s1 + TTA (given K)",
+  "b": "Spectral (given K)",
+  "diff": -0.02458557028795875,
+  "ci": [
+   -0.11089344255197078,
+   0.06278846876954713
+  ],
+  "verdict": "no significant difference",
+  "n": 47
+ },
+ "H4b": {
+  "a": "s1 + TTA (given K)",
+  "b": "Genie (given K)",
+  "diff": -0.04638593668743488,
+  "ci": [
+   -0.1134010856042197,
+   0.019798501153306232
+  ],
+  "verdict": "no significant difference",
+  "n": 47
+ },
+ "H2": {
+  "a": "s1 + TTA (auto K)",
+  "b": "TabClustPFN auto K",
+  "diff": -0.1127432252843385,
+  "ci": [
+   -0.22476733207740549,
+   0.010061872598124983
+  ],
+  "verdict": "no significant difference",
+  "n": 24
+ }
+}
