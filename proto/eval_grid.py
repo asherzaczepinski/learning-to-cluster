@@ -67,7 +67,7 @@ def main():
     raw = json.load(open(os.path.join(ROOT, "final", "raw_dev_ours.json")))
     for m, subs in load("dev"):
         out["protocol"][m["name"]] = {"grid": float(np.mean([ari(y, g.auto(x)) for x, y in subs])),
-                                      "s1 + TTA": raw[m["name"]]["s1 + TTA (auto K)"]}
+                                      "s1 + TTA": raw[m["name"]]["s1 +TTA (auto K)"]}
     for name, x, y, r in full_sets():
         rec = {"n": len(x)}
         t = time.time()

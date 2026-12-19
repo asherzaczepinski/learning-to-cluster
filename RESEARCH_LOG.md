@@ -423,3 +423,16 @@ Asher: "just try a bunch of shit till u get something worth doing". Code in `exp
   shared encoder got worse (pair TTA 0.578). Slot loss still falling. Running: slot head only, encoder frozen.
 - Direct naming, encoder frozen (slot head only, 20k steps, 40 min): direct 0.520 (2-D 0.545, hi-D 0.495), gmix 0.801,
   single 68% vs pairs 1-view 0.567 (-0.047). Slot val loss plateaued ~0.25. Negative: pairs-then-merge stays.
+
+### Dec 19 ~00:40 Asher's grid model (Vast box 66749061, deleted) -- works, competitive, not yet better overall
+Asher: "chop the space into squares, color by density, transformer on the squares"; "more than 100"; "just group
+blobs"; "cubes / hypercubes, no PCA". `proto/grid.py`: occupied hypercubes in all D features as tokens (finest grid
+with <= 1,024 occupied cubes: 32 slices/axis in 2-D, fewer in high D), token = mean of its points + log count; pair
+loss weighted by sqrt(count_i count_j); points inherit their cube's group. Fine-tuned from s1: 1,700 steps (batch 6,
+CUDA OOM at step ~1,750) + 2,435 steps (batch 3) = ~30 min of training. All model runs now on Vast (Asher: never on the Mac).
+`proto/results/eval_grid.md` (dev):
+- 400-point protocol: grid 0.569 (2-D 0.633, hi-D 0.505) vs s1 one view 0.567 (0.599 / 0.536), s1 + TTA 0.590.
+- Full datasets (<= 50k points): grid 0.575 (2-D 0.655, hi-D 0.495); s1 + TTA on 400 points + nearest neighbour 0.573
+  (0.602 / 0.543); HDBSCAN on all points 0.580 (0.703 / 0.457).
+- Better than the point model on 2-D, worse on hi-D (coarse cubes). Dev sets max ~10k points, so scale is untested.
+Next: TTA for the grid (rotate before gridding), longer training, grid for 2-D + points for hi-D.
