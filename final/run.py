@@ -190,6 +190,8 @@ def classical():
         best = -1.0
         for mcs in (5, 10, 15, 25, 40, 60):
             for ms in (None, 3, 10):
+                if max(mcs if ms is None else ms, mcs) > len(x):  # setting impossible for this many points (final2/DEVIATIONS.md)
+                    continue
                 best = max(best, ari(y, HDBSCAN(min_cluster_size=mcs, min_samples=ms).fit_predict(x)))
         return best
 

@@ -1,0 +1,162 @@
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+barton/barton__2d-10c.npz: OK
+barton/barton__2d-20c-no0.npz: OK
+barton/barton__2d-3c-no123.npz: OK
+barton/barton__2d-4c-no4.npz: OK
+barton/barton__2d-4c-no9.npz: OK
+barton/barton__2dnormals.npz: OK
+barton/barton__2sp2glob.npz: OK
+barton/barton__3MC.npz: OK
+barton/barton__DS-850.npz: OK
+barton/barton__aml28.npz: OK
+barton/barton__banana.npz: OK
+barton/barton__blobs.npz: OK
+barton/barton__cassini.npz: OK
+barton/barton__circle.npz: OK
+barton/barton__cuboids.npz: OK
+barton/barton__cure-t0-2000n-2D.npz: OK
+barton/barton__curves1.npz: OK
+barton/barton__dartboard1.npz: OK
+barton/barton__dartboard2.npz: OK
+barton/barton__dense-disk-3000.npz: OK
+barton/barton__dense-disk-5000.npz: OK
+barton/barton__disk-1000n.npz: OK
+barton/barton__disk-3000n.npz: OK
+barton/barton__disk-4000n.npz: OK
+barton/barton__disk-4500n.npz: OK
+barton/barton__disk-4600n.npz: OK
+barton/barton__disk-5000n.npz: OK
+barton/barton__disk-6000n.npz: OK
+barton/barton__donut1.npz: OK
+barton/barton__donut3.npz: OK
+barton/barton__donutcurves.npz: OK
+barton/barton__ds3c3sc6.npz: OK
+barton/barton__ds4c2sc8.npz: OK
+barton/barton__elliptical_10_2.npz: OK
+barton/barton__elly-2d10c13s.npz: OK
+barton/barton__fourty.npz: OK
+barton/barton__gaussians1.npz: OK
+barton/barton__hypercube.npz: OK
+barton/barton__impossible.npz: OK
+barton/barton__insect.npz: OK
+barton/barton__long1.npz: OK
+barton/barton__longsquare.npz: OK
+barton/barton__pmf.npz: OK
+barton/barton__rings.npz: OK
+barton/barton__shapes.npz: OK
+barton/barton__simplex.npz: OK
+barton/barton__sizes5.npz: OK
+barton/barton__smile1.npz: OK
+barton/barton__smile2.npz: OK
+barton/barton__smile3.npz: OK
+barton/barton__spherical_4_3.npz: OK
+barton/barton__spherical_5_2.npz: OK
+barton/barton__spherical_6_2.npz: OK
+barton/barton__spiralsquare.npz: OK
+barton/barton__square1.npz: OK
+barton/barton__square2.npz: OK
+barton/barton__square3.npz: OK
+barton/barton__square4.npz: OK
+barton/barton__square5.npz: OK
+barton/barton__st900.npz: OK
+barton/barton__threenorm.npz: OK
+barton/barton__triangle1.npz: OK
+barton/barton__triangle2.npz: OK
+barton/barton__twenty.npz: OK
+barton/barton__xclara.npz: OK
+barton/barton__xor.npz: OK
+barton/barton__zelnik1.npz: OK
+barton/barton__zelnik2.npz: OK
+barton/barton__zelnik3.npz: OK
+barton/barton__zelnik4.npz: OK
+barton/barton__zelnik5.npz: OK
+barton/barton__zelnik6.npz: OK
+elki/elki__mouse.npz: OK
+elki/elki__pov.npz: OK
+elki/elki__snn_10-dependent_40d.npz: OK
+elki/elki__snn_10-relevant_40d.npz: OK
+elki/elki__snn_all-dependent_40d.npz: OK
+elki/elki__snn_all-relevant_10d.npz: OK
+elki/elki__snn_all-relevant_40d.npz: OK
+elki/elki__snn_cyc-relevant_10d.npz: OK
+elki/elki__snn_cyc-relevant_40d.npz: OK
+elki/elki__snn_half-relevant_10d.npz: OK
+elki/elki__snn_half-relevant_40d.npz: OK
+real/cran__coffee.npz: OK
+real/cran__flea.npz: OK
+real/cran__swiss_banknote.npz: OK
+real/rdatasets__crabs.npz: OK
+real/rdatasets__diabetes_reaven_miller.npz: OK
+real/rdatasets__hawks.npz: OK
+real/rdatasets__olive.npz: OK
+real/uci__anuran_calls.npz: OK
+real/uci__dry_bean.npz: OK
+real/uci__wifi_localization.npz: OK
+sipu/sipu__asymmetric.npz: OK
+sipu/sipu__dim032.npz: OK
+sipu/sipu__dim064.npz: OK
+sipu/sipu__overlap.npz: OK
+sipu/sipu__skewed.npz: OK
+synthetic/cran__mclust_cross.npz: OK
+      1s fcps/engytime (2-D)                           winner: big  0.85  winner: big  0.88  s1 + TTA (au 0.83  s1 + TTA (gi 0.86  grid model,  0.52
+      2s fcps/hepta (3-D)                              winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  1.00
+      3s fcps/lsun (2-D)                               winner: big  0.67  winner: big  1.00  s1 + TTA (au 0.67  s1 + TTA (gi 1.00  grid model,  0.75
+saved /root/ltc/final2/raw_dev_ours.json
+t2: 99 datasets x 3 subsamples -> /root/ltc/final/subsamples_t2.npz
+      1s barton__2d-10c (2-D)                          winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  1.00
+      2s barton__2d-20c-no0 (2-D)                      winner: big  0.98  winner: big  0.98  s1 + TTA (au 0.98  s1 + TTA (gi 0.97  grid model,  0.98
+      3s barton__2d-3c-no123 (2-D)                     winner: big  0.96  winner: big  0.97  s1 + TTA (au 0.94  s1 + TTA (gi 0.99  grid model,  0.62
+      4s barton__2d-4c-no4 (2-D)                       winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  0.96
+      5s barton__2d-4c-no9 (2-D)                       winner: big  0.99  winner: big  0.99  s1 + TTA (au 0.98  s1 + TTA (gi 0.99  grid model,  0.93
+      5s barton__2dnormals (2-D)                       winner: big  0.00  winner: big  0.65  s1 + TTA (au 0.00  s1 + TTA (gi 0.65  grid model,  0.00
+      6s barton__2sp2glob (2-D)                        winner: big  0.73  winner: big  0.71  s1 + TTA (au 0.73  s1 + TTA (gi 0.70  grid model,  0.73
+      7s barton__3MC (2-D)                             winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  0.86
+      8s barton__DS-850 (2-D)                          winner: big  0.93  winner: big  0.99  s1 + TTA (au 0.93  s1 + TTA (gi 0.99  grid model,  0.83
+      9s barton__aml28 (2-D)                           winner: big  0.98  winner: big  1.00  s1 + TTA (au 0.99  s1 + TTA (gi 1.00  grid model,  0.99
+     10s barton__banana (2-D)                          winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  1.00
+     11s barton__blobs (2-D)                           winner: big  0.88  winner: big  0.88  s1 + TTA (au 0.88  s1 + TTA (gi 0.88  grid model,  0.78
+     12s barton__cassini (2-D)                         winner: big  1.00  winner: big  1.00  s1 + TTA (au 0.97  s1 + TTA (gi 0.97  grid model,  0.68
+     13s barton__circle (2-D)                          winner: big  0.00  winner: big  0.03  s1 + TTA (au 0.00  s1 + TTA (gi 0.03  grid model,  0.05
+     13s barton__cuboids (3-D)                         winner: big  0.70  winner: big  1.00  s1 + TTA (au 0.66  s1 + TTA (gi 1.00  grid model,  0.51
+     14s barton__cure-t0-2000n-2D (2-D)                winner: big  0.62  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  0.23
+     15s barton__curves1 (2-D)                         winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  1.00
+     16s barton__dartboard1 (2-D)                      winner: big  0.80  winner: big  1.00  s1 + TTA (au 0.80  s1 + TTA (gi 1.00  grid model,  0.71
+     17s barton__dartboard2 (2-D)                      winner: big  0.50  winner: big  0.65  s1 + TTA (au 0.50  s1 + TTA (gi 0.61  grid model,  0.33
+     18s barton__dense-disk-3000 (2-D)                 winner: big  0.00  winner: big  0.69  s1 + TTA (au 0.00  s1 + TTA (gi 0.23  grid model,  0.09
+     19s barton__dense-disk-5000 (2-D)                 winner: big  0.00  winner: big  0.75  s1 + TTA (au 0.00  s1 + TTA (gi 0.31  grid model,  0.08
+     20s barton__disk-1000n (2-D)                      winner: big  0.00  winner: big  0.10  s1 + TTA (au 0.00  s1 + TTA (gi 0.09  grid model,  0.00
+     21s barton__disk-3000n (2-D)                      winner: big  0.00  winner: big  0.03  s1 + TTA (au 0.00  s1 + TTA (gi 0.02  grid model,  0.17
+     22s barton__disk-4000n (2-D)                      winner: big  0.00  winner: big  0.41  s1 + TTA (au 0.00  s1 + TTA (gi 0.37  grid model,  0.00
+     23s barton__disk-4500n (2-D)                      winner: big  0.00  winner: big  0.19  s1 + TTA (au 0.00  s1 + TTA (gi 0.28  grid model,  0.07
+     24s barton__disk-4600n (2-D)                      winner: big  0.00  winner: big  1.00  s1 + TTA (au 0.00  s1 + TTA (gi 0.97  grid model,  0.17
+     24s barton__disk-5000n (2-D)                      winner: big  0.00  winner: big  0.15  s1 + TTA (au 0.00  s1 + TTA (gi 0.42  grid model,  0.00
+     25s barton__disk-6000n (2-D)                      winner: big  0.00  winner: big  0.20  s1 + TTA (au 0.00  s1 + TTA (gi 0.48  grid model,  0.00
+     26s barton__donut1 (2-D)                          winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  0.88
+     27s barton__donut3 (2-D)                          winner: big  0.93  winner: big  1.00  s1 + TTA (au 0.98  s1 + TTA (gi 1.00  grid model,  0.89
+     28s barton__donutcurves (2-D)                     winner: big  0.71  winner: big  0.68  s1 + TTA (au 0.71  s1 + TTA (gi 0.67  grid model,  0.71
+     29s barton__ds3c3sc6 (2-D)                        winner: big  0.66  winner: big  0.64  s1 + TTA (au 0.65  s1 + TTA (gi 0.64  grid model,  0.49
+     30s barton__ds4c2sc8 (2-D)                        winner: big  0.50  winner: big  0.64  s1 + TTA (au 0.59  s1 + TTA (gi 0.69  grid model,  0.88
+     31s barton__elliptical_10_2 (2-D)                 winner: big  0.85  winner: big  0.99  s1 + TTA (au 0.90  s1 + TTA (gi 0.99  grid model,  0.97
+     32s barton__elly-2d10c13s (2-D)                   winner: big  0.48  winner: big  0.47  s1 + TTA (au 0.49  s1 + TTA (gi 0.48  grid model,  0.43
+     33s barton__fourty (2-D)                          winner: big  1.00  winner: big  1.00  s1 + TTA (au 0.77  s1 + TTA (gi 1.00  grid model,  1.00
+     34s barton__gaussians1 (2-D)                      winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  1.00
+     35s barton__hypercube (3-D)                       winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  0.79
+     36s barton__impossible (2-D)                      winner: big  0.64  winner: big  0.63  s1 + TTA (au 0.63  s1 + TTA (gi 0.63  grid model,  0.57
+Traceback (most recent call last):
+  File "/root/ltc/final2/run2.py", line 93, in <module>
+    run_ours(g, int(os.environ["LIMIT"]) if os.environ.get("LIMIT") else None)
+  File "/root/ltc/final2/run2.py", line 79, in run_ours
+    rec.setdefault("HDBSCAN, best settings per dataset (oracle upper bound)", []).append(oracle(xs, y))
+                                                                                         ^^^^^^^^^^^^^
+  File "/root/ltc/final2/../final/run.py", line 193, in hdbscan_oracle
+    best = max(best, ari(y, HDBSCAN(min_cluster_size=mcs, min_samples=ms).fit_predict(x)))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/sklearn/cluster/_hdbscan/hdbscan.py", line 920, in fit_predict
+    self.fit(X)
+  File "/opt/conda/lib/python3.11/site-packages/sklearn/base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/sklearn/cluster/_hdbscan/hdbscan.py", line 802, in fit
+    raise ValueError(
+ValueError: min_samples (40) must be at most the number of samples in X (30)
+FAILED: ours
