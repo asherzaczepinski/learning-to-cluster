@@ -1,0 +1,134 @@
+device mps | grid 32x32 | batch 3
+step   100    1.4 min  train 0.0968  val 0.0513
+Traceback (most recent call last):
+  File "/Users/asherzaczepinski/Desktop/Learning to Cluster/proto/grid.py", line 215, in <module>
+    main()
+  File "/Users/asherzaczepinski/Desktop/Learning to Cluster/proto/grid.py", line 197, in main
+    loss, lp = grid_loss(lg.float(), nl.float(), C, Y)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/asherzaczepinski/Desktop/Learning to Cluster/proto/grid.py", line 127, in grid_loss
+    w = torch.sqrt(C[:, :, None] * C[:, None, :]) * (valid[:, :, None] & valid[:, None, :])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: MPS backend out of memory (MPS allocated: 16.98 GiB, other allocations: 1.03 GiB, max allowed: 20.13 GiB). Tried to allocate 2.12 GiB on shared pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).
+== OOM at batch 3: restarting at batch 2 (DEVIATIONS.md 1)
+device mps | grid 32x32 | batch 2
+Traceback (most recent call last):
+  File "/Users/asherzaczepinski/Desktop/Learning to Cluster/proto/grid.py", line 215, in <module>
+    main()
+  File "/Users/asherzaczepinski/Desktop/Learning to Cluster/proto/grid.py", line 199, in main
+    loss.backward()
+  File "/Users/asherzaczepinski/Desktop/Learning to Cluster/.venv/lib/python3.12/site-packages/torch/_tensor.py", line 647, in backward
+    torch.autograd.backward(
+  File "/Users/asherzaczepinski/Desktop/Learning to Cluster/.venv/lib/python3.12/site-packages/torch/autograd/__init__.py", line 406, in backward
+    _engine_run_backward(
+  File "/Users/asherzaczepinski/Desktop/Learning to Cluster/.venv/lib/python3.12/site-packages/torch/autograd/graph.py", line 1113, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: MPS backend out of memory (MPS allocated: 18.94 GiB, other allocations: 1.88 MiB, max allowed: 20.13 GiB). Tried to allocate 7.38 GiB on shared pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).
+fcps/engytime (2-D)                      n   4096  grid 0.82 (0.1s)  s1 0.78  HDBSCAN 0.00 (0.0s)
+fcps/hepta (3-D)                         n    212  grid 1.00 (0.0s)  s1 1.00  HDBSCAN 1.00 (0.0s)
+fcps/lsun (2-D)                          n    400  grid 0.74 (0.0s)  s1 0.67  HDBSCAN 0.99 (0.0s)
+fcps/target (2-D)                        n    770  grid 1.00 (0.0s)  s1 0.97  HDBSCAN 1.00 (0.0s)
+fcps/twodiamonds (2-D)                   n    800  grid 1.00 (0.0s)  s1 0.99  HDBSCAN 0.96 (0.0s)
+fcps/wingnut (2-D)                       n   1016  grid 0.61 (0.0s)  s1 0.46  HDBSCAN 0.60 (0.0s)
+graves/dense (2-D)                       n    200  grid 0.54 (0.0s)  s1 1.00  HDBSCAN 0.79 (0.0s)
+graves/fuzzyx (2-D)                      n   1000  grid 0.00 (0.0s)  s1 0.68  HDBSCAN 0.11 (0.0s)
+graves/line (2-D)                        n    250  grid 1.00 (0.0s)  s1 1.00  HDBSCAN 1.00 (0.0s)
+graves/parabolic (2-D)                   n   1000  grid 0.93 (0.0s)  s1 0.96  HDBSCAN 0.29 (0.0s)
+graves/ring (2-D)                        n   1000  grid 1.00 (0.0s)  s1 1.00  HDBSCAN 1.00 (0.0s)
+graves/ring_noisy (2-D)                  n   1050  grid 0.98 (0.0s)  s1 1.00  HDBSCAN 1.00 (0.0s)
+graves/ring_outliers (2-D)               n   1030  grid 1.00 (0.0s)  s1 1.00  HDBSCAN 1.00 (0.0s)
+graves/zigzag (2-D)                      n    250  grid 0.48 (0.0s)  s1 0.35  HDBSCAN 1.00 (0.0s)
+graves/zigzag_noisy (2-D)                n    300  grid 0.63 (0.0s)  s1 0.43  HDBSCAN 0.99 (0.0s)
+graves/zigzag_outliers (2-D)             n    280  grid 0.48 (0.0s)  s1 0.48  HDBSCAN 1.00 (0.0s)
+fcps/atom (3-D)                          n    800  grid 1.00 (0.0s)  s1 0.48  HDBSCAN 1.00 (0.0s)
+fcps/chainlink (3-D)                     n   1000  grid 0.48 (0.0s)  s1 0.63  HDBSCAN 1.00 (0.0s)
+fcps/tetra (3-D)                         n    400  grid 1.00 (0.0s)  s1 1.00  HDBSCAN 0.43 (0.0s)
+uci/ecoli (7-D)                          n    336  grid 0.73 (0.0s)  s1 0.74  HDBSCAN 0.40 (0.0s)
+uci/glass (9-D)                          n    214  grid 0.22 (0.0s)  s1 0.20  HDBSCAN 0.26 (0.0s)
+uci/ionosphere (16-D)                    n    351  grid 0.23 (0.0s)  s1 0.14  HDBSCAN 0.08 (0.0s)
+uci/sonar (16-D)                         n    208  grid 0.00 (0.0s)  s1 0.01  HDBSCAN 0.00 (0.0s)
+uci/statlog (16-D)                       n   2310  grid 0.26 (0.1s)  s1 0.49  HDBSCAN 0.41 (0.0s)
+uci/wdbc (16-D)                          n    569  grid 0.00 (0.0s)  s1 0.00  HDBSCAN 0.00 (0.0s)
+uci/wine (13-D)                          n    178  grid 0.41 (0.0s)  s1 0.84  HDBSCAN 0.26 (0.0s)
+uci/yeast (8-D)                          n   1484  grid 0.00 (0.0s)  s1 0.00  HDBSCAN 0.01 (0.0s)
+other/chameleon_t4_8k (2-D)              n   8000  grid 0.51 (0.0s)  s1 0.35  HDBSCAN 0.99 (0.1s)
+other/chameleon_t5_8k (2-D)              n   8000  grid 0.95 (0.0s)  s1 0.00  HDBSCAN 1.00 (0.1s)
+other/chameleon_t7_10k (2-D)             n  10000  grid 0.42 (0.0s)  s1 0.00  HDBSCAN 0.91 (0.2s)
+other/chameleon_t8_8k (2-D)              n   8000  grid 0.54 (0.0s)  s1 0.00  HDBSCAN 0.79 (0.1s)
+other/hdbscan (2-D)                      n   2309  grid 0.71 (0.1s)  s1 0.69  HDBSCAN 0.88 (0.0s)
+other/square (2-D)                       n   1000  grid 0.00 (0.0s)  s1 0.00  HDBSCAN 1.00 (0.0s)
+sipu/a1 (2-D)                            n   3000  grid 0.93 (0.0s)  s1 0.35  HDBSCAN 0.68 (0.0s)
+sipu/a2 (2-D)                            n   5250  grid 0.90 (0.0s)  s1 0.00  HDBSCAN 0.62 (0.0s)
+sipu/a3 (2-D)                            n   7500  grid 0.87 (0.0s)  s1 0.00  HDBSCAN 0.59 (0.1s)
+sipu/aggregation (2-D)                   n    788  grid 0.97 (0.0s)  s1 0.96  HDBSCAN 0.81 (0.0s)
+sipu/compound (2-D)                      n    399  grid 0.88 (0.0s)  s1 0.92  HDBSCAN 0.76 (0.0s)
+sipu/d31 (2-D)                           n   3100  grid 0.90 (0.0s)  s1 0.90  HDBSCAN 0.52 (0.0s)
+sipu/flame (2-D)                         n    240  grid 0.46 (0.0s)  s1 0.93  HDBSCAN 0.58 (0.0s)
+sipu/jain (2-D)                          n    373  grid 0.92 (0.0s)  s1 1.00  HDBSCAN 0.89 (0.0s)
+sipu/pathbased (2-D)                     n    300  grid 0.83 (0.0s)  s1 0.70  HDBSCAN 0.73 (0.0s)
+sipu/r15 (2-D)                           n    600  grid 0.99 (0.0s)  s1 0.99  HDBSCAN 0.92 (0.0s)
+sipu/s1 (2-D)                            n   5000  grid 0.98 (0.0s)  s1 0.98  HDBSCAN 0.85 (0.0s)
+sipu/s2 (2-D)                            n   5000  grid 0.88 (0.0s)  s1 0.91  HDBSCAN 0.59 (0.0s)
+sipu/s3 (2-D)                            n   5000  grid 0.64 (0.0s)  s1 0.58  HDBSCAN 0.13 (0.0s)
+sipu/s4 (2-D)                            n   5000  grid 0.35 (0.0s)  s1 0.49  HDBSCAN 0.11 (0.0s)
+sipu/spiral (2-D)                        n    312  grid -0.00 (0.0s)  s1 -0.01  HDBSCAN 0.55 (0.0s)
+sipu/unbalance (2-D)                     n   6500  grid 1.00 (0.0s)  s1 0.99  HDBSCAN 1.00 (0.1s)
+wut/circles (2-D)                        n   4000  grid 1.00 (0.0s)  s1 1.00  HDBSCAN 1.00 (0.0s)
+wut/cross (2-D)                          n   2000  grid 0.00 (0.0s)  s1 0.00  HDBSCAN 0.07 (0.0s)
+wut/graph (2-D)                          n   2500  grid 0.53 (0.0s)  s1 0.00  HDBSCAN 0.43 (0.0s)
+wut/isolation (2-D)                      n   9000  grid 0.86 (0.0s)  s1 0.95  HDBSCAN 1.00 (0.1s)
+wut/labirynth (2-D)                      n   3546  grid 0.35 (0.0s)  s1 0.28  HDBSCAN 0.35 (0.0s)
+wut/mk1 (2-D)                            n    300  grid 0.98 (0.0s)  s1 0.99  HDBSCAN 0.89 (0.0s)
+wut/mk2 (2-D)                            n   1000  grid 0.00 (0.0s)  s1 -0.00  HDBSCAN 0.07 (0.0s)
+wut/mk3 (3-D)                            n    600  grid 0.87 (0.0s)  s1 0.82  HDBSCAN 0.45 (0.0s)
+wut/mk4 (3-D)                            n   1500  grid 0.50 (0.0s)  s1 0.96  HDBSCAN 0.56 (0.0s)
+wut/olympic (2-D)                        n   5000  grid 0.01 (0.0s)  s1 0.00  HDBSCAN 0.03 (0.0s)
+wut/smile (2-D)                          n   1000  grid 1.00 (0.0s)  s1 1.00  HDBSCAN 0.96 (0.0s)
+wut/stripes (2-D)                        n   5000  grid 0.00 (0.0s)  s1 0.00  HDBSCAN 1.00 (0.0s)
+wut/trajectories (2-D)                   n  10000  grid 0.50 (0.0s)  s1 0.76  HDBSCAN 0.90 (0.1s)
+wut/trapped_lovers (3-D)                 n   5000  grid 0.55 (0.0s)  s1 0.84  HDBSCAN 1.00 (0.0s)
+wut/twosplashes (2-D)                    n    400  grid 0.00 (0.0s)  s1 0.00  HDBSCAN 0.42 (0.0s)
+wut/windows (2-D)                        n   2977  grid 0.11 (0.0s)  s1 0.08  HDBSCAN 1.00 (0.0s)
+wut/x1 (2-D)                             n    120  grid 1.00 (0.0s)  s1 1.00  HDBSCAN 0.97 (0.0s)
+wut/x2 (2-D)                             n    120  grid 0.64 (0.0s)  s1 0.61  HDBSCAN 0.27 (0.0s)
+wut/x3 (2-D)                             n    185  grid 0.77 (0.0s)  s1 0.82  HDBSCAN 0.47 (0.0s)
+wut/z1 (2-D)                             n    192  grid 0.78 (0.0s)  s1 0.84  HDBSCAN 0.02 (0.0s)
+wut/z2 (2-D)                             n    900  grid 0.69 (0.0s)  s1 0.99  HDBSCAN 0.97 (0.0s)
+wut/z3 (2-D)                             n   1000  grid 1.00 (0.0s)  s1 0.91  HDBSCAN 0.94 (0.0s)
+# Grid model (Asher's density squares/cubes) on the dev datasets
+
+## protocol
+
+| Method | Dev score | 2-D | higher-D |
+|---|---:|---:|---:|
+| grid | 0.563 | 0.632 | 0.494 |
+| s1 + TTA | 0.590 | 0.615 | 0.564 |
+
+## full
+
+| Method | Dev score | 2-D | higher-D |
+|---|---:|---:|---:|
+| grid | 0.573 | 0.662 | 0.484 |
+| s1 + TTA, 400 pts + nearest neighbour | 0.573 | 0.602 | 0.543 |
+| HDBSCAN (all points) | 0.581 | 0.704 | 0.457 |
+
+Mean seconds per full dataset: grid 0.02, HDBSCAN 0.02
+== grid checkpoint for the test: ckpt_grid.pt
+      3s smoke gmix                               n     5000  grid 0.85 (0.0s)  win 0.88 (0.4s)  hdb 0.90 (1s)  hdbS 0.90 (1s)
+      6s smoke shapes                             n     5000  grid 0.69 (0.0s)  win 0.94 (0.4s)  hdb 1.00 (1s)  hdbS 1.00 (1s)
+saved /Users/asherzaczepinski/Desktop/Learning to Cluster/final3/raw_scale_smoke.json
+     16s sipu__worms_2                            n   105600  grid 0.27 (0.0s)  win 0.27 (0.4s)  hdb 0.02 (2s)  hdbS 0.00 (2s)
+FAILED run
+/Users/asherzaczepinski/Desktop/Learning to Cluster/.venv/lib/python3.12/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 2 leaked folder objects to clean up at shutdown: {'/var/folders/rc/r9sy8v_d42z2j6fdg27523x80000gn/T/joblib_memmapping_folder_23659_4afd30b5791f49ac8d31e037c89ae679_a92645e995534dbcbb023bf84a6c5407': 1, '/var/folders/rc/r9sy8v_d42z2j6fdg27523x80000gn/T/joblib_memmapping_folder_23659_4afd30b5791f49ac8d31e037c89ae679_e96db6abbf084c48a428cb64c47d9e3c': 1}
+  warnings.warn(
+/Users/asherzaczepinski/Desktop/Learning to Cluster/.venv/lib/python3.12/site-packages/joblib/externals/loky/backend/resource_tracker.py:468: UserWarning: resource_tracker: /var/folders/rc/r9sy8v_d42z2j6fdg27523x80000gn/T/joblib_memmapping_folder_23659_4afd30b5791f49ac8d31e037c89ae679_a92645e995534dbcbb023bf84a6c5407: FileNotFoundError(2, 'No such file or directory')
+  warnings.warn('resource_tracker: %s: %r' % (name, e))
+/Users/asherzaczepinski/Desktop/Learning to Cluster/.venv/lib/python3.12/site-packages/joblib/externals/loky/backend/resource_tracker.py:468: UserWarning: resource_tracker: /var/folders/rc/r9sy8v_d42z2j6fdg27523x80000gn/T/joblib_memmapping_folder_23659_4afd30b5791f49ac8d31e037c89ae679_e96db6abbf084c48a428cb64c47d9e3c: FileNotFoundError(2, 'No such file or directory')
+  warnings.warn('resource_tracker: %s: %r' % (name, e))
+/Users/asherzaczepinski/Desktop/Learning to Cluster/.venv/lib/python3.12/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 2 leaked folder objects to clean up at shutdown: {'/var/folders/rc/r9sy8v_d42z2j6fdg27523x80000gn/T/joblib_memmapping_folder_23669_e1b19c4e34e74967a8c747f8d2a35553_62c0b8c254434d2598eb578f4b21b6d5': 1, '/var/folders/rc/r9sy8v_d42z2j6fdg27523x80000gn/T/joblib_memmapping_folder_23669_e1b19c4e34e74967a8c747f8d2a35553_3e2377f1b3ea4c76ae8d87385224f6e8': 1}
+  warnings.warn(
+/Users/asherzaczepinski/Desktop/Learning to Cluster/.venv/lib/python3.12/site-packages/joblib/externals/loky/backend/resource_tracker.py:468: UserWarning: resource_tracker: /var/folders/rc/r9sy8v_d42z2j6fdg27523x80000gn/T/joblib_memmapping_folder_23669_e1b19c4e34e74967a8c747f8d2a35553_62c0b8c254434d2598eb578f4b21b6d5: FileNotFoundError(2, 'No such file or directory')
+  warnings.warn('resource_tracker: %s: %r' % (name, e))
+/Users/asherzaczepinski/Desktop/Learning to Cluster/.venv/lib/python3.12/site-packages/joblib/externals/loky/backend/resource_tracker.py:468: UserWarning: resource_tracker: /var/folders/rc/r9sy8v_d42z2j6fdg27523x80000gn/T/joblib_memmapping_folder_23669_e1b19c4e34e74967a8c747f8d2a35553_3e2377f1b3ea4c76ae8d87385224f6e8: FileNotFoundError(2, 'No such file or directory')
+  warnings.warn('resource_tracker: %s: %r' % (name, e))

@@ -17,3 +17,13 @@
    out at once. ckpt_grid2.pt is therefore the step-100 checkpoint. The committed dev rule compared it with
    ckpt_grid.pt (dev full-data score 0.573 vs 0.5748) and chose **ckpt_grid.pt**, the grid model from the second
    test. So the size test measures the existing grid model; "train it longer" remains untested.
+
+3. **The grid model cannot run on large high-dimensional data** (found when the run was killed for memory on
+   worms_64; no test result looked at beyond the first item, worms_2). In 16 features even 2 slices per axis give up
+   to 65,536 cubes, and 105,000 points fill 32,157 of them, so the "largest b with at most 1,024 cubes" rule bottoms
+   out at b = 2 with far more than 1,024 tokens (attention would need ~30 GB; a 24 GB GPU fails too). This is a limit of
+   the design (cubes in all dimensions), not of the Mac. Rule, fixed now: when the occupied cubes exceed the model's
+   max_cells at the coarsest grid, the grid model is recorded as **cannot run** (like a DNF). The pre-registered
+   comparisons drop those items (as planned for DNFs); because dropping them flatters the grid model, every grid
+   comparison is also reported with those items scored as ARI 0. A resume step was added so the finished item is
+   kept after the crash (worms_2 is not re-run).

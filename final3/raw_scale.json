@@ -1,0 +1,24 @@
+{
+ "_meta": {
+  "grid_ckpt": "ckpt_grid.pt",
+  "hdbscan_impl": "hdbscan (McInnes et al.)",
+  "hdb_limit_s": 900,
+  "cpus": 10,
+  "njobs": 6,
+  "gpu": "mps"
+ },
+ "sipu__worms_2": {
+  "family": "worms",
+  "n": 105600,
+  "D": 2,
+  "K": 35,
+  "grid model (all points)": 0.27427077136961775,
+  "sec grid model (all points)": 0.03726005554199219,
+  "winner, 400 pts + nearest neighbour": 0.2653407320174416,
+  "sec winner, 400 pts + nearest neighbour": 0.36927103996276855,
+  "HDBSCAN default (mcs=10, all points)": 0.017839065219340786,
+  "sec HDBSCAN default (mcs=10, all points)": 2.139925956726074,
+  "HDBSCAN scaled (mcs=max(10, n/1000), all points)": 0.0030933503685710902,
+  "sec HDBSCAN scaled (mcs=max(10, n/1000), all points)": 2.2700202465057373
+ }
+}

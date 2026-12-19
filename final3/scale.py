@@ -170,7 +170,7 @@ class WinnerNN:
 
 
 def run():
-    from grid import GridClusterer
+    from grid import GridClusterer, tokens
 
     grid_ck = os.environ.get("GRID_CKPT", "ckpt_grid.pt")
     g = GridClusterer(grid_ck)
@@ -188,16 +188,23 @@ def run():
     out_path = os.path.join(HERE, "raw_scale_smoke.json" if smoke else "raw_scale.json")
     out = {"_meta": {"grid_ckpt": grid_ck, "hdbscan_impl": impl, "hdb_limit_s": HDB_LIMIT, "cpus": os.cpu_count(), "njobs": NJOBS,
                      "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "none")}}
+    if not smoke and os.path.exists(out_path):  # resume after a crash: keep finished items
+        old = json.load(open(out_path))
+        out.update({k: v for k, v in old.items() if k != "_meta"})
     x0 = standardize(gmix(2000, 2, 1)[0])  # warm up the GPU so the first timed call is fair
     g.auto(x0), w(x0, 0)
     t0 = time.time()
     for name, fam, loader in todo:
+        if name in out:
+            continue
         x, y = loader()
         ok = np.isfinite(x).all(1)
         x, y = standardize(x[ok].astype(float)), y[ok]
         rec = {"family": fam, "n": int(len(x)), "D": int(x.shape[1]), "K": int(len(set(y[y >= 0].tolist())))}
         t = time.time()
-        rec[G] = ari(y, g.auto(x))
+        T = len(tokens((x - x.mean(0)) / (x.std() + 1e-9), 32, g.max_cells)[1])
+        rec["grid cubes"] = int(T)
+        rec[G] = ari(y, g.auto(x)) if T <= g.max_cells else None  # cannot run: too many cubes (DEVIATIONS.md 3)
         rec["sec " + G] = time.time() - t
         t = time.time()
         rec[W] = ari(y, w(x, sum(map(ord, name))))
@@ -252,6 +259,17 @@ def analyze():
         r = compare(raw, names, a, b)
         res[hid] = r
         L.append(f"| {hid} | {a} minus {b} | {r['diff']:+.3f} [{r['ci'][0]:+.3f}, {r['ci'][1]:+.3f}] | {r['verdict']} | {r['items']} ({r['dnf_dropped']}) | {r['families']} |")
+    fails = [n for n in names if raw[n][G] is None]
+    if fails:  # DEVIATIONS.md 3: the same comparisons with the grid model's cannot-run items scored as ARI 0
+        L += ["", f"Grid model could not run on {len(fails)} items (too many occupied cubes even at 2 slices per axis): "
+              + ", ".join(f"{n} ({raw[n]['grid cubes']:,} cubes)" for n in fails), "",
+              "Same comparisons with those items scored as ARI 0 for the grid model:", "", "| | Difference [95% CI] | Verdict |", "|---|---:|---|"]
+        raw0 = {n: dict(r, **{G: 0.0 if r[G] is None else r[G]}) for n, r in raw.items()}
+        for hid, a, b in hyp:
+            if G in (a, b):
+                r = compare(raw0, names, a, b)
+                res[hid + " (fails = 0)"] = r
+                L.append(f"| {hid} | {r['diff']:+.3f} [{r['ci'][0]:+.3f}, {r['ci'][1]:+.3f}] | {r['verdict']} |")
     L += ["", "## Mean ARI (family-weighted, items where the method finished)", "", "| Method | mean ARI | DNF |", "|---|---:|---:|"]
     for k in METHODS:
         ns = [n for n in names if raw[n][k] is not None]

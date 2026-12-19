@@ -1,0 +1,38 @@
+{
+ "_meta": {
+  "grid_ckpt": "ckpt_grid.pt",
+  "hdbscan_impl": "hdbscan (McInnes et al.)",
+  "hdb_limit_s": 900,
+  "cpus": 10,
+  "njobs": 6,
+  "gpu": "mps"
+ },
+ "smoke gmix": {
+  "family": "s",
+  "n": 5000,
+  "D": 3,
+  "K": 6,
+  "grid model (all points)": 0.8517960918219312,
+  "sec grid model (all points)": 0.030717134475708008,
+  "winner, 400 pts + nearest neighbour": 0.879820268515875,
+  "sec winner, 400 pts + nearest neighbour": 0.3523383140563965,
+  "HDBSCAN default (mcs=10, all points)": 0.8980586686950145,
+  "sec HDBSCAN default (mcs=10, all points)": 0.5538630485534668,
+  "HDBSCAN scaled (mcs=max(10, n/1000), all points)": 0.8980586686950145,
+  "sec HDBSCAN scaled (mcs=max(10, n/1000), all points)": 0.5643699169158936
+ },
+ "smoke shapes": {
+  "family": "s",
+  "n": 5000,
+  "D": 2,
+  "K": 4,
+  "grid model (all points)": 0.6915691001135177,
+  "sec grid model (all points)": 0.019381999969482422,
+  "winner, 400 pts + nearest neighbour": 0.936150919720921,
+  "sec winner, 400 pts + nearest neighbour": 0.40855884552001953,
+  "HDBSCAN default (mcs=10, all points)": 0.9964259731300095,
+  "sec HDBSCAN default (mcs=10, all points)": 0.5879559516906738,
+  "HDBSCAN scaled (mcs=max(10, n/1000), all points)": 0.9964259731300095,
+  "sec HDBSCAN scaled (mcs=max(10, n/1000), all points)": 0.5506308078765869
+ }
+}
