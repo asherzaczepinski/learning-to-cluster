@@ -5,7 +5,7 @@
    labels passed to the other points by nearest neighbour (the usual way to scale a point model) vs HDBSCAN on all
    points. ARI on all non-noise points, and seconds per dataset.
 
-    python eval_grid.py ckpt_grid.pt
+    python eval_grid.py ckpt_grid.pt [tag]   # tag (default "grid") names results/eval_<tag>.md/json
 """
 
 import json
@@ -98,8 +98,9 @@ def main():
     tg = np.mean([v["t grid"] for v in out["full"].values()])
     th = np.mean([v["t HDBSCAN"] for v in out["full"].values()])
     L.append(f"Mean seconds per full dataset: grid {tg:.2f}, HDBSCAN {th:.2f}")
-    open(os.path.join(HERE, "results", "eval_grid.md"), "w").write("\n".join(L) + "\n")
-    json.dump(out, open(os.path.join(HERE, "results", "eval_grid.json"), "w"), indent=1)
+    tag = sys.argv[2] if len(sys.argv) > 2 else "grid"
+    open(os.path.join(HERE, "results", f"eval_{tag}.md"), "w").write("\n".join(L) + "\n")
+    json.dump(out, open(os.path.join(HERE, "results", f"eval_{tag}.json"), "w"), indent=1)
     print("\n".join(L))
 
 
