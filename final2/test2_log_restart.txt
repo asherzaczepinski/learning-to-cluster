@@ -1,0 +1,247 @@
+      1s barton__2d-10c (2-D)                          winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  1.00
+      2s barton__2d-20c-no0 (2-D)                      winner: big  0.98  winner: big  0.98  s1 + TTA (au 0.98  s1 + TTA (gi 0.97  grid model,  0.98
+      3s barton__2d-3c-no123 (2-D)                     winner: big  0.96  winner: big  0.97  s1 + TTA (au 0.94  s1 + TTA (gi 0.99  grid model,  0.62
+      4s barton__2d-4c-no4 (2-D)                       winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  0.96
+      4s barton__2d-4c-no9 (2-D)                       winner: big  0.99  winner: big  0.99  s1 + TTA (au 0.98  s1 + TTA (gi 0.99  grid model,  0.93
+      5s barton__2dnormals (2-D)                       winner: big  0.00  winner: big  0.65  s1 + TTA (au 0.00  s1 + TTA (gi 0.65  grid model,  0.00
+      6s barton__2sp2glob (2-D)                        winner: big  0.73  winner: big  0.71  s1 + TTA (au 0.73  s1 + TTA (gi 0.70  grid model,  0.73
+      7s barton__3MC (2-D)                             winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  0.86
+      8s barton__DS-850 (2-D)                          winner: big  0.93  winner: big  0.99  s1 + TTA (au 0.93  s1 + TTA (gi 0.99  grid model,  0.83
+      9s barton__aml28 (2-D)                           winner: big  0.98  winner: big  1.00  s1 + TTA (au 0.99  s1 + TTA (gi 1.00  grid model,  0.99
+     10s barton__banana (2-D)                          winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  1.00
+     11s barton__blobs (2-D)                           winner: big  0.88  winner: big  0.88  s1 + TTA (au 0.88  s1 + TTA (gi 0.88  grid model,  0.78
+     11s barton__cassini (2-D)                         winner: big  1.00  winner: big  1.00  s1 + TTA (au 0.97  s1 + TTA (gi 0.97  grid model,  0.68
+     12s barton__circle (2-D)                          winner: big  0.00  winner: big  0.03  s1 + TTA (au 0.00  s1 + TTA (gi 0.03  grid model,  0.05
+     13s barton__cuboids (3-D)                         winner: big  0.70  winner: big  1.00  s1 + TTA (au 0.66  s1 + TTA (gi 1.00  grid model,  0.51
+     14s barton__cure-t0-2000n-2D (2-D)                winner: big  0.62  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  0.23
+     15s barton__curves1 (2-D)                         winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  1.00
+     16s barton__dartboard1 (2-D)                      winner: big  0.80  winner: big  1.00  s1 + TTA (au 0.80  s1 + TTA (gi 1.00  grid model,  0.71
+     17s barton__dartboard2 (2-D)                      winner: big  0.50  winner: big  0.65  s1 + TTA (au 0.50  s1 + TTA (gi 0.61  grid model,  0.33
+     18s barton__dense-disk-3000 (2-D)                 winner: big  0.00  winner: big  0.69  s1 + TTA (au 0.00  s1 + TTA (gi 0.23  grid model,  0.09
+     19s barton__dense-disk-5000 (2-D)                 winner: big  0.00  winner: big  0.75  s1 + TTA (au 0.00  s1 + TTA (gi 0.31  grid model,  0.08
+     20s barton__disk-1000n (2-D)                      winner: big  0.00  winner: big  0.10  s1 + TTA (au 0.00  s1 + TTA (gi 0.09  grid model,  0.00
+     21s barton__disk-3000n (2-D)                      winner: big  0.00  winner: big  0.03  s1 + TTA (au 0.00  s1 + TTA (gi 0.02  grid model,  0.17
+     21s barton__disk-4000n (2-D)                      winner: big  0.00  winner: big  0.41  s1 + TTA (au 0.00  s1 + TTA (gi 0.37  grid model,  0.00
+     22s barton__disk-4500n (2-D)                      winner: big  0.00  winner: big  0.19  s1 + TTA (au 0.00  s1 + TTA (gi 0.28  grid model,  0.07
+     23s barton__disk-4600n (2-D)                      winner: big  0.00  winner: big  1.00  s1 + TTA (au 0.00  s1 + TTA (gi 0.97  grid model,  0.17
+     24s barton__disk-5000n (2-D)                      winner: big  0.00  winner: big  0.15  s1 + TTA (au 0.00  s1 + TTA (gi 0.42  grid model,  0.00
+     25s barton__disk-6000n (2-D)                      winner: big  0.00  winner: big  0.20  s1 + TTA (au 0.00  s1 + TTA (gi 0.48  grid model,  0.00
+     26s barton__donut1 (2-D)                          winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  0.88
+     27s barton__donut3 (2-D)                          winner: big  0.93  winner: big  1.00  s1 + TTA (au 0.98  s1 + TTA (gi 1.00  grid model,  0.89
+     28s barton__donutcurves (2-D)                     winner: big  0.71  winner: big  0.68  s1 + TTA (au 0.71  s1 + TTA (gi 0.67  grid model,  0.71
+     29s barton__ds3c3sc6 (2-D)                        winner: big  0.66  winner: big  0.64  s1 + TTA (au 0.65  s1 + TTA (gi 0.64  grid model,  0.49
+     30s barton__ds4c2sc8 (2-D)                        winner: big  0.50  winner: big  0.64  s1 + TTA (au 0.59  s1 + TTA (gi 0.69  grid model,  0.88
+     31s barton__elliptical_10_2 (2-D)                 winner: big  0.85  winner: big  0.99  s1 + TTA (au 0.90  s1 + TTA (gi 0.99  grid model,  0.97
+     32s barton__elly-2d10c13s (2-D)                   winner: big  0.48  winner: big  0.47  s1 + TTA (au 0.49  s1 + TTA (gi 0.48  grid model,  0.43
+     33s barton__fourty (2-D)                          winner: big  1.00  winner: big  1.00  s1 + TTA (au 0.77  s1 + TTA (gi 1.00  grid model,  1.00
+     34s barton__gaussians1 (2-D)                      winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  1.00
+     34s barton__hypercube (3-D)                       winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  0.79
+     35s barton__impossible (2-D)                      winner: big  0.64  winner: big  0.63  s1 + TTA (au 0.63  s1 + TTA (gi 0.63  grid model,  0.57
+     36s barton__insect (3-D)                          winner: big  0.35  winner: big  0.45  s1 + TTA (au 0.30  s1 + TTA (gi 0.33  grid model,  0.03
+     37s barton__long1 (2-D)                           winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  0.98
+     38s barton__longsquare (2-D)                      winner: big  0.98  winner: big  0.99  s1 + TTA (au 0.94  s1 + TTA (gi 0.98  grid model,  0.97
+     39s barton__pmf (3-D)                             winner: big  0.77  winner: big  0.97  s1 + TTA (au 0.83  s1 + TTA (gi 0.97  grid model,  0.97
+     40s barton__rings (2-D)                           winner: big  0.45  winner: big  0.87  s1 + TTA (au 0.44  s1 + TTA (gi 0.44  grid model,  0.44
+     41s barton__shapes (2-D)                          winner: big  0.81  winner: big  1.00  s1 + TTA (au 0.80  s1 + TTA (gi 1.00  grid model,  0.79
+     42s barton__simplex (3-D)                         winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  1.00
+     42s barton__sizes5 (2-D)                          winner: big  0.97  winner: big  0.97  s1 + TTA (au 0.97  s1 + TTA (gi 0.97  grid model,  0.87
+     43s barton__smile1 (2-D)                          winner: big  1.00  winner: big  1.00  s1 + TTA (au 0.98  s1 + TTA (gi 1.00  grid model,  0.70
+     44s barton__smile2 (2-D)                          winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  0.90
+     45s barton__smile3 (2-D)                          winner: big  0.72  winner: big  1.00  s1 + TTA (au 0.75  s1 + TTA (gi 1.00  grid model,  0.72
+     46s barton__spherical_4_3 (3-D)                   winner: big  1.00  winner: big  1.00  s1 + TTA (au 0.92  s1 + TTA (gi 1.00  grid model,  1.00
+     47s barton__spherical_5_2 (2-D)                   winner: big  0.72  winner: big  0.73  s1 + TTA (au 0.81  s1 + TTA (gi 0.72  grid model,  0.81
+     48s barton__spherical_6_2 (2-D)                   winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  1.00
+     49s barton__spiralsquare (2-D)                    winner: big  0.53  winner: big  0.54  s1 + TTA (au 0.54  s1 + TTA (gi 0.53  grid model,  0.55
+     49s barton__square1 (2-D)                         winner: big  0.94  winner: big  0.95  s1 + TTA (au 0.95  s1 + TTA (gi 0.95  grid model,  0.91
+     50s barton__square2 (2-D)                         winner: big  0.89  winner: big  0.88  s1 + TTA (au 0.88  s1 + TTA (gi 0.91  grid model,  0.81
+     51s barton__square3 (2-D)                         winner: big  0.81  winner: big  0.83  s1 + TTA (au 0.82  s1 + TTA (gi 0.84  grid model,  0.65
+     52s barton__square4 (2-D)                         winner: big  0.73  winner: big  0.73  s1 + TTA (au 0.67  s1 + TTA (gi 0.71  grid model,  0.38
+     53s barton__square5 (2-D)                         winner: big  0.00  winner: big  0.50  s1 + TTA (au 0.25  s1 + TTA (gi 0.42  grid model,  0.09
+     54s barton__st900 (2-D)                           winner: big  0.00  winner: big  0.30  s1 + TTA (au 0.00  s1 + TTA (gi 0.20  grid model,  0.18
+     55s barton__threenorm (2-D)                       winner: big  0.06  winner: big  0.15  s1 + TTA (au 0.15  s1 + TTA (gi 0.13  grid model,  0.09
+     55s barton__triangle1 (2-D)                       winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  0.94
+     56s barton__triangle2 (2-D)                       winner: big  1.00  winner: big  1.00  s1 + TTA (au 0.97  s1 + TTA (gi 0.99  grid model,  0.90
+     57s barton__twenty (2-D)                          winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  1.00
+     58s barton__xclara (2-D)                          winner: big  1.00  winner: big  0.99  s1 + TTA (au 1.00  s1 + TTA (gi 0.99  grid model,  0.96
+     59s barton__xor (3-D)                             winner: big  0.05  winner: big  0.04  s1 + TTA (au 0.00  s1 + TTA (gi 0.01  grid model,  0.04
+     60s barton__zelnik1 (2-D)                         winner: big  0.63  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  1.00
+     61s barton__zelnik2 (2-D)                         winner: big  0.79  winner: big  1.00  s1 + TTA (au 0.80  s1 + TTA (gi 1.00  grid model,  0.72
+     62s barton__zelnik3 (2-D)                         winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  1.00
+     63s barton__zelnik4 (2-D)                         winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  1.00
+     64s barton__zelnik5 (2-D)                         winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  0.88
+     65s barton__zelnik6 (2-D)                         winner: big  1.00  winner: big  1.00  s1 + TTA (au 0.93  s1 + TTA (gi 1.00  grid model,  0.61
+     65s elki__mouse (2-D)                             winner: big  0.74  winner: big  0.92  s1 + TTA (au 0.75  s1 + TTA (gi 0.92  grid model,  0.30
+     66s elki__pov (2-D)                               winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  0.78
+     68s elki__snn_10-dependent_40d (16-D)             winner: big  0.00  winner: big  0.01  s1 + TTA (au 0.00  s1 + TTA (gi 0.01  grid model,  0.00
+     69s elki__snn_10-relevant_40d (16-D)              winner: big  0.00  winner: big  0.00  s1 + TTA (au 0.00  s1 + TTA (gi 0.00  grid model,  0.00
+     71s elki__snn_all-dependent_40d (16-D)            winner: big  0.00  winner: big  0.01  s1 + TTA (au 0.00  s1 + TTA (gi 0.02  grid model,  0.00
+     72s elki__snn_all-relevant_10d (10-D)             winner: big  0.00  winner: big  0.01  s1 + TTA (au 0.00  s1 + TTA (gi 0.01  grid model,  0.00
+     74s elki__snn_all-relevant_40d (16-D)             winner: big  -0.00  winner: big  0.02  s1 + TTA (au 0.00  s1 + TTA (gi 0.01  grid model,  0.00
+     75s elki__snn_cyc-relevant_10d (10-D)             winner: big  0.00  winner: big  0.01  s1 + TTA (au 0.00  s1 + TTA (gi 0.01  grid model,  0.00
+     76s elki__snn_cyc-relevant_40d (16-D)             winner: big  0.00  winner: big  0.00  s1 + TTA (au 0.00  s1 + TTA (gi 0.01  grid model,  0.00
+     78s elki__snn_half-relevant_10d (10-D)            winner: big  0.00  winner: big  0.00  s1 + TTA (au 0.00  s1 + TTA (gi 0.00  grid model,  0.00
+     79s elki__snn_half-relevant_40d (16-D)            winner: big  0.00  winner: big  0.01  s1 + TTA (au 0.00  s1 + TTA (gi 0.01  grid model,  0.00
+     80s cran__coffee (12-D)                           winner: big  0.91  winner: big  1.00  s1 + TTA (au 0.46  s1 + TTA (gi 1.00  grid model,  0.37
+     81s cran__flea (6-D)                              winner: big  0.92  winner: big  1.00  s1 + TTA (au 0.50  s1 + TTA (gi 1.00  grid model,  0.36
+     81s cran__swiss_banknote (6-D)                    winner: big  0.83  winner: big  0.96  s1 + TTA (au 0.71  s1 + TTA (gi 0.96  grid model,  0.70
+     82s rdatasets__crabs (5-D)                        winner: big  0.00  winner: big  0.37  s1 + TTA (au 0.00  s1 + TTA (gi 0.30  grid model,  0.20
+     83s rdatasets__diabetes_reaven_miller (5-D)       winner: big  0.60  winner: big  0.60  s1 + TTA (au 0.60  s1 + TTA (gi 0.60  grid model,  0.58
+     84s rdatasets__hawks (5-D)                        winner: big  0.84  winner: big  0.84  s1 + TTA (au 0.89  s1 + TTA (gi 0.85  grid model,  0.86
+     85s rdatasets__olive (8-D)                        winner: big  0.51  winner: big  0.99  s1 + TTA (au 0.46  s1 + TTA (gi 0.82  grid model,  0.64
+     86s uci__anuran_calls (16-D)                      winner: big  0.84  winner: big  0.88  s1 + TTA (au 0.78  s1 + TTA (gi 0.84  grid model,  0.90
+     87s uci__dry_bean (16-D)                          winner: big  0.57  winner: big  0.57  s1 + TTA (au 0.57  s1 + TTA (gi 0.54  grid model,  0.57
+     89s uci__wifi_localization (7-D)                  winner: big  0.83  winner: big  0.89  s1 + TTA (au 0.73  s1 + TTA (gi 0.65  grid model,  0.77
+     89s sipu__asymmetric (2-D)                        winner: big  0.97  winner: big  0.97  s1 + TTA (au 0.96  s1 + TTA (gi 0.96  grid model,  0.97
+     90s sipu__dim032 (16-D)                           winner: big  1.00  winner: big  1.00  s1 + TTA (au 1.00  s1 + TTA (gi 1.00  grid model,  0.96
+     91s sipu__dim064 (16-D)                           winner: big  1.00  winner: big  1.00  s1 + TTA (au 0.65  s1 + TTA (gi 1.00  grid model,  0.82
+     92s sipu__overlap (2-D)                           winner: big  0.64  winner: big  0.65  s1 + TTA (au 0.64  s1 + TTA (gi 0.65  grid model,  0.51
+     93s sipu__skewed (2-D)                            winner: big  0.96  winner: big  0.98  s1 + TTA (au 0.94  s1 + TTA (gi 0.98  grid model,  0.96
+     94s cran__mclust_cross (2-D)                      winner: big  0.30  winner: big  0.17  s1 + TTA (au 0.05  s1 + TTA (gi 0.10  grid model,  0.30
+saved /root/ltc/final2/raw_t2_ours.json
+Loading checkpoint from: /root/ltc/baselines/TabClustPFN/checkpoints/step-10000.ckpt
+Model (TabClusterIMAB) loaded successfully.
+TabClustPFN on cuda | max_classes 10
+    1.0s  barton__2d-10c (2-D)                     trueK=[9, 9, 9]  auto K: 0.806 k=[7, 7, 7]  given K: 0.823 k=[7, 7, 7]  auto K, no re-norm: 0.745 k=[7, 7, 7]
+    1.1s  barton__2d-20c-no0 (2-D)                 trueK=[20, 20, 20]  auto K: 0.433 k=[10, 10, 8]  given K: 0.466 k=[10, 10, 10]  auto K, no re-norm: 0.430 k=[10, 10, 7]
+    1.2s  barton__2d-3c-no123 (2-D)                trueK=[3, 3, 3]  auto K: 0.642 k=[2, 2, 10]  given K: 0.649 k=[3, 3, 3]  auto K, no re-norm: 0.573 k=[5, 4, 6]
+    1.3s  barton__2d-4c-no4 (2-D)                  trueK=[4, 4, 4]  auto K: 0.790 k=[4, 4, 5]  given K: 0.838 k=[4, 4, 4]  auto K, no re-norm: 0.796 k=[4, 4, 5]
+    1.4s  barton__2d-4c-no9 (2-D)                  trueK=[4, 4, 4]  auto K: 0.629 k=[4, 3, 4]  given K: 0.643 k=[4, 4, 4]  auto K, no re-norm: 0.724 k=[4, 5, 4]
+    1.5s  barton__2dnormals (2-D)                  trueK=[2, 2, 2]  auto K: 0.680 k=[2, 2, 2]  given K: 0.680 k=[2, 2, 2]  auto K, no re-norm: 0.680 k=[2, 2, 2]
+    1.6s  barton__2sp2glob (2-D)                   trueK=[4, 4, 4]  auto K: 0.726 k=[3, 3, 3]  given K: 0.726 k=[3, 3, 3]  auto K, no re-norm: 0.726 k=[3, 3, 3]
+    1.7s  barton__3MC (2-D)                        trueK=[3, 3, 3]  auto K: 0.538 k=[7, 7, 7]  given K: 0.750 k=[3, 3, 3]  auto K, no re-norm: 0.453 k=[4, 4, 4]
+    1.8s  barton__DS-850 (2-D)                     trueK=[5, 5, 5]  auto K: 0.858 k=[6, 7, 7]  given K: 0.850 k=[5, 5, 5]  auto K, no re-norm: 0.825 k=[5, 8, 7]
+    1.9s  barton__aml28 (2-D)                      trueK=[5, 5, 5]  auto K: 0.950 k=[3, 3, 3]  given K: 0.959 k=[4, 5, 4]  auto K, no re-norm: 0.950 k=[3, 3, 3]
+    2.0s  barton__banana (2-D)                     trueK=[2, 2, 2]  auto K: 0.281 k=[10, 8, 8]  given K: 0.731 k=[2, 2, 2]  auto K, no re-norm: 0.286 k=[10, 8, 9]
+    2.1s  barton__blobs (2-D)                      trueK=[3, 3, 3]  auto K: 0.894 k=[3, 3, 3]  given K: 0.894 k=[3, 3, 3]  auto K, no re-norm: 0.904 k=[3, 3, 3]
+    2.2s  barton__cassini (2-D)                    trueK=[3, 3, 3]  auto K: 0.507 k=[7, 7, 8]  given K: 0.506 k=[3, 3, 3]  auto K, no re-norm: 0.477 k=[9, 10, 7]
+    2.3s  barton__circle (2-D)                     trueK=[2, 2, 2]  auto K: 0.046 k=[10, 10, 10]  given K: 0.007 k=[2, 2, 2]  auto K, no re-norm: 0.046 k=[10, 10, 10]
+    2.4s  barton__cuboids (3-D)                    trueK=[4, 4, 4]  auto K: 0.682 k=[5, 10, 10]  given K: 0.968 k=[4, 4, 4]  auto K, no re-norm: 0.687 k=[5, 10, 10]
+    2.5s  barton__cure-t0-2000n-2D (2-D)           trueK=[3, 3, 3]  auto K: 0.405 k=[2, 10, 8]  given K: 0.224 k=[3, 3, 3]  auto K, no re-norm: 0.136 k=[9, 10, 9]
+    2.6s  barton__curves1 (2-D)                    trueK=[2, 2, 2]  auto K: 0.519 k=[6, 5, 6]  given K: 1.000 k=[2, 2, 2]  auto K, no re-norm: 0.000 k=[2, 2, 2]
+    2.7s  barton__dartboard1 (2-D)                 trueK=[4, 4, 4]  auto K: 0.068 k=[10, 2, 9]  given K: 0.005 k=[4, 4, 4]  auto K, no re-norm: 0.068 k=[2, 2, 2]
+    2.8s  barton__dartboard2 (2-D)                 trueK=[4, 4, 4]  auto K: 0.376 k=[7, 6, 6]  given K: 0.395 k=[4, 4, 4]  auto K, no re-norm: 0.000 k=[2, 2, 2]
+    2.9s  barton__dense-disk-3000 (2-D)            trueK=[2, 2, 2]  auto K: 0.000 k=[7, 3, 5]  given K: 0.001 k=[2, 2, 2]  auto K, no re-norm: -0.004 k=[7, 2, 5]
+    3.0s  barton__dense-disk-5000 (2-D)            trueK=[2, 2, 2]  auto K: 0.005 k=[8, 6, 6]  given K: 0.004 k=[2, 2, 2]  auto K, no re-norm: 0.005 k=[8, 6, 6]
+    3.1s  barton__disk-1000n (2-D)                 trueK=[2, 2, 2]  auto K: 0.075 k=[10, 10, 10]  given K: -0.014 k=[2, 2, 2]  auto K, no re-norm: 0.071 k=[10, 10, 10]
+    3.2s  barton__disk-3000n (2-D)                 trueK=[2, 2, 2]  auto K: 0.061 k=[9, 10, 10]  given K: 0.002 k=[2, 2, 2]  auto K, no re-norm: 0.055 k=[8, 10, 10]
+    3.3s  barton__disk-4000n (2-D)                 trueK=[2, 2, 2]  auto K: 0.069 k=[10, 10, 10]  given K: -0.035 k=[2, 2, 2]  auto K, no re-norm: 0.067 k=[10, 10, 10]
+    3.4s  barton__disk-4500n (2-D)                 trueK=[2, 2, 2]  auto K: 0.071 k=[9, 10, 10]  given K: -0.014 k=[2, 2, 2]  auto K, no re-norm: 0.075 k=[9, 10, 10]
+    3.5s  barton__disk-4600n (2-D)                 trueK=[2, 2, 2]  auto K: 0.025 k=[10, 9, 10]  given K: -0.010 k=[2, 2, 2]  auto K, no re-norm: 0.022 k=[9, 9, 10]
+    3.6s  barton__disk-5000n (2-D)                 trueK=[2, 2, 2]  auto K: 0.060 k=[10, 10, 9]  given K: -0.028 k=[2, 2, 2]  auto K, no re-norm: 0.058 k=[10, 10, 9]
+    3.7s  barton__disk-6000n (2-D)                 trueK=[2, 2, 2]  auto K: 0.044 k=[9, 10, 10]  given K: -0.028 k=[2, 2, 2]  auto K, no re-norm: 0.042 k=[9, 10, 10]
+    3.8s  barton__donut1 (2-D)                     trueK=[2, 2, 2]  auto K: 0.620 k=[6, 7, 6]  given K: 1.000 k=[2, 2, 2]  auto K, no re-norm: 0.000 k=[2, 2, 2]
+    3.9s  barton__donut3 (2-D)                     trueK=[3, 3, 3]  auto K: 0.799 k=[6, 6, 6]  given K: 0.941 k=[3, 3, 3]  auto K, no re-norm: 0.000 k=[2, 2, 2]
+    4.0s  barton__donutcurves (2-D)                trueK=[4, 4, 4]  auto K: 0.518 k=[6, 6, 7]  given K: 0.518 k=[4, 4, 4]  auto K, no re-norm: 0.435 k=[2, 2, 2]
+    4.1s  barton__ds3c3sc6 (2-D)                   trueK=[6, 6, 6]  auto K: 0.282 k=[8, 2, 9]  given K: 0.346 k=[6, 6, 6]  auto K, no re-norm: 0.342 k=[2, 2, 7]
+    4.2s  barton__ds4c2sc8 (2-D)                   trueK=[8, 8, 8]  auto K: 0.578 k=[10, 10, 10]  given K: 0.488 k=[8, 8, 8]  auto K, no re-norm: 0.130 k=[2, 2, 2]
+    4.3s  barton__elliptical_10_2 (2-D)            trueK=[10, 10, 10]  auto K: 0.637 k=[8, 9, 10]  given K: 0.621 k=[9, 9, 9]  auto K, no re-norm: 0.528 k=[8, 6, 7]
+    4.4s  barton__elly-2d10c13s (2-D)              trueK=[10, 10, 10]  auto K: 0.187 k=[6, 2, 2]  given K: 0.443 k=[10, 10, 9]  auto K, no re-norm: 0.103 k=[2, 2, 2]
+    4.5s  barton__fourty (2-D)                     trueK=[40, 40, 40]  auto K: 0.187 k=[2, 10, 10]  given K: 0.271 k=[10, 10, 10]  auto K, no re-norm: 0.107 k=[10, 2, 2]
+    4.6s  barton__gaussians1 (2-D)                 trueK=[2, 2, 2]  auto K: 1.000 k=[2, 2, 2]  given K: 1.000 k=[2, 2, 2]  auto K, no re-norm: 1.000 k=[2, 2, 2]
+    4.7s  barton__hypercube (3-D)                  trueK=[8, 8, 8]  auto K: 0.531 k=[10, 2, 10]  given K: 0.546 k=[7, 8, 8]  auto K, no re-norm: 0.533 k=[10, 2, 10]
+    4.8s  barton__impossible (2-D)                 trueK=[7, 7, 7]  auto K: 0.462 k=[2, 5, 5]  given K: 0.597 k=[7, 7, 7]  auto K, no re-norm: 0.445 k=[2, 4, 5]
+    4.9s  barton__insect (3-D)                     trueK=[3, 3, 3]  auto K: 0.361 k=[2, 2, 2]  given K: 0.318 k=[3, 3, 3]  auto K, no re-norm: 0.361 k=[2, 2, 2]
+    5.0s  barton__long1 (2-D)                      trueK=[2, 2, 2]  auto K: 0.253 k=[2, 5, 7]  given K: 0.677 k=[2, 2, 2]  auto K, no re-norm: 0.005 k=[3, 2, 2]
+    5.1s  barton__longsquare (2-D)                 trueK=[6, 6, 6]  auto K: 0.492 k=[3, 4, 3]  given K: 0.579 k=[6, 6, 6]  auto K, no re-norm: 0.592 k=[5, 5, 5]
+    5.2s  barton__pmf (3-D)                        trueK=[5, 5, 5]  auto K: 0.697 k=[5, 5, 4]  given K: 0.681 k=[4, 5, 4]  auto K, no re-norm: 0.682 k=[5, 5, 5]
+    5.3s  barton__rings (2-D)                      trueK=[3, 3, 3]  auto K: 0.349 k=[10, 10, 10]  given K: 0.452 k=[3, 3, 3]  auto K, no re-norm: 0.345 k=[10, 10, 10]
+    5.4s  barton__shapes (2-D)                     trueK=[4, 4, 4]  auto K: 0.758 k=[7, 7, 7]  given K: 0.554 k=[4, 4, 4]  auto K, no re-norm: 0.719 k=[6, 6, 6]
+    5.5s  barton__simplex (3-D)                    trueK=[4, 4, 4]  auto K: 0.901 k=[4, 4, 4]  given K: 0.901 k=[4, 4, 3]  auto K, no re-norm: 0.901 k=[4, 4, 4]
+    5.6s  barton__sizes5 (2-D)                     trueK=[4, 4, 4]  auto K: 0.819 k=[2, 2, 2]  given K: 0.692 k=[4, 4, 4]  auto K, no re-norm: 0.816 k=[2, 2, 2]
+    5.7s  barton__smile1 (2-D)                     trueK=[4, 4, 4]  auto K: 0.610 k=[8, 9, 2]  given K: 0.494 k=[4, 4, 4]  auto K, no re-norm: 0.558 k=[3, 4, 3]
+    5.8s  barton__smile2 (2-D)                     trueK=[4, 4, 4]  auto K: 0.562 k=[8, 9, 10]  given K: 0.415 k=[4, 4, 4]  auto K, no re-norm: 0.302 k=[2, 2, 4]
+    5.9s  barton__smile3 (2-D)                     trueK=[4, 4, 4]  auto K: 0.355 k=[9, 10, 10]  given K: 0.348 k=[4, 4, 4]  auto K, no re-norm: 0.241 k=[5, 4, 2]
+    6.0s  barton__spherical_4_3 (3-D)              trueK=[4, 4, 4]  auto K: 1.000 k=[4, 4, 4]  given K: 1.000 k=[4, 4, 4]  auto K, no re-norm: 1.000 k=[4, 4, 4]
+    6.1s  barton__spherical_5_2 (2-D)              trueK=[5, 5, 5]  auto K: 0.910 k=[6, 6, 6]  given K: 0.735 k=[5, 5, 5]  auto K, no re-norm: 0.898 k=[7, 7, 7]
+    6.2s  barton__spherical_6_2 (2-D)              trueK=[6, 6, 6]  auto K: 0.975 k=[8, 8, 8]  given K: 0.961 k=[6, 6, 6]  auto K, no re-norm: 0.962 k=[8, 8, 8]
+    6.3s  barton__spiralsquare (2-D)               trueK=[6, 6, 6]  auto K: 0.419 k=[2, 2, 2]  given K: 0.408 k=[5, 6, 6]  auto K, no re-norm: 0.419 k=[2, 2, 2]
+    6.4s  barton__square1 (2-D)                    trueK=[4, 4, 4]  auto K: 0.948 k=[4, 4, 4]  given K: 0.948 k=[4, 4, 4]  auto K, no re-norm: 0.950 k=[4, 4, 4]
+    6.5s  barton__square2 (2-D)                    trueK=[4, 4, 4]  auto K: 0.914 k=[4, 4, 4]  given K: 0.914 k=[4, 4, 4]  auto K, no re-norm: 0.914 k=[4, 4, 4]
+    6.6s  barton__square3 (2-D)                    trueK=[4, 4, 4]  auto K: 0.849 k=[4, 4, 5]  given K: 0.858 k=[4, 4, 4]  auto K, no re-norm: 0.845 k=[4, 4, 5]
+    6.7s  barton__square4 (2-D)                    trueK=[4, 4, 4]  auto K: 0.705 k=[4, 4, 6]  given K: 0.707 k=[4, 4, 4]  auto K, no re-norm: 0.762 k=[4, 5, 6]
+    6.8s  barton__square5 (2-D)                    trueK=[4, 4, 4]  auto K: 0.589 k=[6, 10, 5]  given K: 0.697 k=[4, 4, 4]  auto K, no re-norm: 0.594 k=[6, 10, 4]
+    6.9s  barton__st900 (2-D)                      trueK=[9, 9, 9]  auto K: 0.601 k=[9, 10, 10]  given K: 0.590 k=[8, 9, 7]  auto K, no re-norm: 0.609 k=[10, 10, 10]
+    7.0s  barton__threenorm (2-D)                  trueK=[2, 2, 2]  auto K: 0.105 k=[2, 2, 2]  given K: 0.105 k=[2, 2, 2]  auto K, no re-norm: 0.277 k=[3, 2, 2]
+    7.1s  barton__triangle1 (2-D)                  trueK=[4, 4, 4]  auto K: 0.976 k=[4, 4, 4]  given K: 0.976 k=[4, 4, 4]  auto K, no re-norm: 0.786 k=[4, 4, 4]
+    7.2s  barton__triangle2 (2-D)                  trueK=[4, 4, 4]  auto K: 0.733 k=[6, 6, 6]  given K: 0.959 k=[4, 4, 4]  auto K, no re-norm: 0.712 k=[6, 7, 6]
+    7.3s  barton__twenty (2-D)                     trueK=[20, 20, 20]  auto K: 0.324 k=[6, 5, 10]  given K: 0.390 k=[10, 10, 10]  auto K, no re-norm: 0.325 k=[9, 2, 10]
+    7.4s  barton__xclara (2-D)                     trueK=[3, 3, 3]  auto K: 0.998 k=[3, 3, 3]  given K: 0.998 k=[3, 3, 3]  auto K, no re-norm: 0.998 k=[3, 3, 3]
+    7.5s  barton__xor (3-D)                        trueK=[4, 4, 4]  auto K: 0.270 k=[10, 10, 10]  given K: 0.171 k=[4, 4, 4]  auto K, no re-norm: 0.268 k=[10, 10, 10]
+    7.6s  barton__zelnik1 (2-D)                    trueK=[3, 3, 3]  auto K: 0.630 k=[2, 2, 2]  given K: 0.513 k=[3, 3, 3]  auto K, no re-norm: 0.630 k=[2, 2, 2]
+    7.7s  barton__zelnik2 (2-D)                    trueK=[3, 3, 3]  auto K: 0.731 k=[5, 5, 5]  given K: 0.817 k=[3, 3, 3]  auto K, no re-norm: 0.731 k=[5, 5, 5]
+    7.8s  barton__zelnik3 (2-D)                    trueK=[3, 3, 3]  auto K: 0.693 k=[6, 6, 6]  given K: 0.308 k=[3, 3, 3]  auto K, no re-norm: 0.617 k=[7, 7, 7]
+    7.9s  barton__zelnik4 (2-D)                    trueK=[4, 4, 4]  auto K: 1.000 k=[7, 6, 6]  given K: 0.677 k=[4, 4, 4]  auto K, no re-norm: 1.000 k=[7, 6, 6]
+    8.0s  barton__zelnik5 (2-D)                    trueK=[4, 4, 4]  auto K: 0.749 k=[8, 8, 9]  given K: 0.526 k=[4, 4, 4]  auto K, no re-norm: 0.768 k=[8, 7, 9]
+    8.1s  barton__zelnik6 (2-D)                    trueK=[3, 3, 3]  auto K: 0.849 k=[5, 5, 5]  given K: 0.780 k=[3, 3, 3]  auto K, no re-norm: 0.779 k=[4, 4, 4]
+    8.2s  elki__mouse (2-D)                        trueK=[3, 3, 3]  auto K: 0.303 k=[9, 10, 10]  given K: 0.536 k=[3, 3, 3]  auto K, no re-norm: 0.309 k=[10, 10, 10]
+    8.3s  elki__pov (2-D)                          trueK=[3, 3, 3]  auto K: 0.725 k=[3, 3, 3]  given K: 0.725 k=[3, 3, 3]  auto K, no re-norm: 0.725 k=[3, 3, 3]
+    8.4s  elki__snn_10-dependent_40d (16-D)        trueK=[98, 99, 100]  auto K: 0.001 k=[2, 2, 2]  given K: 0.004 k=[10, 10, 10]  auto K, no re-norm: 0.001 k=[2, 2, 2]
+    8.6s  elki__snn_10-relevant_40d (16-D)         trueK=[98, 100, 98]  auto K: 0.000 k=[2, 2, 2]  given K: 0.001 k=[10, 10, 10]  auto K, no re-norm: 0.000 k=[2, 2, 2]
+    8.7s  elki__snn_all-dependent_40d (16-D)       trueK=[99, 97, 98]  auto K: -0.000 k=[2, 2, 2]  given K: 0.009 k=[10, 10, 10]  auto K, no re-norm: 0.000 k=[2, 2, 2]
+    8.8s  elki__snn_all-relevant_10d (10-D)        trueK=[99, 99, 99]  auto K: 0.002 k=[2, 2, 2]  given K: 0.010 k=[10, 10, 10]  auto K, no re-norm: 0.002 k=[2, 2, 2]
+    8.9s  elki__snn_all-relevant_40d (16-D)        trueK=[98, 97, 99]  auto K: 0.001 k=[2, 2, 2]  given K: 0.013 k=[10, 10, 10]  auto K, no re-norm: 0.002 k=[2, 2, 2]
+    9.0s  elki__snn_cyc-relevant_10d (10-D)        trueK=[10, 10, 10]  auto K: 0.011 k=[10, 10, 10]  given K: 0.011 k=[10, 10, 10]  auto K, no re-norm: 0.010 k=[10, 10, 10]
+    9.2s  elki__snn_cyc-relevant_40d (16-D)        trueK=[10, 10, 10]  auto K: 0.004 k=[2, 2, 2]  given K: 0.007 k=[10, 10, 10]  auto K, no re-norm: 0.005 k=[2, 2, 2]
+    9.3s  elki__snn_half-relevant_10d (10-D)       trueK=[97, 96, 97]  auto K: 0.002 k=[2, 2, 2]  given K: 0.007 k=[10, 10, 10]  auto K, no re-norm: 0.002 k=[2, 2, 2]
+    9.4s  elki__snn_half-relevant_40d (16-D)       trueK=[98, 98, 95]  auto K: 0.000 k=[2, 2, 2]  given K: 0.009 k=[10, 10, 10]  auto K, no re-norm: 0.001 k=[2, 2, 2]
+    9.5s  cran__coffee (12-D)                      trueK=[2, 2, 2]  auto K: 1.000 k=[2, 2, 2]  given K: 1.000 k=[2, 2, 2]  auto K, no re-norm: 1.000 k=[2, 2, 2]
+    9.6s  cran__flea (6-D)                         trueK=[3, 3, 3]  auto K: 1.000 k=[3, 3, 3]  given K: 1.000 k=[3, 3, 3]  auto K, no re-norm: 1.000 k=[3, 3, 3]
+    9.7s  cran__swiss_banknote (6-D)               trueK=[2, 2, 2]  auto K: 0.438 k=[7, 7, 7]  given K: 0.980 k=[2, 2, 2]  auto K, no re-norm: 0.438 k=[7, 7, 7]
+    9.8s  rdatasets__crabs (5-D)                   trueK=[4, 4, 4]  auto K: 0.033 k=[5, 5, 5]  given K: 0.044 k=[3, 3, 3]  auto K, no re-norm: 0.033 k=[5, 5, 5]
+    9.9s  rdatasets__diabetes_reaven_miller (5-D)  trueK=[3, 3, 3]  auto K: 0.497 k=[4, 4, 4]  given K: 0.559 k=[3, 3, 3]  auto K, no re-norm: 0.497 k=[4, 4, 4]
+   10.0s  rdatasets__hawks (5-D)                   trueK=[3, 3, 3]  auto K: 0.970 k=[3, 3, 3]  given K: 0.970 k=[3, 3, 3]  auto K, no re-norm: 0.970 k=[3, 3, 3]
+   10.1s  rdatasets__olive (8-D)                   trueK=[3, 3, 3]  auto K: 0.602 k=[6, 5, 5]  given K: 0.618 k=[3, 3, 3]  auto K, no re-norm: 0.607 k=[6, 5, 5]
+   10.2s  uci__anuran_calls (16-D)                 trueK=[10, 10, 10]  auto K: 0.549 k=[8, 2, 2]  given K: 0.594 k=[10, 10, 10]  auto K, no re-norm: 0.517 k=[2, 2, 2]
+   10.3s  uci__dry_bean (16-D)                     trueK=[7, 7, 7]  auto K: 0.479 k=[10, 10, 2]  given K: 0.570 k=[7, 7, 7]  auto K, no re-norm: 0.447 k=[9, 2, 10]
+   10.5s  uci__wifi_localization (7-D)             trueK=[4, 4, 4]  auto K: 0.810 k=[5, 6, 7]  given K: 0.726 k=[4, 4, 4]  auto K, no re-norm: 0.758 k=[4, 6, 6]
+   10.6s  sipu__asymmetric (2-D)                   trueK=[5, 5, 5]  auto K: 0.423 k=[2, 2, 4]  given K: 0.671 k=[4, 5, 5]  auto K, no re-norm: 0.836 k=[5, 6, 5]
+   10.7s  sipu__dim032 (16-D)                      trueK=[16, 16, 16]  auto K: 0.103 k=[2, 2, 2]  given K: 0.590 k=[10, 10, 10]  auto K, no re-norm: 0.118 k=[2, 2, 2]
+   10.8s  sipu__dim064 (16-D)                      trueK=[16, 16, 16]  auto K: 0.096 k=[2, 2, 2]  given K: 0.543 k=[10, 10, 10]  auto K, no re-norm: 0.113 k=[2, 2, 2]
+   10.9s  sipu__overlap (2-D)                      trueK=[6, 6, 6]  auto K: 0.671 k=[7, 9, 9]  given K: 0.643 k=[6, 6, 6]  auto K, no re-norm: 0.467 k=[2, 6, 5]
+   11.0s  sipu__skewed (2-D)                       trueK=[6, 6, 6]  auto K: 0.440 k=[4, 5, 4]  given K: 0.546 k=[5, 5, 6]  auto K, no re-norm: 0.459 k=[4, 3, 4]
+   11.1s  cran__mclust_cross (2-D)                 trueK=[2, 2, 2]  auto K: 0.338 k=[2, 8, 2]  given K: 0.387 k=[2, 2, 2]  auto K, no re-norm: 0.296 k=[2, 7, 2]
+saved /root/ltc/baselines/raw_tabclustpfn_t2.json total 11s
+# Second pre-registered test: results
+
+Plan, model and analysis fixed in final2/PREREGISTRATION.md before any run on this data.
+ARI on non-noise points, mean over 3 subsamples of <= 400 points; family-weighted means; paired bootstrap over families.
+
+### ALL 99 (primary) (99 datasets, 66 families)
+
+| Method | Mean ARI (family-weighted) | Mean ARI (per dataset) |
+|---|---:|---:|
+| **winner: big + ens-all + TTA (given K)** | 0.801 | 0.729 |
+| s1 + TTA (given K) | 0.775 | 0.711 |
+| Spectral (given K) | 0.736 | 0.655 |
+| HDBSCAN, best settings per dataset (oracle upper bound) | 0.736 | 0.670 |
+| **winner: big + ens-all + TTA (auto K)** | 0.713 | 0.631 |
+| s1 + TTA (auto K) | 0.693 | 0.621 |
+| Genie (given K) | 0.689 | 0.611 |
+| grid model, Asher's cubes (auto K) | 0.654 | 0.584 |
+| k-means (given K) | 0.636 | 0.547 |
+| GMM + BIC | 0.621 | 0.550 |
+| TabClustPFN given K | 0.596 | 0.522 |
+| HDBSCAN (default, min_cluster_size=10) | 0.587 | 0.539 |
+| TabClustPFN auto K | 0.541 | 0.492 |
+| TabClustPFN auto K, no re-norm | 0.497 | 0.450 |
+
+| Comparison | Difference [95% CI], families | Verdict |
+|---|---:|---|
+| H1: winner: big + ens-all + TTA (auto K) minus HDBSCAN (default, min_cluster_size=10) | +0.125 [+0.067, +0.185] | **better** |
+| H2: winner: big + ens-all + TTA (auto K) minus GMM + BIC | +0.092 [+0.033, +0.153] | **better** |
+| H3: winner: big + ens-all + TTA (auto K) minus TabClustPFN auto K | +0.172 [+0.102, +0.242] | **better** |
+| H4: winner: big + ens-all + TTA (auto K) minus s1 + TTA (auto K) | +0.019 [-0.005, +0.045] | no significant difference |
+
+### Real-world data only (secondary) (10 datasets, 10 families)
+
+| Method | Mean ARI (family-weighted) | Mean ARI (per dataset) |
+|---|---:|---:|
+| **winner: big + ens-all + TTA (given K)** | 0.809 | 0.809 |
+| s1 + TTA (given K) | 0.756 | 0.756 |
+| TabClustPFN given K | 0.706 | 0.706 |
+| Spectral (given K) | 0.702 | 0.702 |
+| **winner: big + ens-all + TTA (auto K)** | 0.684 | 0.684 |
+| k-means (given K) | 0.649 | 0.649 |
+| Genie (given K) | 0.643 | 0.643 |
+| TabClustPFN auto K | 0.638 | 0.638 |
+| TabClustPFN auto K, no re-norm | 0.627 | 0.627 |

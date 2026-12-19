@@ -443,3 +443,15 @@ hi-D 0.603), one-cluster 98%, real hi-D 0.575 (+0.176 vs HDBSCAN on dev), but hi
 EXCLUDED by the rule. New ensemble members alone: 0.575; all six s1-family models: 0.596. **Winner: big + ens-all
 0.608 (2-D 0.611, hi-D 0.605), no synthetic regression.** Pre-registration of the second test committed (cd384a0)
 before any run on testsets2 (99 datasets, 66 families; H1 HDBSCAN, H2 GMM+BIC, H3 TabClustPFN, H4 s1). Running on Vast.
+
+### Dec 19 ~01:45 SECOND PRE-REGISTERED TEST (final2/RESULTS.md; plan cd384a0, deviation 23a5963)
+99 untouched datasets, 66 families, family-weighted, paired bootstrap over families. Winner = big + ens-all + TTA.
+- H1 vs HDBSCAN: +0.125 [+0.067, +0.185] BETTER (0.713 vs 0.587).
+- H2 vs GMM + BIC: +0.092 [+0.033, +0.153] BETTER (0.621).
+- H3 vs TabClustPFN auto K: +0.172 [+0.102, +0.242] BETTER (0.541).
+- H4 vs s1 + TTA: +0.019 [-0.005, +0.045] n.s. (0.693).
+Secondary: real-world only (10): vs HDBSCAN +0.373 better; vs GMM +0.089 n.s.; vs TabClustPFN +0.046 n.s.; vs s1 +0.112
+better. 3+ features (28): vs HDBSCAN +0.190 better, vs GMM / TabClustPFN n.s., vs s1 +0.077 better. 2-D (71): better
+than HDBSCAN, GMM, TabClustPFN; tie with s1. Given K: winner best of all (0.801). ELKI (3 families, 100 clusters in
+400 points): GMM best. Asher's grid model: 0.654 (above HDBSCAN 0.587, GMM 0.621, TabClustPFN 0.541; below s1).
+Caveat: 72 of 99 sets are Barton artificial benchmarks (shapes), which suit our prior.

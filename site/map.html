@@ -83,10 +83,10 @@
 <div class="wrap">
   <a class="back" href="/">Back to the main page</a>
   <h1 style="margin-top:14px">Map of attempts</h1>
-  <p class="sub">Every idea we tried, how it changed the score, and where to go next. Updated Dec 18, 2026, 11 pm. Scores are ARI (1 = perfect match with the true groups, 0 = no better than chance).</p>
+  <p class="sub">Every idea we tried, how it changed the score, and where to go next. Updated Dec 19, 2026, 2 am. Scores are ARI (1 = perfect match with the true groups, 0 = no better than chance).</p>
 
   <div class="stand">
-    <div><b>0.416 vs 0.331</b><span>Current model vs HDBSCAN on 47 untouched real datasets. Significant win, pre-registered.</span></div>
+    <div><b>0.713 vs 0.587</b><span>New model vs HDBSCAN on 99 fresh datasets (second pre-registered test). Also beats GMM and TabClustPFN. First test: 0.416 vs 0.331.</span></div>
     <div><b>0.590</b><span>Current model's dev score (average of 56 2-D and 15 higher-D benchmark sets). Every new idea is compared to this.</span></div>
     <div><b>0.416 vs 0.415</b><span>Tie with TabClustPFN, the strongest published rival. It wins on Gaussian blobs; we win on shapes. A plain Gaussian mixture (GMM + BIC, 0.426) also ties us.</span></div>
   </div>
@@ -165,8 +165,8 @@
                       <span class="d">Space chopped into up to 1,024 occupied hypercubes; the transformer groups the cubes and points inherit. Same overall (0.569 vs 0.567) after only ~30 min of training: better on 2-D (0.633 vs 0.599), worse with 3+ features (0.505 vs 0.536). On full datasets: 0.575 vs HDBSCAN 0.580.</span></div></li>
                     <li><div class="node win"><span class="dot"></span><span class="t">Scale-up: 3.3&times; bigger model + ensemble</span><span class="delta">+0.017<small>dev, 0.591 to 0.608 (big + 6 small averaged)</small></span>
                       <span class="d">The big model alone scored 0.612 but slipped on high-D synthetic puzzles (0.893 vs 0.920), so the pre-set rules excluded it. Averaged with the six small models it passes every check and wins: the model for the second test.</span></div>
-                      <ul><li><div class="node run"><span class="dot"></span><span class="t">Second pre-registered test (99 fresh datasets)</span><span class="delta">running<small>vs HDBSCAN, GMM, TabClustPFN, old model</small></span>
-                      <span class="d">Plan committed before anything ran on the data. Your grid model is reported alongside.</span></div></li></ul></li>
+                      <ul><li><div class="node star"><span class="dot"></span><span class="t">Second pre-registered test (99 fresh datasets)</span><span class="delta">+0.125<small>vs HDBSCAN; also beats GMM and TabClustPFN</small></span>
+                      <span class="d">Plan committed first. Beats HDBSCAN (+0.125), GMM + BIC (+0.092) and TabClustPFN (+0.172), all significant. Not significantly better than the old model overall (+0.019), but better on real-world data (+0.112) and 3+ features (+0.077). Your grid model: 0.654, above HDBSCAN, GMM and TabClustPFN.</span></div></li></ul></li>
                     <li><div class="node neg"><span class="dot"></span><span class="t">Name each point's cluster directly <span class="asher">your idea</span></span><span class="delta">&minus;0.088<small>dev, 1 view vs 1 view</small></span>
                       <span class="d">No pairs, no merging: 64 cluster slots, each point picks one. 0.479 vs 0.567, and it damaged the shared model. Only 40 minutes of training for a brand-new part.</span></div>
                       <ul>

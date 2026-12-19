@@ -1,0 +1,50 @@
+{
+ "H1": {
+  "a": "winner: big + ens-all + TTA (auto K)",
+  "b": "HDBSCAN (default, min_cluster_size=10)",
+  "diff": 0.12522452265876632,
+  "ci": [
+   0.06741201701188686,
+   0.18540049954665117
+  ],
+  "verdict": "**better**",
+  "families": 66,
+  "datasets": 99
+ },
+ "H2": {
+  "a": "winner: big + ens-all + TTA (auto K)",
+  "b": "GMM + BIC",
+  "diff": 0.09190337200108245,
+  "ci": [
+   0.03313659544540743,
+   0.1531841537082341
+  ],
+  "verdict": "**better**",
+  "families": 66,
+  "datasets": 99
+ },
+ "H3": {
+  "a": "winner: big + ens-all + TTA (auto K)",
+  "b": "TabClustPFN auto K",
+  "diff": 0.1718937439839703,
+  "ci": [
+   0.10230366367757757,
+   0.24184771718386178
+  ],
+  "verdict": "**better**",
+  "families": 66,
+  "datasets": 99
+ },
+ "H4": {
+  "a": "winner: big + ens-all + TTA (auto K)",
+  "b": "s1 + TTA (auto K)",
+  "diff": 0.01915624712689884,
+  "ci": [
+   -0.004907500746559128,
+   0.045159048769614796
+  ],
+  "verdict": "no significant difference",
+  "families": 66,
+  "datasets": 99
+ }
+}
