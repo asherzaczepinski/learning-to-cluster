@@ -11,3 +11,9 @@
      6-core laptop for every method (our models on the Mac GPU).
    - HDBSCAN runs in a spawned (not forked) child on macOS; its time is now measured inside the child, so the
      child's start-up is not counted against HDBSCAN.
+
+2. **The extra grid training failed on the Mac's memory** (written while the test runs, before looking at any test
+   result). Batch 3 with up to 1,024 cubes ran out of MPS memory after 100 steps (1.4 min); the batch-2 restart ran
+   out at once. ckpt_grid2.pt is therefore the step-100 checkpoint. The committed dev rule compared it with
+   ckpt_grid.pt (dev full-data score 0.573 vs 0.5748) and chose **ckpt_grid.pt**, the grid model from the second
+   test. So the size test measures the existing grid model; "train it longer" remains untested.
