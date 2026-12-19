@@ -108,6 +108,11 @@ def main():
     ap.add_argument("--real-frac", type=float, default=0.0, help="share of batches made from real OpenML datasets")
     ap.add_argument("--gauss-frac", type=float, default=0.0, help="share of batches of overlapping Gaussians (convention.gauss_mix)")
     ap.add_argument("--slots", action="store_true", help="add Asher's direct-assignment head (slots.py) and train it")
+    ap.add_argument("--scratch", action="store_true", help="new model from random init (size from --d/--layers/--heads), one-stage training on the switch mix")
+    ap.add_argument("--d", type=int, default=384)
+    ap.add_argument("--layers", type=int, default=12)
+    ap.add_argument("--heads", type=int, default=8)
+    ap.add_argument("--amp", action="store_true", help="bfloat16 autocast on CUDA")
     ap.add_argument("--freeze-encoder", action="store_true", help="train only the slot head (encoder + pair head fixed)")
     ap.add_argument("--slot-weight", type=float, default=1.0)
     ap.add_argument("--density", action="store_true", help="add local-density inputs (3 channels, start at zero weight)")
@@ -115,23 +120,30 @@ def main():
     args = ap.parse_args()
     dev = "mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu"
     torch.manual_seed(31 + 1000 * args.seed)
-    ck = torch.load(os.path.join(HERE, "ckpt_universal.pt"), map_location="cpu")
-    a = ck["args"]
-    model = PairClusterer(d=a["d"], layers=a["layers"], heads=a["heads"], in_dim=a["in_dim"], sigma=a["sigma"], focus=True, density=args.density)
-    if args.init:
-        ick = torch.load(args.init, map_location="cpu")
-        sd = dict(ick["model"])
-        sd = {k: v for k, v in sd.items() if not k.startswith("slots.")}
-        if args.density and not ick.get("density", False):  # new density inputs start with no effect
-            w = sd["inp.0.weight"]
-            sd["inp.0.weight"] = torch.cat([w, torch.zeros(w.shape[0], len(PairClusterer.DENSITY_K))], 1)
-        model.load_state_dict(sd)
-        print("continuing from", args.init, "| density inputs" if args.density else "", flush=True)
+    if args.scratch:
+        from hd import DMAX
+
+        a = {"d": args.d, "layers": args.layers, "heads": args.heads, "in_dim": DMAX, "sigma": 1.0}
+        model = PairClusterer(d=a["d"], layers=a["layers"], heads=a["heads"], in_dim=a["in_dim"], sigma=a["sigma"], focus=True, density=args.density)
+        print(f"from scratch: {sum(p.numel() for p in model.parameters()) / 1e6:.1f}M parameters", flush=True)
     else:
-        sd = dict(ck["model"])
-        w = sd["inp.0.weight"]
-        sd["inp.0.weight"] = torch.cat([w, torch.zeros(w.shape[0], 1)], 1)  # switch starts with no effect
-        model.load_state_dict(sd)
+        ck = torch.load(os.path.join(HERE, "ckpt_universal.pt"), map_location="cpu")
+        a = ck["args"]
+        model = PairClusterer(d=a["d"], layers=a["layers"], heads=a["heads"], in_dim=a["in_dim"], sigma=a["sigma"], focus=True, density=args.density)
+        if args.init:
+            ick = torch.load(args.init, map_location="cpu")
+            sd = dict(ick["model"])
+            sd = {k: v for k, v in sd.items() if not k.startswith("slots.")}
+            if args.density and not ick.get("density", False):  # new density inputs start with no effect
+                w = sd["inp.0.weight"]
+                sd["inp.0.weight"] = torch.cat([w, torch.zeros(w.shape[0], len(PairClusterer.DENSITY_K))], 1)
+            model.load_state_dict(sd)
+            print("continuing from", args.init, "| density inputs" if args.density else "", flush=True)
+        else:
+            sd = dict(ck["model"])
+            w = sd["inp.0.weight"]
+            sd["inp.0.weight"] = torch.cat([w, torch.zeros(w.shape[0], 1)], 1)  # switch starts with no effect
+            model.load_state_dict(sd)
     if args.slots:
         from slots import SlotHead
 
@@ -184,10 +196,12 @@ def main():
         if el > budget:
             break
         for g in opt.param_groups:
-            g["lr"] = args.lr * min(1, step / 200) * (0.5 * (1 + math.cos(math.pi * el / budget)) * 0.95 + 0.05)
+            g["lr"] = args.lr * min(1, step / (1500 if args.scratch else 200)) * (0.5 * (1 + math.cos(math.pi * el / budget)) * 0.95 + 0.05)
         x, y = x.to(dev), y.to(dev)
         f = torch.full(x.shape[:2], float(c), device=dev)
         model.train()
+        amp = torch.autocast("cuda", dtype=torch.bfloat16) if (args.amp and dev == "cuda") else torch.autocast("cpu", enabled=False)
+        amp.__enter__()
         if args.slots:
             from slots import slot_loss
 
@@ -201,6 +215,7 @@ def main():
         else:
             lg, nl = model(x, f)
             loss, lp, _ = loss_fn(lg, nl, y)
+        amp.__exit__(None, None, None)
         opt.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)

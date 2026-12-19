@@ -83,12 +83,12 @@
 <div class="wrap">
   <a class="back" href="/">Back to the main page</a>
   <h1 style="margin-top:14px">Map of attempts</h1>
-  <p class="sub">Every idea we tried, how it changed the score, and where to go next. Updated Dec 18, 2026, evening. Scores are ARI (1 = perfect match with the true groups, 0 = no better than chance).</p>
+  <p class="sub">Every idea we tried, how it changed the score, and where to go next. Updated Dec 18, 2026, 11 pm. Scores are ARI (1 = perfect match with the true groups, 0 = no better than chance).</p>
 
   <div class="stand">
     <div><b>0.416 vs 0.331</b><span>Current model vs HDBSCAN on 47 untouched real datasets. Significant win, pre-registered.</span></div>
     <div><b>0.590</b><span>Current model's dev score (average of 56 2-D and 15 higher-D benchmark sets). Every new idea is compared to this.</span></div>
-    <div><b>0.416 vs 0.415</b><span>Tie with TabClustPFN, the strongest published rival. It wins on Gaussian blobs; we win on shapes.</span></div>
+    <div><b>0.416 vs 0.415</b><span>Tie with TabClustPFN, the strongest published rival. It wins on Gaussian blobs; we win on shapes. A plain Gaussian mixture (GMM + BIC, 0.426) also ties us.</span></div>
   </div>
 
   <h2>The tree</h2>
@@ -159,11 +159,15 @@
                       <span class="d">The model's own clusters are already better.</span></div></li>
                     <li><div class="node flat"><span class="dot"></span><span class="t">Train on overlapping Gaussian blobs</span><span class="delta">+0.002<small>dev; hi-D +0.018, blobs +0.025</small></span>
                       <span class="d">Aimed at TabClustPFN's strength. Better on higher-D data, blobs and "one cluster" calls (90% vs 85%); worse on 2-D (&minus;0.013). A trade, worth mixing in.</span></div></li>
+                    <li><div class="node win"><span class="dot"></span><span class="t">Average several trained models (ensemble)</span><span class="delta">+0.025<small>dev, 0.590 to 0.615</small></span>
+                      <span class="d">Current + Gaussian-trained + extra-trained model, pair scores averaged. Higher-D 0.564 to 0.611. Biggest gain since test-time averaging; needs a fresh test set before it counts.</span></div></li>
+                    <li><div class="node run"><span class="dot"></span><span class="t">Scale-up on a rented GPU</span><span class="delta">running<small>results about 1:30 am</small></span>
+                      <span class="d">A 21.6M-parameter model (3.3&times; bigger) trained from scratch with the Gaussian mix, plus 3 new ensemble members, on an RTX 4090 (about $1).</span></div></li>
                     <li><div class="node neg"><span class="dot"></span><span class="t">Name each point's cluster directly <span class="asher">your idea</span></span><span class="delta">&minus;0.088<small>dev, 1 view vs 1 view</small></span>
                       <span class="d">No pairs, no merging: 64 cluster slots, each point picks one. 0.479 vs 0.567, and it damaged the shared model. Only 40 minutes of training for a brand-new part.</span></div>
                       <ul>
-                        <li id="frozen"><div class="node run"><span class="dot"></span><span class="t">Same, rest of the model frozen</span><span class="delta">running<small>result about 9:55 pm</small></span>
-                          <span class="d">Only the new part trains, about 3 times faster, so it gets a fair shot without breaking anything.</span></div></li>
+                        <li id="frozen"><div class="node neg"><span class="dot"></span><span class="t">Same, rest of the model frozen</span><span class="delta">&minus;0.047<small>dev, 0.520 vs 0.567 (1 view each)</small></span>
+                          <span class="d">Fairer test: only the new part trained (20,000 steps), nothing else could break. Closer, but still clearly behind pairs-then-merge, and its learning had levelled off. Calls a single cluster "one" 68% of the time vs 88%.</span></div></li>
                       </ul></li>
                     <li><div class="node flat"><span class="dot"></span><span class="t">Practice set of real tabular data</span><span class="delta">n/a<small>every method about 0</small></span>
                       <span class="d">Dataset classes there aren't clusters (k-means told the answer: 0.075). Useless as a yardstick; dropped.</span></div></li>
@@ -185,17 +189,13 @@
   <h2>Next steps</h2>
   <p class="sub" style="margin-top:4px">In the order I'd do them.</p>
   <div class="next">
-    <div><h3>Finish the direct-naming test <span class="pill free">running, free</span></h3>
-      <p>If the frozen version gets close to the pairs approach (within ~0.02), give it a longer run. If not, write it up as a tested idea with an honest negative result.</p></div>
-    <div><h3>Mix shapes and Gaussian blobs <span class="pill free">Mac, ~1 h</span></h3>
-      <p>The Gaussian training helped higher-D and blobs but cost 2-D. Try a smaller share (15%) plus averaging several trained models together, aiming for both at once. This is the route to beating TabClustPFN on its own ground.</p></div>
-    <div><h3>Rewrite the paper and post to arXiv <span class="pill free">free</span></h3>
-      <ol><li>Main section: the pre-registered test, including the losses (TabClustPFN benchmark, h2mg).</li>
-      <li>"What didn't work" section: merge judge, raw labels, router on new scenes, direct naming.</li>
-      <li>Package the source and a short abstract for arXiv.</li></ol></div>
-    <div><h3>Scale up, with the "mesh" version of the density idea <span class="pill cost">needs a rented GPU, your OK</span></h3>
-      <p>Bigger model and longer training, with the Gaussian mix included. This is the most likely way to get a big jump instead of &plusmn;0.02 tweaks. Roughly $1-3 on Vast.</p></div>
-    <div><h3>New untouched test set for any new model <span class="pill free">free</span></h3>
+    
+    <div><h3>Scale-up + ensemble <span class="pill cost">running on Vast, about $1</span></h3>
+      <p>Bigger model trained from scratch with shapes and Gaussian blobs mixed, plus 3 new ensemble members. Then compare on dev: big model alone, ensemble, both.</p></div>
+    <div><h3>Paper rewritten <span class="pill free">done</span></h3>
+      <p>Now built around the pre-registered test, losses included (TabClustPFN's benchmark, h2mg, the GMM tie). <a href="/paper.pdf">Read the PDF</a>. The arXiv upload is ready: <code>paper/arxiv_source.zip</code> and <code>paper/arxiv_abstract.txt</code>.</p></div>
+    
+    <div><h3>New untouched test set for any new model <span class="pill free">being assembled now</span></h3>
       <p>The final test data has now been used once. Any improved model needs fresh data to make a new claim, chosen and frozen before it's run, same as before.</p></div>
   </div>
 </div>

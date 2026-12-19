@@ -17,6 +17,7 @@ fi
 MAX_DPH=${MAX_DPH:-0.50}      # $/hour cap
 MAX_HOURS=${MAX_HOURS:-2}     # hard limit
 EXP=${EXP:-cloud/experiments.sh}   # which experiment script to run on the box
+EXTRA_RSYNC=${EXTRA_RSYNC:-}       # extra rsync filter rules, applied first (e.g. skip data a job doesn't need)
 DETACH=${DETACH:-0}   # 1 = start the job and exit; the Mac can turn off. Bring results home later with cloud/collect.sh
 PULL=${PULL:-"clusterability/runs/*.pt clusterability/results/runs.*"}   # what to bring home
 MIN_TFLOPS=${MIN_TFLOPS:-60}  # GPU speed floor (RTX 4090 is about 80; 3090 about 35; 4060 Ti about 22)
@@ -73,7 +74,7 @@ if [ "$DETACH" = 1 ]; then
 #!/bin/bash
 start=\$(date +%s)
 while [ ! -f /root/DONE2 ] && [ \$(( \$(date +%s) - start )) -lt $((MAX_HOURS*3600)) ]; do sleep 30; done
-sleep 120
+sleep ${STOP_GRACE:-120}
 curl -s -X PUT -H "Authorization: Bearer $K" -H 'Content-Type: application/json' https://console.vast.ai/api/v0/instances/$IID/ -d '{"state":"stopped"}' > /root/stop_result.txt 2>&1
 FS
   scp -q -o StrictHostKeyChecking=accept-new -P "$p" -i "$HOME/.ssh/id_ed25519" "$HERE/cloud/.finish_stop.tmp" "root@$h:/root/finish_stop.sh"; rm -f "$HERE/cloud/.finish_stop.tmp"
@@ -86,7 +87,7 @@ SSH "export DEBIAN_FRONTEND=noninteractive; (command -v rsync >/dev/null || (apt
 COPIED=0
 for try in 1 2 3; do
   rsync -a --partial --timeout=120 -e "ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -p $p -i $HOME/.ssh/id_ed25519" \
-  --exclude .venv --include 'realpool/' --include 'realpool/cache/***' --exclude '*.npz' --exclude site --exclude 'router' --exclude '__pycache__' --exclude 'results/*.png' --exclude 'runs' --exclude '.git' --exclude 'baselines' --exclude 'paper' --exclude 'ckpt_real.pt' --exclude 'ckpt_conv.pt' --exclude 'ckpt_conv2.pt' --exclude 'ckpt_ctx.pt' --exclude 'ckpt2.pt' --exclude 'ckpt_hd.pt' \
+  ${EXTRA_RSYNC:-} --exclude .venv --include 'realpool/' --include 'realpool/cache/***' --exclude '*.npz' --exclude site --exclude 'router' --exclude '__pycache__' --exclude 'results/*.png' --exclude 'runs' --exclude '.git' --exclude 'baselines' --exclude 'paper' --exclude 'ckpt_real.pt' --exclude 'ckpt_conv.pt' --exclude 'ckpt_conv2.pt' --exclude 'ckpt_ctx.pt' --exclude 'ckpt2.pt' --exclude 'ckpt_hd.pt' \
   "$HERE/" "root@$h:/root/ltc/" && { el "code copied"; COPIED=1; break; }
   el "upload attempt $try failed; retrying"; sleep 15
 done

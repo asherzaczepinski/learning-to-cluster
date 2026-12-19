@@ -421,3 +421,5 @@ Asher: "just try a bunch of shit till u get something worth doing". Code in `exp
 - Asher's direct-assignment idea (`proto/slots.py`: 64 slot queries, Hungarian-matched cross-entropy, argmax decode, no
   merging step), joint fine-tune s1 + 40 min: direct 0.479 (2-D 0.527, hi-D 0.431), gmix 0.801, single 52%; and the
   shared encoder got worse (pair TTA 0.578). Slot loss still falling. Running: slot head only, encoder frozen.
+- Direct naming, encoder frozen (slot head only, 20k steps, 40 min): direct 0.520 (2-D 0.545, hi-D 0.495), gmix 0.801,
+  single 68% vs pairs 1-view 0.567 (-0.047). Slot val loss plateaued ~0.25. Negative: pairs-then-merge stays.
