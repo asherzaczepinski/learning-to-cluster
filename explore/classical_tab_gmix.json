@@ -1,0 +1,16 @@
+{
+ "tab": {
+  "HDBSCAN (default, min_cluster_size=10)": 0.0163076957801523,
+  "GMM + BIC": 0.04206114711360045,
+  "Genie (given K)": 0.04788541293146919,
+  "Spectral (given K)": 0.05959316370648902,
+  "k-means (given K)": 0.07526833831198294
+ },
+ "gmix": {
+  "HDBSCAN (default, min_cluster_size=10)": 0.723462971477416,
+  "GMM + BIC": 0.8926560686531383,
+  "Genie (given K)": 0.7955018147718904,
+  "Spectral (given K)": 0.8296414701290906,
+  "k-means (given K)": 0.83033722667704
+ }
+}

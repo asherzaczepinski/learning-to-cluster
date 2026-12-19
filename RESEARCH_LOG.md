@@ -404,3 +404,20 @@ Model s1 + TTA (8 views), chosen on dev by the committed rules. 193 untouched da
   balanced 81% vs 70% / 66%. TabClustPFN etc. cannot answer "one".
 - Asher's density inputs: not adopted on dev (0.560 vs 0.569); on the final data density+TTA auto 0.400 vs s1+TTA 0.416.
 - Deviations (bugs only): final/DEVIATIONS.md.
+
+### Dec 18 ~20:00 onward: EXPLORATION after the final test (not pre-registered; dev + fresh synthetic only)
+Asher: "just try a bunch of shit till u get something worth doing". Code in `explore/`. Dev score as before; `gmix` =
+60 fresh synthetic Gaussian mixtures (2-6 clusters, 2-16-D, varying overlap). Final test groups NOT used.
+- Diagnosis from the final results: on g2mg, k-means GIVEN K 0.667 vs ours given K 0.382 vs TabClustPFN 0.568 ->
+  our pair probabilities are weak on overlapping Gaussians (not a decoding problem).
+- Decoders on cached TTA probabilities (`decoders.py`): P-judge over many candidates 0.597, local-move refine 0.596,
+  avg-linkage 0.5 (current) 0.591, t=0.4 0.592; others worse. Decoding is not the bottleneck (<= +0.006).
+- Hybrids (`hybrid.py`: our K + k-means/GMM): worse on dev (0.43-0.56).
+- `tab` group (92 held-out OpenML pool datasets): every method ~0 (k-means given K 0.075) -> classes aren't clusters;
+  useless as a dev proxy, dropped.
+- Overlapping-Gaussian training (`convention.gauss_mix`, `--gauss-frac 0.3`, s1 + 40 min Mac): dev 0.592 (2-D 0.602,
+  hi-D 0.582), gmix 0.864, single 90% vs s1 0.590 / 0.615 / 0.564 / 0.839 / 85% and extra-training control
+  (ab_control) 0.593 / 0.622 / 0.563 / 0.843 / 82%. Small trade: +hi-D, +blobs, +singles, -2-D.
+- Asher's direct-assignment idea (`proto/slots.py`: 64 slot queries, Hungarian-matched cross-entropy, argmax decode, no
+  merging step), joint fine-tune s1 + 40 min: direct 0.479 (2-D 0.527, hi-D 0.431), gmix 0.801, single 52%; and the
+  shared encoder got worse (pair TTA 0.578). Slot loss still falling. Running: slot head only, encoder frozen.

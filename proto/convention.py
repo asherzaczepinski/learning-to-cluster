@@ -170,3 +170,31 @@ def batch(bs, n, r):
     c = int(r.random() < 0.5)
     xs, ys = zip(*(sample(n, r, D, c) for _ in range(bs)))
     return np.stack(xs), np.stack(ys), c
+
+
+def gauss_mix(n, r, D):
+    """Exploration (Dec 19): 2-8 Gaussians in D dims that may OVERLAP heavily, each its own cluster (real tabular
+    classes look like this). Random anisotropic covariances, unequal sizes; centre spacing 1.8-5 sd."""
+    k = int(r.integers(2, 9))
+    sizes = _sizes(k, n, r)
+    sep = r.uniform(1.8, 5.0)
+    centers = [np.zeros(D)]
+    for _ in range(2000):
+        if len(centers) == k:
+            break
+        c = r.normal(size=D) * sep * np.sqrt(k) / np.sqrt(max(D, 2)) * 1.4
+        if all(np.linalg.norm(c - q) > sep for q in centers):
+            centers.append(c)
+    while len(centers) < k:
+        centers.append(r.normal(size=D) * sep * 2)
+    xs, ys = [], []
+    for i, (c, s) in enumerate(zip(centers, sizes)):
+        A = r.normal(size=(D, D)) / np.sqrt(D) * r.uniform(0.2, 0.9) + np.eye(D) * r.uniform(0.4, 1.0)
+        xs.append(r.normal(size=(s, D)) @ A.T + c)
+        ys.append(np.full(s, i))
+    x = np.concatenate(xs)
+    x = (x - x.mean(0)) / (x.std() + 1e-9)
+    out = np.zeros((len(x), DMAX), np.float32)
+    out[:, :D] = x @ _orth(D, D, r)
+    p = r.permutation(len(x))
+    return out[p], np.concatenate(ys)[p]

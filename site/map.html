@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Map of Attempts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,750;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #19213a; --ink2: #4a5573; --ink3: #8a93ad; --rule: #dde3ee; --wash: #f3f6fb; --paper: #fff;
+    --blue: #2f6feb; --rose: #e5407a; --amber: #e89a0c; --mint: #10a374; --violet: #7b5cfa;
+    --display: "Bricolage Grotesque", "Figtree", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 "Figtree", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 16px 80px; }
+  a { color: var(--blue); }
+  h1, h2, h3 { font-family: var(--display); letter-spacing: -0.025em; line-height: 1.08; margin: 0; }
+  h1 { font-size: clamp(36px, 5vw, 56px); font-weight: 800; }
+  h2 { font-size: 30px; font-weight: 750; margin: 56px 0 8px; }
+  .sub { color: var(--ink2); font-size: 18px; max-width: 720px; margin: 14px 0 0; }
+  .back { font-size: 14.5px; font-weight: 650; text-decoration: none; }
+
+  /* where we stand */
+  .stand { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 28px; }
+  .stand div { border: 1px solid var(--rule); border-radius: 14px; padding: 14px 16px; }
+  .stand b { display: block; font-family: var(--display); font-size: 30px; letter-spacing: -0.02em; line-height: 1.1; }
+  .stand span { font-size: 14.5px; color: var(--ink2); }
+
+  /* legend */
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 14px 0 6px; font-size: 14.5px; color: var(--ink2); }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+
+  /* tree */
+  .tree, .tree ul { list-style: none; margin: 0; padding: 0; }
+  .tree ul { margin-left: 13px; padding-left: 22px; border-left: 2px solid var(--rule); }
+  .tree li { position: relative; padding: 7px 0; }
+  .tree ul > li::before { content: ""; position: absolute; left: -22px; top: 22px; width: 18px; border-top: 2px solid var(--rule); }
+  .tree ul > li:last-child::after { content: ""; position: absolute; left: -24px; top: 23px; bottom: 0; width: 4px; background: var(--paper); }
+  .node { display: grid; grid-template-columns: 14px 1fr auto; gap: 4px 12px; align-items: start; padding: 8px 12px; border-radius: 12px; }
+  .node:hover { background: var(--wash); }
+  .dot { width: 14px; height: 14px; border-radius: 50%; margin-top: 4px; }
+  .win .dot { background: var(--mint); } .flat .dot { background: var(--ink3); } .neg .dot { background: var(--rose); }
+  .run .dot { background: #fff; border: 3px solid var(--amber); animation: pulse 1.4s infinite; }
+  .star .dot { background: var(--violet); box-shadow: 0 0 0 4px #e9e3ff; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .run .dot { animation: none; } }
+  .t { font-weight: 700; }
+  .asher { font-size: 12.5px; font-weight: 700; color: var(--violet); background: #f0ecff; border-radius: 999px; padding: 1px 8px; margin-left: 6px; white-space: nowrap; }
+  .d { grid-column: 2 / 4; font-size: 14.5px; color: var(--ink2); }
+  .delta { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 14.5px; white-space: nowrap; text-align: right; }
+  .delta small { display: block; font-weight: 500; color: var(--ink3); font-size: 12.5px; }
+  .win .delta { color: var(--mint); } .neg .delta { color: var(--rose); } .flat .delta, .run .delta { color: var(--ink2); } .star .delta { color: var(--violet); }
+  .era { font-family: var(--display); font-weight: 750; font-size: 15px; color: var(--ink3); margin: 4px 0 0; padding: 6px 12px 0; }
+
+  /* chart */
+  .chart { border: 1px solid var(--rule); border-radius: 16px; padding: 14px 14px 6px; margin-top: 14px; }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .chart text { font: 600 12.5px "Figtree", sans-serif; fill: var(--ink2); }
+  .cap { font-size: 14.5px; color: var(--ink2); margin: 8px 2px 4px; }
+
+  /* next */
+  .next { counter-reset: n; display: grid; gap: 12px; margin-top: 14px; }
+  .next > div { counter-increment: n; border: 1px solid var(--rule); border-radius: 14px; padding: 14px 16px 14px 58px; position: relative; }
+  .next > div::before { content: counter(n); position: absolute; left: 18px; top: 12px; font-family: var(--display); font-weight: 800; font-size: 28px; color: var(--blue); }
+  .next h3 { font-size: 19px; }
+  .next p { margin: 4px 0 0; color: var(--ink2); font-size: 15px; }
+  .next ol { margin: 6px 0 0; padding-left: 20px; color: var(--ink2); font-size: 15px; }
+  .pill { display: inline-block; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 1px 9px; margin-left: 6px; vertical-align: 2px; }
+  .free { background: #e2f6ee; color: #0b7a57; } .cost { background: #fff2dc; color: #9a6206; }
+  @media (max-width: 640px) {
+    .node { grid-template-columns: 14px 1fr; }
+    .delta { grid-column: 2; text-align: left; }
+    .tree ul { padding-left: 14px; margin-left: 6px; }
+    .tree ul > li::before { left: -14px; width: 10px; }
+    .tree ul > li:last-child::after { left: -16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">Back to the main page</a>
+  <h1 style="margin-top:14px">Map of attempts</h1>
+  <p class="sub">Every idea we tried, how it changed the score, and where to go next. Updated Dec 18, 2026, evening. Scores are ARI (1 = perfect match with the true groups, 0 = no better than chance).</p>
+
+  <div class="stand">
+    <div><b>0.416 vs 0.331</b><span>Current model vs HDBSCAN on 47 untouched real datasets. Significant win, pre-registered.</span></div>
+    <div><b>0.590</b><span>Current model's dev score (average of 56 2-D and 15 higher-D benchmark sets). Every new idea is compared to this.</span></div>
+    <div><b>0.416 vs 0.415</b><span>Tie with TabClustPFN, the strongest published rival. It wins on Gaussian blobs; we win on shapes.</span></div>
+  </div>
+
+  <h2>The tree</h2>
+  <p class="sub" style="margin-top:4px">Each branch grew out of the one above it. The number on the right is the change in score and what it was compared with.</p>
+  <div class="legend">
+    <span><i style="background:var(--mint)"></i>Worked, kept</span>
+    <span><i style="background:var(--violet)"></i>Headline result</span>
+    <span><i style="background:var(--ink3)"></i>No real change</span>
+    <span><i style="background:var(--rose)"></i>Made it worse</span>
+    <span><i style="background:#fff;border:2px solid var(--amber)"></i>Running now</span>
+  </div>
+
+  <ul class="tree">
+    <li><div class="node win"><span class="dot"></span><span class="t">Transformer that learns to cluster</span><span class="delta">0.97 vs 0.80<small>made-up data, vs HDBSCAN</small></span>
+      <span class="d">Reads all the points at once and scores every pair "same cluster?", then merges. Great on made-up data, but on 56 real 2-D sets it scored 0.508 vs HDBSCAN 0.589.</span></div>
+      <ul>
+        <li><div class="node win"><span class="dot"></span><span class="t">Clusterer v2: many clusters + overlapping blobs</span><span class="delta">+0.138<small>real 2-D, 0.508 to 0.646</small></span>
+          <span class="d">Fixed its two big failures on real data (many small clusters, overlapping Gaussians). First time it beat HDBSCAN on real 2-D.</span></div></li>
+        <li><div class="node win"><span class="dot"></span><span class="t">Zoom in, then decide <span class="asher">your idea</span></span><span class="delta">+0.35<small>multi-scale data, 0.61 to 0.96</small></span>
+          <span class="d">Cluster roughly, then zoom into each group and ask "is there more inside?". Huge on tiny-groups-next-to-big-ones data; no change on the real benchmark (0.641 vs 0.646).</span></div>
+          <ul>
+            <li><div class="node win"><span class="dot"></span><span class="t">Learned "any clusters here?" test inside the zoom</span><span class="delta">+0.03<small>vs classic dip / G-means tests</small></span>
+              <span class="d">Significantly better than every classic test; false alarms 25% vs 32-37% on never-seen shapes.</span></div></li>
+            <li><div class="node neg"><span class="dot"></span><span class="t">Zoom with surrounding context</span><span class="delta">&minus;0.216<small>multi-scale, vs plain zoom</small></span>
+              <span class="d">Showing the model nearby outside points made it afraid to split.</span></div></li>
+            <li><div class="node flat"><span class="dot"></span><span class="t">Zoom on top of the universal model</span><span class="delta">+0.00<small>2-D 0.964 vs 0.965</small></span>
+              <span class="d">Not needed anymore: training on multi-scale data taught the model to do it in one pass. The idea got absorbed into training.</span></div></li>
+          </ul></li>
+        <li><div class="node neg"><span class="dot"></span><span class="t">Router: pick the best classic method per region <span class="asher">your idea</span></span><span class="delta">&minus;0.037<small>new scene types, vs best single method</small></span>
+          <span class="d">Won on scene types it trained on (0.93 vs 0.80) but lost on new ones (0.764 vs 0.801).</span></div>
+          <ul>
+            <li><div class="node neg"><span class="dot"></span><span class="t">Router v3: more varied training scenes</span><span class="delta">&minus;0.030<small>vs router v2</small></span>
+              <span class="d">More variety made it worse, not better.</span></div></li>
+          </ul></li>
+        <li><div class="node win"><span class="dot"></span><span class="t">Use all the dimensions <span class="asher">your idea</span></span><span class="delta">+0.11<small>12 real sets, 0.52 vs 0.41 squashed to 2-D</small></span>
+          <span class="d">Feed every feature to the model instead of squashing to 2-D first. This is what the final win over HDBSCAN rests on.</span></div>
+          <ul>
+            <li><div class="node flat"><span class="dot"></span><span class="t">Universal model (rented GPU, 5.8 million puzzles)</span><span class="delta">&minus;0.126<small>real 2-D, vs the 2-D specialist</small></span>
+              <span class="d">Best everywhere on made-up data (0.93-0.97), but on real data it called touching shapes one cluster.</span></div>
+              <ul>
+                <li><div class="node win"><span class="dot"></span><span class="t">Definition switch: "touching shapes are separate"</span><span class="delta">+0.088<small>real 2-D, 0.511 to 0.599 (repeat run)</small></span>
+                  <span class="d">One extra input saying which definition of cluster to use. Repeated with a new seed: same gain. This is <b>s1, the current model</b>.</span></div>
+                  <ul>
+                    <li><div class="node flat"><span class="dot"></span><span class="t">Switch v2: add 3-D shapes we saw fail</span><span class="delta">+0.008<small>hi-D, excluding the targeted sets</small></span>
+                      <span class="d">Fixed the exact datasets it was designed for (biased), nothing in general.</span></div></li>
+                    <li><div class="node neg"><span class="dot"></span><span class="t">Merge judge v1 + v2 <span class="asher">your idea</span></span><span class="delta">&minus;0.02 to &minus;0.28<small>vs plain averaging</small></span>
+                      <span class="d">A second model deciding if two pieces belong together. Worse almost everywhere.</span></div></li>
+                    <li><div class="node neg"><span class="dot"></span><span class="t">Train on real data (raw labels)</span><span class="delta">&minus;0.047<small>real 2-D, 0.599 to 0.552</small></span>
+                      <span class="d">Real dataset classes are often not clusters, so it learned the wrong thing.</span></div></li>
+                    <li><div class="node flat"><span class="dot"></span><span class="t">Adaptive training data + repaired real labels</span><span class="delta">&plusmn;0.00<small>dev 0.587 vs 0.590 (with TTA)</small></span>
+                      <span class="d">Practise more of what it's still learning. Undid the harm of real data, no gain on average.</span></div>
+                      <ul>
+                        <li><div class="node flat"><span class="dot"></span><span class="t">Density inputs <span class="asher">your idea</span></span><span class="delta">&minus;0.009<small>dev, vs same-length control</small></span>
+                          <span class="d">"How crowded is my neighbourhood" at 3 ranges, fed in. Slightly better training loss, slightly worse benchmark. Not adopted.</span></div></li>
+                        <li><div class="node flat"><span class="dot"></span><span class="t">Just more training (control)</span><span class="delta">+0.003<small>dev</small></span>
+                          <span class="d">Excluded by the pre-set rules: slipped 0.011 on the multi-scale test.</span></div></li>
+                      </ul></li>
+                    <li><div class="node win"><span class="dot"></span><span class="t">Test-time averaging (8 rotated views)</span><span class="delta">+0.024<small>dev, 0.567 to 0.590</small></span>
+                      <span class="d">Run the model on rotated copies of the data and average. Free gain for every model. Kept.</span></div></li>
+                    <li><div class="node star"><span class="dot"></span><span class="t">Pre-registered final test</span><span class="delta">+0.084<small>vs HDBSCAN, 47 untouched sets</small></span>
+                      <span class="d">Plan committed before any results. Beats HDBSCAN (+0.084) and Cluster-PFN (+0.101); ties TabClustPFN; ties Spectral and Genie when told the number of clusters. Lost to HDBSCAN on h2mg (&minus;0.056).</span></div></li>
+                  </ul>
+                  <div class="era">After the final test (practice data only, vs dev 0.590)</div>
+                  <ul>
+                    <li><div class="node flat"><span class="dot"></span><span class="t">Smarter ways to turn pair scores into clusters</span><span class="delta">+0.006<small>dev, best of 6 decoders</small></span>
+                      <span class="d">The merging step is not what's holding the model back.</span></div></li>
+                    <li><div class="node neg"><span class="dot"></span><span class="t">Model picks the count, k-means / GMM split</span><span class="delta">&minus;0.03 to &minus;0.16<small>dev</small></span>
+                      <span class="d">The model's own clusters are already better.</span></div></li>
+                    <li><div class="node flat"><span class="dot"></span><span class="t">Train on overlapping Gaussian blobs</span><span class="delta">+0.002<small>dev; hi-D +0.018, blobs +0.025</small></span>
+                      <span class="d">Aimed at TabClustPFN's strength. Better on higher-D data, blobs and "one cluster" calls (90% vs 85%); worse on 2-D (&minus;0.013). A trade, worth mixing in.</span></div></li>
+                    <li><div class="node neg"><span class="dot"></span><span class="t">Name each point's cluster directly <span class="asher">your idea</span></span><span class="delta">&minus;0.088<small>dev, 1 view vs 1 view</small></span>
+                      <span class="d">No pairs, no merging: 64 cluster slots, each point picks one. 0.479 vs 0.567, and it damaged the shared model. Only 40 minutes of training for a brand-new part.</span></div>
+                      <ul>
+                        <li id="frozen"><div class="node run"><span class="dot"></span><span class="t">Same, rest of the model frozen</span><span class="delta">running<small>result about 9:55 pm</small></span>
+                          <span class="d">Only the new part trains, about 3 times faster, so it gets a fair shot without breaking anything.</span></div></li>
+                      </ul></li>
+                    <li><div class="node flat"><span class="dot"></span><span class="t">Practice set of real tabular data</span><span class="delta">n/a<small>every method about 0</small></span>
+                      <span class="d">Dataset classes there aren't clusters (k-means told the answer: 0.075). Useless as a yardstick; dropped.</span></div></li>
+                  </ul></li>
+              </ul></li>
+          </ul></li>
+      </ul></li>
+  </ul>
+
+  <h2>Real 2-D score over time</h2>
+  <p class="sub" style="margin-top:4px">The same 56 real 2-D datasets, the one yardstick that stayed fixed the whole way. The dashed red line is HDBSCAN (0.603).</p>
+  <div class="chart">
+    <svg viewBox="0 0 900 300" role="img" aria-label="Real 2-D score of each model version, compared with HDBSCAN at 0.603">
+      <g id="plot"></g>
+    </svg>
+    <p class="cap">v2 is higher because it only handled 2-D data; every later model handles any number of features. On 2-D data we've been level with HDBSCAN since the definition switch. The pre-registered win comes from data with 3 or more features (+0.107).</p>
+  </div>
+
+  <h2>Next steps</h2>
+  <p class="sub" style="margin-top:4px">In the order I'd do them.</p>
+  <div class="next">
+    <div><h3>Finish the direct-naming test <span class="pill free">running, free</span></h3>
+      <p>If the frozen version gets close to the pairs approach (within ~0.02), give it a longer run. If not, write it up as a tested idea with an honest negative result.</p></div>
+    <div><h3>Mix shapes and Gaussian blobs <span class="pill free">Mac, ~1 h</span></h3>
+      <p>The Gaussian training helped higher-D and blobs but cost 2-D. Try a smaller share (15%) plus averaging several trained models together, aiming for both at once. This is the route to beating TabClustPFN on its own ground.</p></div>
+    <div><h3>Rewrite the paper and post to arXiv <span class="pill free">free</span></h3>
+      <ol><li>Main section: the pre-registered test, including the losses (TabClustPFN benchmark, h2mg).</li>
+      <li>"What didn't work" section: merge judge, raw labels, router on new scenes, direct naming.</li>
+      <li>Package the source and a short abstract for arXiv.</li></ol></div>
+    <div><h3>Scale up, with the "mesh" version of the density idea <span class="pill cost">needs a rented GPU, your OK</span></h3>
+      <p>Bigger model and longer training, with the Gaussian mix included. This is the most likely way to get a big jump instead of &plusmn;0.02 tweaks. Roughly $1-3 on Vast.</p></div>
+    <div><h3>New untouched test set for any new model <span class="pill free">free</span></h3>
+      <p>The final test data has now been used once. Any improved model needs fresh data to make a new claim, chosen and frozen before it's run, same as before.</p></div>
+  </div>
+</div>
+<script>
+  const pts = [
+    ["Prototype", 0.508], ["v2", 0.646], ["Universal", 0.511], ["Switch", 0.588],
+    ["Switch repeat (s1)", 0.599], ["Adaptive", 0.599], ["s1 + averaging", 0.615], ["+ Gaussians", 0.602]
+  ];
+  const W = 900, H = 300, L = 60, R = 60, T = 18, B = 48, lo = 0.45, hi = 0.68;
+  const x = i => L + i * (W - L - R) / (pts.length - 1), y = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  const ns = "http://www.w3.org/2000/svg", g = document.getElementById("plot");
+  const el = (n, a, t) => { const e = document.createElementNS(ns, n); for (const k in a) e.setAttribute(k, a[k]); if (t) e.textContent = t; g.appendChild(e); return e; };
+  for (const v of [0.5, 0.55, 0.6, 0.65]) { el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "#eef1f7" }); el("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, v.toFixed(2)); }
+  el("line", { x1: L, x2: W - R, y1: y(0.603), y2: y(0.603), stroke: "#e5407a", "stroke-dasharray": "6 5", "stroke-width": 2 });
+  el("polyline", { points: pts.map((p, i) => x(i) + "," + y(p[1])).join(" "), fill: "none", stroke: "#2f6feb", "stroke-width": 3, "stroke-linejoin": "round" });
+  pts.forEach((p, i) => {
+    el("circle", { cx: x(i), cy: y(p[1]), r: 6, fill: i === 6 ? "#7b5cfa" : "#2f6feb", stroke: "#fff", "stroke-width": 2 });
+    el("text", { x: x(i), y: y(p[1]) + (p[1] > 0.58 && p[1] < 0.61 ? 24 : -12), "text-anchor": "middle", style: "fill:#19213a;font-weight:700" }, p[1].toFixed(3));
+    const t = el("text", { x: x(i), y: H - B + 22, "text-anchor": "middle" });
+    t.textContent = p[0];
+  });
+</script>
+</body>
+</html>
