@@ -35,7 +35,12 @@ warnings.filterwarnings("ignore")
 dev = "mps" if torch.backends.mps.is_available() else "cpu"
 CK = os.environ.get("CONV_CKPT", "ckpt_conv.pt")
 TAG = "" if CK == "ckpt_conv.pt" else "_" + os.path.splitext(CK)[0].replace("ckpt_", "")
-M = load_conv(os.path.join(HERE, CK), dev)
+# CONV_CKPT may name an ensemble: groups separated by "|", members by "+"; pair probabilities are averaged within
+# each group, then the groups are averaged with equal weight (final2/DECISION_RULES.md).
+GROUPS = [[load_conv(os.path.join(HERE, m), dev) for m in g.split("+")] for g in CK.split("|")]
+M = GROUPS[0][0]
+if len(GROUPS) > 1 or len(GROUPS[0]) > 1:
+    TAG = "_" + "_".join(os.path.splitext(m)[0].replace("ckpt_", "") for g in CK.split("|") for m in g.split("+"))
 U = json.load(open(os.path.join(HERE, "results", "eval_ckpt_universal.json")))["res"]
 
 
@@ -49,8 +54,13 @@ def pad(x):
 @torch.no_grad()
 def run(x, c):
     xp = torch.from_numpy(pad(x)[None]).to(dev)
-    lg, nl = M(xp, torch.full(xp.shape[:2], float(c), device=dev))
-    return decode(torch.sigmoid(lg[0]).float().cpu().numpy(), torch.sigmoid(nl[0]).float().cpu().numpy() > 0.5)
+    f = torch.full(xp.shape[:2], float(c), device=dev)
+    P, nz = 0.0, 0.0
+    for g in GROUPS:
+        outs = [m(xp, f) for m in g]
+        P = P + np.mean([torch.sigmoid(lg[0]).float().cpu().numpy() for lg, _ in outs], 0) / len(GROUPS)
+        nz = nz + np.mean([torch.sigmoid(nl[0]).float().cpu().numpy() for _, nl in outs], 0) / len(GROUPS)
+    return decode(P, nz > 0.5)
 
 
 def ari(y, lab):
