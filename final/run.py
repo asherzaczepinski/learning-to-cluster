@@ -36,7 +36,19 @@ def load_file(path):
     if path.endswith(".npz"):
         d = np.load(path, allow_pickle=True)
         X, y = d["X"].astype(float), d["y"].astype(int)
-        _, y = np.unique(y, return_inverse=True)
+        if "cat_mask" in d and np.asarray(d["cat_mask"]).any():  # one-hot categorical columns (TabClustPFN's
+            cm = np.asarray(d["cat_mask"]).astype(bool)  # protocol for every method other than their own)
+            cols = [X[:, ~cm]]
+            for j in np.where(cm)[0]:
+                v = np.nan_to_num(X[:, j], nan=-1)
+                cols.append((v[:, None] == np.unique(v)[None]).astype(float))
+            X = np.concatenate(cols, 1)
+        if np.isnan(X).any():  # missing values: column mean
+            X = np.where(np.isnan(X), np.nanmean(X, 0), X)
+        X = X[:, np.nanstd(X, 0) > 0]
+        lab = y >= 0
+        y = np.full(len(y), -1)
+        y[lab] = np.unique(d["y"].astype(int)[lab], return_inverse=True)[1]
         return X, y, str(d["name"]) if "name" in d else os.path.basename(path)[:-4]
     X = np.loadtxt(gzip.open(path), ndmin=2)
     y = np.loadtxt(gzip.open(path.replace(".data.gz", ".labels0.gz")), dtype=int) - 1  # 0 = noise -> -1
@@ -45,12 +57,19 @@ def load_file(path):
 
 
 def prepare(group, folder):
+    """folder: a directory of datasets, or a .txt file listing dataset paths (relative to the project root)."""
     from sklearn.decomposition import PCA
 
-    files = sorted(f for f in os.listdir(folder) if f.endswith(".data.gz") or f.endswith(".npz"))
+    if folder.endswith(".txt"):
+        paths = [os.path.join(ROOT, line.strip()) for line in open(folder) if line.strip() and not line.startswith("#")]
+    else:
+        paths = [os.path.join(folder, f) for f in sorted(os.listdir(folder)) if f.endswith(".data.gz") or f.endswith(".npz")]
     arrays, meta, seen = {}, [], set()
-    for f in files:
-        x, y, name = load_file(os.path.join(folder, f))
+    for path in paths:
+        f = os.path.basename(path)
+        x, y, name = load_file(path)
+        if (y >= 0).sum() == 0:  # unlabelled (Old Faithful): nothing to score
+            continue
         if name in seen:  # the same dataset twice (e.g. hepta in two batteries): count once
             continue
         seen.add(name)

@@ -1,0 +1,708 @@
+[
+ {
+  "group": "tabclustpfn",
+  "name": "banknote",
+  "openml_id": 48188,
+  "id_in_pool": false,
+  "id_in_banned": true,
+  "name_hits_pool": [
+   "1462:banknote-authentication"
+  ],
+  "name_hits_dev": [],
+  "content_hits": [
+   "pool:1462 (banknote-authentication): identical rows"
+  ]
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "biodeg",
+  "openml_id": 48189,
+  "id_in_pool": false,
+  "id_in_banned": true,
+  "name_hits_pool": [
+   "1494:qsar-biodeg",
+   "44598:qsar-biodeg_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44599:qsar-biodeg_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44600:qsar-biodeg_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44601:qsar-biodeg_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44602:qsar-biodeg_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True"
+  ],
+  "name_hits_dev": [],
+  "content_hits": [
+   "pool:1494 (qsar-biodeg): identical rows",
+   "pool:44598 (qsar-biodeg_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): identical rows",
+   "pool:44599 (qsar-biodeg_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): identical rows",
+   "pool:44600 (qsar-biodeg_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): identical rows",
+   "pool:44601 (qsar-biodeg_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): identical rows",
+   "pool:44602 (qsar-biodeg_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): identical rows"
+  ]
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "breast",
+  "openml_id": 48190,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "dermatology",
+  "openml_id": -1,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "ecoli",
+  "openml_id": -1,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [
+   "hd_uci__ecoli"
+  ],
+  "content_hits": [
+   "dev:hd_uci__ecoli: identical rows"
+  ]
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "glass",
+  "openml_id": 48191,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [
+   "hd_uci__glass"
+  ],
+  "content_hits": [
+   "dev:hd_uci__glass: identical rows"
+  ]
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "haberman",
+  "openml_id": -1,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "heart",
+  "openml_id": 48192,
+  "id_in_pool": false,
+  "id_in_banned": true,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "iono",
+  "openml_id": 48193,
+  "id_in_pool": false,
+  "id_in_banned": true,
+  "name_hits_pool": [],
+  "name_hits_dev": [
+   "hd_uci__ionosphere"
+  ],
+  "content_hits": [
+   "dev:hd_uci__ionosphere: identical rows"
+  ]
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "iris",
+  "openml_id": 48194,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "landsat",
+  "openml_id": 48195,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [
+   "40900:Satellite",
+   "44693:Satellite_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44694:Satellite_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44695:Satellite_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44696:Satellite_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44697:Satellite_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True"
+  ],
+  "name_hits_dev": [],
+  "content_hits": [
+   "pool:40900 (Satellite): identical rows",
+   "pool:44693 (Satellite_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): identical rows",
+   "pool:44694 (Satellite_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): identical rows",
+   "pool:44695 (Satellite_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): identical rows",
+   "pool:44696 (Satellite_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): identical rows",
+   "pool:44697 (Satellite_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): identical rows"
+  ]
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "openml-1063",
+  "openml_id": 1063,
+  "id_in_pool": true,
+  "id_in_banned": false,
+  "name_hits_pool": [
+   "1063:kc2"
+  ],
+  "name_hits_dev": [],
+  "content_hits": [
+   "pool:1063 (kc2): identical rows",
+   "pool:1067 (kc1): identical rows",
+   "pool:44628 (kc1_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): identical rows",
+   "pool:44629 (kc1_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): identical rows",
+   "pool:44630 (kc1_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): identical rows",
+   "pool:44631 (kc1_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): identical rows",
+   "pool:44632 (kc1_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): identical rows"
+  ]
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "openml-1495",
+  "openml_id": 1495,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "openml-1510",
+  "openml_id": 1510,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [
+   "hd_uci__wdbc"
+  ],
+  "content_hits": [
+   "pool:46962 (taiwanese_bankruptcy_prediction): 11/22 matching columns",
+   "dev:hd_uci__wdbc: identical rows"
+  ]
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "openml-1523",
+  "openml_id": 1523,
+  "id_in_pool": true,
+  "id_in_banned": false,
+  "name_hits_pool": [
+   "1523:vertebra-column"
+  ],
+  "name_hits_dev": [],
+  "content_hits": [
+   "pool:1523 (vertebra-column): identical rows"
+  ]
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "openml-16",
+  "openml_id": 48185,
+  "id_in_pool": false,
+  "id_in_banned": true,
+  "name_hits_pool": [
+   "16:mfeat-karhunen"
+  ],
+  "name_hits_dev": [],
+  "content_hits": [
+   "pool:16 (mfeat-karhunen): identical rows"
+  ]
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "openml-18",
+  "openml_id": 48186,
+  "id_in_pool": false,
+  "id_in_banned": true,
+  "name_hits_pool": [
+   "18:mfeat-morphological"
+  ],
+  "name_hits_dev": [],
+  "content_hits": [
+   "pool:18 (mfeat-morphological): identical rows"
+  ]
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "openml-22",
+  "openml_id": 48187,
+  "id_in_pool": false,
+  "id_in_banned": true,
+  "name_hits_pool": [
+   "22:mfeat-zernike"
+  ],
+  "name_hits_dev": [],
+  "content_hits": [
+   "pool:22 (mfeat-zernike): identical rows"
+  ]
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "openml-40496",
+  "openml_id": 40496,
+  "id_in_pool": true,
+  "id_in_banned": false,
+  "name_hits_pool": [
+   "40496:LED-display-domain-7digit"
+  ],
+  "name_hits_dev": [],
+  "content_hits": [
+   "pool:40496 (LED-display-domain-7digit): identical rows"
+  ]
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "openml-40705",
+  "openml_id": 40705,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "openml-40981",
+  "openml_id": 40981,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "openml-42585",
+  "openml_id": 42585,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "openml-481",
+  "openml_id": 481,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "openml-51",
+  "openml_id": 51,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "openml-53",
+  "openml_id": 53,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [
+   "hd_uci__statlog"
+  ],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "openml-694",
+  "openml_id": 694,
+  "id_in_pool": true,
+  "id_in_banned": false,
+  "name_hits_pool": [
+   "694:diggle_table_a2"
+  ],
+  "name_hits_dev": [],
+  "content_hits": [
+   "pool:694 (diggle_table_a2): identical rows"
+  ]
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "openml-721",
+  "openml_id": 721,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "openml-733",
+  "openml_id": 733,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "openml-756",
+  "openml_id": 756,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "openml-796",
+  "openml_id": 796,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [
+   "735:cpu_small",
+   "761:cpu_act"
+  ],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "openml-820",
+  "openml_id": 820,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "openml-840",
+  "openml_id": 840,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "openml-854",
+  "openml_id": 854,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "pima",
+  "openml_id": 48196,
+  "id_in_pool": false,
+  "id_in_banned": true,
+  "name_hits_pool": [
+   "37:diabetes"
+  ],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "seeds",
+  "openml_id": 48197,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [
+   "46951:Pumpkin_Seeds"
+  ],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "segment",
+  "openml_id": 48198,
+  "id_in_pool": false,
+  "id_in_banned": true,
+  "name_hits_pool": [],
+  "name_hits_dev": [
+   "hd_uci__statlog"
+  ],
+  "content_hits": [
+   "dev:hd_uci__statlog: identical rows"
+  ]
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "spambase",
+  "openml_id": 48199,
+  "id_in_pool": false,
+  "id_in_banned": true,
+  "name_hits_pool": [
+   "44095:spambase_reproduced",
+   "44:spambase"
+  ],
+  "name_hits_dev": [],
+  "content_hits": [
+   "pool:44 (spambase): identical rows",
+   "pool:44095 (spambase_reproduced): identical rows",
+   "pool:47153 (spam): identical rows"
+  ]
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "thyroid",
+  "openml_id": 48200,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [
+   "40497:thyroid-ann"
+  ],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "vehicle",
+  "openml_id": 48201,
+  "id_in_pool": false,
+  "id_in_banned": true,
+  "name_hits_pool": [
+   "44153:vehicle_reproduced",
+   "44553:vehicle_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44554:vehicle_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44555:vehicle_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44556:vehicle_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44557:vehicle_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "54:vehicle"
+  ],
+  "name_hits_dev": [],
+  "content_hits": [
+   "pool:44153 (vehicle_reproduced): identical rows",
+   "pool:44553 (vehicle_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): identical rows",
+   "pool:44554 (vehicle_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): identical rows",
+   "pool:44555 (vehicle_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): identical rows",
+   "pool:44556 (vehicle_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): identical rows",
+   "pool:44557 (vehicle_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): identical rows",
+   "pool:54 (vehicle): identical rows"
+  ]
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "vote",
+  "openml_id": 48202,
+  "id_in_pool": false,
+  "id_in_banned": true,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "wdbc",
+  "openml_id": -1,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [
+   "hd_uci__wdbc"
+  ],
+  "content_hits": [
+   "pool:46962 (taiwanese_bankruptcy_prediction): 11/22 matching columns",
+   "dev:hd_uci__wdbc: 22/22 matching columns"
+  ]
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "wine",
+  "openml_id": 48203,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [
+   "hd_uci__wine"
+  ],
+  "content_hits": [
+   "dev:hd_uci__wine: identical rows"
+  ]
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "wisc",
+  "openml_id": 48204,
+  "id_in_pool": false,
+  "id_in_banned": true,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "tabclustpfn",
+  "name": "zoo",
+  "openml_id": 48205,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "clusterpfn",
+  "name": "gls1",
+  "openml_id": -1,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "clusterpfn",
+  "name": "gls2",
+  "openml_id": -1,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "clusterpfn",
+  "name": "gls3",
+  "openml_id": -1,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "clusterpfn",
+  "name": "old_faithful",
+  "openml_id": -1,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "clusterpfn",
+  "name": "rna",
+  "openml_id": -1,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [
+   "46600:maternal_health_risk"
+  ],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "gagolewski",
+  "name": "mnist__digits10k",
+  "openml_id": -1,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [
+   "44698:Fashion-MNIST_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44699:Fashion-MNIST_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44700:Fashion-MNIST_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44701:Fashion-MNIST_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44702:Fashion-MNIST_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True"
+  ],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "gagolewski",
+  "name": "mnist__digits70k",
+  "openml_id": -1,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [
+   "44698:Fashion-MNIST_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44699:Fashion-MNIST_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44700:Fashion-MNIST_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44701:Fashion-MNIST_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44702:Fashion-MNIST_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True"
+  ],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "gagolewski",
+  "name": "mnist__fashion10k",
+  "openml_id": -1,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [
+   "44698:Fashion-MNIST_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44699:Fashion-MNIST_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44700:Fashion-MNIST_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44701:Fashion-MNIST_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44702:Fashion-MNIST_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True"
+  ],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "gagolewski",
+  "name": "mnist__fashion70k",
+  "openml_id": -1,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [
+   "44698:Fashion-MNIST_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44699:Fashion-MNIST_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44700:Fashion-MNIST_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44701:Fashion-MNIST_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True",
+   "44702:Fashion-MNIST_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True"
+  ],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "gagolewski",
+  "name": "other__iris",
+  "openml_id": -1,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ },
+ {
+  "group": "gagolewski",
+  "name": "other__iris5",
+  "openml_id": -1,
+  "id_in_pool": false,
+  "id_in_banned": false,
+  "name_hits_pool": [],
+  "name_hits_dev": [],
+  "content_hits": []
+ }
+]

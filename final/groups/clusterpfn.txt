@@ -1,0 +1,5 @@
+testsets/clusterpfn/gls1.npz
+testsets/clusterpfn/gls2.npz
+testsets/clusterpfn/gls3.npz
+testsets/clusterpfn/old_faithful.npz
+testsets/clusterpfn/rna.npz
