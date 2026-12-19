@@ -1,0 +1,1000 @@
+[
+ {
+  "name": "barton__2d-10c",
+  "group": "barton",
+  "file": "barton/barton__2d-10c.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/2d-10c.arff",
+  "n": 2990,
+  "d": 2,
+  "K": 9,
+  "noise": 0
+ },
+ {
+  "name": "barton__2d-20c-no0",
+  "group": "barton",
+  "file": "barton/barton__2d-20c-no0.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/2d-20c-no0.arff",
+  "n": 1517,
+  "d": 2,
+  "K": 20,
+  "noise": 0
+ },
+ {
+  "name": "barton__2d-3c-no123",
+  "group": "barton",
+  "file": "barton/barton__2d-3c-no123.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/2d-3c-no123.arff",
+  "n": 715,
+  "d": 2,
+  "K": 3,
+  "noise": 0
+ },
+ {
+  "name": "barton__2d-4c-no4",
+  "group": "barton",
+  "file": "barton/barton__2d-4c-no4.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/2d-4c-no4.arff",
+  "n": 863,
+  "d": 2,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__2d-4c-no9",
+  "group": "barton",
+  "file": "barton/barton__2d-4c-no9.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/2d-4c-no9.arff",
+  "n": 876,
+  "d": 2,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__2dnormals",
+  "group": "barton",
+  "file": "barton/barton__2dnormals.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/2dnormals.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 2,
+  "noise": 0
+ },
+ {
+  "name": "barton__2sp2glob",
+  "group": "barton",
+  "file": "barton/barton__2sp2glob.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/2sp2glob.arff",
+  "n": 2000,
+  "d": 2,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__3MC",
+  "group": "barton",
+  "file": "barton/barton__3MC.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/3MC.arff",
+  "n": 400,
+  "d": 2,
+  "K": 3,
+  "noise": 0
+ },
+ {
+  "name": "barton__DS-850",
+  "group": "barton",
+  "file": "barton/barton__DS-850.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/DS-850.arff",
+  "n": 850,
+  "d": 2,
+  "K": 5,
+  "noise": 0
+ },
+ {
+  "name": "barton__aml28",
+  "group": "barton",
+  "file": "barton/barton__aml28.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/aml28.arff",
+  "n": 804,
+  "d": 2,
+  "K": 5,
+  "noise": 0
+ },
+ {
+  "name": "barton__banana",
+  "group": "barton",
+  "file": "barton/barton__banana.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/banana.arff",
+  "n": 4811,
+  "d": 2,
+  "K": 2,
+  "noise": 0
+ },
+ {
+  "name": "barton__blobs",
+  "group": "barton",
+  "file": "barton/barton__blobs.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/blobs.arff",
+  "n": 300,
+  "d": 2,
+  "K": 3,
+  "noise": 0
+ },
+ {
+  "name": "barton__cassini",
+  "group": "barton",
+  "file": "barton/barton__cassini.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/cassini.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 3,
+  "noise": 0
+ },
+ {
+  "name": "barton__circle",
+  "group": "barton",
+  "file": "barton/barton__circle.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/circle.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 2,
+  "noise": 0
+ },
+ {
+  "name": "barton__cuboids",
+  "group": "barton",
+  "file": "barton/barton__cuboids.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/cuboids.arff",
+  "n": 1002,
+  "d": 3,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__cure-t0-2000n-2D",
+  "group": "barton",
+  "file": "barton/barton__cure-t0-2000n-2D.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/cure-t0-2000n-2D.arff",
+  "n": 2000,
+  "d": 2,
+  "K": 3,
+  "noise": 0
+ },
+ {
+  "name": "barton__curves1",
+  "group": "barton",
+  "file": "barton/barton__curves1.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/curves1.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 2,
+  "noise": 0
+ },
+ {
+  "name": "barton__dartboard1",
+  "group": "barton",
+  "file": "barton/barton__dartboard1.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/dartboard1.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__dartboard2",
+  "group": "barton",
+  "file": "barton/barton__dartboard2.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/dartboard2.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__dense-disk-3000",
+  "group": "barton",
+  "file": "barton/barton__dense-disk-3000.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/dense-disk-3000.arff",
+  "n": 3000,
+  "d": 2,
+  "K": 2,
+  "noise": 0
+ },
+ {
+  "name": "barton__dense-disk-5000",
+  "group": "barton",
+  "file": "barton/barton__dense-disk-5000.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/dense-disk-5000.arff",
+  "n": 5000,
+  "d": 2,
+  "K": 2,
+  "noise": 0
+ },
+ {
+  "name": "barton__disk-1000n",
+  "group": "barton",
+  "file": "barton/barton__disk-1000n.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/disk-1000n.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 2,
+  "noise": 0
+ },
+ {
+  "name": "barton__disk-3000n",
+  "group": "barton",
+  "file": "barton/barton__disk-3000n.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/disk-3000n.arff",
+  "n": 3000,
+  "d": 2,
+  "K": 2,
+  "noise": 0
+ },
+ {
+  "name": "barton__disk-4000n",
+  "group": "barton",
+  "file": "barton/barton__disk-4000n.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/disk-4000n.arff",
+  "n": 4000,
+  "d": 2,
+  "K": 2,
+  "noise": 0
+ },
+ {
+  "name": "barton__disk-4500n",
+  "group": "barton",
+  "file": "barton/barton__disk-4500n.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/disk-4500n.arff",
+  "n": 4500,
+  "d": 2,
+  "K": 2,
+  "noise": 0
+ },
+ {
+  "name": "barton__disk-4600n",
+  "group": "barton",
+  "file": "barton/barton__disk-4600n.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/disk-4600n.arff",
+  "n": 4600,
+  "d": 2,
+  "K": 2,
+  "noise": 0
+ },
+ {
+  "name": "barton__disk-5000n",
+  "group": "barton",
+  "file": "barton/barton__disk-5000n.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/disk-5000n.arff",
+  "n": 5000,
+  "d": 2,
+  "K": 2,
+  "noise": 0
+ },
+ {
+  "name": "barton__disk-6000n",
+  "group": "barton",
+  "file": "barton/barton__disk-6000n.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/disk-6000n.arff",
+  "n": 6000,
+  "d": 2,
+  "K": 2,
+  "noise": 0
+ },
+ {
+  "name": "barton__donut1",
+  "group": "barton",
+  "file": "barton/barton__donut1.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/donut1.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 2,
+  "noise": 0
+ },
+ {
+  "name": "barton__donut3",
+  "group": "barton",
+  "file": "barton/barton__donut3.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/donut3.arff",
+  "n": 999,
+  "d": 2,
+  "K": 3,
+  "noise": 0
+ },
+ {
+  "name": "barton__donutcurves",
+  "group": "barton",
+  "file": "barton/barton__donutcurves.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/donutcurves.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__ds3c3sc6",
+  "group": "barton",
+  "file": "barton/barton__ds3c3sc6.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/ds3c3sc6.arff",
+  "n": 905,
+  "d": 2,
+  "K": 6,
+  "noise": 0
+ },
+ {
+  "name": "barton__ds4c2sc8",
+  "group": "barton",
+  "file": "barton/barton__ds4c2sc8.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/ds4c2sc8.arff",
+  "n": 485,
+  "d": 2,
+  "K": 8,
+  "noise": 0
+ },
+ {
+  "name": "barton__elliptical_10_2",
+  "group": "barton",
+  "file": "barton/barton__elliptical_10_2.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/elliptical_10_2.arff",
+  "n": 500,
+  "d": 2,
+  "K": 10,
+  "noise": 0
+ },
+ {
+  "name": "barton__elly-2d10c13s",
+  "group": "barton",
+  "file": "barton/barton__elly-2d10c13s.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/elly-2d10c13s.arff",
+  "n": 2796,
+  "d": 2,
+  "K": 10,
+  "noise": 0
+ },
+ {
+  "name": "barton__fourty",
+  "group": "barton",
+  "file": "barton/barton__fourty.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/fourty.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 40,
+  "noise": 0
+ },
+ {
+  "name": "barton__gaussians1",
+  "group": "barton",
+  "file": "barton/barton__gaussians1.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/gaussians1.arff",
+  "n": 100,
+  "d": 2,
+  "K": 2,
+  "noise": 0
+ },
+ {
+  "name": "barton__hypercube",
+  "group": "barton",
+  "file": "barton/barton__hypercube.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/hypercube.arff",
+  "n": 800,
+  "d": 3,
+  "K": 8,
+  "noise": 0
+ },
+ {
+  "name": "barton__impossible",
+  "group": "barton",
+  "file": "barton/barton__impossible.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/impossible.arff",
+  "n": 3673,
+  "d": 2,
+  "K": 7,
+  "noise": 78
+ },
+ {
+  "name": "barton__insect",
+  "group": "barton",
+  "file": "barton/barton__insect.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/insect.arff",
+  "n": 30,
+  "d": 3,
+  "K": 3,
+  "noise": 0
+ },
+ {
+  "name": "barton__long1",
+  "group": "barton",
+  "file": "barton/barton__long1.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/long1.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 2,
+  "noise": 0
+ },
+ {
+  "name": "barton__longsquare",
+  "group": "barton",
+  "file": "barton/barton__longsquare.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/longsquare.arff",
+  "n": 900,
+  "d": 2,
+  "K": 6,
+  "noise": 0
+ },
+ {
+  "name": "barton__pmf",
+  "group": "barton",
+  "file": "barton/barton__pmf.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/pmf.arff",
+  "n": 649,
+  "d": 3,
+  "K": 5,
+  "noise": 0
+ },
+ {
+  "name": "barton__rings",
+  "group": "barton",
+  "file": "barton/barton__rings.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/rings.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 3,
+  "noise": 0
+ },
+ {
+  "name": "barton__shapes",
+  "group": "barton",
+  "file": "barton/barton__shapes.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/shapes.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__simplex",
+  "group": "barton",
+  "file": "barton/barton__simplex.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/simplex.arff",
+  "n": 500,
+  "d": 3,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__sizes5",
+  "group": "barton",
+  "file": "barton/barton__sizes5.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/sizes5.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__smile1",
+  "group": "barton",
+  "file": "barton/barton__smile1.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/smile1.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__smile2",
+  "group": "barton",
+  "file": "barton/barton__smile2.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/smile2.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__smile3",
+  "group": "barton",
+  "file": "barton/barton__smile3.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/smile3.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__spherical_4_3",
+  "group": "barton",
+  "file": "barton/barton__spherical_4_3.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/spherical_4_3.arff",
+  "n": 400,
+  "d": 3,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__spherical_5_2",
+  "group": "barton",
+  "file": "barton/barton__spherical_5_2.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/spherical_5_2.arff",
+  "n": 250,
+  "d": 2,
+  "K": 5,
+  "noise": 0
+ },
+ {
+  "name": "barton__spherical_6_2",
+  "group": "barton",
+  "file": "barton/barton__spherical_6_2.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/spherical_6_2.arff",
+  "n": 300,
+  "d": 2,
+  "K": 6,
+  "noise": 0
+ },
+ {
+  "name": "barton__spiralsquare",
+  "group": "barton",
+  "file": "barton/barton__spiralsquare.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/spiralsquare.arff",
+  "n": 1500,
+  "d": 2,
+  "K": 6,
+  "noise": 0
+ },
+ {
+  "name": "barton__square1",
+  "group": "barton",
+  "file": "barton/barton__square1.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/square1.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__square2",
+  "group": "barton",
+  "file": "barton/barton__square2.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/square2.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__square3",
+  "group": "barton",
+  "file": "barton/barton__square3.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/square3.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__square4",
+  "group": "barton",
+  "file": "barton/barton__square4.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/square4.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__square5",
+  "group": "barton",
+  "file": "barton/barton__square5.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/square5.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__st900",
+  "group": "barton",
+  "file": "barton/barton__st900.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/st900.arff",
+  "n": 900,
+  "d": 2,
+  "K": 9,
+  "noise": 0
+ },
+ {
+  "name": "barton__threenorm",
+  "group": "barton",
+  "file": "barton/barton__threenorm.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/threenorm.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 2,
+  "noise": 0
+ },
+ {
+  "name": "barton__triangle1",
+  "group": "barton",
+  "file": "barton/barton__triangle1.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/triangle1.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__triangle2",
+  "group": "barton",
+  "file": "barton/barton__triangle2.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/triangle2.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__twenty",
+  "group": "barton",
+  "file": "barton/barton__twenty.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/twenty.arff",
+  "n": 1000,
+  "d": 2,
+  "K": 20,
+  "noise": 0
+ },
+ {
+  "name": "barton__xclara",
+  "group": "barton",
+  "file": "barton/barton__xclara.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/xclara.arff",
+  "n": 3000,
+  "d": 2,
+  "K": 3,
+  "noise": 0
+ },
+ {
+  "name": "barton__xor",
+  "group": "barton",
+  "file": "barton/barton__xor.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/xor.arff",
+  "n": 1000,
+  "d": 3,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__zelnik1",
+  "group": "barton",
+  "file": "barton/barton__zelnik1.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/zelnik1.arff",
+  "n": 299,
+  "d": 2,
+  "K": 3,
+  "noise": 0
+ },
+ {
+  "name": "barton__zelnik2",
+  "group": "barton",
+  "file": "barton/barton__zelnik2.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/zelnik2.arff",
+  "n": 303,
+  "d": 2,
+  "K": 3,
+  "noise": 0
+ },
+ {
+  "name": "barton__zelnik3",
+  "group": "barton",
+  "file": "barton/barton__zelnik3.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/zelnik3.arff",
+  "n": 266,
+  "d": 2,
+  "K": 3,
+  "noise": 0
+ },
+ {
+  "name": "barton__zelnik4",
+  "group": "barton",
+  "file": "barton/barton__zelnik4.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/zelnik4.arff",
+  "n": 622,
+  "d": 2,
+  "K": 4,
+  "noise": 138
+ },
+ {
+  "name": "barton__zelnik5",
+  "group": "barton",
+  "file": "barton/barton__zelnik5.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/zelnik5.arff",
+  "n": 512,
+  "d": 2,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "barton__zelnik6",
+  "group": "barton",
+  "file": "barton/barton__zelnik6.npz",
+  "source": "https://raw.githubusercontent.com/deric/clustering-benchmark/fc7aba73c873b0e017dd3a6d7113b1cb2ede118a/src/main/resources/datasets/artificial/zelnik6.arff",
+  "n": 238,
+  "d": 2,
+  "K": 3,
+  "noise": 0
+ },
+ {
+  "name": "sipu__dim032",
+  "group": "sipu",
+  "file": "sipu/sipu__dim032.npz",
+  "source": "https://cs.uef.fi/sipu/datasets/dim032.txt (labels dim032.pa)",
+  "n": 1024,
+  "d": 32,
+  "K": 16,
+  "noise": 0
+ },
+ {
+  "name": "sipu__dim064",
+  "group": "sipu",
+  "file": "sipu/sipu__dim064.npz",
+  "source": "https://cs.uef.fi/sipu/datasets/dim064.txt (labels dim064.pa)",
+  "n": 1024,
+  "d": 64,
+  "K": 16,
+  "noise": 0
+ },
+ {
+  "name": "sipu__asymmetric",
+  "group": "sipu",
+  "file": "sipu/sipu__asymmetric.npz",
+  "source": "https://cs.uef.fi/sipu/datasets/asymmetric.txt (labels asymmetric.pa)",
+  "n": 1000,
+  "d": 2,
+  "K": 5,
+  "noise": 0
+ },
+ {
+  "name": "sipu__overlap",
+  "group": "sipu",
+  "file": "sipu/sipu__overlap.npz",
+  "source": "https://cs.uef.fi/sipu/datasets/overlap.txt (labels overlap.pa)",
+  "n": 1000,
+  "d": 2,
+  "K": 6,
+  "noise": 0
+ },
+ {
+  "name": "sipu__skewed",
+  "group": "sipu",
+  "file": "sipu/sipu__skewed.npz",
+  "source": "https://cs.uef.fi/sipu/datasets/skewed.txt (labels skewed.pa)",
+  "n": 1000,
+  "d": 2,
+  "K": 6,
+  "noise": 0
+ },
+ {
+  "name": "elki__snn_all-relevant_10d",
+  "group": "elki",
+  "file": "elki/elki__snn_all-relevant_10d.npz",
+  "source": "http://elki.dbs.ifi.lmu.de/datasets/snn/all-relevant/10d.csv.gz",
+  "n": 10000,
+  "d": 10,
+  "K": 100,
+  "noise": 0
+ },
+ {
+  "name": "elki__snn_all-relevant_40d",
+  "group": "elki",
+  "file": "elki/elki__snn_all-relevant_40d.npz",
+  "source": "http://elki.dbs.ifi.lmu.de/datasets/snn/all-relevant/40d.csv.gz",
+  "n": 10000,
+  "d": 40,
+  "K": 100,
+  "noise": 0
+ },
+ {
+  "name": "elki__snn_10-relevant_40d",
+  "group": "elki",
+  "file": "elki/elki__snn_10-relevant_40d.npz",
+  "source": "http://elki.dbs.ifi.lmu.de/datasets/snn/10-relevant/40d.csv.gz",
+  "n": 10000,
+  "d": 40,
+  "K": 100,
+  "noise": 0
+ },
+ {
+  "name": "elki__snn_cyc-relevant_10d",
+  "group": "elki",
+  "file": "elki/elki__snn_cyc-relevant_10d.npz",
+  "source": "http://elki.dbs.ifi.lmu.de/datasets/snn/cyc-relevant/10d.csv.gz",
+  "n": 1000,
+  "d": 10,
+  "K": 10,
+  "noise": 0
+ },
+ {
+  "name": "elki__snn_cyc-relevant_40d",
+  "group": "elki",
+  "file": "elki/elki__snn_cyc-relevant_40d.npz",
+  "source": "http://elki.dbs.ifi.lmu.de/datasets/snn/cyc-relevant/40d.csv.gz",
+  "n": 1000,
+  "d": 40,
+  "K": 10,
+  "noise": 0
+ },
+ {
+  "name": "elki__snn_half-relevant_10d",
+  "group": "elki",
+  "file": "elki/elki__snn_half-relevant_10d.npz",
+  "source": "http://elki.dbs.ifi.lmu.de/datasets/snn/half-relevant/10d.csv.gz",
+  "n": 10000,
+  "d": 10,
+  "K": 100,
+  "noise": 0
+ },
+ {
+  "name": "elki__snn_half-relevant_40d",
+  "group": "elki",
+  "file": "elki/elki__snn_half-relevant_40d.npz",
+  "source": "http://elki.dbs.ifi.lmu.de/datasets/snn/half-relevant/40d.csv.gz",
+  "n": 10000,
+  "d": 40,
+  "K": 100,
+  "noise": 0
+ },
+ {
+  "name": "elki__snn_all-dependent_40d",
+  "group": "elki",
+  "file": "elki/elki__snn_all-dependent_40d.npz",
+  "source": "http://elki.dbs.ifi.lmu.de/datasets/snn/all-dependent/40d.csv.gz",
+  "n": 10000,
+  "d": 40,
+  "K": 100,
+  "noise": 0
+ },
+ {
+  "name": "elki__snn_10-dependent_40d",
+  "group": "elki",
+  "file": "elki/elki__snn_10-dependent_40d.npz",
+  "source": "http://elki.dbs.ifi.lmu.de/datasets/snn/10-dependent/40d.csv.gz",
+  "n": 10000,
+  "d": 40,
+  "K": 100,
+  "noise": 0
+ },
+ {
+  "name": "elki__mouse",
+  "group": "elki",
+  "file": "elki/elki__mouse.npz",
+  "source": "https://raw.githubusercontent.com/elki-project/elki/main/data/synthetic/Vorlesung/mouse.csv",
+  "n": 500,
+  "d": 2,
+  "K": 3,
+  "noise": 10
+ },
+ {
+  "name": "elki__pov",
+  "group": "elki",
+  "file": "elki/elki__pov.npz",
+  "source": "https://raw.githubusercontent.com/elki-project/elki/main/data/synthetic/ABC-publication/pov.csv",
+  "n": 150,
+  "d": 2,
+  "K": 3,
+  "noise": 0
+ },
+ {
+  "name": "uci__wifi_localization",
+  "group": "real",
+  "file": "real/uci__wifi_localization.npz",
+  "source": "https://archive.ics.uci.edu/static/public/422/wireless+indoor+localization.zip",
+  "n": 2000,
+  "d": 7,
+  "K": 4,
+  "noise": 0
+ },
+ {
+  "name": "uci__anuran_calls",
+  "group": "real",
+  "file": "real/uci__anuran_calls.npz",
+  "source": "https://archive.ics.uci.edu/static/public/406/anuran+calls+mfccs.zip",
+  "n": 7195,
+  "d": 22,
+  "K": 10,
+  "noise": 0,
+  "K_alt": 4,
+  "alt_label": "Family (4); y = Species (10); Genus (8) not stored"
+ },
+ {
+  "name": "uci__dry_bean",
+  "group": "real",
+  "file": "real/uci__dry_bean.npz",
+  "source": "https://archive.ics.uci.edu/static/public/602/dry+bean+dataset.zip",
+  "n": 13611,
+  "d": 16,
+  "K": 7,
+  "noise": 0
+ },
+ {
+  "name": "rdatasets__crabs",
+  "group": "real",
+  "file": "real/rdatasets__crabs.npz",
+  "source": "https://vincentarelbundock.github.io/Rdatasets/csv/MASS/crabs.csv",
+  "n": 200,
+  "d": 5,
+  "K": 4,
+  "noise": 0,
+  "K_alt": 2,
+  "alt_label": "species only (2); y = species x sex (4)"
+ },
+ {
+  "name": "rdatasets__diabetes_reaven_miller",
+  "group": "real",
+  "file": "real/rdatasets__diabetes_reaven_miller.npz",
+  "source": "https://vincentarelbundock.github.io/Rdatasets/csv/heplots/Diabetes.csv",
+  "n": 145,
+  "d": 5,
+  "K": 3,
+  "noise": 0
+ },
+ {
+  "name": "rdatasets__olive",
+  "group": "real",
+  "file": "real/rdatasets__olive.npz",
+  "source": "https://vincentarelbundock.github.io/Rdatasets/csv/dslabs/olive.csv",
+  "n": 572,
+  "d": 8,
+  "K": 3,
+  "noise": 0,
+  "K_alt": 9,
+  "alt_label": "area (9); y = region (3)"
+ },
+ {
+  "name": "rdatasets__hawks",
+  "group": "real",
+  "file": "real/rdatasets__hawks.npz",
+  "source": "https://vincentarelbundock.github.io/Rdatasets/csv/Stat2Data/Hawks.csv",
+  "n": 891,
+  "d": 5,
+  "K": 3,
+  "noise": 0,
+  "note": "rows with a missing value in the 5 features dropped (908 -> n)"
+ },
+ {
+  "name": "cran__swiss_banknote",
+  "group": "real",
+  "file": "real/cran__swiss_banknote.npz",
+  "source": "https://raw.githubusercontent.com/cran/mclust/master/data/banknote.txt",
+  "n": 200,
+  "d": 6,
+  "K": 2,
+  "noise": 0
+ },
+ {
+  "name": "cran__mclust_cross",
+  "group": "synthetic",
+  "file": "synthetic/cran__mclust_cross.npz",
+  "source": "https://raw.githubusercontent.com/cran/mclust/master/data/cross.R",
+  "n": 500,
+  "d": 2,
+  "K": 2,
+  "noise": 0,
+  "note": "simulated (mclust), two crossing elongated Gaussian groups"
+ },
+ {
+  "name": "cran__flea",
+  "group": "real",
+  "file": "real/cran__flea.npz",
+  "source": "https://raw.githubusercontent.com/cran/tourr/master/data/flea.rda",
+  "n": 74,
+  "d": 6,
+  "K": 3,
+  "noise": 0
+ },
+ {
+  "name": "cran__coffee",
+  "group": "real",
+  "file": "real/cran__coffee.npz",
+  "source": "https://raw.githubusercontent.com/cran/pgmm/master/data/coffee.rda",
+  "n": 43,
+  "d": 12,
+  "K": 2,
+  "noise": 0
+ }
+]

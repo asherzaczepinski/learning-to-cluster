@@ -18,3 +18,8 @@ realpool/cache_banned/
 final/subsamples_*.npz
 testsets/**/*.gz
 testsets/**/*.npz
+testsets2/raw/
+testsets2/**/*.npz
+testsets2/**/*.gz
+testsets2/**/*.csv
+testsets2/**/*.arff

@@ -1,0 +1,2831 @@
+{
+ "summary": {
+  "keep": 99,
+  "drop": 47
+ },
+ "candidates": [
+  {
+   "name": "barton__2d-10c",
+   "group": "barton",
+   "n": 2990,
+   "d": 2,
+   "K": 9,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__2d-4c: near points (41% within 0.005, chance 0%); identical rows (97%, chance 0%); 2/2 ref columns inside cand."
+   ],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__2d-20c-no0",
+   "group": "barton",
+   "n": 1517,
+   "d": 2,
+   "K": 20,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__2d-3c-no123",
+   "group": "barton",
+   "n": 715,
+   "d": 2,
+   "K": 3,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__2d-4c-no4",
+   "group": "barton",
+   "n": 863,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__2d-4c-no9",
+   "group": "barton",
+   "n": 876,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__2d-4c",
+   "group": "barton",
+   "n": 1261,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__2d-10c: near points (97% within 0.005, chance 0%); identical rows (93%, chance 0%); 2/2 cand. columns inside ref"
+   ],
+   "auto": "keep",
+   "verdict": "drop",
+   "reason": "internal: 97% of its points are in barton__2d-10c (kept)"
+  },
+  {
+   "name": "barton__2dnormals",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "pool:43097 (students_scores)",
+    "pool:45748 (StudentsPerformance)"
+   ],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__2sp2glob",
+   "group": "barton",
+   "n": 2000,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "dev:wut__cross"
+   ],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__3-spiral",
+   "group": "barton",
+   "n": 312,
+   "d": 2,
+   "K": 3,
+   "noise": 0,
+   "name_hits": [
+    "dev:sipu__spiral"
+   ],
+   "size_hits": [
+    "dev:sipu__spiral"
+   ],
+   "content_hits": [
+    "dev:sipu__spiral: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%); z-scored rows (100%, chance 1%)"
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__3MC",
+   "group": "barton",
+   "n": 400,
+   "d": 2,
+   "K": 3,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__D31",
+   "group": "barton",
+   "n": 3100,
+   "d": 2,
+   "K": 31,
+   "noise": 0,
+   "name_hits": [
+    "dev:sipu__d31"
+   ],
+   "size_hits": [
+    "dev:sipu__d31"
+   ],
+   "content_hits": [
+    "dev:sipu__d31: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%); z-scored rows (100%, chance 9%); 2/2 cand. columns inside ref; 2/2 ref columns inside cand."
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__DS-577",
+   "group": "barton",
+   "n": 577,
+   "d": 2,
+   "K": 3,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__DS-850: near points (100% within 0.005, chance 1%); identical rows (100%, chance 2%); 2/2 cand. columns inside ref"
+   ],
+   "auto": "keep",
+   "verdict": "drop",
+   "reason": "internal: all its points are in barton__DS-850 (kept)"
+  },
+  {
+   "name": "barton__DS-850",
+   "group": "barton",
+   "n": 850,
+   "d": 2,
+   "K": 5,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__DS-577: near points (68% within 0.005, chance 0%); identical rows (100%, chance 2%); 2/2 ref columns inside cand."
+   ],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__R15",
+   "group": "barton",
+   "n": 600,
+   "d": 2,
+   "K": 15,
+   "noise": 0,
+   "name_hits": [
+    "dev:sipu__r15"
+   ],
+   "size_hits": [
+    "dev:sipu__r15"
+   ],
+   "content_hits": [
+    "dev:sipu__r15: near points (100% within 0.005, chance 1%); identical rows (100%, chance 0%); z-scored rows (100%, chance 7%); 2/2 cand. columns inside ref; 2/2 ref columns inside cand."
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__aggregation",
+   "group": "barton",
+   "n": 788,
+   "d": 2,
+   "K": 7,
+   "noise": 0,
+   "name_hits": [
+    "banned:41671 (microaggregation2)",
+    "dev:sipu__aggregation",
+    "poolname:41671 (microaggregation2)"
+   ],
+   "size_hits": [
+    "dev:sipu__aggregation"
+   ],
+   "content_hits": [
+    "dev:sipu__aggregation: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%); z-scored rows (100%, chance 0%)"
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__aml28",
+   "group": "barton",
+   "n": 804,
+   "d": 2,
+   "K": 5,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__atom",
+   "group": "barton",
+   "n": 800,
+   "d": 3,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [
+    "dev:hd_fcps__atom"
+   ],
+   "size_hits": [
+    "dev:fcps__twodiamonds",
+    "dev:hd_fcps__atom"
+   ],
+   "content_hits": [
+    "dev:hd_fcps__atom: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%); z-scored rows (100%, chance 0%); 3/3 cand. columns inside ref; 3/3 ref columns inside cand."
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__banana",
+   "group": "barton",
+   "n": 4811,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [
+    "pool:1460 (banana)",
+    "poolname:1460 (banana)"
+   ],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "review",
+   "verdict": "keep",
+   "reason": "name = pool OpenML 1460 banana, but different points (<= 0.6% near-matches after raw / min-max / z-score scaling); same 'two bananas' design, so note as a doubt"
+  },
+  {
+   "name": "barton__blobs",
+   "group": "barton",
+   "n": 300,
+   "d": 2,
+   "K": 3,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "dev:wut__mk1"
+   ],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__cassini",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 3,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__chainlink",
+   "group": "barton",
+   "n": 1000,
+   "d": 3,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [
+    "dev:hd_fcps__chainlink"
+   ],
+   "size_hits": [
+    "dev:graves__ring",
+    "dev:hd_fcps__chainlink",
+    "dev:other__square",
+    "dev:wut__mk2"
+   ],
+   "content_hits": [
+    "dev:hd_fcps__chainlink: near points (100% within 0.005, chance 0%); identical rows (100%, chance 1%); z-scored rows (100%, chance 0%); 3/3 cand. columns inside ref; 3/3 ref columns inside cand."
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__circle",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [
+    "dev:wut__circles"
+   ],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__curves1: identical rows (24%, chance 1%)",
+    "barton__curves2: identical rows (24%, chance 1%)"
+   ],
+   "auto": "review",
+   "verdict": "keep",
+   "reason": "name hint only; content tests find no shared points (different data) (dev wut__circles)"
+  },
+  {
+   "name": "barton__cluto-t4-8k",
+   "group": "barton",
+   "n": 8000,
+   "d": 2,
+   "K": 6,
+   "noise": 764,
+   "name_hits": [
+    "dev:other__chameleon_t4_8k"
+   ],
+   "size_hits": [],
+   "content_hits": [
+    "dev:other__chameleon_t4_8k: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%); z-scored rows (100%, chance 16%); 2/2 cand. columns inside ref; 2/2 ref columns inside cand."
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__cluto-t5-8k",
+   "group": "barton",
+   "n": 8000,
+   "d": 2,
+   "K": 6,
+   "noise": 1153,
+   "name_hits": [
+    "dev:other__chameleon_t5_8k"
+   ],
+   "size_hits": [],
+   "content_hits": [
+    "dev:other__chameleon_t5_8k: near points (100% within 0.005, chance 0%); identical rows (99%, chance 0%); z-scored rows (100%, chance 18%); 2/2 cand. columns inside ref; 2/2 ref columns inside cand."
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__cluto-t7-10k",
+   "group": "barton",
+   "n": 10000,
+   "d": 2,
+   "K": 9,
+   "noise": 792,
+   "name_hits": [
+    "dev:other__chameleon_t7_10k"
+   ],
+   "size_hits": [],
+   "content_hits": [
+    "dev:other__chameleon_t7_10k: near points (100% within 0.005, chance 0%); identical rows (99%, chance 0%); z-scored rows (100%, chance 22%); 2/2 cand. columns inside ref; 2/2 ref columns inside cand."
+   ],
+   "internal_hits": [
+    "barton__complex9: near points (30% within 0.005, chance 0%); identical rows (32%, chance 0%); 2/2 ref columns inside cand."
+   ],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__cluto-t8-8k",
+   "group": "barton",
+   "n": 8000,
+   "d": 2,
+   "K": 8,
+   "noise": 323,
+   "name_hits": [
+    "dev:other__chameleon_t8_8k"
+   ],
+   "size_hits": [],
+   "content_hits": [
+    "dev:other__chameleon_t8_8k: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%); z-scored rows (100%, chance 15%); 2/2 cand. columns inside ref; 2/2 ref columns inside cand."
+   ],
+   "internal_hits": [
+    "barton__complex8: near points (32% within 0.005, chance 0%); identical rows (30%, chance 0%); 2/2 ref columns inside cand."
+   ],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__complex8",
+   "group": "barton",
+   "n": 2551,
+   "d": 2,
+   "K": 8,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [
+    "dev:other__chameleon_t8_8k: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%); 2/2 cand. columns inside ref"
+   ],
+   "internal_hits": [
+    "barton__cluto-t8-8k: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%); 2/2 cand. columns inside ref"
+   ],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__complex9",
+   "group": "barton",
+   "n": 3031,
+   "d": 2,
+   "K": 9,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [
+    "dev:other__chameleon_t7_10k: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%); 2/2 cand. columns inside ref"
+   ],
+   "internal_hits": [
+    "barton__cluto-t7-10k: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%); 2/2 cand. columns inside ref"
+   ],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__compound",
+   "group": "barton",
+   "n": 399,
+   "d": 2,
+   "K": 6,
+   "noise": 0,
+   "name_hits": [
+    "dev:sipu__compound"
+   ],
+   "size_hits": [
+    "dev:sipu__compound"
+   ],
+   "content_hits": [
+    "dev:sipu__compound: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%); z-scored rows (100%, chance 0%)"
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__cuboids",
+   "group": "barton",
+   "n": 1002,
+   "d": 3,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__cure-t0-2000n-2D",
+   "group": "barton",
+   "n": 2000,
+   "d": 2,
+   "K": 3,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__cure-t1-2000n-2D",
+   "group": "barton",
+   "n": 2000,
+   "d": 2,
+   "K": 6,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [
+    "test:cdc__DS11: near points (56% within 0.005, chance 19%)"
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__cure-t2-4k",
+   "group": "barton",
+   "n": 4200,
+   "d": 2,
+   "K": 6,
+   "noise": 200,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [
+    "test:cdc__DS11: near points (60% within 0.005, chance 17%); identical rows (100%, chance 19%)"
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__curves1",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "dev:graves__ring",
+    "dev:hd_fcps__chainlink",
+    "dev:other__square",
+    "dev:wut__mk2",
+    "cand:barton__curves2",
+    "cand:barton__donut1",
+    "cand:barton__donut2",
+    "cand:barton__long1",
+    "cand:barton__spiral",
+    "cand:barton__threenorm"
+   ],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__circle: identical rows (24%, chance 1%)",
+    "barton__curves2: near points (50% within 0.005, chance 3%); identical rows (100%, chance 4%)",
+    "barton__donut1: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%)",
+    "barton__donut3: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%)"
+   ],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__curves2",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "dev:graves__ring",
+    "dev:hd_fcps__chainlink",
+    "dev:other__square",
+    "dev:wut__mk2",
+    "cand:barton__curves1",
+    "cand:barton__donut1",
+    "cand:barton__donut2",
+    "cand:barton__long1",
+    "cand:barton__spiral",
+    "cand:barton__threenorm"
+   ],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__circle: identical rows (24%, chance 1%)",
+    "barton__curves1: near points (50% within 0.005, chance 3%); identical rows (100%, chance 0%)",
+    "barton__donut1: near points (59% within 0.005, chance 12%); identical rows (100%, chance 0%)",
+    "barton__donut3: near points (70% within 0.005, chance 21%); identical rows (100%, chance 0%)"
+   ],
+   "auto": "keep",
+   "verdict": "drop",
+   "reason": "internal: shares 50% of points with barton__curves1 (kept)"
+  },
+  {
+   "name": "barton__dartboard1",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "cand:barton__dartboard2",
+    "cand:barton__donutcurves",
+    "cand:barton__shapes",
+    "cand:barton__smile1",
+    "cand:barton__square1",
+    "cand:barton__square2",
+    "cand:barton__square3",
+    "cand:barton__square4",
+    "cand:barton__square5",
+    "cand:barton__triangle1"
+   ],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__dartboard2: identical rows (83%, chance 22%)"
+   ],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__dartboard2",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "cand:barton__dartboard1",
+    "cand:barton__donutcurves",
+    "cand:barton__shapes",
+    "cand:barton__smile1",
+    "cand:barton__square1",
+    "cand:barton__square2",
+    "cand:barton__square3",
+    "cand:barton__square4",
+    "cand:barton__square5",
+    "cand:barton__triangle1"
+   ],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__dartboard1: identical rows (83%, chance 22%)"
+   ],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__dense-disk-3000",
+   "group": "barton",
+   "n": 3000,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [
+    "dev:graves__dense"
+   ],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "review",
+   "verdict": "keep",
+   "reason": "name hint only; content tests find no shared points (different data) (dev graves__dense)"
+  },
+  {
+   "name": "barton__dense-disk-5000",
+   "group": "barton",
+   "n": 5000,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [
+    "dev:graves__dense"
+   ],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "review",
+   "verdict": "keep",
+   "reason": "name hint only; content tests find no shared points (different data) (dev graves__dense)"
+  },
+  {
+   "name": "barton__diamond9",
+   "group": "barton",
+   "n": 3000,
+   "d": 2,
+   "K": 9,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "test:cdc__DS8"
+   ],
+   "content_hits": [
+    "test:cdc__DS8: near points (100% within 0.005, chance 2%); identical rows (100%, chance 1%); z-scored rows (75%, chance 8%)"
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__disk-1000n",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "pool:46365 (Credit_Approval_Classification)",
+    "pool:46416 (Creditability-German-Credit-Data)",
+    "pool:46421 (German-Credit-Data-Creditability)",
+    "pool:46482 (German-Credit-Data-Creditability-2)",
+    "pool:46532 (dataset_credit-g)",
+    "pool:46562 (German-Credit-Data-Creditability-Preprocessed-Dataset)"
+   ],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__disk-3000n",
+   "group": "barton",
+   "n": 3000,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__disk-4000n",
+   "group": "barton",
+   "n": 4000,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__disk-4500n",
+   "group": "barton",
+   "n": 4500,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__disk-4600n",
+   "group": "barton",
+   "n": 4600,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__disk-5000n",
+   "group": "barton",
+   "n": 5000,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__disk-6000n",
+   "group": "barton",
+   "n": 6000,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__donut1",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "dev:graves__ring",
+    "dev:hd_fcps__chainlink",
+    "dev:other__square",
+    "dev:wut__mk2",
+    "cand:barton__curves1",
+    "cand:barton__curves2",
+    "cand:barton__donut2",
+    "cand:barton__long1",
+    "cand:barton__spiral",
+    "cand:barton__threenorm"
+   ],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__curves1: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%)",
+    "barton__curves2: near points (59% within 0.005, chance 12%); identical rows (100%, chance 0%)",
+    "barton__donut3: near points (65% within 0.005, chance 31%)"
+   ],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__donut2",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "dev:graves__ring",
+    "dev:hd_fcps__chainlink",
+    "dev:other__square",
+    "dev:wut__mk2",
+    "cand:barton__curves1",
+    "cand:barton__curves2",
+    "cand:barton__donut1",
+    "cand:barton__long1",
+    "cand:barton__spiral",
+    "cand:barton__threenorm"
+   ],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "drop",
+   "reason": "internal: shares 50% of points with barton__donut1 (kept)"
+  },
+  {
+   "name": "barton__donut3",
+   "group": "barton",
+   "n": 999,
+   "d": 2,
+   "K": 3,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__curves1: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%)",
+    "barton__curves2: near points (70% within 0.005, chance 21%); identical rows (100%, chance 0%)",
+    "barton__donut1: near points (43% within 0.005, chance 21%)"
+   ],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__donutcurves",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "cand:barton__dartboard1",
+    "cand:barton__dartboard2",
+    "cand:barton__shapes",
+    "cand:barton__smile1",
+    "cand:barton__square1",
+    "cand:barton__square2",
+    "cand:barton__square3",
+    "cand:barton__square4",
+    "cand:barton__square5",
+    "cand:barton__triangle1"
+   ],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__dpb",
+   "group": "barton",
+   "n": 4000,
+   "d": 2,
+   "K": 5,
+   "noise": 657,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "drop",
+   "reason": "contains 41% of the points of barton__dpc, which is testsets cdc__DS13/DS17"
+  },
+  {
+   "name": "barton__dpc",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 5,
+   "noise": 148,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [
+    "test:cdc__DS13: near points (100% within 0.005, chance 36%)",
+    "test:cdc__DS17: near points (85% within 0.005, chance 35%); identical rows (100%, chance 29%)"
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__ds2c2sc13",
+   "group": "barton",
+   "n": 588,
+   "d": 2,
+   "K": 13,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__ds4c2sc8: 1/2 ref columns inside cand."
+   ],
+   "auto": "keep",
+   "verdict": "drop",
+   "reason": "probable source of testsets cdc__DS16: 56% of DS16 points have a ds2c2sc13 point within 0.005 (chance 33%), same bounding box"
+  },
+  {
+   "name": "barton__ds3c3sc6",
+   "group": "barton",
+   "n": 905,
+   "d": 2,
+   "K": 6,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__ds4c2sc8",
+   "group": "barton",
+   "n": 485,
+   "d": 2,
+   "K": 8,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__ds2c2sc13: 1/2 cand. columns inside ref"
+   ],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__elliptical_10_2",
+   "group": "barton",
+   "n": 500,
+   "d": 2,
+   "K": 10,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__elly-2d10c13s",
+   "group": "barton",
+   "n": 2796,
+   "d": 2,
+   "K": 10,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__engytime",
+   "group": "barton",
+   "n": 4096,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [
+    "dev:fcps__engytime"
+   ],
+   "size_hits": [
+    "dev:fcps__engytime"
+   ],
+   "content_hits": [
+    "dev:fcps__engytime: near points (100% within 0.005, chance 2%); identical rows (100%, chance 2%); z-scored rows (100%, chance 5%); 2/2 cand. columns inside ref; 2/2 ref columns inside cand."
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__flame",
+   "group": "barton",
+   "n": 240,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [
+    "dev:sipu__flame"
+   ],
+   "size_hits": [
+    "dev:sipu__flame"
+   ],
+   "content_hits": [
+    "dev:sipu__flame: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%); z-scored rows (100%, chance 0%)"
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__fourty",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 40,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__gaussians1",
+   "group": "barton",
+   "n": 100,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__hepta",
+   "group": "barton",
+   "n": 212,
+   "d": 3,
+   "K": 7,
+   "noise": 0,
+   "name_hits": [
+    "dev:fcps__hepta",
+    "dev:hd_fcps__hepta"
+   ],
+   "size_hits": [
+    "dev:fcps__hepta",
+    "dev:hd_fcps__hepta"
+   ],
+   "content_hits": [
+    "dev:fcps__hepta: near points (100% within 0.005, chance 0%); identical rows (100%, chance 1%); z-scored rows (100%, chance 1%); 3/3 cand. columns inside ref; 3/3 ref columns inside cand.",
+    "dev:hd_fcps__hepta: near points (100% within 0.005, chance 0%); identical rows (100%, chance 1%); z-scored rows (100%, chance 1%); 3/3 cand. columns inside ref; 3/3 ref columns inside cand."
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__hypercube",
+   "group": "barton",
+   "n": 800,
+   "d": 3,
+   "K": 8,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__impossible",
+   "group": "barton",
+   "n": 3673,
+   "d": 2,
+   "K": 7,
+   "noise": 78,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__insect",
+   "group": "barton",
+   "n": 30,
+   "d": 3,
+   "K": 3,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__jain",
+   "group": "barton",
+   "n": 373,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [
+    "dev:sipu__jain"
+   ],
+   "size_hits": [
+    "dev:sipu__jain"
+   ],
+   "content_hits": [
+    "dev:sipu__jain: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%); z-scored rows (100%, chance 0%)"
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__long1",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "dev:graves__ring",
+    "dev:hd_fcps__chainlink",
+    "dev:other__square",
+    "dev:wut__mk2",
+    "cand:barton__curves1",
+    "cand:barton__curves2",
+    "cand:barton__donut1",
+    "cand:barton__donut2",
+    "cand:barton__spiral",
+    "cand:barton__threenorm"
+   ],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__long2: near points (90% within 0.005, chance 3%); identical rows (100%, chance 5%); 2/2 cand. columns inside ref; 2/2 ref columns inside cand.",
+    "barton__long3: near points (70% within 0.005, chance 4%); identical rows (100%, chance 7%); 1/2 cand. columns inside ref; 1/2 ref columns inside cand."
+   ],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__long2",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__long1: near points (90% within 0.005, chance 3%); identical rows (100%, chance 4%); 2/2 cand. columns inside ref; 2/2 ref columns inside cand.",
+    "barton__long3: near points (80% within 0.005, chance 4%); identical rows (100%, chance 7%); 1/2 cand. columns inside ref; 1/2 ref columns inside cand."
+   ],
+   "auto": "keep",
+   "verdict": "drop",
+   "reason": "internal: shares 90% of points with barton__long1 (kept)"
+  },
+  {
+   "name": "barton__long3",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__long1: near points (71% within 0.005, chance 4%); identical rows (100%, chance 4%); 1/2 cand. columns inside ref; 1/2 ref columns inside cand.",
+    "barton__long2: near points (80% within 0.005, chance 4%); identical rows (100%, chance 5%); 1/2 cand. columns inside ref; 1/2 ref columns inside cand."
+   ],
+   "auto": "keep",
+   "verdict": "drop",
+   "reason": "internal: shares 70% of points with barton__long1 (kept)"
+  },
+  {
+   "name": "barton__longsquare",
+   "group": "barton",
+   "n": 900,
+   "d": 2,
+   "K": 6,
+   "noise": 0,
+   "name_hits": [
+    "dev:other__square"
+   ],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__spiralsquare: near points (39% within 0.005, chance 0%); identical rows (75%, chance 1%)"
+   ],
+   "auto": "review",
+   "verdict": "keep",
+   "reason": "name hint only; content tests find no shared points (different data) (dev other__square); shares 39% of points with spiralsquare"
+  },
+  {
+   "name": "barton__lsun",
+   "group": "barton",
+   "n": 400,
+   "d": 2,
+   "K": 3,
+   "noise": 0,
+   "name_hits": [
+    "dev:fcps__lsun"
+   ],
+   "size_hits": [
+    "dev:fcps__lsun"
+   ],
+   "content_hits": [
+    "dev:fcps__lsun: near points (100% within 0.005, chance 0%); identical rows (100%, chance 1%); z-scored rows (100%, chance 2%); 2/2 cand. columns inside ref; 2/2 ref columns inside cand."
+   ],
+   "internal_hits": [
+    "cran__fcps_lsun3d: 2/2 cand. columns inside ref; 2/3 ref columns inside cand."
+   ],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__pathbased",
+   "group": "barton",
+   "n": 300,
+   "d": 2,
+   "K": 3,
+   "noise": 0,
+   "name_hits": [
+    "dev:sipu__pathbased"
+   ],
+   "size_hits": [
+    "dev:sipu__pathbased"
+   ],
+   "content_hits": [
+    "dev:sipu__pathbased: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%); z-scored rows (100%, chance 1%)"
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__pmf",
+   "group": "barton",
+   "n": 649,
+   "d": 3,
+   "K": 5,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__rings",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 3,
+   "noise": 0,
+   "name_hits": [
+    "dev:graves__ring"
+   ],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "review",
+   "verdict": "keep",
+   "reason": "name hint only; content tests find no shared points (different data) (dev graves__ring)"
+  },
+  {
+   "name": "barton__s-set1",
+   "group": "barton",
+   "n": 5000,
+   "d": 2,
+   "K": 15,
+   "noise": 0,
+   "name_hits": [
+    "dev:sipu__s1"
+   ],
+   "size_hits": [],
+   "content_hits": [
+    "dev:sipu__s1: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%); z-scored rows (100%, chance 26%)",
+    "test:cdc__DS4: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%)"
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__s-set2",
+   "group": "barton",
+   "n": 5000,
+   "d": 2,
+   "K": 15,
+   "noise": 0,
+   "name_hits": [
+    "dev:sipu__s2"
+   ],
+   "size_hits": [],
+   "content_hits": [
+    "dev:sipu__s2: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%); z-scored rows (100%, chance 16%)"
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__shapes",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "cand:barton__dartboard1",
+    "cand:barton__dartboard2",
+    "cand:barton__donutcurves",
+    "cand:barton__smile1",
+    "cand:barton__square1",
+    "cand:barton__square2",
+    "cand:barton__square3",
+    "cand:barton__square4",
+    "cand:barton__square5",
+    "cand:barton__triangle1"
+   ],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__simplex",
+   "group": "barton",
+   "n": 500,
+   "d": 3,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__sizes1",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__sizes2: near points (66% within 0.005, chance 0%); identical rows (100%, chance 0%)",
+    "barton__sizes3: near points (53% within 0.005, chance 0%); identical rows (100%, chance 0%)",
+    "barton__sizes4: near points (49% within 0.005, chance 0%); identical rows (100%, chance 0%)",
+    "barton__sizes5: near points (48% within 0.005, chance 0%); identical rows (100%, chance 0%)",
+    "barton__square1: near points (70% within 0.005, chance 0%); identical rows (84%, chance 0%); 1/2 ref columns inside cand."
+   ],
+   "auto": "keep",
+   "verdict": "drop",
+   "reason": "internal: shares 70% of points with barton__square1 (kept)"
+  },
+  {
+   "name": "barton__sizes2",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__sizes1: near points (66% within 0.005, chance 0%); identical rows (100%, chance 0%)",
+    "barton__sizes3: near points (81% within 0.005, chance 0%); identical rows (100%, chance 0%); 1/2 cand. columns inside ref; 1/2 ref columns inside cand.",
+    "barton__sizes4: near points (70% within 0.005, chance 0%); identical rows (100%, chance 0%)",
+    "barton__sizes5: near points (66% within 0.005, chance 0%); identical rows (100%, chance 0%)",
+    "barton__square1: near points (43% within 0.005, chance 0%); identical rows (84%, chance 0%)"
+   ],
+   "auto": "keep",
+   "verdict": "drop",
+   "reason": "internal: shares 66% of points with barton__sizes5 (kept)"
+  },
+  {
+   "name": "barton__sizes3",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__sizes1: near points (53% within 0.005, chance 0%); identical rows (100%, chance 0%)",
+    "barton__sizes2: near points (81% within 0.005, chance 0%); identical rows (100%, chance 0%); 1/2 cand. columns inside ref; 1/2 ref columns inside cand.",
+    "barton__sizes4: near points (88% within 0.005, chance 0%); identical rows (100%, chance 0%); 1/2 cand. columns inside ref; 1/2 ref columns inside cand.",
+    "barton__sizes5: near points (80% within 0.005, chance 0%); identical rows (100%, chance 0%); 1/2 cand. columns inside ref; 1/2 ref columns inside cand.",
+    "barton__square1: near points (36% within 0.005, chance 0%); identical rows (84%, chance 0%)"
+   ],
+   "auto": "keep",
+   "verdict": "drop",
+   "reason": "internal: shares 80% of points with barton__sizes5 (kept)"
+  },
+  {
+   "name": "barton__sizes4",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__sizes1: near points (49% within 0.005, chance 0%); identical rows (100%, chance 0%)",
+    "barton__sizes2: near points (70% within 0.005, chance 0%); identical rows (100%, chance 0%)",
+    "barton__sizes3: near points (88% within 0.005, chance 0%); identical rows (100%, chance 0%); 1/2 cand. columns inside ref; 1/2 ref columns inside cand.",
+    "barton__sizes5: near points (92% within 0.005, chance 0%); identical rows (100%, chance 0%); 2/2 cand. columns inside ref; 1/2 ref columns inside cand.",
+    "barton__square1: near points (34% within 0.005, chance 0%); identical rows (84%, chance 0%)"
+   ],
+   "auto": "keep",
+   "verdict": "drop",
+   "reason": "internal: shares 92% of points with barton__sizes5 (kept)"
+  },
+  {
+   "name": "barton__sizes5",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__sizes1: near points (48% within 0.005, chance 0%); identical rows (100%, chance 0%)",
+    "barton__sizes2: near points (66% within 0.005, chance 0%); identical rows (100%, chance 0%)",
+    "barton__sizes3: near points (80% within 0.005, chance 0%); identical rows (100%, chance 0%); 1/2 cand. columns inside ref; 1/2 ref columns inside cand.",
+    "barton__sizes4: near points (92% within 0.005, chance 0%); identical rows (100%, chance 0%); 1/2 cand. columns inside ref; 2/2 ref columns inside cand.",
+    "barton__square1: near points (33% within 0.005, chance 0%); identical rows (84%, chance 0%)"
+   ],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__smile1",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [
+    "dev:wut__smile"
+   ],
+   "size_hits": [
+    "cand:barton__dartboard1",
+    "cand:barton__dartboard2",
+    "cand:barton__donutcurves",
+    "cand:barton__shapes",
+    "cand:barton__square1",
+    "cand:barton__square2",
+    "cand:barton__square3",
+    "cand:barton__square4",
+    "cand:barton__square5",
+    "cand:barton__triangle1"
+   ],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "review",
+   "verdict": "keep",
+   "reason": "name hint only; content tests find no shared points (different data) (dev wut__smile)"
+  },
+  {
+   "name": "barton__smile2",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [
+    "dev:wut__smile"
+   ],
+   "size_hits": [
+    "dev:wut__z3",
+    "cand:barton__triangle2"
+   ],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__smile3: near points (74% within 0.005, chance 36%)"
+   ],
+   "auto": "review",
+   "verdict": "keep",
+   "reason": "name hint only; content tests find no shared points (different data) (dev wut__smile); shares 25% of points with smile3"
+  },
+  {
+   "name": "barton__smile3",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [
+    "dev:wut__smile"
+   ],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__smile2: near points (89% within 0.005, chance 36%)"
+   ],
+   "auto": "review",
+   "verdict": "keep",
+   "reason": "name hint only; content tests find no shared points (different data) (dev wut__smile)"
+  },
+  {
+   "name": "barton__spherical_4_3",
+   "group": "barton",
+   "n": 400,
+   "d": 3,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "dev:hd_fcps__tetra",
+    "cand:barton__tetra"
+   ],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__spherical_5_2",
+   "group": "barton",
+   "n": 250,
+   "d": 2,
+   "K": 5,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__spherical_6_2",
+   "group": "barton",
+   "n": 300,
+   "d": 2,
+   "K": 6,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__spiral",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [
+    "dev:sipu__spiral"
+   ],
+   "size_hits": [
+    "dev:graves__ring",
+    "dev:hd_fcps__chainlink",
+    "dev:other__square",
+    "dev:wut__mk2",
+    "cand:barton__curves1",
+    "cand:barton__curves2",
+    "cand:barton__donut1",
+    "cand:barton__donut2",
+    "cand:barton__long1",
+    "cand:barton__threenorm"
+   ],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__spiralsquare: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%); 2/2 cand. columns inside ref"
+   ],
+   "auto": "review",
+   "verdict": "drop",
+   "reason": "internal: all its points are in barton__spiralsquare (kept); name also = dev sipu spiral"
+  },
+  {
+   "name": "barton__spiralsquare",
+   "group": "barton",
+   "n": 1500,
+   "d": 2,
+   "K": 6,
+   "noise": 0,
+   "name_hits": [
+    "dev:other__square",
+    "dev:sipu__spiral"
+   ],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__longsquare: near points (39% within 0.005, chance 0%); identical rows (75%, chance 1%)",
+    "barton__spiral: near points (67% within 0.005, chance 0%); identical rows (100%, chance 0%); 2/2 ref columns inside cand."
+   ],
+   "auto": "review",
+   "verdict": "keep",
+   "reason": "name hint only; content tests find no shared points (different data) (dev other__square, sipu__spiral)"
+  },
+  {
+   "name": "barton__square1",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [
+    "dev:other__square"
+   ],
+   "size_hits": [
+    "cand:barton__dartboard1",
+    "cand:barton__dartboard2",
+    "cand:barton__donutcurves",
+    "cand:barton__shapes",
+    "cand:barton__smile1",
+    "cand:barton__square2",
+    "cand:barton__square3",
+    "cand:barton__square4",
+    "cand:barton__square5",
+    "cand:barton__triangle1"
+   ],
+   "content_hits": [],
+   "internal_hits": [
+    "barton__sizes1: near points (70% within 0.005, chance 0%); identical rows (83%, chance 0%); 1/2 cand. columns inside ref",
+    "barton__sizes2: near points (43% within 0.005, chance 0%); identical rows (83%, chance 0%)",
+    "barton__sizes3: near points (36% within 0.005, chance 0%); identical rows (83%, chance 0%)",
+    "barton__sizes4: near points (34% within 0.005, chance 0%); identical rows (83%, chance 0%)",
+    "barton__sizes5: near points (33% within 0.005, chance 0%); identical rows (83%, chance 0%)"
+   ],
+   "auto": "review",
+   "verdict": "keep",
+   "reason": "name hint only; content tests find no shared points (different data) (dev other__square)"
+  },
+  {
+   "name": "barton__square2",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [
+    "dev:other__square"
+   ],
+   "size_hits": [
+    "cand:barton__dartboard1",
+    "cand:barton__dartboard2",
+    "cand:barton__donutcurves",
+    "cand:barton__shapes",
+    "cand:barton__smile1",
+    "cand:barton__square1",
+    "cand:barton__square3",
+    "cand:barton__square4",
+    "cand:barton__square5",
+    "cand:barton__triangle1"
+   ],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "review",
+   "verdict": "keep",
+   "reason": "name hint only; content tests find no shared points (different data) (dev other__square)"
+  },
+  {
+   "name": "barton__square3",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [
+    "dev:other__square"
+   ],
+   "size_hits": [
+    "cand:barton__dartboard1",
+    "cand:barton__dartboard2",
+    "cand:barton__donutcurves",
+    "cand:barton__shapes",
+    "cand:barton__smile1",
+    "cand:barton__square1",
+    "cand:barton__square2",
+    "cand:barton__square4",
+    "cand:barton__square5",
+    "cand:barton__triangle1"
+   ],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "review",
+   "verdict": "keep",
+   "reason": "name hint only; content tests find no shared points (different data) (dev other__square)"
+  },
+  {
+   "name": "barton__square4",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [
+    "dev:other__square"
+   ],
+   "size_hits": [
+    "cand:barton__dartboard1",
+    "cand:barton__dartboard2",
+    "cand:barton__donutcurves",
+    "cand:barton__shapes",
+    "cand:barton__smile1",
+    "cand:barton__square1",
+    "cand:barton__square2",
+    "cand:barton__square3",
+    "cand:barton__square5",
+    "cand:barton__triangle1"
+   ],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "review",
+   "verdict": "keep",
+   "reason": "name hint only; content tests find no shared points (different data) (dev other__square)"
+  },
+  {
+   "name": "barton__square5",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [
+    "dev:other__square"
+   ],
+   "size_hits": [
+    "cand:barton__dartboard1",
+    "cand:barton__dartboard2",
+    "cand:barton__donutcurves",
+    "cand:barton__shapes",
+    "cand:barton__smile1",
+    "cand:barton__square1",
+    "cand:barton__square2",
+    "cand:barton__square3",
+    "cand:barton__square4",
+    "cand:barton__triangle1"
+   ],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "review",
+   "verdict": "keep",
+   "reason": "name hint only; content tests find no shared points (different data) (dev other__square)"
+  },
+  {
+   "name": "barton__st900",
+   "group": "barton",
+   "n": 900,
+   "d": 2,
+   "K": 9,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__target",
+   "group": "barton",
+   "n": 770,
+   "d": 2,
+   "K": 6,
+   "noise": 0,
+   "name_hits": [
+    "dev:fcps__target"
+   ],
+   "size_hits": [
+    "dev:fcps__target"
+   ],
+   "content_hits": [
+    "dev:fcps__target: near points (100% within 0.005, chance 3%); identical rows (100%, chance 9%); z-scored rows (100%, chance 8%); 2/2 cand. columns inside ref; 2/2 ref columns inside cand."
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__tetra",
+   "group": "barton",
+   "n": 400,
+   "d": 3,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [
+    "dev:hd_fcps__tetra"
+   ],
+   "size_hits": [
+    "dev:hd_fcps__tetra",
+    "cand:barton__spherical_4_3"
+   ],
+   "content_hits": [
+    "dev:hd_fcps__tetra: near points (100% within 0.005, chance 0%); identical rows (100%, chance 0%); z-scored rows (100%, chance 0%); 3/3 cand. columns inside ref; 3/3 ref columns inside cand."
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__threenorm",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "dev:graves__ring",
+    "dev:hd_fcps__chainlink",
+    "dev:other__square",
+    "dev:wut__mk2",
+    "cand:barton__curves1",
+    "cand:barton__curves2",
+    "cand:barton__donut1",
+    "cand:barton__donut2",
+    "cand:barton__long1",
+    "cand:barton__spiral"
+   ],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__triangle1",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "cand:barton__dartboard1",
+    "cand:barton__dartboard2",
+    "cand:barton__donutcurves",
+    "cand:barton__shapes",
+    "cand:barton__smile1",
+    "cand:barton__square1",
+    "cand:barton__square2",
+    "cand:barton__square3",
+    "cand:barton__square4",
+    "cand:barton__square5"
+   ],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__triangle2",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "dev:wut__z3",
+    "cand:barton__smile2"
+   ],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__twenty",
+   "group": "barton",
+   "n": 1000,
+   "d": 2,
+   "K": 20,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__twodiamonds",
+   "group": "barton",
+   "n": 800,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [
+    "dev:fcps__twodiamonds"
+   ],
+   "size_hits": [
+    "dev:fcps__twodiamonds",
+    "dev:hd_fcps__atom"
+   ],
+   "content_hits": [
+    "dev:fcps__twodiamonds: near points (100% within 0.005, chance 2%); identical rows (100%, chance 2%); z-scored rows (100%, chance 2%); 2/2 cand. columns inside ref; 2/2 ref columns inside cand."
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__wingnut",
+   "group": "barton",
+   "n": 1016,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [
+    "dev:fcps__wingnut"
+   ],
+   "size_hits": [
+    "dev:fcps__wingnut"
+   ],
+   "content_hits": [
+    "dev:fcps__wingnut: near points (100% within 0.005, chance 1%); identical rows (100%, chance 2%); z-scored rows (100%, chance 3%); 2/2 cand. columns inside ref; 2/2 ref columns inside cand."
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "barton__xclara",
+   "group": "barton",
+   "n": 3000,
+   "d": 2,
+   "K": 3,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__xor",
+   "group": "barton",
+   "n": 1000,
+   "d": 3,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__zelnik1",
+   "group": "barton",
+   "n": 299,
+   "d": 2,
+   "K": 3,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__zelnik2",
+   "group": "barton",
+   "n": 303,
+   "d": 2,
+   "K": 3,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__zelnik3",
+   "group": "barton",
+   "n": 266,
+   "d": 2,
+   "K": 3,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__zelnik4",
+   "group": "barton",
+   "n": 622,
+   "d": 2,
+   "K": 4,
+   "noise": 138,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__zelnik5",
+   "group": "barton",
+   "n": 512,
+   "d": 2,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "barton__zelnik6",
+   "group": "barton",
+   "n": 238,
+   "d": 2,
+   "K": 3,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "sipu__asymmetric",
+   "group": "sipu",
+   "n": 1000,
+   "d": 2,
+   "K": 5,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "sipu__dim032",
+   "group": "sipu",
+   "n": 1024,
+   "d": 32,
+   "K": 16,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "sipu__dim064",
+   "group": "sipu",
+   "n": 1024,
+   "d": 64,
+   "K": 16,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "sipu__overlap",
+   "group": "sipu",
+   "n": 1000,
+   "d": 2,
+   "K": 6,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "sipu__skewed",
+   "group": "sipu",
+   "n": 1000,
+   "d": 2,
+   "K": 6,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "sipu__unbalance2",
+   "group": "sipu",
+   "n": 6500,
+   "d": 2,
+   "K": 8,
+   "noise": 0,
+   "name_hits": [
+    "dev:sipu__unbalance"
+   ],
+   "size_hits": [
+    "dev:sipu__unbalance"
+   ],
+   "content_hits": [
+    "dev:sipu__unbalance: near points (62% within 0.005, chance 0%); identical rows (100%, chance 0%)"
+   ],
+   "internal_hits": [],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "elki__mouse",
+   "group": "elki",
+   "n": 500,
+   "d": 2,
+   "K": 3,
+   "noise": 10,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "elki__pov",
+   "group": "elki",
+   "n": 150,
+   "d": 2,
+   "K": 3,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "test:other__iris",
+    "test:tabclustpfn/iris"
+   ],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "elki__snn_10-dependent_10d",
+   "group": "elki",
+   "n": 10000,
+   "d": 10,
+   "K": 100,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "cand:elki__snn_10-relevant_10d",
+    "cand:elki__snn_all-dependent_10d",
+    "cand:elki__snn_all-relevant_10d"
+   ],
+   "content_hits": [],
+   "internal_hits": [
+    "elki__snn_10-dependent_40d: 10/10 cand. columns inside ref",
+    "elki__snn_10-relevant_10d: identical rows (100%, chance 0%); z-scored rows (100%, chance 0%); 10/10 cand. columns inside ref; 10/10 ref columns inside cand.",
+    "elki__snn_10-relevant_40d: 10/10 cand. columns inside ref",
+    "elki__snn_all-dependent_10d: identical rows (100%, chance 0%); z-scored rows (100%, chance 0%); 10/10 cand. columns inside ref; 10/10 ref columns inside cand.",
+    "elki__snn_all-dependent_40d: 10/10 cand. columns inside ref",
+    "elki__snn_all-relevant_10d: identical rows (100%, chance 0%); z-scored rows (100%, chance 0%); 10/10 cand. columns inside ref; 10/10 ref columns inside cand.",
+    "elki__snn_all-relevant_40d: 10/10 cand. columns inside ref"
+   ],
+   "auto": "keep",
+   "verdict": "drop",
+   "reason": "internal: identical to elki__snn_all-relevant_10d"
+  },
+  {
+   "name": "elki__snn_10-dependent_40d",
+   "group": "elki",
+   "n": 10000,
+   "d": 40,
+   "K": 100,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "cand:elki__snn_10-relevant_40d",
+    "cand:elki__snn_all-dependent_40d",
+    "cand:elki__snn_all-relevant_40d"
+   ],
+   "content_hits": [],
+   "internal_hits": [
+    "elki__snn_10-dependent_10d: 10/10 ref columns inside cand.",
+    "elki__snn_10-relevant_10d: 10/10 ref columns inside cand.",
+    "elki__snn_all-dependent_10d: 10/10 ref columns inside cand.",
+    "elki__snn_all-relevant_10d: 10/10 ref columns inside cand."
+   ],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "elki__snn_10-relevant_10d",
+   "group": "elki",
+   "n": 10000,
+   "d": 10,
+   "K": 100,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "cand:elki__snn_10-dependent_10d",
+    "cand:elki__snn_all-dependent_10d",
+    "cand:elki__snn_all-relevant_10d"
+   ],
+   "content_hits": [],
+   "internal_hits": [
+    "elki__snn_10-dependent_10d: identical rows (100%, chance 0%); z-scored rows (100%, chance 0%); 10/10 cand. columns inside ref; 10/10 ref columns inside cand.",
+    "elki__snn_10-dependent_40d: 10/10 cand. columns inside ref",
+    "elki__snn_10-relevant_40d: 10/10 cand. columns inside ref",
+    "elki__snn_all-dependent_10d: identical rows (100%, chance 0%); z-scored rows (100%, chance 0%); 10/10 cand. columns inside ref; 10/10 ref columns inside cand.",
+    "elki__snn_all-dependent_40d: 10/10 cand. columns inside ref",
+    "elki__snn_all-relevant_10d: identical rows (100%, chance 0%); z-scored rows (100%, chance 0%); 10/10 cand. columns inside ref; 10/10 ref columns inside cand.",
+    "elki__snn_all-relevant_40d: 10/10 cand. columns inside ref"
+   ],
+   "auto": "keep",
+   "verdict": "drop",
+   "reason": "internal: identical to elki__snn_all-relevant_10d (families differ only after column 10)"
+  },
+  {
+   "name": "elki__snn_10-relevant_40d",
+   "group": "elki",
+   "n": 10000,
+   "d": 40,
+   "K": 100,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "cand:elki__snn_10-dependent_40d",
+    "cand:elki__snn_all-dependent_40d",
+    "cand:elki__snn_all-relevant_40d"
+   ],
+   "content_hits": [],
+   "internal_hits": [
+    "elki__snn_10-dependent_10d: 10/10 ref columns inside cand.",
+    "elki__snn_10-relevant_10d: 10/10 ref columns inside cand.",
+    "elki__snn_all-dependent_10d: 10/10 ref columns inside cand.",
+    "elki__snn_all-relevant_10d: 10/10 ref columns inside cand."
+   ],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "elki__snn_all-dependent_10d",
+   "group": "elki",
+   "n": 10000,
+   "d": 10,
+   "K": 100,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "cand:elki__snn_10-dependent_10d",
+    "cand:elki__snn_10-relevant_10d",
+    "cand:elki__snn_all-relevant_10d"
+   ],
+   "content_hits": [],
+   "internal_hits": [
+    "elki__snn_10-dependent_10d: identical rows (100%, chance 0%); z-scored rows (100%, chance 0%); 10/10 cand. columns inside ref; 10/10 ref columns inside cand.",
+    "elki__snn_10-dependent_40d: 10/10 cand. columns inside ref",
+    "elki__snn_10-relevant_10d: identical rows (100%, chance 0%); z-scored rows (100%, chance 0%); 10/10 cand. columns inside ref; 10/10 ref columns inside cand.",
+    "elki__snn_10-relevant_40d: 10/10 cand. columns inside ref",
+    "elki__snn_all-dependent_40d: 10/10 cand. columns inside ref",
+    "elki__snn_all-relevant_10d: identical rows (100%, chance 0%); z-scored rows (100%, chance 0%); 10/10 cand. columns inside ref; 10/10 ref columns inside cand.",
+    "elki__snn_all-relevant_40d: 10/10 cand. columns inside ref"
+   ],
+   "auto": "keep",
+   "verdict": "drop",
+   "reason": "internal: identical to elki__snn_all-relevant_10d"
+  },
+  {
+   "name": "elki__snn_all-dependent_40d",
+   "group": "elki",
+   "n": 10000,
+   "d": 40,
+   "K": 100,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "cand:elki__snn_10-dependent_40d",
+    "cand:elki__snn_10-relevant_40d",
+    "cand:elki__snn_all-relevant_40d"
+   ],
+   "content_hits": [],
+   "internal_hits": [
+    "elki__snn_10-dependent_10d: 10/10 ref columns inside cand.",
+    "elki__snn_10-relevant_10d: 10/10 ref columns inside cand.",
+    "elki__snn_all-dependent_10d: 10/10 ref columns inside cand.",
+    "elki__snn_all-relevant_10d: 10/10 ref columns inside cand."
+   ],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "elki__snn_all-relevant_10d",
+   "group": "elki",
+   "n": 10000,
+   "d": 10,
+   "K": 100,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "cand:elki__snn_10-dependent_10d",
+    "cand:elki__snn_10-relevant_10d",
+    "cand:elki__snn_all-dependent_10d"
+   ],
+   "content_hits": [],
+   "internal_hits": [
+    "elki__snn_10-dependent_10d: identical rows (100%, chance 0%); z-scored rows (100%, chance 0%); 10/10 cand. columns inside ref; 10/10 ref columns inside cand.",
+    "elki__snn_10-dependent_40d: 10/10 cand. columns inside ref",
+    "elki__snn_10-relevant_10d: identical rows (100%, chance 0%); z-scored rows (100%, chance 0%); 10/10 cand. columns inside ref; 10/10 ref columns inside cand.",
+    "elki__snn_10-relevant_40d: 10/10 cand. columns inside ref",
+    "elki__snn_all-dependent_10d: identical rows (100%, chance 0%); z-scored rows (100%, chance 0%); 10/10 cand. columns inside ref; 10/10 ref columns inside cand.",
+    "elki__snn_all-dependent_40d: 10/10 cand. columns inside ref",
+    "elki__snn_all-relevant_40d: 10/10 cand. columns inside ref"
+   ],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "elki__snn_all-relevant_40d",
+   "group": "elki",
+   "n": 10000,
+   "d": 40,
+   "K": 100,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "cand:elki__snn_10-dependent_40d",
+    "cand:elki__snn_10-relevant_40d",
+    "cand:elki__snn_all-dependent_40d"
+   ],
+   "content_hits": [],
+   "internal_hits": [
+    "elki__snn_10-dependent_10d: 10/10 ref columns inside cand.",
+    "elki__snn_10-relevant_10d: 10/10 ref columns inside cand.",
+    "elki__snn_all-dependent_10d: 10/10 ref columns inside cand.",
+    "elki__snn_all-relevant_10d: 10/10 ref columns inside cand."
+   ],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "elki__snn_cyc-relevant_10d",
+   "group": "elki",
+   "n": 1000,
+   "d": 10,
+   "K": 10,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [
+    "elki__snn_cyc-relevant_40d: 10/10 cand. columns inside ref"
+   ],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "elki__snn_cyc-relevant_40d",
+   "group": "elki",
+   "n": 1000,
+   "d": 40,
+   "K": 10,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [
+    "elki__snn_cyc-relevant_10d: 10/10 ref columns inside cand."
+   ],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "elki__snn_half-relevant_10d",
+   "group": "elki",
+   "n": 10000,
+   "d": 10,
+   "K": 100,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [
+    "elki__snn_half-relevant_40d: 7/10 cand. columns inside ref"
+   ],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "elki__snn_half-relevant_40d",
+   "group": "elki",
+   "n": 10000,
+   "d": 40,
+   "K": 100,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [
+    "elki__snn_half-relevant_10d: 7/10 ref columns inside cand."
+   ],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "cran__fcps_lsun3d",
+   "group": "synthetic",
+   "n": 404,
+   "d": 3,
+   "K": 3,
+   "noise": 4,
+   "name_hits": [
+    "dev:fcps__lsun"
+   ],
+   "size_hits": [],
+   "content_hits": [
+    "dev:fcps__lsun: 2/3 cand. columns inside ref; 2/2 ref columns inside cand."
+   ],
+   "internal_hits": [
+    "barton__lsun: 2/3 cand. columns inside ref; 2/2 ref columns inside cand."
+   ],
+   "auto": "drop",
+   "verdict": "drop",
+   "reason": "content match with used data"
+  },
+  {
+   "name": "cran__mclust_cross",
+   "group": "synthetic",
+   "n": 500,
+   "d": 2,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [
+    "dev:wut__cross"
+   ],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "review",
+   "verdict": "keep",
+   "reason": "name hint only; content tests find no shared points (different data) (dev wut__cross)"
+  },
+  {
+   "name": "cran__coffee",
+   "group": "real",
+   "n": 43,
+   "d": 12,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "cran__flea",
+   "group": "real",
+   "n": 74,
+   "d": 6,
+   "K": 3,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "cran__swiss_banknote",
+   "group": "real",
+   "n": 200,
+   "d": 6,
+   "K": 2,
+   "noise": 0,
+   "name_hits": [
+    "pool:1462 (banknote-authentication)",
+    "banned:48188 (TabClustPFN-uci-banknote-v1-b35c1796)",
+    "test:tabclustpfn/banknote",
+    "poolname:1462 (banknote-authentication)",
+    "poolname:48188 (TabClustPFN-uci-banknote-v1-b35c1796)"
+   ],
+   "size_hits": [
+    "dev:graves__dense"
+   ],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "review",
+   "verdict": "keep",
+   "reason": "Swiss banknotes (Flury & Riedwyl 1988, 6 size measurements); not the UCI banknote-authentication wavelet data in the pool / TabClustPFN"
+  },
+  {
+   "name": "rdatasets__crabs",
+   "group": "real",
+   "n": 200,
+   "d": 5,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "rdatasets__diabetes_reaven_miller",
+   "group": "real",
+   "n": 145,
+   "d": 5,
+   "K": 3,
+   "noise": 0,
+   "name_hits": [
+    "pool:37 (diabetes)",
+    "poolname:37 (diabetes)"
+   ],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "review",
+   "verdict": "keep",
+   "reason": "Reaven & Miller (1979) chemical diabetes, 145 x 5; not the Pima 'diabetes' (OpenML 37) in the pool"
+  },
+  {
+   "name": "rdatasets__hawks",
+   "group": "real",
+   "n": 891,
+   "d": 5,
+   "K": 3,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "rdatasets__olive",
+   "group": "real",
+   "n": 572,
+   "d": 8,
+   "K": 3,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "uci__anuran_calls",
+   "group": "real",
+   "n": 7195,
+   "d": 22,
+   "K": 10,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "uci__dry_bean",
+   "group": "real",
+   "n": 13611,
+   "d": 16,
+   "K": 7,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  },
+  {
+   "name": "uci__wifi_localization",
+   "group": "real",
+   "n": 2000,
+   "d": 7,
+   "K": 4,
+   "noise": 0,
+   "name_hits": [],
+   "size_hits": [
+    "dev:wut__cross"
+   ],
+   "content_hits": [],
+   "internal_hits": [],
+   "auto": "keep",
+   "verdict": "keep",
+   "reason": "no overlap found"
+  }
+ ]
+}
