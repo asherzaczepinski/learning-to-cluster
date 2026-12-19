@@ -436,3 +436,10 @@ CUDA OOM at step ~1,750) + 2,435 steps (batch 3) = ~30 min of training. All mode
   (0.602 / 0.543); HDBSCAN on all points 0.580 (0.703 / 0.457).
 - Better than the point model on 2-D, worse on hi-D (coarse cubes). Dev sets max ~10k points, so scale is untested.
 Next: TTA for the grid (rotate before gridding), longer training, grid for 2-D + points for hi-D.
+
+### Dec 19 ~01:30 Scale-up results + second-test model chosen by the committed rules (final2/dev_decisions.md)
+Vast box 66743545 (deleted, verified). Big model (21.6M, from scratch, 150 min, 15% Gaussians): dev 0.612 (2-D 0.621,
+hi-D 0.603), one-cluster 98%, real hi-D 0.575 (+0.176 vs HDBSCAN on dev), but higher-D synthetic 0.893 vs s1 0.920 ->
+EXCLUDED by the rule. New ensemble members alone: 0.575; all six s1-family models: 0.596. **Winner: big + ens-all
+0.608 (2-D 0.611, hi-D 0.605), no synthetic regression.** Pre-registration of the second test committed (cd384a0)
+before any run on testsets2 (99 datasets, 66 families; H1 HDBSCAN, H2 GMM+BIC, H3 TabClustPFN, H4 s1). Running on Vast.
