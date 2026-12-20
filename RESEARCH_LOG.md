@@ -583,3 +583,13 @@ The control itself (extra training on the high-D-tilted mix + 800 sampled points
   Strongest idea of Dec 19-20; candidate for the next pre-registered test (blur choice per dataset).
 - Evolving data (evolve_data.py): champion recipe = s1's own mix; held-out half B after 60-min fine-tunes: 0.540 vs
   control recipe 0.556. No gain.
+
+### Dec 20 ~17:45 FOURTH PRE-REGISTERED TEST (final4/; plan cbe5dfd pushed before the run, deviation 5 3beaf09)
+19 real datasets (cytometry 3, scRNA-seq 5, CLIP image embeddings 6, mpnet text embeddings 5), 17 families, 3 x 800
+points + NN, ARI on all points. OURS = blur + method picker on ckpt_vbig_control_q2 (dev 0.647).
+- H1 vs GMM + BIC: -0.086 [-0.180, -0.005] **WORSE** (0.418 vs 0.504).
+- H2 vs TabClustPFN: +0.034 [-0.119, +0.198] n.s. (0.385). H3 vs HDBSCAN: +0.130 [+0.049, +0.219] BETTER (0.288).
+- H4 vs test-2 ensemble: +0.190 [+0.061, +0.317] BETTER (0.228). Claim rule (H1 and H2) NOT MET.
+By field: cytometry TabClustPFN 0.677 best; scRNA GMM 0.698; images HDBSCAN 0.540 / ours 0.529 (TabClustPFN 0.203);
+text GMM 0.358. Main model alone 0.256 -> with picker 0.418. Biggest losses: BBC News 0.017 (GMM 0.574), EuroSAT
+0.028 (0.242). Paper: new Section 7, title "Four Pre-Registered Evaluations", conclusion rewritten.
