@@ -21,6 +21,7 @@ EXTRA_RSYNC=${EXTRA_RSYNC:-}       # extra rsync filter rules, applied first (e.
 DETACH=${DETACH:-0}   # 1 = start the job and exit; the Mac can turn off. Bring results home later with cloud/collect.sh
 PULL=${PULL:-"clusterability/runs/*.pt clusterability/results/runs.*"}   # what to bring home
 MIN_TFLOPS=${MIN_TFLOPS:-60}  # GPU speed floor (RTX 4090 is about 80; 3090 about 35; 4060 Ti about 22)
+MIN_CORES=${MIN_CORES:-16}    # CPU cores floor (puzzle generation runs on the CPU)
 GO=0; [ "${1:-}" = "--go" ] && GO=1
 HERE="${LTC_HERE:-$(cd "$(dirname "$0")/.." && pwd)}"
 # safety: never upload or touch anything unless HERE really is the project folder
@@ -31,7 +32,7 @@ el(){ echo "[$(date '+%H:%M:%S')] $*" | tee -a "$LOG"; }
 vast(){ curl -s --retry 3 --max-time 40 -H "Authorization: Bearer $K" "$@"; }
 
 AVOID=""; [ -f "$HERE/cloud/avoid_machines.txt" ] && for m in $(cat "$HERE/cloud/avoid_machines.txt"); do AVOID="$AVOID\"machine_id\":{\"neq\":$m},"; done
-Q='{"rentable":{"eq":true},"rented":{"eq":false},"num_gpus":{"eq":1},"verified":{"eq":true},"gpu_ram":{"gte":16000},"total_flops":{"gte":'"$MIN_TFLOPS"'},"cpu_cores_effective":{"gte":16},"inet_down":{"gte":200},"reliability2":{"gte":0.97},"disk_space":{"gte":30},"dph_total":{"lte":'"$MAX_DPH"'},'"$AVOID"'"cuda_max_good":{"gte":12.4},"type":"on-demand","order":[["dph_total","asc"]],"limit":40}'
+Q='{"rentable":{"eq":true},"rented":{"eq":false},"num_gpus":{"eq":1},"verified":{"eq":true},"gpu_ram":{"gte":16000},"total_flops":{"gte":'"$MIN_TFLOPS"'},"cpu_cores_effective":{"gte":'"$MIN_CORES"'},"inet_down":{"gte":200},"reliability2":{"gte":0.97},"disk_space":{"gte":30},"dph_total":{"lte":'"$MAX_DPH"'},'"$AVOID"'"cuda_max_good":{"gte":12.4},"type":"on-demand","order":[["dph_total","asc"]],"limit":40}'
 export AVOID_IPS="$HERE/cloud/avoid_ips.txt"
 read -r OID GPU PRICE CORES LOC < <(vast -G "https://console.vast.ai/api/v0/bundles/" --data-urlencode "q=$Q" | python3 -c "
 import json,sys

@@ -481,3 +481,20 @@ No pre-registered claim holds ("beats HDBSCAN at scale" / "as accurate and faste
 Paper: new Section 8, title now "Three Pre-Registered Evaluations", abstract 1,899 chars.
 Launcher note: on slow connections upload only what the job needs (this job: 8 checkpoints + code, not explore/,
 realpool/, testsets/); grid.py's eval helpers need zoom/multiscale.py.
+
+### Dec 19-20 overnight: Asher's VIEWS idea (5th idea)
+Idea (Asher): squash high-D data into several low-D angles (PCA pairs, random projections), blur each into a heat map
+built from every point so big groups stand out, let attention run all around (within each view, points <-> views,
+points <-> points) and decide the groups, instead of high-D boxes.
+- Test 1, no training (proto/views.py, results/eval_views.md; 15 dev sets with 3+ features): existing grid model on
+  2-D views + a hand-written rule to combine them. One PCA view 0.289; several views 0.39-0.40 (best: 6 PCA pairs,
+  "split if a quarter of views split", blurrier 16 slices 0.398); all below grid on all dims 0.495 and s1 + NN 0.543.
+  More angles help (+0.10 over one view) and blur sometimes helps; the fixed combining rule is the weak part, which is
+  what the trained version learns.
+- Trained version (proto/views_model.py, train_views.py): 16 views (8 PCA pairs of the top-8 axes + 8 random angles),
+  32x32 heat maps at 3 blur levels, 4 meeting points in the 12-layer big model; gates start at 0 (equal to big at
+  init, checked: max diff 0.0). Views on box 66888878, CONTROL (big, same puzzles, no views) on box 66899082, both
+  RTX 4090, 8 h, batch 12, 800 labelled of 800-8,000 points, high-D-tilted mix + 15% overlapping Gaussians.
+  Checkpoints at 2/4/6/8 h scored on dev (eval_views_model.py, merged by merge_views.py). Budget cap $15 (Asher).
+- Ops: box 66888878 was restarted by its host at ~00:20 (job + auto-stop lost, relaunched); box 2's first control run
+  crashed on a missing clusterability/prior2.py (slim upload), fixed and relaunched.

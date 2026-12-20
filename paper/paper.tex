@@ -540,7 +540,11 @@ descriptive by plan.
 HDBSCAN on full data at a small, nearly constant cost, but the sample limits it: many small clusters (\texttt{birch},
 100-cluster ELKI sets) are lost before the model sees them. Grouping occupied hypercubes, our attempt to see every point,
 does not help: cells in many dimensions are either too many to attend over or too coarse.
-%GRID3%
+\paragraph{Training the grid model longer (after the test, development data only).} The 60 extra minutes of grid
+training that the laptop could not run (deviation 2) were run afterwards on a rented RTX 4090 (batch 3, 1{,}024 cells).
+On the full development datasets the result scores 0.577 against 0.575 before (2-D 0.648 vs 0.655, higher-D 0.506
+vs 0.495), and on 400-point subsamples 0.542 against 0.569. More training does not fix the grid model; its limit is
+the cells.
 
 \section{Zoom-in clustering for fixed-resolution clusterers}\label{sec:zoomall}
 Before the universal model, our 2-D clusterer failed on multi-scale data: after normalization, four tiny groups next to
