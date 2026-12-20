@@ -1,0 +1,641 @@
+{
+ "fcps/engytime (2-D)": {
+  "n": 4096,
+  "s1 (no extra training), 400 points": 0.7611705103982788,
+  "big (no extra training), 800 points": 0.8247553534684746,
+  "control, 2 h": 0.625944495652159,
+  "control, 4 h": 0.8266807699320943,
+  "control, 6 h": 0.803750981358156,
+  "control, 8 h": 0.8108991696911598
+ },
+ "fcps/hepta (3-D)": {
+  "n": 212,
+  "s1 (no extra training), 400 points": 1.0,
+  "big (no extra training), 800 points": 1.0,
+  "control, 2 h": 1.0,
+  "control, 4 h": 1.0,
+  "control, 6 h": 1.0,
+  "control, 8 h": 1.0
+ },
+ "fcps/lsun (2-D)": {
+  "n": 400,
+  "s1 (no extra training), 400 points": 0.9389808302885857,
+  "big (no extra training), 800 points": 0.6659170777650081,
+  "control, 2 h": 0.6685928386730801,
+  "control, 4 h": 0.6453124773723736,
+  "control, 6 h": 0.6528682835682501,
+  "control, 8 h": 0.6726159199576154
+ },
+ "fcps/target (2-D)": {
+  "n": 770,
+  "s1 (no extra training), 400 points": 0.9702086783899794,
+  "big (no extra training), 800 points": 0.9924558656739023,
+  "control, 2 h": 0.9702086783899794,
+  "control, 4 h": 0.9702086783899794,
+  "control, 6 h": 0.9702086783899794,
+  "control, 8 h": 0.9777426030010097
+ },
+ "fcps/twodiamonds (2-D)": {
+  "n": 800,
+  "s1 (no extra training), 400 points": 0.9812106096448243,
+  "big (no extra training), 800 points": 0.9850375245509264,
+  "control, 2 h": 0.9850375245509264,
+  "control, 4 h": 1.0,
+  "control, 6 h": 0.9850375245509264,
+  "control, 8 h": 0.9949999922070804
+ },
+ "fcps/wingnut (2-D)": {
+  "n": 1016,
+  "s1 (no extra training), 400 points": 0.39766402088160097,
+  "big (no extra training), 800 points": 0.3821803643115034,
+  "control, 2 h": 0.38448912633569227,
+  "control, 4 h": 0.43102470178570845,
+  "control, 6 h": 0.46221922158919176,
+  "control, 8 h": 0.47426482979442025
+ },
+ "graves/dense (2-D)": {
+  "n": 200,
+  "s1 (no extra training), 400 points": 1.0,
+  "big (no extra training), 800 points": 1.0,
+  "control, 2 h": 1.0,
+  "control, 4 h": 1.0,
+  "control, 6 h": 1.0,
+  "control, 8 h": 1.0
+ },
+ "graves/fuzzyx (2-D)": {
+  "n": 1000,
+  "s1 (no extra training), 400 points": 0.5247595661594331,
+  "big (no extra training), 800 points": 0.8570697824069572,
+  "control, 2 h": 0.8753687749666503,
+  "control, 4 h": 0.839867931286873,
+  "control, 6 h": 0.8664084440419714,
+  "control, 8 h": 0.8810532529491703
+ },
+ "graves/line (2-D)": {
+  "n": 250,
+  "s1 (no extra training), 400 points": 1.0,
+  "big (no extra training), 800 points": 1.0,
+  "control, 2 h": 1.0,
+  "control, 4 h": 1.0,
+  "control, 6 h": 1.0,
+  "control, 8 h": 1.0
+ },
+ "graves/parabolic (2-D)": {
+  "n": 1000,
+  "s1 (no extra training), 400 points": 0.5028394146538685,
+  "big (no extra training), 800 points": 0.0,
+  "control, 2 h": 0.21491224229280595,
+  "control, 4 h": 0.524605515455448,
+  "control, 6 h": 0.0,
+  "control, 8 h": 0.0
+ },
+ "graves/ring (2-D)": {
+  "n": 1000,
+  "s1 (no extra training), 400 points": 1.0,
+  "big (no extra training), 800 points": 1.0,
+  "control, 2 h": 1.0,
+  "control, 4 h": 1.0,
+  "control, 6 h": 1.0,
+  "control, 8 h": 1.0
+ },
+ "graves/ring_noisy (2-D)": {
+  "n": 1050,
+  "s1 (no extra training), 400 points": 1.0,
+  "big (no extra training), 800 points": 1.0,
+  "control, 2 h": 1.0,
+  "control, 4 h": 1.0,
+  "control, 6 h": 0.9993366494482444,
+  "control, 8 h": 1.0
+ },
+ "graves/ring_outliers (2-D)": {
+  "n": 1030,
+  "s1 (no extra training), 400 points": 0.9991164828355416,
+  "big (no extra training), 800 points": 0.9988640564715207,
+  "control, 2 h": 0.9988640564715207,
+  "control, 4 h": 0.992812453762021,
+  "control, 6 h": 0.9976042007705658,
+  "control, 8 h": 0.9988640564715207
+ },
+ "graves/zigzag (2-D)": {
+  "n": 250,
+  "s1 (no extra training), 400 points": 0.19693748183298762,
+  "big (no extra training), 800 points": 0.5209564289381475,
+  "control, 2 h": 0.6710962204179126,
+  "control, 4 h": 0.6563598389604866,
+  "control, 6 h": 0.5209564289381475,
+  "control, 8 h": 0.5209564289381475
+ },
+ "graves/zigzag_noisy (2-D)": {
+  "n": 300,
+  "s1 (no extra training), 400 points": 0.20990390189487196,
+  "big (no extra training), 800 points": 0.34680166203467055,
+  "control, 2 h": 0.6542863438353034,
+  "control, 4 h": 0.20488109921234254,
+  "control, 6 h": 0.22922803830302854,
+  "control, 8 h": 0.2292167528783989
+ },
+ "graves/zigzag_outliers (2-D)": {
+  "n": 280,
+  "s1 (no extra training), 400 points": 0.4807139267113308,
+  "big (no extra training), 800 points": 0.6710962204179126,
+  "control, 2 h": 0.6438499599646867,
+  "control, 4 h": 0.4801220399493286,
+  "control, 6 h": 0.6710962204179126,
+  "control, 8 h": 0.6710962204179126
+ },
+ "fcps/atom (3-D)": {
+  "n": 800,
+  "s1 (no extra training), 400 points": 0.6410986592975743,
+  "big (no extra training), 800 points": 0.6191233111421783,
+  "control, 2 h": 0.6379205317671853,
+  "control, 4 h": 1.0,
+  "control, 6 h": 0.8397673719041411,
+  "control, 8 h": 0.8537965525820157
+ },
+ "fcps/chainlink (3-D)": {
+  "n": 1000,
+  "s1 (no extra training), 400 points": 0.645874567270801,
+  "big (no extra training), 800 points": 0.6122141012402614,
+  "control, 2 h": 0.9574519790855044,
+  "control, 4 h": 0.860337356467919,
+  "control, 6 h": 0.5025101389939545,
+  "control, 8 h": 0.3841989434714512
+ },
+ "fcps/tetra (3-D)": {
+  "n": 400,
+  "s1 (no extra training), 400 points": 1.0,
+  "big (no extra training), 800 points": 1.0,
+  "control, 2 h": 0.9867009000400982,
+  "control, 4 h": 1.0,
+  "control, 6 h": 1.0,
+  "control, 8 h": 1.0
+ },
+ "uci/ecoli (7-D)": {
+  "n": 336,
+  "s1 (no extra training), 400 points": 0.7413018031557955,
+  "big (no extra training), 800 points": 0.6939427696287451,
+  "control, 2 h": 0.03805441187768192,
+  "control, 4 h": 0.4362126835747506,
+  "control, 6 h": 0.6967034736950671,
+  "control, 8 h": 0.7203512358447858
+ },
+ "uci/glass (9-D)": {
+  "n": 214,
+  "s1 (no extra training), 400 points": 0.18614084477010626,
+  "big (no extra training), 800 points": 0.2593444801338649,
+  "control, 2 h": 0.16362453546166753,
+  "control, 4 h": 0.22134223124416874,
+  "control, 6 h": 0.25944870369326894,
+  "control, 8 h": 0.23586794439060452
+ },
+ "uci/ionosphere (16-D)": {
+  "n": 351,
+  "s1 (no extra training), 400 points": 0.1678911299798468,
+  "big (no extra training), 800 points": 0.22274195238594252,
+  "control, 2 h": 0.22958790083715083,
+  "control, 4 h": 0.2696545374101666,
+  "control, 6 h": 0.14695519935014026,
+  "control, 8 h": 0.16953158115336983
+ },
+ "uci/sonar (16-D)": {
+  "n": 208,
+  "s1 (no extra training), 400 points": -0.000990238735066777,
+  "big (no extra training), 800 points": -0.00027932839387105656,
+  "control, 2 h": 0.0031284518167902426,
+  "control, 4 h": 0.006613574222232097,
+  "control, 6 h": 0.009639911075958683,
+  "control, 8 h": 0.00410613685529629
+ },
+ "uci/statlog (16-D)": {
+  "n": 2310,
+  "s1 (no extra training), 400 points": 0.3648756906232105,
+  "big (no extra training), 800 points": 0.42376315401319037,
+  "control, 2 h": 0.40554357621601156,
+  "control, 4 h": 0.28185981414392464,
+  "control, 6 h": 0.41552244524812726,
+  "control, 8 h": 0.3165317616081611
+ },
+ "uci/wdbc (16-D)": {
+  "n": 569,
+  "s1 (no extra training), 400 points": 0.0,
+  "big (no extra training), 800 points": 0.0,
+  "control, 2 h": 0.0,
+  "control, 4 h": 0.0,
+  "control, 6 h": 0.0,
+  "control, 8 h": 0.0
+ },
+ "uci/wine (13-D)": {
+  "n": 178,
+  "s1 (no extra training), 400 points": 0.6645529622025925,
+  "big (no extra training), 800 points": 0.8617347514017154,
+  "control, 2 h": 0.6984438746619205,
+  "control, 4 h": 0.7767083829438572,
+  "control, 6 h": 0.6777795059518444,
+  "control, 8 h": 0.7077637193261371
+ },
+ "uci/yeast (8-D)": {
+  "n": 1484,
+  "s1 (no extra training), 400 points": 0.0,
+  "big (no extra training), 800 points": 0.0,
+  "control, 2 h": 0.007684888068706884,
+  "control, 4 h": 0.0,
+  "control, 6 h": 0.0,
+  "control, 8 h": 0.0
+ },
+ "other/chameleon_t4_8k (2-D)": {
+  "n": 8000,
+  "s1 (no extra training), 400 points": 0.3363661368669617,
+  "big (no extra training), 800 points": 0.0,
+  "control, 2 h": 0.31577496192814375,
+  "control, 4 h": 0.0,
+  "control, 6 h": 0.0,
+  "control, 8 h": 0.0
+ },
+ "other/chameleon_t5_8k (2-D)": {
+  "n": 8000,
+  "s1 (no extra training), 400 points": 0.38795599640808476,
+  "big (no extra training), 800 points": 0.2822084107365795,
+  "control, 2 h": 0.8319273584482015,
+  "control, 4 h": 0.7449971021653945,
+  "control, 6 h": 0.7960206286054917,
+  "control, 8 h": 0.7818684403804627
+ },
+ "other/chameleon_t7_10k (2-D)": {
+  "n": 10000,
+  "s1 (no extra training), 400 points": 0.0,
+  "big (no extra training), 800 points": 0.08719069134487532,
+  "control, 2 h": 0.21455278573149675,
+  "control, 4 h": 0.20632350825938742,
+  "control, 6 h": 0.30950988917248495,
+  "control, 8 h": 0.23099132892002472
+ },
+ "other/chameleon_t8_8k (2-D)": {
+  "n": 8000,
+  "s1 (no extra training), 400 points": 0.0,
+  "big (no extra training), 800 points": 0.0,
+  "control, 2 h": 0.14178746263387432,
+  "control, 4 h": 0.14366162827364148,
+  "control, 6 h": 0.0,
+  "control, 8 h": 0.0
+ },
+ "other/hdbscan (2-D)": {
+  "n": 2309,
+  "s1 (no extra training), 400 points": 0.6149879059675446,
+  "big (no extra training), 800 points": 0.7276040035572517,
+  "control, 2 h": 0.6731218176809487,
+  "control, 4 h": 0.7573705726137733,
+  "control, 6 h": 0.7206337269043881,
+  "control, 8 h": 0.7279318641241185
+ },
+ "other/square (2-D)": {
+  "n": 1000,
+  "s1 (no extra training), 400 points": 0.0,
+  "big (no extra training), 800 points": 1.0,
+  "control, 2 h": 0.3333333333333333,
+  "control, 4 h": 0.7676093752347195,
+  "control, 6 h": 0.0,
+  "control, 8 h": 0.0
+ },
+ "sipu/a1 (2-D)": {
+  "n": 3000,
+  "s1 (no extra training), 400 points": 0.483970285412401,
+  "big (no extra training), 800 points": 0.49850227009399495,
+  "control, 2 h": 0.3472648182305193,
+  "control, 4 h": 0.33956604997403045,
+  "control, 6 h": 0.817649172388383,
+  "control, 8 h": 0.7598606076300091
+ },
+ "sipu/a2 (2-D)": {
+  "n": 5250,
+  "s1 (no extra training), 400 points": 0.07595297622988763,
+  "big (no extra training), 800 points": 0.0,
+  "control, 2 h": 0.8925376710855805,
+  "control, 4 h": 0.911835255493595,
+  "control, 6 h": 0.8206924790494488,
+  "control, 8 h": 0.9008382180945932
+ },
+ "sipu/a3 (2-D)": {
+  "n": 7500,
+  "s1 (no extra training), 400 points": 0.010345232203877145,
+  "big (no extra training), 800 points": 0.0,
+  "control, 2 h": 0.9246283396525238,
+  "control, 4 h": 0.8506145957081214,
+  "control, 6 h": 0.0,
+  "control, 8 h": 0.0
+ },
+ "sipu/aggregation (2-D)": {
+  "n": 788,
+  "s1 (no extra training), 400 points": 0.9415865368902181,
+  "big (no extra training), 800 points": 0.9890923976611328,
+  "control, 2 h": 0.9934673139347668,
+  "control, 4 h": 0.9633542985788189,
+  "control, 6 h": 0.9782916788545775,
+  "control, 8 h": 0.9876352248095112
+ },
+ "sipu/compound (2-D)": {
+  "n": 399,
+  "s1 (no extra training), 400 points": 0.9102588122723697,
+  "big (no extra training), 800 points": 0.8619284625230264,
+  "control, 2 h": 0.8662825792629314,
+  "control, 4 h": 0.8662825792629314,
+  "control, 6 h": 0.8619284625230264,
+  "control, 8 h": 0.8662825792629314
+ },
+ "sipu/d31 (2-D)": {
+  "n": 3100,
+  "s1 (no extra training), 400 points": 0.8885002127391738,
+  "big (no extra training), 800 points": 0.9073545457276899,
+  "control, 2 h": 0.919686669893936,
+  "control, 4 h": 0.9216590133012789,
+  "control, 6 h": 0.9040184263041618,
+  "control, 8 h": 0.9237210079506903
+ },
+ "sipu/flame (2-D)": {
+  "n": 240,
+  "s1 (no extra training), 400 points": 0.9017631853558535,
+  "big (no extra training), 800 points": 0.9017631853558535,
+  "control, 2 h": 0.9666558009707376,
+  "control, 4 h": 0.9438653580716706,
+  "control, 6 h": 0.9666558009707376,
+  "control, 8 h": 0.0
+ },
+ "sipu/jain (2-D)": {
+  "n": 373,
+  "s1 (no extra training), 400 points": 1.0,
+  "big (no extra training), 800 points": 1.0,
+  "control, 2 h": 1.0,
+  "control, 4 h": 1.0,
+  "control, 6 h": 1.0,
+  "control, 8 h": 1.0
+ },
+ "sipu/pathbased (2-D)": {
+  "n": 300,
+  "s1 (no extra training), 400 points": 0.6311485039812351,
+  "big (no extra training), 800 points": 0.7627699406875362,
+  "control, 2 h": 0.7859631524571867,
+  "control, 4 h": 0.7763196175166095,
+  "control, 6 h": 0.7926688253095073,
+  "control, 8 h": 0.7912077568792958
+ },
+ "sipu/r15 (2-D)": {
+  "n": 600,
+  "s1 (no extra training), 400 points": 0.9832342218413928,
+  "big (no extra training), 800 points": 0.9927781994136303,
+  "control, 2 h": 0.9823062200737246,
+  "control, 4 h": 0.9927781994136303,
+  "control, 6 h": 0.9927781994136303,
+  "control, 8 h": 0.9927781994136303
+ },
+ "sipu/s1 (2-D)": {
+  "n": 5000,
+  "s1 (no extra training), 400 points": 0.982931631726213,
+  "big (no extra training), 800 points": 0.9813921509487841,
+  "control, 2 h": 0.9815169833391453,
+  "control, 4 h": 0.9821357519558344,
+  "control, 6 h": 0.9789017545007694,
+  "control, 8 h": 0.9815233264235462
+ },
+ "sipu/s2 (2-D)": {
+  "n": 5000,
+  "s1 (no extra training), 400 points": 0.9051702670136264,
+  "big (no extra training), 800 points": 0.908312852557906,
+  "control, 2 h": 0.9086654752450526,
+  "control, 4 h": 0.9118539689964166,
+  "control, 6 h": 0.9110258913251209,
+  "control, 8 h": 0.908505207521546
+ },
+ "sipu/s3 (2-D)": {
+  "n": 5000,
+  "s1 (no extra training), 400 points": 0.628861785156554,
+  "big (no extra training), 800 points": 0.6544892433022937,
+  "control, 2 h": 0.6485882633995312,
+  "control, 4 h": 0.6582691893479519,
+  "control, 6 h": 0.6533853398652854,
+  "control, 8 h": 0.6631887911976223
+ },
+ "sipu/s4 (2-D)": {
+  "n": 5000,
+  "s1 (no extra training), 400 points": 0.49721945411568697,
+  "big (no extra training), 800 points": 0.554920699045065,
+  "control, 2 h": 0.5186252268024233,
+  "control, 4 h": 0.5280706459956822,
+  "control, 6 h": 0.553084115787171,
+  "control, 8 h": 0.5441564876538075
+ },
+ "sipu/spiral (2-D)": {
+  "n": 312,
+  "s1 (no extra training), 400 points": -0.0042899879558487754,
+  "big (no extra training), 800 points": -0.0008489874096091707,
+  "control, 2 h": -0.004675443319993945,
+  "control, 4 h": 0.0003594205622682747,
+  "control, 6 h": -0.0033842770234395934,
+  "control, 8 h": -0.004927128084754643
+ },
+ "sipu/unbalance (2-D)": {
+  "n": 6500,
+  "s1 (no extra training), 400 points": 0.9884431988840294,
+  "big (no extra training), 800 points": 0.9884431988840294,
+  "control, 2 h": 0.9915219387159885,
+  "control, 4 h": 0.9930582440121064,
+  "control, 6 h": 0.9884431988840294,
+  "control, 8 h": 0.9907499530028993
+ },
+ "wut/circles (2-D)": {
+  "n": 4000,
+  "s1 (no extra training), 400 points": 1.0,
+  "big (no extra training), 800 points": 1.0,
+  "control, 2 h": 1.0,
+  "control, 4 h": 1.0,
+  "control, 6 h": 0.5554443888610973,
+  "control, 8 h": 1.0
+ },
+ "wut/cross (2-D)": {
+  "n": 2000,
+  "s1 (no extra training), 400 points": 0.0,
+  "big (no extra training), 800 points": 0.0,
+  "control, 2 h": 0.0,
+  "control, 4 h": 0.0,
+  "control, 6 h": 0.0,
+  "control, 8 h": 0.0
+ },
+ "wut/graph (2-D)": {
+  "n": 2500,
+  "s1 (no extra training), 400 points": 0.0,
+  "big (no extra training), 800 points": 0.0,
+  "control, 2 h": 0.324501885332624,
+  "control, 4 h": 0.007896854813469462,
+  "control, 6 h": 0.0,
+  "control, 8 h": 0.0
+ },
+ "wut/isolation (2-D)": {
+  "n": 9000,
+  "s1 (no extra training), 400 points": 0.9659330975418436,
+  "big (no extra training), 800 points": 0.9957892976727883,
+  "control, 2 h": 0.9957892976727883,
+  "control, 4 h": 0.9879493191183424,
+  "control, 6 h": 0.9957892976727883,
+  "control, 8 h": 0.9957892976727883
+ },
+ "wut/labirynth (2-D)": {
+  "n": 3546,
+  "s1 (no extra training), 400 points": 0.0,
+  "big (no extra training), 800 points": 0.13575179062292497,
+  "control, 2 h": 0.1548338338851557,
+  "control, 4 h": 0.16289729770110964,
+  "control, 6 h": 0.0,
+  "control, 8 h": 0.08263951418751295
+ },
+ "wut/mk1 (2-D)": {
+  "n": 300,
+  "s1 (no extra training), 400 points": 0.9899831669528852,
+  "big (no extra training), 800 points": 0.9899831669528852,
+  "control, 2 h": 0.9899831669528852,
+  "control, 4 h": 0.9899831669528852,
+  "control, 6 h": 0.9899831669528852,
+  "control, 8 h": 0.9899831669528852
+ },
+ "wut/mk2 (2-D)": {
+  "n": 1000,
+  "s1 (no extra training), 400 points": 0.00844246334413038,
+  "big (no extra training), 800 points": 0.001929823218531285,
+  "control, 2 h": 0.0032384810983396538,
+  "control, 4 h": 3.7628884204585255e-05,
+  "control, 6 h": 0.00520577807660409,
+  "control, 8 h": 0.002295278239573231
+ },
+ "wut/mk3 (3-D)": {
+  "n": 600,
+  "s1 (no extra training), 400 points": 0.8480095863162713,
+  "big (no extra training), 800 points": 0.841459507846969,
+  "control, 2 h": 0.8648478623262364,
+  "control, 4 h": 0.867355410496711,
+  "control, 6 h": 0.877740055678915,
+  "control, 8 h": 0.8673049247290883
+ },
+ "wut/mk4 (3-D)": {
+  "n": 1500,
+  "s1 (no extra training), 400 points": 0.8015697239692807,
+  "big (no extra training), 800 points": 0.9913572388416324,
+  "control, 2 h": 0.8011242241763008,
+  "control, 4 h": 0.9668436286212289,
+  "control, 6 h": 0.9765594504492974,
+  "control, 8 h": 0.9973655538286635
+ },
+ "wut/olympic (2-D)": {
+  "n": 5000,
+  "s1 (no extra training), 400 points": 0.0003766230049771576,
+  "big (no extra training), 800 points": 0.0,
+  "control, 2 h": 0.03197840027655487,
+  "control, 4 h": 0.0,
+  "control, 6 h": 0.0,
+  "control, 8 h": 0.0
+ },
+ "wut/smile (2-D)": {
+  "n": 1000,
+  "s1 (no extra training), 400 points": 0.9863506352486563,
+  "big (no extra training), 800 points": 1.0,
+  "control, 2 h": 1.0,
+  "control, 4 h": 0.9274035317200785,
+  "control, 6 h": 1.0,
+  "control, 8 h": 1.0
+ },
+ "wut/stripes (2-D)": {
+  "n": 5000,
+  "s1 (no extra training), 400 points": 0.0,
+  "big (no extra training), 800 points": 0.006083969198454265,
+  "control, 2 h": 0.008539259305545792,
+  "control, 4 h": 0.0,
+  "control, 6 h": 0.0,
+  "control, 8 h": 0.002003534128253855
+ },
+ "wut/trajectories (2-D)": {
+  "n": 10000,
+  "s1 (no extra training), 400 points": 0.673325320192253,
+  "big (no extra training), 800 points": 0.9019429587358232,
+  "control, 2 h": 0.796884937866749,
+  "control, 4 h": 0.9105686693370035,
+  "control, 6 h": 0.7770631556329155,
+  "control, 8 h": 0.7730850651905365
+ },
+ "wut/trapped_lovers (3-D)": {
+  "n": 5000,
+  "s1 (no extra training), 400 points": 0.7502309283456018,
+  "big (no extra training), 800 points": 0.8466046825616006,
+  "control, 2 h": 0.6392820133370475,
+  "control, 4 h": 0.8466046825616006,
+  "control, 6 h": 1.0,
+  "control, 8 h": 1.0
+ },
+ "wut/twosplashes (2-D)": {
+  "n": 400,
+  "s1 (no extra training), 400 points": 0.0,
+  "big (no extra training), 800 points": 0.0,
+  "control, 2 h": 0.0,
+  "control, 4 h": 0.0,
+  "control, 6 h": 0.0,
+  "control, 8 h": 0.0
+ },
+ "wut/windows (2-D)": {
+  "n": 2977,
+  "s1 (no extra training), 400 points": 0.07744037696496225,
+  "big (no extra training), 800 points": 0.06638800704218084,
+  "control, 2 h": 0.06239523949230655,
+  "control, 4 h": 0.06484559493113189,
+  "control, 6 h": 0.06527842119924042,
+  "control, 8 h": 0.06007698564017113
+ },
+ "wut/x1 (2-D)": {
+  "n": 120,
+  "s1 (no extra training), 400 points": 1.0,
+  "big (no extra training), 800 points": 1.0,
+  "control, 2 h": 1.0,
+  "control, 4 h": 1.0,
+  "control, 6 h": 1.0,
+  "control, 8 h": 1.0
+ },
+ "wut/x2 (2-D)": {
+  "n": 120,
+  "s1 (no extra training), 400 points": 0.6259981320840146,
+  "big (no extra training), 800 points": 0.4279026648967022,
+  "control, 2 h": 0.7301097904589177,
+  "control, 4 h": 0.7584945412233012,
+  "control, 6 h": 0.7494247502078749,
+  "control, 8 h": 0.7598288702265886
+ },
+ "wut/x3 (2-D)": {
+  "n": 185,
+  "s1 (no extra training), 400 points": 0.8915850336491505,
+  "big (no extra training), 800 points": 0.8269190156443315,
+  "control, 2 h": 0.8119351660653019,
+  "control, 4 h": 0.9015272671598488,
+  "control, 6 h": 0.8191934617570064,
+  "control, 8 h": 0.8400816777981027
+ },
+ "wut/z1 (2-D)": {
+  "n": 192,
+  "s1 (no extra training), 400 points": 0.803752145467071,
+  "big (no extra training), 800 points": 0.8030324982643248,
+  "control, 2 h": 0.8140455472949139,
+  "control, 4 h": 0.802314887949224,
+  "control, 6 h": 0.8584073457636737,
+  "control, 8 h": 0.8570590383590678
+ },
+ "wut/z2 (2-D)": {
+  "n": 900,
+  "s1 (no extra training), 400 points": 0.9451724902832481,
+  "big (no extra training), 800 points": 0.9568976874099141,
+  "control, 2 h": 0.9947456381343186,
+  "control, 4 h": 0.9755756808392152,
+  "control, 6 h": 0.9787327166908913,
+  "control, 8 h": 0.9964947168927284
+ },
+ "wut/z3 (2-D)": {
+  "n": 1000,
+  "s1 (no extra training), 400 points": 0.9759123471732143,
+  "big (no extra training), 800 points": 0.9995243777504861,
+  "control, 2 h": 0.9905135851798526,
+  "control, 4 h": 0.9968324008915886,
+  "control, 6 h": 0.9984118631273496,
+  "control, 8 h": 0.9992059315636749
+ }
+}

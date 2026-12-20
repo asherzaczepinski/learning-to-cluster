@@ -567,3 +567,10 @@ Dev split by family: half A (train/evolve) / half B (held out). 400 points, 8 vi
   0.601 / 0.592. Fair control (big trained 8 h without views) stuck on box 66899082 (GPU rented by someone else).
 - Blur + method picker (box 66998721): synthetic held-out: picker 0.848 < always-s1 0.864; dev results on that box,
   also waiting for its GPU.
+
+### Dec 20 ~14:20 Views and graphs vs their FAIR control (box 66899082 came back; results verified, box deleted)
+Control = big model, same puzzles + time, no views/graphs (800 pts). Control dev: 2/4/6/8 h 0.584 / **0.618** / 0.593 /
+0.584 (big untrained at 800 pts 0.587; s1 at 400 pts 0.556). Views minus control: 2 h -0.017 [-0.069, +0.032], 4 h
+-0.026 [-0.090, +0.023], 6 h +0.009 [-0.026, +0.046], 8 h +0.007 [-0.020, +0.037]. Graphs minus control: 2 h -0.032
+[-0.118, +0.039], 4 h -0.039 [-0.092, +0.010]. **Neither idea helps; the apparent gains were the extra training.**
+The control itself (extra training on the high-D-tilted mix + 800 sampled points) is the useful finding.
