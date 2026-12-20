@@ -507,3 +507,12 @@ ICA beats raw features in 2-D (0.471 vs 0.387 at the best settings), so the tran
 valley on any single axis (rings, curves, touching groups) are lost, and in high-D the codes fragment (2 bumps on 16
 axes = up to 65,536 codes). Negative as a hand-made algorithm. Possible learned version: one token per feature
 (its histogram), attention across features = covariance; close to TabPFN-style feature attention, check prior work.
+
+### Dec 20 ~06:10 Asher's 7th idea: cluster in EVERY 2-D feature pair, focus, combine (proto/pairs2d.py)
+Quick test, no training, 15 dev sets with 3+ features, 3 samples of 400 points: s1 in every feature pair (3-120
+planes), plane "clearness" = spread of its pair probabilities; 4 hand-made combining rules fixed before running.
+Mean ARI: s1 on all features at once 0.525; all pairs 0.419; top-k 0.504; weighted 0.510; **top-k + s1 0.571**.
+top-k + s1 vs s1: +0.046 [-0.011, +0.112] (bootstrap over datasets, not significant, best of 4 rules); all of it from
+the 3-D sets (+0.106: atom 0.66 -> 1.00, chainlink 0.56 -> 0.89, mk4 0.82 -> 0.99; mk3 -0.08), none on 7-16-D
+(-0.006). Averaging every pair fails (ecoli 0.74 -> 0.04): focus is essential. Next if pursued: a transformer that
+learns which planes to trust (plane tokens) and tests on more high-D data.

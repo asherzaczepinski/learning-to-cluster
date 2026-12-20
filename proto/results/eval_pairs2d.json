@@ -1,0 +1,152 @@
+{
+ "fcps/hepta (3-D)": {
+  "n": 212,
+  "D": 3,
+  "pairs": 3,
+  "s1, all features at once": 1.0,
+  "all pairs": 1.0,
+  "top-k": 1.0,
+  "weighted": 1.0,
+  "top-k + s1": 1.0
+ },
+ "fcps/atom (3-D)": {
+  "n": 800,
+  "D": 3,
+  "pairs": 3,
+  "s1, all features at once": 0.6611453166441139,
+  "all pairs": 0.9167398704900638,
+  "top-k": 0.9167398704900638,
+  "weighted": 0.8114630918466105,
+  "top-k + s1": 1.0
+ },
+ "fcps/chainlink (3-D)": {
+  "n": 1000,
+  "D": 3,
+  "pairs": 3,
+  "s1, all features at once": 0.5643689958720306,
+  "all pairs": 0.6587066998793273,
+  "top-k": 0.6587066998793273,
+  "weighted": 0.9369716320726491,
+  "top-k + s1": 0.8875332417445371
+ },
+ "fcps/tetra (3-D)": {
+  "n": 400,
+  "D": 3,
+  "pairs": 3,
+  "s1, all features at once": 1.0,
+  "all pairs": 1.0,
+  "top-k": 1.0,
+  "weighted": 1.0,
+  "top-k + s1": 1.0
+ },
+ "uci/ecoli (7-D)": {
+  "n": 336,
+  "D": 7,
+  "pairs": 21,
+  "s1, all features at once": 0.7413018031557955,
+  "all pairs": 0.03797812133245865,
+  "top-k": 0.7011199697267597,
+  "weighted": 0.4613153847682127,
+  "top-k + s1": 0.7285571234460545
+ },
+ "uci/glass (9-D)": {
+  "n": 214,
+  "D": 9,
+  "pairs": 36,
+  "s1, all features at once": 0.18614084477010626,
+  "all pairs": 0.0,
+  "top-k": 0.10382930130700968,
+  "weighted": 0.09602678809460359,
+  "top-k + s1": 0.19855922894069988
+ },
+ "uci/ionosphere (16-D)": {
+  "n": 351,
+  "D": 16,
+  "pairs": 120,
+  "s1, all features at once": 0.1678911299798468,
+  "all pairs": 0.0,
+  "top-k": 0.0,
+  "weighted": 0.2028883725447713,
+  "top-k + s1": 0.16056370567171074
+ },
+ "uci/sonar (16-D)": {
+  "n": 208,
+  "D": 16,
+  "pairs": 120,
+  "s1, all features at once": -0.000990238735066777,
+  "all pairs": 0.0,
+  "top-k": 0.010897774168000635,
+  "weighted": 0.018257719545825297,
+  "top-k + s1": -0.004597724417506854
+ },
+ "uci/statlog (16-D)": {
+  "n": 2310,
+  "D": 16,
+  "pairs": 120,
+  "s1, all features at once": 0.42597718570281895,
+  "all pairs": 0.0,
+  "top-k": 0.24630437906218963,
+  "weighted": 0.1456296634624362,
+  "top-k + s1": 0.3608180427429372
+ },
+ "uci/wdbc (16-D)": {
+  "n": 569,
+  "D": 16,
+  "pairs": 120,
+  "s1, all features at once": 0.0,
+  "all pairs": 0.0,
+  "top-k": 0.0,
+  "weighted": 0.21409726873314028,
+  "top-k + s1": 0.0
+ },
+ "uci/wine (13-D)": {
+  "n": 178,
+  "D": 13,
+  "pairs": 78,
+  "s1, all features at once": 0.6645529622025925,
+  "all pairs": 0.46867969972228013,
+  "top-k": 0.7107991088324348,
+  "weighted": 0.6970920553649259,
+  "top-k + s1": 0.6895973868959343
+ },
+ "uci/yeast (8-D)": {
+  "n": 1484,
+  "D": 8,
+  "pairs": 28,
+  "s1, all features at once": 0.0,
+  "all pairs": 0.0,
+  "top-k": 0.00859501210223935,
+  "weighted": -0.005090495537313896,
+  "top-k + s1": 0.0
+ },
+ "wut/mk3 (3-D)": {
+  "n": 600,
+  "D": 3,
+  "pairs": 3,
+  "s1, all features at once": 0.8437402671632697,
+  "all pairs": 0.5671441444598191,
+  "top-k": 0.5671441444598191,
+  "weighted": 0.5632337599952407,
+  "top-k + s1": 0.7675177060233332
+ },
+ "wut/mk4 (3-D)": {
+  "n": 1500,
+  "D": 3,
+  "pairs": 3,
+  "s1, all features at once": 0.8159194027054711,
+  "all pairs": 0.9653015921093546,
+  "top-k": 0.9653015921093546,
+  "weighted": 0.8334880471656042,
+  "top-k + s1": 0.9854188070155292
+ },
+ "wut/trapped_lovers (3-D)": {
+  "n": 5000,
+  "D": 3,
+  "pairs": 3,
+  "s1, all features at once": 0.807066358531685,
+  "all pairs": 0.6744491014035058,
+  "top-k": 0.6744491014035058,
+  "weighted": 0.676701382170652,
+  "top-k + s1": 0.7912987957788292
+ }
+}
