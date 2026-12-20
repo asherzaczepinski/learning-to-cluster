@@ -527,3 +527,16 @@ Validation pair loss: full 0.130 vs s1 0.142 (-8%); simple 0.143 (worse). DEV cl
   [-0.017, +0.071], n.s.; 7-16-D 0.286 vs 0.273); SIMPLE 4 h: 0.529 (+0.000).
 Lesson: an 8% better validation loss on synthetic puzzles did not become a reliable dev gain; checkpoint scores swing.
 Full > simple (blur + variance + final transformer help) but neither beats s1 or the hand rule clearly.
+
+### Dec 20 ~13:00 Asher's PIPELINE (combo: graphs -> per-dimension blur + weight -> pick technique -> cluster)
+pipeline_model.py (Planner: plain transformer over one histogram token per dimension -> blur width + weight per
+dimension; trained 2 h through frozen s1), picker.py (5 techniques on the transformed sample; HistGradientBoosting
+predicts each one's ARI from planner summary + s1 stats; trained on 6,000 synthetic puzzles only).
+Training: the planner switched itself almost off (mean blur 0.000-0.002, weight spread ~0.02): changing the data did
+not help s1 on synthetic puzzles. Synthetic held-out: always s1 0.885, picker 0.879, oracle 0.899.
+DEV (all 71 sets, 3 x 400 + NN): s1 0.558 | pipeline + s1 0.569 (+0.010 [-0.002, +0.030]; higher-D +0.021) |
+**PIPELINE + PICKER 0.583 (+0.024 [-0.002, +0.057]; higher-D +0.041)** | oracle best technique 0.720.
+Picker on dev: s1 163, spectral 18, k-means 17, HDBSCAN 10, GMM 5 (of 213). Best dev result of the day; the
+headroom is in choosing the technique (oracle +0.16), not in new architectures -> next: a better picker.
+Ops: box 6 restart/kill bugs (pkill/pgrep matching its own ssh command line; scale bug in the transform caught by the
+smoke test: s1 inputs are a sample of a dataset scaled as a whole, keep the sample's own centre and spread).

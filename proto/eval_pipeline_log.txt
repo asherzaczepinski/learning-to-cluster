@@ -1,0 +1,91 @@
+fcps/engytime (2-D)                s1 0.807  pipe+s1 0.813  picker 0.813 (s1 (ours))  oracle 0.862
+fcps/hepta (3-D)                   s1 1.000  pipe+s1 1.000  picker 1.000 (s1 (ours))  oracle 1.000
+fcps/lsun (2-D)                    s1 0.959  pipe+s1 0.939  picker 0.939 (s1 (ours))  oracle 1.000
+fcps/target (2-D)                  s1 0.903  pipe+s1 0.903  picker 0.903 (s1 (ours))  oracle 0.970
+fcps/twodiamonds (2-D)             s1 0.950  pipe+s1 0.950  picker 0.928 (s1 (ours))  oracle 0.998
+fcps/wingnut (2-D)                 s1 0.380  pipe+s1 0.380  picker 0.289 (k-means)  oracle 0.715
+graves/dense (2-D)                 s1 1.000  pipe+s1 1.000  picker 1.000 (s1 (ours))  oracle 1.000
+graves/fuzzyx (2-D)                s1 0.757  pipe+s1 0.723  picker 0.723 (s1 (ours))  oracle 0.743
+graves/line (2-D)                  s1 1.000  pipe+s1 1.000  picker 1.000 (s1 (ours))  oracle 1.000
+graves/parabolic (2-D)             s1 0.745  pipe+s1 0.745  picker 0.745 (s1 (ours))  oracle 0.750
+graves/ring (2-D)                  s1 1.000  pipe+s1 1.000  picker 1.000 (s1 (ours))  oracle 1.000
+graves/ring_noisy (2-D)            s1 1.000  pipe+s1 0.999  picker 0.999 (s1 (ours))  oracle 1.000
+graves/ring_outliers (2-D)         s1 0.925  pipe+s1 0.925  picker 0.925 (s1 (ours))  oracle 0.980
+graves/zigzag (2-D)                s1 0.197  pipe+s1 0.197  picker 0.197 (s1 (ours))  oracle 1.000
+graves/zigzag_noisy (2-D)          s1 0.294  pipe+s1 0.272  picker 1.000 (HDBSCAN)  oracle 1.000
+graves/zigzag_outliers (2-D)       s1 0.480  pipe+s1 0.481  picker 0.481 (s1 (ours))  oracle 1.000
+fcps/atom (3-D)                    s1 0.621  pipe+s1 0.668  picker 0.668 (s1 (ours))  oracle 1.000
+fcps/chainlink (3-D)               s1 0.689  pipe+s1 0.965  picker 0.965 (spectral)  oracle 1.000
+fcps/tetra (3-D)                   s1 1.000  pipe+s1 1.000  picker 1.000 (s1 (ours))  oracle 1.000
+uci/ecoli (7-D)                    s1 0.741  pipe+s1 0.741  picker 0.741 (s1 (ours))  oracle 0.746
+uci/glass (9-D)                    s1 0.185  pipe+s1 0.188  picker 0.147 (HDBSCAN)  oracle 0.191
+uci/ionosphere (16-D)              s1 0.167  pipe+s1 0.166  picker 0.166 (s1 (ours))  oracle 0.392
+uci/sonar (16-D)                   s1 -0.002  pipe+s1 0.002  picker 0.002 (s1 (ours))  oracle 0.065
+uci/statlog (16-D)                 s1 0.386  pipe+s1 0.390  picker 0.390 (s1 (ours))  oracle 0.499
+uci/wdbc (16-D)                    s1 0.000  pipe+s1 0.000  picker 0.000 (spectral)  oracle 0.508
+uci/wine (13-D)                    s1 0.663  pipe+s1 0.637  picker 0.637 (s1 (ours))  oracle 0.637
+uci/yeast (8-D)                    s1 0.000  pipe+s1 0.000  picker 0.000 (s1 (ours))  oracle 0.035
+other/chameleon_t4_8k (2-D)        s1 0.134  pipe+s1 0.134  picker 0.134 (spectral)  oracle 0.644
+other/chameleon_t5_8k (2-D)        s1 0.000  pipe+s1 0.000  picker 0.000 (k-means)  oracle 1.000
+other/chameleon_t7_10k (2-D)       s1 0.249  pipe+s1 0.281  picker 0.281 (s1 (ours))  oracle 0.542
+other/chameleon_t8_8k (2-D)        s1 0.000  pipe+s1 0.000  picker 0.000 (spectral)  oracle 0.547
+other/hdbscan (2-D)                s1 0.632  pipe+s1 0.626  picker 0.626 (s1 (ours))  oracle 0.911
+other/square (2-D)                 s1 0.000  pipe+s1 0.000  picker 0.000 (s1 (ours))  oracle 0.597
+sipu/a1 (2-D)                      s1 0.654  pipe+s1 0.625  picker 0.625 (s1 (ours))  oracle 0.754
+sipu/a2 (2-D)                      s1 0.000  pipe+s1 0.000  picker 0.000 (spectral)  oracle 0.389
+sipu/a3 (2-D)                      s1 0.031  pipe+s1 0.029  picker 0.029 (s1 (ours))  oracle 0.367
+sipu/aggregation (2-D)             s1 0.973  pipe+s1 0.951  picker 0.951 (s1 (ours))  oracle 0.985
+sipu/compound (2-D)                s1 0.914  pipe+s1 0.915  picker 0.915 (s1 (ours))  oracle 0.915
+sipu/d31 (2-D)                     s1 0.878  pipe+s1 0.885  picker 0.887 (k-means)  oracle 0.898
+sipu/flame (2-D)                   s1 0.961  pipe+s1 0.929  picker 0.929 (s1 (ours))  oracle 0.967
+sipu/jain (2-D)                    s1 1.000  pipe+s1 1.000  picker 1.000 (s1 (ours))  oracle 1.000
+sipu/pathbased (2-D)               s1 0.619  pipe+s1 0.630  picker 0.630 (s1 (ours))  oracle 0.674
+sipu/r15 (2-D)                     s1 0.982  pipe+s1 0.981  picker 0.981 (s1 (ours))  oracle 0.993
+sipu/s1 (2-D)                      s1 0.983  pipe+s1 0.983  picker 0.976 (k-means)  oracle 0.983
+sipu/s2 (2-D)                      s1 0.895  pipe+s1 0.895  picker 0.876 (k-means)  oracle 0.915
+sipu/s3 (2-D)                      s1 0.614  pipe+s1 0.607  picker 0.607 (s1 (ours))  oracle 0.625
+sipu/s4 (2-D)                      s1 0.527  pipe+s1 0.539  picker 0.449 (s1 (ours))  oracle 0.551
+sipu/spiral (2-D)                  s1 -0.005  pipe+s1 -0.005  picker -0.005 (s1 (ours))  oracle 0.485
+sipu/unbalance (2-D)               s1 0.988  pipe+s1 0.988  picker 0.988 (s1 (ours))  oracle 0.992
+wut/circles (2-D)                  s1 1.000  pipe+s1 1.000  picker 1.000 (s1 (ours))  oracle 1.000
+wut/cross (2-D)                    s1 0.000  pipe+s1 0.000  picker 0.000 (s1 (ours))  oracle 0.465
+wut/graph (2-D)                    s1 0.000  pipe+s1 0.000  picker 0.000 (k-means)  oracle 0.836
+wut/isolation (2-D)                s1 0.968  pipe+s1 0.968  picker 0.968 (s1 (ours))  oracle 0.968
+wut/labirynth (2-D)                s1 0.090  pipe+s1 0.088  picker 0.079 (k-means)  oracle 0.501
+wut/mk1 (2-D)                      s1 0.990  pipe+s1 0.990  picker 0.990 (s1 (ours))  oracle 0.993
+wut/mk2 (2-D)                      s1 0.005  pipe+s1 0.002  picker 0.002 (s1 (ours))  oracle 0.045
+wut/mk3 (3-D)                      s1 0.854  pipe+s1 0.858  picker 0.858 (s1 (ours))  oracle 0.864
+wut/mk4 (3-D)                      s1 0.650  pipe+s1 0.641  picker 0.980 (GMM + BIC)  oracle 0.991
+wut/olympic (2-D)                  s1 0.000  pipe+s1 0.000  picker 0.000 (spectral)  oracle 0.165
+wut/smile (2-D)                    s1 0.995  pipe+s1 0.995  picker 0.995 (s1 (ours))  oracle 0.995
+wut/stripes (2-D)                  s1 0.000  pipe+s1 0.000  picker 0.000 (spectral)  oracle 0.204
+wut/trajectories (2-D)             s1 0.813  pipe+s1 0.810  picker 0.810 (s1 (ours))  oracle 0.904
+wut/trapped_lovers (3-D)           s1 0.788  pipe+s1 0.808  picker 0.808 (s1 (ours))  oracle 0.808
+wut/twosplashes (2-D)              s1 0.000  pipe+s1 0.000  picker 0.000 (s1 (ours))  oracle 0.349
+wut/windows (2-D)                  s1 0.066  pipe+s1 0.066  picker 0.062 (s1 (ours))  oracle 0.657
+wut/x1 (2-D)                       s1 1.000  pipe+s1 1.000  picker 0.991 (HDBSCAN)  oracle 1.000
+wut/x2 (2-D)                       s1 0.624  pipe+s1 0.655  picker 0.655 (s1 (ours))  oracle 0.673
+wut/x3 (2-D)                       s1 0.892  pipe+s1 0.892  picker 0.892 (s1 (ours))  oracle 0.899
+wut/z1 (2-D)                       s1 0.819  pipe+s1 0.838  picker 0.838 (s1 (ours))  oracle 0.838
+wut/z2 (2-D)                       s1 0.967  pipe+s1 0.981  picker 0.981 (s1 (ours))  oracle 1.000
+wut/z3 (2-D)                       s1 0.988  pipe+s1 0.983  picker 0.983 (s1 (ours))  oracle 0.995
+# Asher's pipeline on the DEV datasets (all points; 3 samples of 400 + nearest neighbour)
+
+Planner: per-dimension blur + weight (from every dimension's histogram); technique picked per dataset.
+
+| Version | Dev score | 2-D | higher-D |
+|---|---:|---:|---:|
+| s1 alone (original data) | 0.558 | 0.601 | 0.516 |
+| pipeline + s1 | 0.569 | 0.600 | 0.538 |
+| pipeline + k-means | 0.393 | 0.415 | 0.371 |
+| pipeline + GMM + BIC | 0.510 | 0.537 | 0.483 |
+| pipeline + HDBSCAN | 0.565 | 0.673 | 0.456 |
+| pipeline + spectral | 0.494 | 0.516 | 0.472 |
+| PIPELINE + PICKER | 0.583 | 0.608 | 0.557 |
+| oracle (best technique) | 0.720 | 0.790 | 0.649 |
+
+pipeline + s1 minus s1 alone: dev score +0.010 [-0.002, +0.030] (higher-D +0.021, 2-D -0.001)
+
+PIPELINE + PICKER minus s1 alone: dev score +0.024 [-0.002, +0.057] (higher-D +0.041, 2-D +0.008)
+
+Picker's choices: s1 (ours) 163, k-means 17, GMM + BIC 5, HDBSCAN 10, spectral 18

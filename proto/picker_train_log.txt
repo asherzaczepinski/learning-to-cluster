@@ -1,0 +1,1 @@
+held-out practice puzzles: always s1 0.885 | picker 0.879 | oracle 0.899 | picks {'s1 (ours)': 701, 'k-means': 68, 'GMM + BIC': 28, 'HDBSCAN': 26, 'spectral': 77}

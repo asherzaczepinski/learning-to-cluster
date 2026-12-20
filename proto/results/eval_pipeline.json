@@ -1,0 +1,1815 @@
+{
+ "fcps/engytime (2-D)": {
+  "s1 alone (original data)": 0.8066065268235646,
+  "pipeline + s1": 0.8132700376183877,
+  "pipeline + k-means": 0.7285243445023873,
+  "pipeline + GMM + BIC": 0.8618794917678155,
+  "pipeline + HDBSCAN": 0.8034120645679321,
+  "pipeline + spectral": 0.6218568072567592,
+  "PIPELINE + PICKER": 0.8132700376183877,
+  "oracle (best technique)": 0.8618794917678155,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007318613352254033,
+   0.0007144007249735296
+  ],
+  "weights": [
+   0.9906046986579895,
+   1.0093952417373657
+  ]
+ },
+ "fcps/hepta (3-D)": {
+  "s1 alone (original data)": 1.0,
+  "pipeline + s1": 1.0,
+  "pipeline + k-means": 1.0,
+  "pipeline + GMM + BIC": 1.0,
+  "pipeline + HDBSCAN": 1.0,
+  "pipeline + spectral": 1.0,
+  "PIPELINE + PICKER": 1.0,
+  "oracle (best technique)": 1.0,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0009009692585095763,
+   0.0009021678124554455,
+   0.0009178893524222076
+  ],
+  "weights": [
+   1.00047767162323,
+   1.002992868423462,
+   0.9965294003486633
+  ]
+ },
+ "fcps/lsun (2-D)": {
+  "s1 alone (original data)": 0.9593205535257239,
+  "pipeline + s1": 0.9389808302885857,
+  "pipeline + k-means": 0.5838257705628678,
+  "pipeline + GMM + BIC": 0.7334716694239317,
+  "pipeline + HDBSCAN": 1.0,
+  "pipeline + spectral": 0.7250330213059208,
+  "PIPELINE + PICKER": 0.9389808302885857,
+  "oracle (best technique)": 1.0,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0006577171152457595,
+   0.0007028447580523789
+  ],
+  "weights": [
+   1.0200116634368896,
+   0.9799882173538208
+  ]
+ },
+ "fcps/target (2-D)": {
+  "s1 alone (original data)": 0.9027055787802919,
+  "pipeline + s1": 0.9031240948449494,
+  "pipeline + k-means": 0.24949520637492875,
+  "pipeline + GMM + BIC": 0.5385735425191728,
+  "pipeline + HDBSCAN": 0.9702086783899794,
+  "pipeline + spectral": 0.900453349723542,
+  "PIPELINE + PICKER": 0.9031240948449494,
+  "oracle (best technique)": 0.9702086783899794,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007525581168010831,
+   0.0007554289768449962
+  ],
+  "weights": [
+   1.002799153327942,
+   0.9972008466720581
+  ]
+ },
+ "fcps/twodiamonds (2-D)": {
+  "s1 alone (original data)": 0.9496683930999539,
+  "pipeline + s1": 0.9496683930999539,
+  "pipeline + k-means": 0.8246998672101898,
+  "pipeline + GMM + BIC": 0.9933458389193355,
+  "pipeline + HDBSCAN": 0.9341744008989568,
+  "pipeline + spectral": 0.8397199177450249,
+  "PIPELINE + PICKER": 0.928069966331714,
+  "oracle (best technique)": 0.9983333307356933,
+  "picks": [
+   "s1 (ours)",
+   "HDBSCAN",
+   "k-means"
+  ],
+  "blur": [
+   0.000698129297234118,
+   0.0007153149344958365
+  ],
+  "weights": [
+   1.0121148824691772,
+   0.9878851771354675
+  ]
+ },
+ "fcps/wingnut (2-D)": {
+  "s1 alone (original data)": 0.38031072792331533,
+  "pipeline + s1": 0.37975115780971097,
+  "pipeline + k-means": 0.20690175743410152,
+  "pipeline + GMM + BIC": 0.3645583684338807,
+  "pipeline + HDBSCAN": 0.7151801905088114,
+  "pipeline + spectral": 0.22227758533538902,
+  "PIPELINE + PICKER": 0.2888107233040465,
+  "oracle (best technique)": 0.7151801905088114,
+  "picks": [
+   "k-means",
+   "GMM + BIC",
+   "GMM + BIC"
+  ],
+  "blur": [
+   0.0007434979779645801,
+   0.0007040146738290787
+  ],
+  "weights": [
+   0.9880989193916321,
+   1.0119011402130127
+  ]
+ },
+ "graves/dense (2-D)": {
+  "s1 alone (original data)": 1.0,
+  "pipeline + s1": 1.0,
+  "pipeline + k-means": 0.8090500479773749,
+  "pipeline + GMM + BIC": 1.0,
+  "pipeline + HDBSCAN": 0.960200080403878,
+  "pipeline + spectral": 0.960200080403878,
+  "PIPELINE + PICKER": 1.0,
+  "oracle (best technique)": 1.0,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0006943013286218047,
+   0.0007268059998750687
+  ],
+  "weights": [
+   1.0022205114364624,
+   0.9977794885635376
+  ]
+ },
+ "graves/fuzzyx (2-D)": {
+  "s1 alone (original data)": 0.7565144751233542,
+  "pipeline + s1": 0.7229251909928612,
+  "pipeline + k-means": 0.5878919301577081,
+  "pipeline + GMM + BIC": 0.3610785500230615,
+  "pipeline + HDBSCAN": 0.39941510706303757,
+  "pipeline + spectral": 0.5569885269615309,
+  "PIPELINE + PICKER": 0.7229251909928612,
+  "oracle (best technique)": 0.7430052595952626,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007424516370519996,
+   0.0007465198286809027
+  ],
+  "weights": [
+   1.0008193254470825,
+   0.9991807341575623
+  ]
+ },
+ "graves/line (2-D)": {
+  "s1 alone (original data)": 1.0,
+  "pipeline + s1": 1.0,
+  "pipeline + k-means": -0.009239623395487596,
+  "pipeline + GMM + BIC": 1.0,
+  "pipeline + HDBSCAN": 1.0,
+  "pipeline + spectral": 1.0,
+  "PIPELINE + PICKER": 1.0,
+  "oracle (best technique)": 1.0,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007254449301399291,
+   0.0006967931985855103
+  ],
+  "weights": [
+   1.0010221004486084,
+   0.9989778399467468
+  ]
+ },
+ "graves/parabolic (2-D)": {
+  "s1 alone (original data)": 0.7454563803694497,
+  "pipeline + s1": 0.7454563803694497,
+  "pipeline + k-means": 0.5549216226220594,
+  "pipeline + GMM + BIC": 0.23678482733360603,
+  "pipeline + HDBSCAN": 0.43557765787805014,
+  "pipeline + spectral": 0.5512499053098837,
+  "PIPELINE + PICKER": 0.7454563803694497,
+  "oracle (best technique)": 0.7496003146296969,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007630295003764331,
+   0.0007026391685940325
+  ],
+  "weights": [
+   0.9854432940483093,
+   1.014556646347046
+  ]
+ },
+ "graves/ring (2-D)": {
+  "s1 alone (original data)": 1.0,
+  "pipeline + s1": 1.0,
+  "pipeline + k-means": 0.11687402084207593,
+  "pipeline + GMM + BIC": 0.2633952478412297,
+  "pipeline + HDBSCAN": 1.0,
+  "pipeline + spectral": 1.0,
+  "PIPELINE + PICKER": 1.0,
+  "oracle (best technique)": 1.0,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007421607151627541,
+   0.0007423554197885096
+  ],
+  "weights": [
+   0.9994856715202332,
+   1.0005143880844116
+  ]
+ },
+ "graves/ring_noisy (2-D)": {
+  "s1 alone (original data)": 1.0,
+  "pipeline + s1": 0.9993405979711283,
+  "pipeline + k-means": 0.16237482348964383,
+  "pipeline + GMM + BIC": 0.3110690700189836,
+  "pipeline + HDBSCAN": 1.0,
+  "pipeline + spectral": 0.9165158563005064,
+  "PIPELINE + PICKER": 0.9993405979711283,
+  "oracle (best technique)": 1.0,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007460748311132193,
+   0.0007477834005840123
+  ],
+  "weights": [
+   1.0013588666915894,
+   0.9986411333084106
+  ]
+ },
+ "graves/ring_outliers (2-D)": {
+  "s1 alone (original data)": 0.925412133535341,
+  "pipeline + s1": 0.925412133535341,
+  "pipeline + k-means": 0.4494395470518125,
+  "pipeline + GMM + BIC": 0.2746080303149147,
+  "pipeline + HDBSCAN": 0.9422566594244569,
+  "pipeline + spectral": 0.6489371205593827,
+  "PIPELINE + PICKER": 0.925412133535341,
+  "oracle (best technique)": 0.9799949241224996,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007462404319085181,
+   0.000764847791288048
+  ],
+  "weights": [
+   1.0058424472808838,
+   0.9941574931144714
+  ]
+ },
+ "graves/zigzag (2-D)": {
+  "s1 alone (original data)": 0.19693748183298762,
+  "pipeline + s1": 0.19693748183298762,
+  "pipeline + k-means": 0.1562046151363563,
+  "pipeline + GMM + BIC": 0.4790120314049144,
+  "pipeline + HDBSCAN": 1.0,
+  "pipeline + spectral": 0.5386040765904879,
+  "PIPELINE + PICKER": 0.19693748183298762,
+  "oracle (best technique)": 1.0,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007070702267810702,
+   0.0006684139952994883
+  ],
+  "weights": [
+   0.9894532561302185,
+   1.0105466842651367
+  ]
+ },
+ "graves/zigzag_noisy (2-D)": {
+  "s1 alone (original data)": 0.29423726089659435,
+  "pipeline + s1": 0.2720074497217783,
+  "pipeline + k-means": 0.2794429302731413,
+  "pipeline + GMM + BIC": 0.45041683040333247,
+  "pipeline + HDBSCAN": 1.0,
+  "pipeline + spectral": 0.21459447842340554,
+  "PIPELINE + PICKER": 1.0,
+  "oracle (best technique)": 1.0,
+  "picks": [
+   "HDBSCAN",
+   "HDBSCAN",
+   "HDBSCAN"
+  ],
+  "blur": [
+   0.000708853593096137,
+   0.0006810834165662527
+  ],
+  "weights": [
+   0.9929731488227844,
+   1.0070269107818604
+  ]
+ },
+ "graves/zigzag_outliers (2-D)": {
+  "s1 alone (original data)": 0.4803686415095631,
+  "pipeline + s1": 0.4807139267113308,
+  "pipeline + k-means": 0.17845588808946874,
+  "pipeline + GMM + BIC": 0.4790120314049144,
+  "pipeline + HDBSCAN": 1.0,
+  "pipeline + spectral": 0.6153506401044208,
+  "PIPELINE + PICKER": 0.4807139267113308,
+  "oracle (best technique)": 1.0,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0006544163334183395,
+   0.0006964199710637331
+  ],
+  "weights": [
+   1.025679349899292,
+   0.9743207097053528
+  ]
+ },
+ "fcps/atom (3-D)": {
+  "s1 alone (original data)": 0.6210468554488369,
+  "pipeline + s1": 0.6682329138118325,
+  "pipeline + k-means": 0.5225007993500476,
+  "pipeline + GMM + BIC": 0.5759778648999382,
+  "pipeline + HDBSCAN": 1.0,
+  "pipeline + spectral": 0.5310132124785726,
+  "PIPELINE + PICKER": 0.6682329138118325,
+  "oracle (best technique)": 1.0,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0008215545676648617,
+   0.0008279159083031118,
+   0.000839038344565779
+  ],
+  "weights": [
+   1.0033458471298218,
+   0.9998530745506287,
+   0.9968010783195496
+  ]
+ },
+ "fcps/chainlink (3-D)": {
+  "s1 alone (original data)": 0.6885940872445193,
+  "pipeline + s1": 0.9652696166338885,
+  "pipeline + k-means": 0.06162801565966738,
+  "pipeline + GMM + BIC": 0.2068668360679037,
+  "pipeline + HDBSCAN": 1.0,
+  "pipeline + spectral": 0.9201729806154263,
+  "PIPELINE + PICKER": 0.9652696166338885,
+  "oracle (best technique)": 1.0,
+  "picks": [
+   "spectral",
+   "s1 (ours)",
+   "spectral"
+  ],
+  "blur": [
+   0.0007549650617875159,
+   0.0006864753668196499,
+   0.0007549650617875159
+  ],
+  "weights": [
+   0.9782395362854004,
+   1.0435208082199097,
+   0.9782395362854004
+  ]
+ },
+ "fcps/tetra (3-D)": {
+  "s1 alone (original data)": 1.0,
+  "pipeline + s1": 1.0,
+  "pipeline + k-means": 1.0,
+  "pipeline + GMM + BIC": 1.0,
+  "pipeline + HDBSCAN": 0.9977721757401242,
+  "pipeline + spectral": 1.0,
+  "PIPELINE + PICKER": 1.0,
+  "oracle (best technique)": 1.0,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007607993902638555,
+   0.0007701138383708894,
+   0.0007466421811841428
+  ],
+  "weights": [
+   1.0011590719223022,
+   0.9957296252250671,
+   1.0031113624572754
+  ]
+ },
+ "uci/ecoli (7-D)": {
+  "s1 alone (original data)": 0.7413084380794551,
+  "pipeline + s1": 0.7413018031557955,
+  "pipeline + k-means": 0.7163226578555314,
+  "pipeline + GMM + BIC": 0.48252019420224945,
+  "pipeline + HDBSCAN": 0.38632491378692607,
+  "pipeline + spectral": 0.7457013161535646,
+  "PIPELINE + PICKER": 0.7413018031557955,
+  "oracle (best technique)": 0.7457013161535646,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0008095792145468295,
+   0.0008149210480041802,
+   0.0008984085288830101,
+   0.0008925118017941713,
+   0.0008374294266104698,
+   0.000795920321252197,
+   0.0007872204296290874
+  ],
+  "weights": [
+   1.0256160497665405,
+   1.0076568126678467,
+   0.9512863159179688,
+   0.9515158534049988,
+   0.9928832054138184,
+   1.0326594114303589,
+   1.038382649421692
+  ]
+ },
+ "uci/glass (9-D)": {
+  "s1 alone (original data)": 0.18521390997608891,
+  "pipeline + s1": 0.1877604560271077,
+  "pipeline + k-means": 0.1604867878197826,
+  "pipeline + GMM + BIC": 0.17646757566353877,
+  "pipeline + HDBSCAN": 0.14651081218912768,
+  "pipeline + spectral": 0.12451858867672226,
+  "PIPELINE + PICKER": 0.14651081218912768,
+  "oracle (best technique)": 0.19091142273475806,
+  "picks": [
+   "HDBSCAN",
+   "HDBSCAN",
+   "HDBSCAN"
+  ],
+  "blur": [
+   0.0008490848704241216,
+   0.0008857851498760283,
+   0.0009503884939476848,
+   0.0008318229811266065,
+   0.0008955855155363679,
+   0.000945829029660672,
+   0.0008950037299655378,
+   0.0008493601926602423,
+   0.0008508705068379641
+  ],
+  "weights": [
+   0.9967177510261536,
+   1.0022474527359009,
+   1.0084412097930908,
+   1.0130432844161987,
+   1.003880262374878,
+   0.9979249238967896,
+   1.004555583000183,
+   0.9765432476997375,
+   0.9966459274291992
+  ]
+ },
+ "uci/ionosphere (16-D)": {
+  "s1 alone (original data)": 0.16731838239732655,
+  "pipeline + s1": 0.16603165130056327,
+  "pipeline + k-means": 0.11057177871554258,
+  "pipeline + GMM + BIC": 0.39198185972837046,
+  "pipeline + HDBSCAN": 0.21200837194327282,
+  "pipeline + spectral": 0.03710234031979962,
+  "PIPELINE + PICKER": 0.16603165130056327,
+  "oracle (best technique)": 0.39198185972837046,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0006542729679495096,
+   0.0007016079034656286,
+   0.0007114541949704289,
+   0.0007182552362792194,
+   0.0007574983173981309,
+   0.0007909163250587881,
+   0.0007544542895630002,
+   0.0007523710373789072,
+   0.0007305025937967002,
+   0.0007444372167810798,
+   0.0007310447981581092,
+   0.0007430600235238671,
+   0.0007785168127156794,
+   0.0007308860658667982,
+   0.0007671861094422638,
+   0.0007466919487342238
+  ],
+  "weights": [
+   1.0301897525787354,
+   1.0106395483016968,
+   1.0190969705581665,
+   1.0100725889205933,
+   0.9922776818275452,
+   0.9774354100227356,
+   0.9970165491104126,
+   0.9893951416015625,
+   1.0110645294189453,
+   1.0012246370315552,
+   0.9981019496917725,
+   0.9924408197402954,
+   0.9852293729782104,
+   1.004132628440857,
+   0.9878259897232056,
+   0.9938561320304871
+  ]
+ },
+ "uci/sonar (16-D)": {
+  "s1 alone (original data)": -0.0017341755786028975,
+  "pipeline + s1": 0.001688480291720807,
+  "pipeline + k-means": 0.011169059834157368,
+  "pipeline + GMM + BIC": 0.0057412841317905985,
+  "pipeline + HDBSCAN": 0.0,
+  "pipeline + spectral": 0.06548091224109528,
+  "PIPELINE + PICKER": 0.001688480291720807,
+  "oracle (best technique)": 0.06548091224109528,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0006940123857930303,
+   0.0006812320207245648,
+   0.0006942193722352386,
+   0.000724581943359226,
+   0.0007076762849465013,
+   0.0007207989692687988,
+   0.0007045668317005038,
+   0.0007194086210802197,
+   0.0007275281241163611,
+   0.0007306458428502083,
+   0.000718945637345314,
+   0.0007242945721372962,
+   0.0007315407274290919,
+   0.0007283275481313467,
+   0.0007187678711488843,
+   0.0007147673168219626
+  ],
+  "weights": [
+   1.011887788772583,
+   1.0309102535247803,
+   1.0133347511291504,
+   0.9885826706886292,
+   1.0093058347702026,
+   1.0023752450942993,
+   1.0108933448791504,
+   1.0008841753005981,
+   0.9829427599906921,
+   0.987053394317627,
+   0.9902669787406921,
+   1.0022894144058228,
+   0.9833534359931946,
+   0.9889967441558838,
+   0.9957168698310852,
+   1.0012058019638062
+  ]
+ },
+ "uci/statlog (16-D)": {
+  "s1 alone (original data)": 0.385912477007509,
+  "pipeline + s1": 0.3902302688503904,
+  "pipeline + k-means": 0.38015678030728833,
+  "pipeline + GMM + BIC": 0.4830855457639626,
+  "pipeline + HDBSCAN": 0.23555958478776207,
+  "pipeline + spectral": 0.4582820621030903,
+  "PIPELINE + PICKER": 0.3902302688503904,
+  "oracle (best technique)": 0.4992879413211811,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007347016362473369,
+   0.0007538508507423103,
+   0.0006972822593525052,
+   0.0006965085049159825,
+   0.0006984099745750427,
+   0.0007623190176673234,
+   0.0007012431742623448,
+   0.0007319739670492709,
+   0.0007296396070159972,
+   0.0007363010081462562,
+   0.0007116764900274575,
+   0.0007896142778918147,
+   0.0006974612479098141,
+   0.0008005170966498554
+  ],
+  "weights": [
+   0.9945921897888184,
+   0.9888683557510376,
+   1.0144085884094238,
+   1.016231894493103,
+   1.0171443223953247,
+   0.9853643178939819,
+   1.0154364109039307,
+   1.0010902881622314,
+   0.9990403652191162,
+   0.995938241481781,
+   1.009540319442749,
+   0.9769905805587769,
+   1.0212230682373047,
+   0.964131236076355
+  ]
+ },
+ "uci/wdbc (16-D)": {
+  "s1 alone (original data)": 0.0,
+  "pipeline + s1": 0.0,
+  "pipeline + k-means": 0.0,
+  "pipeline + GMM + BIC": 0.5083012025247856,
+  "pipeline + HDBSCAN": 0.0,
+  "pipeline + spectral": 0.0,
+  "PIPELINE + PICKER": 0.0,
+  "oracle (best technique)": 0.5083012025247856,
+  "picks": [
+   "spectral",
+   "spectral",
+   "spectral"
+  ],
+  "blur": [
+   0.000686255341861397,
+   0.0007158595253713429,
+   0.0007147581782191992,
+   0.0006891501834616065,
+   0.0007258101832121611,
+   0.000708479608874768,
+   0.0007304240134544671,
+   0.0007220730185508728,
+   0.0007388016674667597,
+   0.0007289244094863534,
+   0.0007328680367209017,
+   0.0007083362434059381,
+   0.0007123639225028455,
+   0.0007176230428740382,
+   0.0007310360670089722,
+   0.0007294373936019838
+  ],
+  "weights": [
+   1.0240765810012817,
+   1.0030810832977295,
+   1.005030632019043,
+   1.025521993637085,
+   0.989829421043396,
+   1.0060181617736816,
+   0.9890032410621643,
+   0.996070921421051,
+   0.9820624589920044,
+   0.9934008121490479,
+   0.9890536069869995,
+   1.0092824697494507,
+   1.0044549703598022,
+   0.998603343963623,
+   0.9924106597900391,
+   0.9920994639396667
+  ]
+ },
+ "uci/wine (13-D)": {
+  "s1 alone (original data)": 0.6628736491821379,
+  "pipeline + s1": 0.637157866251396,
+  "pipeline + k-means": 0.3457052535529819,
+  "pipeline + GMM + BIC": 0.4109413267525593,
+  "pipeline + HDBSCAN": 0.47659247903522245,
+  "pipeline + spectral": 0.2507822690573016,
+  "PIPELINE + PICKER": 0.637157866251396,
+  "oracle (best technique)": 0.637157866251396,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007245484739542007,
+   0.0007279249257408082,
+   0.0007373119588010013,
+   0.0007428774842992425,
+   0.0007389156380668283,
+   0.0007212262134999037,
+   0.0007109962170943618,
+   0.0007086942787282169,
+   0.0007194497738964856,
+   0.000722929195035249,
+   0.0007333907415159047,
+   0.0007201271946541965,
+   0.0007146522402763367
+  ],
+  "weights": [
+   1.008113980293274,
+   0.990203320980072,
+   0.9820680618286133,
+   0.9757368564605713,
+   0.9773586392402649,
+   1.0109573602676392,
+   1.0259515047073364,
+   1.023333191871643,
+   0.9973909854888916,
+   0.9886209964752197,
+   1.0024298429489136,
+   1.0211485624313354,
+   0.9966859817504883
+  ]
+ },
+ "uci/yeast (8-D)": {
+  "s1 alone (original data)": 0.0,
+  "pipeline + s1": 0.0,
+  "pipeline + k-means": 0.0,
+  "pipeline + GMM + BIC": 0.03527877888573152,
+  "pipeline + HDBSCAN": 0.0,
+  "pipeline + spectral": 0.0,
+  "PIPELINE + PICKER": 0.0,
+  "oracle (best technique)": 0.03527877888573152,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "spectral"
+  ],
+  "blur": [
+   0.000884062668774277,
+   0.0008951929048635066,
+   0.0009139628382399678,
+   0.0008867544238455594,
+   0.0009651414584368467,
+   0.0009651865111663938,
+   0.0009536634897813201,
+   0.0009410128113813698
+  ],
+  "weights": [
+   1.0208219289779663,
+   1.019059181213379,
+   1.0167186260223389,
+   1.009181022644043,
+   0.9674367904663086,
+   0.9674758911132812,
+   1.0014909505844116,
+   0.9978156089782715
+  ]
+ },
+ "other/chameleon_t4_8k (2-D)": {
+  "s1 alone (original data)": 0.13387357469024896,
+  "pipeline + s1": 0.13387357469024896,
+  "pipeline + k-means": 0.23788536736857782,
+  "pipeline + GMM + BIC": 0.4667519751091043,
+  "pipeline + HDBSCAN": 0.6442518577042535,
+  "pipeline + spectral": 0.21130220127909774,
+  "PIPELINE + PICKER": 0.13387357469024896,
+  "oracle (best technique)": 0.6442518577042535,
+  "picks": [
+   "spectral",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007746698684059083,
+   0.0007685249438509345
+  ],
+  "weights": [
+   0.9995291233062744,
+   1.0004708766937256
+  ]
+ },
+ "other/chameleon_t5_8k (2-D)": {
+  "s1 alone (original data)": 0.0,
+  "pipeline + s1": 0.0,
+  "pipeline + k-means": 0.0,
+  "pipeline + GMM + BIC": 1.0,
+  "pipeline + HDBSCAN": 0.9811839960150818,
+  "pipeline + spectral": 0.0,
+  "PIPELINE + PICKER": 0.0,
+  "oracle (best technique)": 1.0,
+  "picks": [
+   "k-means",
+   "k-means",
+   "spectral"
+  ],
+  "blur": [
+   0.0007712332881055772,
+   0.0007865900988690555
+  ],
+  "weights": [
+   1.0083926916122437,
+   0.9916073083877563
+  ]
+ },
+ "other/chameleon_t7_10k (2-D)": {
+  "s1 alone (original data)": 0.24905613612304925,
+  "pipeline + s1": 0.28053914651532746,
+  "pipeline + k-means": 0.23580855083650398,
+  "pipeline + GMM + BIC": 0.4992620179346727,
+  "pipeline + HDBSCAN": 0.47223411097621093,
+  "pipeline + spectral": 0.292096868564847,
+  "PIPELINE + PICKER": 0.28053914651532746,
+  "oracle (best technique)": 0.541733854917561,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007639279356226325,
+   0.0007756295963190496
+  ],
+  "weights": [
+   1.0027439594268799,
+   0.9972560405731201
+  ]
+ },
+ "other/chameleon_t8_8k (2-D)": {
+  "s1 alone (original data)": 0.0,
+  "pipeline + s1": 0.0,
+  "pipeline + k-means": 0.0,
+  "pipeline + GMM + BIC": 0.48427589474018035,
+  "pipeline + HDBSCAN": 0.5472874588989675,
+  "pipeline + spectral": 0.0,
+  "PIPELINE + PICKER": 0.0,
+  "oracle (best technique)": 0.54734587589195,
+  "picks": [
+   "spectral",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007551818271167576,
+   0.0007616985240019858
+  ],
+  "weights": [
+   0.9995686411857605,
+   1.0004312992095947
+  ]
+ },
+ "other/hdbscan (2-D)": {
+  "s1 alone (original data)": 0.6316353854254708,
+  "pipeline + s1": 0.6263842425858065,
+  "pipeline + k-means": 0.5317911351523179,
+  "pipeline + GMM + BIC": 0.9002828525062455,
+  "pipeline + HDBSCAN": 0.8804307685075562,
+  "pipeline + spectral": 0.39784003199670126,
+  "PIPELINE + PICKER": 0.6263842425858065,
+  "oracle (best technique)": 0.9105337044818403,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007496422040276229,
+   0.0007292109075933695
+  ],
+  "weights": [
+   0.9919717907905579,
+   1.0080281496047974
+  ]
+ },
+ "other/square (2-D)": {
+  "s1 alone (original data)": 0.0,
+  "pipeline + s1": 0.0,
+  "pipeline + k-means": 0.0,
+  "pipeline + GMM + BIC": 0.2659445367974773,
+  "pipeline + HDBSCAN": 0.5970542506412325,
+  "pipeline + spectral": 0.0,
+  "PIPELINE + PICKER": 0.0,
+  "oracle (best technique)": 0.5970542506412325,
+  "picks": [
+   "s1 (ours)",
+   "spectral",
+   "spectral"
+  ],
+  "blur": [
+   0.000757568224798888,
+   0.0007310893852263689
+  ],
+  "weights": [
+   0.9892634749412537,
+   1.0107365846633911
+  ]
+ },
+ "sipu/a1 (2-D)": {
+  "s1 alone (original data)": 0.654093220071744,
+  "pipeline + s1": 0.6248345186141738,
+  "pipeline + k-means": 0.6569452998503716,
+  "pipeline + GMM + BIC": 0.5243607603993958,
+  "pipeline + HDBSCAN": 0.7051689612718647,
+  "pipeline + spectral": 0.6443666085313038,
+  "PIPELINE + PICKER": 0.6248345186141738,
+  "oracle (best technique)": 0.7544079627063831,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007238138932734728,
+   0.0007798161823302507
+  ],
+  "weights": [
+   1.0091450214385986,
+   0.9908550381660461
+  ]
+ },
+ "sipu/a2 (2-D)": {
+  "s1 alone (original data)": 0.0,
+  "pipeline + s1": 0.0,
+  "pipeline + k-means": 0.0,
+  "pipeline + GMM + BIC": 0.3204316221672561,
+  "pipeline + HDBSCAN": 0.37405372476191134,
+  "pipeline + spectral": 0.0,
+  "PIPELINE + PICKER": 0.0,
+  "oracle (best technique)": 0.3888080404584879,
+  "picks": [
+   "spectral",
+   "s1 (ours)",
+   "spectral"
+  ],
+  "blur": [
+   0.0007682163850404322,
+   0.0007785345078445971
+  ],
+  "weights": [
+   0.9997008442878723,
+   1.0002992153167725
+  ]
+ },
+ "sipu/a3 (2-D)": {
+  "s1 alone (original data)": 0.031043256403164965,
+  "pipeline + s1": 0.028775323200553607,
+  "pipeline + k-means": 0.16176778397753122,
+  "pipeline + GMM + BIC": 0.2130631665884912,
+  "pipeline + HDBSCAN": 0.3115926157927297,
+  "pipeline + spectral": 0.14692070065818627,
+  "PIPELINE + PICKER": 0.028775323200553607,
+  "oracle (best technique)": 0.36730559105194766,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007595638162456453,
+   0.0007607450825162232
+  ],
+  "weights": [
+   0.9955288767814636,
+   1.0044711828231812
+  ]
+ },
+ "sipu/aggregation (2-D)": {
+  "s1 alone (original data)": 0.9725159595953853,
+  "pipeline + s1": 0.9506373741087831,
+  "pipeline + k-means": 0.7282893022467899,
+  "pipeline + GMM + BIC": 0.8375122168125021,
+  "pipeline + HDBSCAN": 0.8740222923564822,
+  "pipeline + spectral": 0.9719039916027613,
+  "PIPELINE + PICKER": 0.9506373741087831,
+  "oracle (best technique)": 0.9854507350274044,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.000819703855086118,
+   0.0008308047545142472
+  ],
+  "weights": [
+   1.0039658546447754,
+   0.9960342645645142
+  ]
+ },
+ "sipu/compound (2-D)": {
+  "s1 alone (original data)": 0.9136361954499673,
+  "pipeline + s1": 0.9153443147994965,
+  "pipeline + k-means": 0.5803373224511507,
+  "pipeline + GMM + BIC": 0.6635285395220211,
+  "pipeline + HDBSCAN": 0.7841939276233862,
+  "pipeline + spectral": 0.5798736135880173,
+  "PIPELINE + PICKER": 0.9153443147994965,
+  "oracle (best technique)": 0.9153443147994965,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0008030927856452763,
+   0.0008128310437314212
+  ],
+  "weights": [
+   0.9919837713241577,
+   1.0080161094665527
+  ]
+ },
+ "sipu/d31 (2-D)": {
+  "s1 alone (original data)": 0.8775454691848475,
+  "pipeline + s1": 0.8846096375740461,
+  "pipeline + k-means": 0.893759825290613,
+  "pipeline + GMM + BIC": 0.32973921974010656,
+  "pipeline + HDBSCAN": 0.13085465708072272,
+  "pipeline + spectral": 0.8779645859954021,
+  "PIPELINE + PICKER": 0.8874190065045803,
+  "oracle (best technique)": 0.8976582883398034,
+  "picks": [
+   "k-means",
+   "k-means",
+   "spectral"
+  ],
+  "blur": [
+   0.0007524893153458834,
+   0.0007645236910320818
+  ],
+  "weights": [
+   1.005220890045166,
+   0.9947792291641235
+  ]
+ },
+ "sipu/flame (2-D)": {
+  "s1 alone (original data)": 0.961219888412371,
+  "pipeline + s1": 0.9289901686649165,
+  "pipeline + k-means": 0.47620987844448964,
+  "pipeline + GMM + BIC": 0.5882302575741255,
+  "pipeline + HDBSCAN": 0.9666343330817945,
+  "pipeline + spectral": 0.5359622178201198,
+  "PIPELINE + PICKER": 0.9289901686649165,
+  "oracle (best technique)": 0.9666414890447755,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007139015360735357,
+   0.0006776967784389853
+  ],
+  "weights": [
+   0.9831104278564453,
+   1.0168895721435547
+  ]
+ },
+ "sipu/jain (2-D)": {
+  "s1 alone (original data)": 1.0,
+  "pipeline + s1": 1.0,
+  "pipeline + k-means": 0.3301729362042177,
+  "pipeline + GMM + BIC": 0.2997405274133607,
+  "pipeline + HDBSCAN": 0.9293505349255916,
+  "pipeline + spectral": 1.0,
+  "PIPELINE + PICKER": 1.0,
+  "oracle (best technique)": 1.0,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007153394399210811,
+   0.0006855406682007015
+  ],
+  "weights": [
+   0.9857814311981201,
+   1.0142185688018799
+  ]
+ },
+ "sipu/pathbased (2-D)": {
+  "s1 alone (original data)": 0.6187470533459206,
+  "pipeline + s1": 0.6299430763448511,
+  "pipeline + k-means": 0.3782010318431739,
+  "pipeline + GMM + BIC": 0.6679493462217644,
+  "pipeline + HDBSCAN": 0.3959836158475498,
+  "pipeline + spectral": 0.6051896470354652,
+  "PIPELINE + PICKER": 0.6299430763448511,
+  "oracle (best technique)": 0.6744267887459457,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0006699978257529438,
+   0.0007206074660643935
+  ],
+  "weights": [
+   1.0323452949523926,
+   0.9676546454429626
+  ]
+ },
+ "sipu/r15 (2-D)": {
+  "s1 alone (original data)": 0.9820738387569324,
+  "pipeline + s1": 0.9809029458642234,
+  "pipeline + k-means": 0.9927781994136303,
+  "pipeline + GMM + BIC": 0.5957133798547769,
+  "pipeline + HDBSCAN": 0.5043637718996422,
+  "pipeline + spectral": 0.99160489536693,
+  "PIPELINE + PICKER": 0.9809029458642234,
+  "oracle (best technique)": 0.9927781994136303,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.000745078083127737,
+   0.0007695195381529629
+  ],
+  "weights": [
+   1.0073862075805664,
+   0.9926137924194336
+  ]
+ },
+ "sipu/s1 (2-D)": {
+  "s1 alone (original data)": 0.9828131187074517,
+  "pipeline + s1": 0.9830994939742288,
+  "pipeline + k-means": 0.9763397155023307,
+  "pipeline + GMM + BIC": 0.7097202347134326,
+  "pipeline + HDBSCAN": 0.9816450044919679,
+  "pipeline + spectral": 0.9774773848670599,
+  "PIPELINE + PICKER": 0.9763397155023307,
+  "oracle (best technique)": 0.9830994939742288,
+  "picks": [
+   "k-means",
+   "k-means",
+   "k-means"
+  ],
+  "blur": [
+   0.0008275099680759013,
+   0.0008287774980999529
+  ],
+  "weights": [
+   0.9966825246810913,
+   1.0033174753189087
+  ]
+ },
+ "sipu/s2 (2-D)": {
+  "s1 alone (original data)": 0.8947609731868621,
+  "pipeline + s1": 0.8945898089756478,
+  "pipeline + k-means": 0.8763870428412944,
+  "pipeline + GMM + BIC": 0.6251984475527053,
+  "pipeline + HDBSCAN": 0.9152571282952677,
+  "pipeline + spectral": 0.8415301428697396,
+  "PIPELINE + PICKER": 0.8763870428412944,
+  "oracle (best technique)": 0.9152571282952677,
+  "picks": [
+   "k-means",
+   "k-means",
+   "k-means"
+  ],
+  "blur": [
+   0.0007961674709804356,
+   0.0007871528505347669
+  ],
+  "weights": [
+   1.000345230102539,
+   0.9996547698974609
+  ]
+ },
+ "sipu/s3 (2-D)": {
+  "s1 alone (original data)": 0.6135011227164537,
+  "pipeline + s1": 0.6067169096675833,
+  "pipeline + k-means": 0.5589884093494454,
+  "pipeline + GMM + BIC": 0.4435194485724554,
+  "pipeline + HDBSCAN": 0.5899356714148895,
+  "pipeline + spectral": 0.5219604866424153,
+  "PIPELINE + PICKER": 0.6067169096675833,
+  "oracle (best technique)": 0.6254311975682642,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.000735627778340131,
+   0.0007283285958692431
+  ],
+  "weights": [
+   0.9990323781967163,
+   1.0009675025939941
+  ]
+ },
+ "sipu/s4 (2-D)": {
+  "s1 alone (original data)": 0.52653950977481,
+  "pipeline + s1": 0.5387821442943298,
+  "pipeline + k-means": 0.5333458908071119,
+  "pipeline + GMM + BIC": 0.349738900416225,
+  "pipeline + HDBSCAN": 0.47769150008285516,
+  "pipeline + spectral": 0.4945644648808254,
+  "PIPELINE + PICKER": 0.4486182931808442,
+  "oracle (best technique)": 0.5510707858221746,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "GMM + BIC"
+  ],
+  "blur": [
+   0.0007415126892738044,
+   0.0007460321648977697
+  ],
+  "weights": [
+   1.0025041103363037,
+   0.9974958300590515
+  ]
+ },
+ "sipu/spiral (2-D)": {
+  "s1 alone (original data)": -0.005301579953990575,
+  "pipeline + s1": -0.0052629702603405925,
+  "pipeline + k-means": -0.005681534816477343,
+  "pipeline + GMM + BIC": 0.09900906975731803,
+  "pipeline + HDBSCAN": 0.4854389378648342,
+  "pipeline + spectral": 0.2655045687022956,
+  "PIPELINE + PICKER": -0.0052629702603405925,
+  "oracle (best technique)": 0.4854389378648342,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.000686667684931308,
+   0.0006795133231207728
+  ],
+  "weights": [
+   0.9921054244041443,
+   1.0078946352005005
+  ]
+ },
+ "sipu/unbalance (2-D)": {
+  "s1 alone (original data)": 0.9884431988840294,
+  "pipeline + s1": 0.9884431988840294,
+  "pipeline + k-means": 0.9884431988840294,
+  "pipeline + GMM + BIC": 0.992280096078527,
+  "pipeline + HDBSCAN": 0.9884431988840294,
+  "pipeline + spectral": 0.9884431988840294,
+  "PIPELINE + PICKER": 0.9884431988840294,
+  "oracle (best technique)": 0.992280096078527,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0009664776152931154,
+   0.0008975465898402035
+  ],
+  "weights": [
+   0.9815064668655396,
+   1.01849365234375
+  ]
+ },
+ "wut/circles (2-D)": {
+  "s1 alone (original data)": 1.0,
+  "pipeline + s1": 1.0,
+  "pipeline + k-means": 1.0,
+  "pipeline + GMM + BIC": 0.5174985316644061,
+  "pipeline + HDBSCAN": 0.9751105706755437,
+  "pipeline + spectral": 1.0,
+  "PIPELINE + PICKER": 1.0,
+  "oracle (best technique)": 1.0,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0008233828120864928,
+   0.0008206458878703415
+  ],
+  "weights": [
+   0.9992772936820984,
+   1.0007226467132568
+  ]
+ },
+ "wut/cross (2-D)": {
+  "s1 alone (original data)": 0.0,
+  "pipeline + s1": 0.0,
+  "pipeline + k-means": 0.0,
+  "pipeline + GMM + BIC": 0.44559757539669453,
+  "pipeline + HDBSCAN": 0.45146819051711046,
+  "pipeline + spectral": 0.0,
+  "PIPELINE + PICKER": 0.0,
+  "oracle (best technique)": 0.4652882551416591,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007663324940949678,
+   0.000779288646299392
+  ],
+  "weights": [
+   1.0019261837005615,
+   0.9980738162994385
+  ]
+ },
+ "wut/graph (2-D)": {
+  "s1 alone (original data)": 0.0,
+  "pipeline + s1": 0.0,
+  "pipeline + k-means": 0.0,
+  "pipeline + GMM + BIC": 0.8357570185026649,
+  "pipeline + HDBSCAN": 0.4068201856266842,
+  "pipeline + spectral": 0.0,
+  "PIPELINE + PICKER": 0.0,
+  "oracle (best technique)": 0.8357570185026649,
+  "picks": [
+   "k-means",
+   "k-means",
+   "k-means"
+  ],
+  "blur": [
+   0.0008838501526042819,
+   0.0008831548038870096
+  ],
+  "weights": [
+   0.9995836615562439,
+   1.0004163980484009
+  ]
+ },
+ "wut/isolation (2-D)": {
+  "s1 alone (original data)": 0.967524356681309,
+  "pipeline + s1": 0.967524356681309,
+  "pipeline + k-means": 0.0004586344378528927,
+  "pipeline + GMM + BIC": 0.016809994490056556,
+  "pipeline + HDBSCAN": 0.04385968572000103,
+  "pipeline + spectral": 0.000429592888173177,
+  "PIPELINE + PICKER": 0.967524356681309,
+  "oracle (best technique)": 0.967524356681309,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007019535405561328,
+   0.0007012885762378573
+  ],
+  "weights": [
+   0.9999176859855652,
+   1.00008225440979
+  ]
+ },
+ "wut/labirynth (2-D)": {
+  "s1 alone (original data)": 0.0895476316678086,
+  "pipeline + s1": 0.08836285937899169,
+  "pipeline + k-means": 0.07864078003559498,
+  "pipeline + GMM + BIC": 0.5014100125458997,
+  "pipeline + HDBSCAN": 0.3784012347277493,
+  "pipeline + spectral": 0.08413093044374646,
+  "PIPELINE + PICKER": 0.07864078003559498,
+  "oracle (best technique)": 0.5014100125458997,
+  "picks": [
+   "k-means",
+   "k-means",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0008123620063997805,
+   0.0008191631059162319
+  ],
+  "weights": [
+   1.003395676612854,
+   0.9966042637825012
+  ]
+ },
+ "wut/mk1 (2-D)": {
+  "s1 alone (original data)": 0.9899831669528852,
+  "pipeline + s1": 0.9899831669528852,
+  "pipeline + k-means": 0.9899831669528852,
+  "pipeline + GMM + BIC": 0.9899831669528852,
+  "pipeline + HDBSCAN": 0.9933221113019234,
+  "pipeline + spectral": 0.9899831669528852,
+  "PIPELINE + PICKER": 0.9899831669528852,
+  "oracle (best technique)": 0.9933221113019234,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007209342438727617,
+   0.0007738309795968235
+  ],
+  "weights": [
+   1.003235101699829,
+   0.9967649579048157
+  ]
+ },
+ "wut/mk2 (2-D)": {
+  "s1 alone (original data)": 0.004540286462391767,
+  "pipeline + s1": 0.0021479836253405437,
+  "pipeline + k-means": 0.005024673957222245,
+  "pipeline + GMM + BIC": 0.00398315868107837,
+  "pipeline + HDBSCAN": 0.04481381813076002,
+  "pipeline + spectral": 0.012488627086629976,
+  "PIPELINE + PICKER": 0.0021479836253405437,
+  "oracle (best technique)": 0.04481381813076002,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0006922861211933196,
+   0.0006931620882824063
+  ],
+  "weights": [
+   1.0027867555618286,
+   0.9972131848335266
+  ]
+ },
+ "wut/mk3 (3-D)": {
+  "s1 alone (original data)": 0.8543162154722871,
+  "pipeline + s1": 0.8579770349520953,
+  "pipeline + k-means": 0.751110142530181,
+  "pipeline + GMM + BIC": 0.6589183506120097,
+  "pipeline + HDBSCAN": 0.5669457704525277,
+  "pipeline + spectral": 0.7421411098590398,
+  "PIPELINE + PICKER": 0.8579770349520953,
+  "oracle (best technique)": 0.8636250051213011,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007666522287763655,
+   0.0007637104135937989,
+   0.0007671306957490742
+  ],
+  "weights": [
+   1.0001873970031738,
+   1.0022202730178833,
+   0.9975924491882324
+  ]
+ },
+ "wut/mk4 (3-D)": {
+  "s1 alone (original data)": 0.650145282127396,
+  "pipeline + s1": 0.641296768422543,
+  "pipeline + k-means": 0.3436495077602851,
+  "pipeline + GMM + BIC": 0.9913814497288169,
+  "pipeline + HDBSCAN": 0.5956827658795456,
+  "pipeline + spectral": 0.8481318928812677,
+  "PIPELINE + PICKER": 0.9798734160756832,
+  "oracle (best technique)": 0.9913814497288169,
+  "picks": [
+   "GMM + BIC",
+   "GMM + BIC",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007770433439873159,
+   0.0007790626841597259,
+   0.0007755394908599555
+  ],
+  "weights": [
+   1.0028433799743652,
+   0.9976058602333069,
+   0.9995508790016174
+  ]
+ },
+ "wut/olympic (2-D)": {
+  "s1 alone (original data)": 0.0,
+  "pipeline + s1": 0.0,
+  "pipeline + k-means": 0.0,
+  "pipeline + GMM + BIC": 0.14214914351274635,
+  "pipeline + HDBSCAN": 0.1647108847702172,
+  "pipeline + spectral": 0.0,
+  "PIPELINE + PICKER": 0.0,
+  "oracle (best technique)": 0.1647108847702172,
+  "picks": [
+   "spectral",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007066362304612994,
+   0.0007051239954307675
+  ],
+  "weights": [
+   0.9925141930580139,
+   1.0074857473373413
+  ]
+ },
+ "wut/smile (2-D)": {
+  "s1 alone (original data)": 0.9947910595622429,
+  "pipeline + s1": 0.9947910595622429,
+  "pipeline + k-means": 0.48760552646918304,
+  "pipeline + GMM + BIC": 0.4116756131129648,
+  "pipeline + HDBSCAN": 0.9164555888204916,
+  "pipeline + spectral": 0.44915896504804703,
+  "PIPELINE + PICKER": 0.9947910595622429,
+  "oracle (best technique)": 0.9947910595622429,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007422285270877182,
+   0.0007581252139061689
+  ],
+  "weights": [
+   1.0039026737213135,
+   0.9960973262786865
+  ]
+ },
+ "wut/stripes (2-D)": {
+  "s1 alone (original data)": 0.0,
+  "pipeline + s1": 0.0,
+  "pipeline + k-means": 0.0,
+  "pipeline + GMM + BIC": 0.1877307539002094,
+  "pipeline + HDBSCAN": 0.16451172705749947,
+  "pipeline + spectral": 0.0,
+  "PIPELINE + PICKER": 0.0,
+  "oracle (best technique)": 0.2039974269099123,
+  "picks": [
+   "spectral",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007765675545670092,
+   0.0007916925824247301
+  ],
+  "weights": [
+   1.0078105926513672,
+   0.9921894669532776
+  ]
+ },
+ "wut/trajectories (2-D)": {
+  "s1 alone (original data)": 0.8127454809839266,
+  "pipeline + s1": 0.8096515762421005,
+  "pipeline + k-means": 0.687496026915077,
+  "pipeline + GMM + BIC": 0.7275488953877557,
+  "pipeline + HDBSCAN": 0.9040215128668158,
+  "pipeline + spectral": 0.7095915900489471,
+  "PIPELINE + PICKER": 0.8096515762421005,
+  "oracle (best technique)": 0.9040215128668158,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007557683275081217,
+   0.0007278913399204612
+  ],
+  "weights": [
+   0.9866420030593872,
+   1.0133578777313232
+  ]
+ },
+ "wut/trapped_lovers (3-D)": {
+  "s1 alone (original data)": 0.7879948849366913,
+  "pipeline + s1": 0.8079428817880691,
+  "pipeline + k-means": 0.16004140092958516,
+  "pipeline + GMM + BIC": 0.31799015295653293,
+  "pipeline + HDBSCAN": 0.22501676209893193,
+  "pipeline + spectral": 0.3538343929398698,
+  "PIPELINE + PICKER": 0.8079428817880691,
+  "oracle (best technique)": 0.8079428817880691,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007154011982493103,
+   0.0007149018347263336,
+   0.0006745915743522346
+  ],
+  "weights": [
+   0.9855318665504456,
+   0.984456479549408,
+   1.030011773109436
+  ]
+ },
+ "wut/twosplashes (2-D)": {
+  "s1 alone (original data)": 0.0,
+  "pipeline + s1": 0.0,
+  "pipeline + k-means": 0.0,
+  "pipeline + GMM + BIC": 0.3492685765999916,
+  "pipeline + HDBSCAN": 0.24600074100848537,
+  "pipeline + spectral": 0.0,
+  "PIPELINE + PICKER": 0.0,
+  "oracle (best technique)": 0.3492685765999916,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007495986064895988,
+   0.0007292449590750039
+  ],
+  "weights": [
+   0.9891062378883362,
+   1.010893702507019
+  ]
+ },
+ "wut/windows (2-D)": {
+  "s1 alone (original data)": 0.06632272230105635,
+  "pipeline + s1": 0.06551219849895337,
+  "pipeline + k-means": 0.06234381534206294,
+  "pipeline + GMM + BIC": 0.24755906895245308,
+  "pipeline + HDBSCAN": 0.6573725259185753,
+  "pipeline + spectral": 0.061288621088346824,
+  "PIPELINE + PICKER": 0.062412544021896665,
+  "oracle (best technique)": 0.6573725259185753,
+  "picks": [
+   "s1 (ours)",
+   "spectral",
+   "spectral"
+  ],
+  "blur": [
+   0.0007929913699626923,
+   0.0007947190315462649
+  ],
+  "weights": [
+   0.9999609589576721,
+   1.0000388622283936
+  ]
+ },
+ "wut/x1 (2-D)": {
+  "s1 alone (original data)": 1.0,
+  "pipeline + s1": 1.0,
+  "pipeline + k-means": 1.0,
+  "pipeline + GMM + BIC": 1.0,
+  "pipeline + HDBSCAN": 0.990774735789513,
+  "pipeline + spectral": 1.0,
+  "PIPELINE + PICKER": 0.990774735789513,
+  "oracle (best technique)": 1.0,
+  "picks": [
+   "HDBSCAN",
+   "HDBSCAN",
+   "HDBSCAN"
+  ],
+  "blur": [
+   0.0009417168912477791,
+   0.0009511873358860612
+  ],
+  "weights": [
+   0.9997180700302124,
+   1.0002820491790771
+  ]
+ },
+ "wut/x2 (2-D)": {
+  "s1 alone (original data)": 0.6236253066048628,
+  "pipeline + s1": 0.6545414434142866,
+  "pipeline + k-means": 0.5356688121375727,
+  "pipeline + GMM + BIC": 0.5681563467238632,
+  "pipeline + HDBSCAN": 0.2412192167945095,
+  "pipeline + spectral": 0.3534291368449687,
+  "PIPELINE + PICKER": 0.6545414434142866,
+  "oracle (best technique)": 0.6729141430570266,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007908501429483294,
+   0.0007898365729488432
+  ],
+  "weights": [
+   0.9950623512268066,
+   1.0049376487731934
+  ]
+ },
+ "wut/x3 (2-D)": {
+  "s1 alone (original data)": 0.8915850336491505,
+  "pipeline + s1": 0.8915850336491505,
+  "pipeline + k-means": 0.7676329741513949,
+  "pipeline + GMM + BIC": 0.8993240526420676,
+  "pipeline + HDBSCAN": 0.6313070627011648,
+  "pipeline + spectral": 0.8333212487382305,
+  "PIPELINE + PICKER": 0.8915850336491505,
+  "oracle (best technique)": 0.8993240526420676,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0006773759960196912,
+   0.00069385243114084
+  ],
+  "weights": [
+   1.0165401697158813,
+   0.9834598898887634
+  ]
+ },
+ "wut/z1 (2-D)": {
+  "s1 alone (original data)": 0.8189354751711394,
+  "pipeline + s1": 0.8384097873493003,
+  "pipeline + k-means": 0.2055918658573442,
+  "pipeline + GMM + BIC": 0.04756604965092531,
+  "pipeline + HDBSCAN": 0.18674769698343385,
+  "pipeline + spectral": 0.15426170493376726,
+  "PIPELINE + PICKER": 0.8384097873493003,
+  "oracle (best technique)": 0.8384097873493003,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007842177292332053,
+   0.0007023996440693736
+  ],
+  "weights": [
+   0.992866039276123,
+   1.007133960723877
+  ]
+ },
+ "wut/z2 (2-D)": {
+  "s1 alone (original data)": 0.966697518300134,
+  "pipeline + s1": 0.9812742259998334,
+  "pipeline + k-means": 0.4295346563097599,
+  "pipeline + GMM + BIC": 0.9836173774658592,
+  "pipeline + HDBSCAN": 0.9149710264639674,
+  "pipeline + spectral": 0.5979168500795248,
+  "PIPELINE + PICKER": 0.9812742259998334,
+  "oracle (best technique)": 1.0,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007165329298004508,
+   0.0006744168349541724
+  ],
+  "weights": [
+   1.0017951726913452,
+   0.9982048869132996
+  ]
+ },
+ "wut/z3 (2-D)": {
+  "s1 alone (original data)": 0.9880536233239194,
+  "pipeline + s1": 0.983415305822871,
+  "pipeline + k-means": 0.9950868036856065,
+  "pipeline + GMM + BIC": 0.9576986021883512,
+  "pipeline + HDBSCAN": 0.6990660134855416,
+  "pipeline + spectral": 0.982952674817009,
+  "PIPELINE + PICKER": 0.983415305822871,
+  "oracle (best technique)": 0.9950891837028562,
+  "picks": [
+   "s1 (ours)",
+   "s1 (ours)",
+   "s1 (ours)"
+  ],
+  "blur": [
+   0.0007121047237887979,
+   0.0006676124758087099
+  ],
+  "weights": [
+   0.9790021777153015,
+   1.0209977626800537
+  ]
+ }
+}
