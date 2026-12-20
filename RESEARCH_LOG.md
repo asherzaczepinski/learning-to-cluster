@@ -574,3 +574,12 @@ Control = big model, same puzzles + time, no views/graphs (800 pts). Control dev
 -0.026 [-0.090, +0.023], 6 h +0.009 [-0.026, +0.046], 8 h +0.007 [-0.020, +0.037]. Graphs minus control: 2 h -0.032
 [-0.118, +0.039], 4 h -0.039 [-0.092, +0.010]. **Neither idea helps; the apparent gains were the extra training.**
 The control itself (extra training on the high-D-tilted mix + 800 sampled points) is the useful finding.
+
+### Dec 20 ~14:45 Blur + method picker and evolving data (boxes 66998721 and 66992509 came back; verified, deleted)
+- **Blur + method picker (blur_picker.py): dev 0.602 vs s1 0.563, +0.038 [+0.007, +0.077] -- SIGNIFICANT** (2-D
+  +0.047, higher-D +0.030). Method-only picker +0.003. Oracle best method 0.722, best blur + method 0.770. Picks are
+  mostly s1 with a per-dataset blur (no blur 37, 0.2: 34, 0.05: 25, 0.1: 23, 0.35: 21 of 213), some k-means / GMM.
+  Picker trained only on 3,000 synthetic puzzles (on which it was slightly below always-s1: 0.848 vs 0.864).
+  Strongest idea of Dec 19-20; candidate for the next pre-registered test (blur choice per dataset).
+- Evolving data (evolve_data.py): champion recipe = s1's own mix; held-out half B after 60-min fine-tunes: 0.540 vs
+  control recipe 0.556. No gain.

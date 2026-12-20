@@ -1,0 +1,854 @@
+{
+ "fcps/engytime (2-D)": {
+  "s1 alone": 0.7823242961351989,
+  "method picker (no blur)": 0.7823242961351989,
+  "BLUR + METHOD PICKER": 0.7319570713062955,
+  "best method alone (oracle)": 0.8627840351792028,
+  "best blur + method (oracle)": 0.8627840351792028,
+  "choices": [
+   "blur 0.2 + s1",
+   "blur 0.05 + s1",
+   "blur 0.2 + s1"
+  ]
+ },
+ "fcps/hepta (3-D)": {
+  "s1 alone": 1.0,
+  "method picker (no blur)": 1.0,
+  "BLUR + METHOD PICKER": 1.0,
+  "best method alone (oracle)": 1.0,
+  "best blur + method (oracle)": 1.0,
+  "choices": [
+   "blur 0.0 + s1",
+   "blur 0.0 + s1",
+   "blur 0.0 + s1"
+  ]
+ },
+ "fcps/lsun (2-D)": {
+  "s1 alone": 0.9796602767628619,
+  "method picker (no blur)": 0.9796602767628619,
+  "BLUR + METHOD PICKER": 0.9796602767628619,
+  "best method alone (oracle)": 1.0,
+  "best blur + method (oracle)": 1.0,
+  "choices": [
+   "blur 0.0 + s1",
+   "blur 0.35 + s1",
+   "blur 0.35 + s1"
+  ]
+ },
+ "fcps/target (2-D)": {
+  "s1 alone": 0.9031240948449494,
+  "method picker (no blur)": 0.9031240948449494,
+  "BLUR + METHOD PICKER": 0.9045319602035979,
+  "best method alone (oracle)": 0.9702086783899794,
+  "best blur + method (oracle)": 0.9702086783899794,
+  "choices": [
+   "blur 0.05 + s1",
+   "blur 0.1 + s1",
+   "blur 0.05 + s1"
+  ]
+ },
+ "fcps/twodiamonds (2-D)": {
+  "s1 alone": 0.9632427573809523,
+  "method picker (no blur)": 0.9632427573809523,
+  "BLUR + METHOD PICKER": 0.9916833416212727,
+  "best method alone (oracle)": 1.0,
+  "best blur + method (oracle)": 1.0,
+  "choices": [
+   "blur 0.1 + s1",
+   "blur 0.1 + s1",
+   "blur 0.0 + s1"
+  ]
+ },
+ "fcps/wingnut (2-D)": {
+  "s1 alone": 0.6496982214028789,
+  "method picker (no blur)": 0.7943706810974588,
+  "BLUR + METHOD PICKER": 0.540334705605947,
+  "best method alone (oracle)": 0.8199151492720658,
+  "best blur + method (oracle)": 0.9689719532995849,
+  "choices": [
+   "blur 0.2 + s1",
+   "blur 0.0 + HDBSCAN",
+   "blur 0.0 + s1"
+  ]
+ },
+ "graves/dense (2-D)": {
+  "s1 alone": 1.0,
+  "method picker (no blur)": 1.0,
+  "BLUR + METHOD PICKER": 0.979999505050755,
+  "best method alone (oracle)": 1.0,
+  "best blur + method (oracle)": 1.0,
+  "choices": [
+   "blur 0.05 + GMM + BIC",
+   "blur 0.05 + GMM + BIC",
+   "blur 0.05 + GMM + BIC"
+  ]
+ },
+ "graves/fuzzyx (2-D)": {
+  "s1 alone": 0.7217811639058104,
+  "method picker (no blur)": 0.7217811639058104,
+  "BLUR + METHOD PICKER": 0.6001768108948361,
+  "best method alone (oracle)": 0.7390295540512852,
+  "best blur + method (oracle)": 0.8251381342832943,
+  "choices": [
+   "blur 0.0 + s1",
+   "blur 0.05 + s1",
+   "blur 0.05 + s1"
+  ]
+ },
+ "graves/line (2-D)": {
+  "s1 alone": 1.0,
+  "method picker (no blur)": 1.0,
+  "BLUR + METHOD PICKER": 1.0,
+  "best method alone (oracle)": 1.0,
+  "best blur + method (oracle)": 1.0,
+  "choices": [
+   "blur 0.35 + s1",
+   "blur 0.35 + s1",
+   "blur 0.35 + s1"
+  ]
+ },
+ "graves/parabolic (2-D)": {
+  "s1 alone": 0.7454563803694497,
+  "method picker (no blur)": 0.5811750291841746,
+  "BLUR + METHOD PICKER": 0.8180605646277854,
+  "best method alone (oracle)": 0.7496003146296969,
+  "best blur + method (oracle)": 0.968242887064935,
+  "choices": [
+   "blur 0.2 + s1",
+   "blur 0.2 + s1",
+   "blur 0.0 + s1"
+  ]
+ },
+ "graves/ring (2-D)": {
+  "s1 alone": 1.0,
+  "method picker (no blur)": 1.0,
+  "BLUR + METHOD PICKER": 1.0,
+  "best method alone (oracle)": 1.0,
+  "best blur + method (oracle)": 1.0,
+  "choices": [
+   "blur 0.2 + s1",
+   "blur 0.0 + spectral",
+   "blur 0.0 + s1"
+  ]
+ },
+ "graves/ring_noisy (2-D)": {
+  "s1 alone": 1.0,
+  "method picker (no blur)": 0.7786968164100063,
+  "BLUR + METHOD PICKER": 1.0,
+  "best method alone (oracle)": 1.0,
+  "best blur + method (oracle)": 1.0,
+  "choices": [
+   "blur 0.2 + HDBSCAN",
+   "blur 0.2 + HDBSCAN",
+   "blur 0.35 + HDBSCAN"
+  ]
+ },
+ "graves/ring_outliers (2-D)": {
+  "s1 alone": 0.9148763868244657,
+  "method picker (no blur)": 0.6911573507287526,
+  "BLUR + METHOD PICKER": 0.8206313412488896,
+  "best method alone (oracle)": 0.9799949241224996,
+  "best blur + method (oracle)": 0.9799949241224996,
+  "choices": [
+   "blur 0.2 + HDBSCAN",
+   "blur 0.35 + HDBSCAN",
+   "blur 0.2 + GMM + BIC"
+  ]
+ },
+ "graves/zigzag (2-D)": {
+  "s1 alone": 0.19693748183298762,
+  "method picker (no blur)": 0.19693748183298762,
+  "BLUR + METHOD PICKER": 1.0,
+  "best method alone (oracle)": 1.0,
+  "best blur + method (oracle)": 1.0,
+  "choices": [
+   "blur 0.2 + spectral",
+   "blur 0.2 + spectral",
+   "blur 0.2 + spectral"
+  ]
+ },
+ "graves/zigzag_noisy (2-D)": {
+  "s1 alone": 0.27392699196046116,
+  "method picker (no blur)": 0.27392699196046116,
+  "BLUR + METHOD PICKER": 0.4643291674812631,
+  "best method alone (oracle)": 1.0,
+  "best blur + method (oracle)": 1.0,
+  "choices": [
+   "blur 0.1 + GMM + BIC",
+   "blur 0.1 + GMM + BIC",
+   "blur 0.1 + GMM + BIC"
+  ]
+ },
+ "graves/zigzag_outliers (2-D)": {
+  "s1 alone": 0.4685292252828055,
+  "method picker (no blur)": 0.4685292252828055,
+  "BLUR + METHOD PICKER": 0.6710962204179126,
+  "best method alone (oracle)": 1.0,
+  "best blur + method (oracle)": 1.0,
+  "choices": [
+   "blur 0.1 + s1",
+   "blur 0.1 + s1",
+   "blur 0.05 + s1"
+  ]
+ },
+ "fcps/atom (3-D)": {
+  "s1 alone": 0.6039520174412968,
+  "method picker (no blur)": 0.6039520174412968,
+  "BLUR + METHOD PICKER": 0.6039520174412968,
+  "best method alone (oracle)": 1.0,
+  "best blur + method (oracle)": 1.0,
+  "choices": [
+   "blur 0.0 + s1",
+   "blur 0.0 + s1",
+   "blur 0.0 + s1"
+  ]
+ },
+ "fcps/chainlink (3-D)": {
+  "s1 alone": 0.7820201762905362,
+  "method picker (no blur)": 0.7820201762905362,
+  "BLUR + METHOD PICKER": 0.835175320302301,
+  "best method alone (oracle)": 1.0,
+  "best blur + method (oracle)": 1.0,
+  "choices": [
+   "blur 0.0 + s1",
+   "blur 0.2 + s1",
+   "blur 0.2 + s1"
+  ]
+ },
+ "fcps/tetra (3-D)": {
+  "s1 alone": 1.0,
+  "method picker (no blur)": 1.0,
+  "BLUR + METHOD PICKER": 1.0,
+  "best method alone (oracle)": 1.0,
+  "best blur + method (oracle)": 1.0,
+  "choices": [
+   "blur 0.1 + GMM + BIC",
+   "blur 0.1 + GMM + BIC",
+   "blur 0.1 + GMM + BIC"
+  ]
+ },
+ "uci/ecoli (7-D)": {
+  "s1 alone": 0.7413217079267745,
+  "method picker (no blur)": 0.7413217079267745,
+  "BLUR + METHOD PICKER": 0.7166800322399786,
+  "best method alone (oracle)": 0.7416533688822676,
+  "best blur + method (oracle)": 0.7617756108748311,
+  "choices": [
+   "blur 0.2 + s1",
+   "blur 0.2 + s1",
+   "blur 0.2 + s1"
+  ]
+ },
+ "uci/glass (9-D)": {
+  "s1 alone": 0.18621541926526486,
+  "method picker (no blur)": 0.18621541926526486,
+  "BLUR + METHOD PICKER": 0.19259331525832804,
+  "best method alone (oracle)": 0.24561393805528242,
+  "best blur + method (oracle)": 0.2575092585167568,
+  "choices": [
+   "blur 0.1 + s1",
+   "blur 0.1 + s1",
+   "blur 0.1 + s1"
+  ]
+ },
+ "uci/ionosphere (16-D)": {
+  "s1 alone": 0.16931960490993314,
+  "method picker (no blur)": 0.16931960490993314,
+  "BLUR + METHOD PICKER": 0.22707654921020656,
+  "best method alone (oracle)": 0.36454162003322615,
+  "best blur + method (oracle)": 0.3975805646731559,
+  "choices": [
+   "blur 0.35 + mean shift",
+   "blur 0.35 + mean shift",
+   "blur 0.35 + mean shift"
+  ]
+ },
+ "uci/sonar (16-D)": {
+  "s1 alone": -0.0023576664924816154,
+  "method picker (no blur)": -0.0023576664924816154,
+  "BLUR + METHOD PICKER": 0.008404392487179937,
+  "best method alone (oracle)": 0.01813341433127563,
+  "best blur + method (oracle)": 0.0517151673130675,
+  "choices": [
+   "blur 0.35 + GMM + BIC",
+   "blur 0.35 + GMM + BIC",
+   "blur 0.35 + GMM + BIC"
+  ]
+ },
+ "uci/statlog (16-D)": {
+  "s1 alone": 0.38520684915447206,
+  "method picker (no blur)": 0.38520684915447206,
+  "BLUR + METHOD PICKER": 0.3974779127944436,
+  "best method alone (oracle)": 0.47125117632782115,
+  "best blur + method (oracle)": 0.515940930774743,
+  "choices": [
+   "blur 0.35 + k-means",
+   "blur 0.35 + s1",
+   "blur 0.2 + s1"
+  ]
+ },
+ "uci/wdbc (16-D)": {
+  "s1 alone": 0.0,
+  "method picker (no blur)": 0.20541412131209558,
+  "BLUR + METHOD PICKER": 0.3509655525914566,
+  "best method alone (oracle)": 0.5083012025247856,
+  "best blur + method (oracle)": 0.6695525321529732,
+  "choices": [
+   "blur 0.05 + GMM + BIC",
+   "blur 0.0 + spectral",
+   "blur 0.0 + GMM + BIC"
+  ]
+ },
+ "uci/wine (13-D)": {
+  "s1 alone": 0.6601844315992677,
+  "method picker (no blur)": 0.6601844315992677,
+  "BLUR + METHOD PICKER": 0.6407913669119861,
+  "best method alone (oracle)": 0.6601844315992677,
+  "best blur + method (oracle)": 0.8531456422251024,
+  "choices": [
+   "blur 0.2 + s1",
+   "blur 0.2 + s1",
+   "blur 0.2 + s1"
+  ]
+ },
+ "uci/yeast (8-D)": {
+  "s1 alone": 0.0,
+  "method picker (no blur)": 0.012024961360016762,
+  "BLUR + METHOD PICKER": 0.012024961360016762,
+  "best method alone (oracle)": 0.04186072251936843,
+  "best blur + method (oracle)": 0.10729213584810506,
+  "choices": [
+   "blur 0.2 + s1",
+   "blur 0.0 + GMM + BIC",
+   "blur 0.0 + spectral"
+  ]
+ },
+ "other/chameleon_t4_8k (2-D)": {
+  "s1 alone": 0.08574015124880548,
+  "method picker (no blur)": 0.2835754972837586,
+  "BLUR + METHOD PICKER": 0.40103085045411274,
+  "best method alone (oracle)": 0.6442518577042535,
+  "best blur + method (oracle)": 0.7401867274321058,
+  "choices": [
+   "blur 0.05 + k-means",
+   "blur 0.1 + GMM + BIC",
+   "blur 0.05 + k-means"
+  ]
+ },
+ "other/chameleon_t5_8k (2-D)": {
+  "s1 alone": 0.0,
+  "method picker (no blur)": 0.0,
+  "BLUR + METHOD PICKER": 0.0,
+  "best method alone (oracle)": 1.0,
+  "best blur + method (oracle)": 1.0,
+  "choices": [
+   "blur 0.0 + s1",
+   "blur 0.0 + spectral",
+   "blur 0.0 + s1"
+  ]
+ },
+ "other/chameleon_t7_10k (2-D)": {
+  "s1 alone": 0.1927192126801486,
+  "method picker (no blur)": 0.23341086925264456,
+  "BLUR + METHOD PICKER": 0.25025769591998476,
+  "best method alone (oracle)": 0.5475609997698779,
+  "best blur + method (oracle)": 0.5575338093813471,
+  "choices": [
+   "blur 0.1 + s1",
+   "blur 0.1 + GMM + BIC",
+   "blur 0.05 + spectral"
+  ]
+ },
+ "other/chameleon_t8_8k (2-D)": {
+  "s1 alone": 0.0,
+  "method picker (no blur)": 0.0,
+  "BLUR + METHOD PICKER": 0.0,
+  "best method alone (oracle)": 0.5507393389447112,
+  "best blur + method (oracle)": 0.567205450674883,
+  "choices": [
+   "blur 0.35 + k-means",
+   "blur 0.05 + k-means",
+   "blur 0.05 + k-means"
+  ]
+ },
+ "other/hdbscan (2-D)": {
+  "s1 alone": 0.6393524783384229,
+  "method picker (no blur)": 0.6393524783384229,
+  "BLUR + METHOD PICKER": 0.6393524783384229,
+  "best method alone (oracle)": 0.8782519997004878,
+  "best blur + method (oracle)": 0.9096987988977006,
+  "choices": [
+   "blur 0.0 + s1",
+   "blur 0.0 + s1",
+   "blur 0.0 + s1"
+  ]
+ },
+ "other/square (2-D)": {
+  "s1 alone": 0.0,
+  "method picker (no blur)": 0.0,
+  "BLUR + METHOD PICKER": 0.0,
+  "best method alone (oracle)": 0.6107581833248402,
+  "best blur + method (oracle)": 0.8769086812230033,
+  "choices": [
+   "blur 0.0 + s1",
+   "blur 0.05 + spectral",
+   "blur 0.0 + s1"
+  ]
+ },
+ "sipu/a1 (2-D)": {
+  "s1 alone": 0.6008050526455082,
+  "method picker (no blur)": 0.6008050526455082,
+  "BLUR + METHOD PICKER": 0.7821407990971391,
+  "best method alone (oracle)": 0.7408223928115151,
+  "best blur + method (oracle)": 0.9449386254151172,
+  "choices": [
+   "blur 0.0 + s1",
+   "blur 0.05 + s1",
+   "blur 0.0 + s1"
+  ]
+ },
+ "sipu/a2 (2-D)": {
+  "s1 alone": 0.0,
+  "method picker (no blur)": 0.0,
+  "BLUR + METHOD PICKER": 0.8582690258184855,
+  "best method alone (oracle)": 0.386351220335698,
+  "best blur + method (oracle)": 0.8992337051672047,
+  "choices": [
+   "blur 0.05 + s1",
+   "blur 0.05 + s1",
+   "blur 0.05 + s1"
+  ]
+ },
+ "sipu/a3 (2-D)": {
+  "s1 alone": 0.1533908248231327,
+  "method picker (no blur)": 0.2155438625214429,
+  "BLUR + METHOD PICKER": 0.825506899941162,
+  "best method alone (oracle)": 0.4353835753710724,
+  "best blur + method (oracle)": 0.8644635299501581,
+  "choices": [
+   "blur 0.05 + s1",
+   "blur 0.05 + s1",
+   "blur 0.35 + s1"
+  ]
+ },
+ "sipu/aggregation (2-D)": {
+  "s1 alone": 0.9135454536690717,
+  "method picker (no blur)": 0.9135454536690717,
+  "BLUR + METHOD PICKER": 0.9191971553982067,
+  "best method alone (oracle)": 0.9473141643199564,
+  "best blur + method (oracle)": 0.9934469211224896,
+  "choices": [
+   "blur 0.1 + s1",
+   "blur 0.05 + s1",
+   "blur 0.2 + s1"
+  ]
+ },
+ "sipu/compound (2-D)": {
+  "s1 alone": 0.9153378353383189,
+  "method picker (no blur)": 0.626705485435192,
+  "BLUR + METHOD PICKER": 0.626705485435192,
+  "best method alone (oracle)": 0.9153378353383189,
+  "best blur + method (oracle)": 0.9153507942606742,
+  "choices": [
+   "blur 0.0 + GMM + BIC",
+   "blur 0.0 + GMM + BIC",
+   "blur 0.0 + GMM + BIC"
+  ]
+ },
+ "sipu/d31 (2-D)": {
+  "s1 alone": 0.8815385793343126,
+  "method picker (no blur)": 0.8815385793343126,
+  "BLUR + METHOD PICKER": 0.9056415877804138,
+  "best method alone (oracle)": 0.8987817522339517,
+  "best blur + method (oracle)": 0.9197833990471853,
+  "choices": [
+   "blur 0.0 + s1",
+   "blur 0.05 + s1",
+   "blur 0.05 + s1"
+  ]
+ },
+ "sipu/flame (2-D)": {
+  "s1 alone": 0.9608541751190991,
+  "method picker (no blur)": 0.9608541751190991,
+  "BLUR + METHOD PICKER": 0.9608541751190991,
+  "best method alone (oracle)": 0.9608541751190991,
+  "best blur + method (oracle)": 0.9832451306297464,
+  "choices": [
+   "blur 0.0 + s1",
+   "blur 0.0 + s1",
+   "blur 0.0 + s1"
+  ]
+ },
+ "sipu/jain (2-D)": {
+  "s1 alone": 1.0,
+  "method picker (no blur)": 1.0,
+  "BLUR + METHOD PICKER": 1.0,
+  "best method alone (oracle)": 1.0,
+  "best blur + method (oracle)": 1.0,
+  "choices": [
+   "blur 0.35 + s1",
+   "blur 0.35 + s1",
+   "blur 0.35 + s1"
+  ]
+ },
+ "sipu/pathbased (2-D)": {
+  "s1 alone": 0.6651541338679956,
+  "method picker (no blur)": 0.6757154885977773,
+  "BLUR + METHOD PICKER": 0.4792064209589548,
+  "best method alone (oracle)": 0.6785803848624244,
+  "best blur + method (oracle)": 0.7887326776870452,
+  "choices": [
+   "blur 0.1 + HDBSCAN",
+   "blur 0.1 + HDBSCAN",
+   "blur 0.1 + HDBSCAN"
+  ]
+ },
+ "sipu/r15 (2-D)": {
+  "s1 alone": 0.9796995032249795,
+  "method picker (no blur)": 0.9796995032249795,
+  "BLUR + METHOD PICKER": 0.9863812396734719,
+  "best method alone (oracle)": 0.9927781994136303,
+  "best blur + method (oracle)": 0.9927781994136303,
+  "choices": [
+   "blur 0.05 + s1",
+   "blur 0.05 + s1",
+   "blur 0.05 + s1"
+  ]
+ },
+ "sipu/s1 (2-D)": {
+  "s1 alone": 0.9830994939742288,
+  "method picker (no blur)": 0.9830994939742288,
+  "BLUR + METHOD PICKER": 0.9615037685551754,
+  "best method alone (oracle)": 0.9830994939742288,
+  "best blur + method (oracle)": 0.9861952725083029,
+  "choices": [
+   "blur 0.05 + k-means",
+   "blur 0.05 + k-means",
+   "blur 0.05 + k-means"
+  ]
+ },
+ "sipu/s2 (2-D)": {
+  "s1 alone": 0.8964227815047838,
+  "method picker (no blur)": 0.8807018672382729,
+  "BLUR + METHOD PICKER": 0.889618380561652,
+  "best method alone (oracle)": 0.91741960318759,
+  "best blur + method (oracle)": 0.9229648001986887,
+  "choices": [
+   "blur 0.05 + k-means",
+   "blur 0.1 + HDBSCAN",
+   "blur 0.05 + k-means"
+  ]
+ },
+ "sipu/s3 (2-D)": {
+  "s1 alone": 0.6128244627522444,
+  "method picker (no blur)": 0.6128244627522444,
+  "BLUR + METHOD PICKER": 0.6128244627522444,
+  "best method alone (oracle)": 0.6325702050893266,
+  "best blur + method (oracle)": 0.6979005522461262,
+  "choices": [
+   "blur 0.0 + s1",
+   "blur 0.0 + s1",
+   "blur 0.0 + s1"
+  ]
+ },
+ "sipu/s4 (2-D)": {
+  "s1 alone": 0.531220981596502,
+  "method picker (no blur)": 0.531220981596502,
+  "BLUR + METHOD PICKER": 0.536028952307926,
+  "best method alone (oracle)": 0.5544473569963998,
+  "best blur + method (oracle)": 0.5842593558627422,
+  "choices": [
+   "blur 0.2 + k-means",
+   "blur 0.35 + k-means",
+   "blur 0.2 + s1"
+  ]
+ },
+ "sipu/spiral (2-D)": {
+  "s1 alone": -0.005250101982211627,
+  "method picker (no blur)": -0.005250101982211627,
+  "BLUR + METHOD PICKER": -0.0054658438339167,
+  "best method alone (oracle)": 0.4854389378648342,
+  "best blur + method (oracle)": 0.5254468825722548,
+  "choices": [
+   "blur 0.35 + s1",
+   "blur 0.35 + s1",
+   "blur 0.35 + s1"
+  ]
+ },
+ "sipu/unbalance (2-D)": {
+  "s1 alone": 0.9899795041801474,
+  "method picker (no blur)": 0.9899795041801474,
+  "BLUR + METHOD PICKER": 0.9926301771749285,
+  "best method alone (oracle)": 0.9998333160813759,
+  "best blur + method (oracle)": 0.9999618270460502,
+  "choices": [
+   "blur 0.1 + s1",
+   "blur 0.1 + s1",
+   "blur 0.1 + s1"
+  ]
+ },
+ "wut/circles (2-D)": {
+  "s1 alone": 1.0,
+  "method picker (no blur)": 1.0,
+  "BLUR + METHOD PICKER": 1.0,
+  "best method alone (oracle)": 1.0,
+  "best blur + method (oracle)": 1.0,
+  "choices": [
+   "blur 0.2 + s1",
+   "blur 0.1 + s1",
+   "blur 0.2 + s1"
+  ]
+ },
+ "wut/cross (2-D)": {
+  "s1 alone": 0.0,
+  "method picker (no blur)": 0.0,
+  "BLUR + METHOD PICKER": 0.0,
+  "best method alone (oracle)": 0.46538672730383374,
+  "best blur + method (oracle)": 0.4658499962955763,
+  "choices": [
+   "blur 0.35 + k-means",
+   "blur 0.35 + k-means",
+   "blur 0.05 + k-means"
+  ]
+ },
+ "wut/graph (2-D)": {
+  "s1 alone": 0.0,
+  "method picker (no blur)": 0.28005634127517526,
+  "BLUR + METHOD PICKER": 0.30599048900283093,
+  "best method alone (oracle)": 0.8357570185026649,
+  "best blur + method (oracle)": 0.8359739149030964,
+  "choices": [
+   "blur 0.05 + s1",
+   "blur 0.35 + s1",
+   "blur 0.05 + s1"
+  ]
+ },
+ "wut/isolation (2-D)": {
+  "s1 alone": 0.967524356681309,
+  "method picker (no blur)": 0.967524356681309,
+  "BLUR + METHOD PICKER": 0.9310686701472642,
+  "best method alone (oracle)": 0.967524356681309,
+  "best blur + method (oracle)": 0.9808287277591544,
+  "choices": [
+   "blur 0.0 + s1",
+   "blur 0.1 + s1",
+   "blur 0.0 + s1"
+  ]
+ },
+ "wut/labirynth (2-D)": {
+  "s1 alone": 0.08914964463906622,
+  "method picker (no blur)": 0.08914964463906622,
+  "BLUR + METHOD PICKER": 0.2645198934608028,
+  "best method alone (oracle)": 0.48011467671154956,
+  "best blur + method (oracle)": 0.5480377387188831,
+  "choices": [
+   "blur 0.2 + k-means",
+   "blur 0.2 + s1",
+   "blur 0.05 + s1"
+  ]
+ },
+ "wut/mk1 (2-D)": {
+  "s1 alone": 0.9899831669528852,
+  "method picker (no blur)": 0.9899831669528852,
+  "BLUR + METHOD PICKER": 0.9867062927580048,
+  "best method alone (oracle)": 0.9933221113019234,
+  "best blur + method (oracle)": 1.0,
+  "choices": [
+   "blur 0.1 + s1",
+   "blur 0.0 + GMM + BIC",
+   "blur 0.0 + GMM + BIC"
+  ]
+ },
+ "wut/mk2 (2-D)": {
+  "s1 alone": 0.0031014898680651534,
+  "method picker (no blur)": 0.0031014898680651534,
+  "BLUR + METHOD PICKER": 0.0022873792588916976,
+  "best method alone (oracle)": 0.0509037914721997,
+  "best blur + method (oracle)": 0.054607349013591634,
+  "choices": [
+   "blur 0.0 + s1",
+   "blur 0.35 + s1",
+   "blur 0.35 + s1"
+  ]
+ },
+ "wut/mk3 (3-D)": {
+  "s1 alone": 0.8638207661743125,
+  "method picker (no blur)": 0.8636996822756248,
+  "BLUR + METHOD PICKER": 0.87036562109689,
+  "best method alone (oracle)": 0.8641540829240554,
+  "best blur + method (oracle)": 0.8821176087871705,
+  "choices": [
+   "blur 0.2 + s1",
+   "blur 0.1 + s1",
+   "blur 0.1 + s1"
+  ]
+ },
+ "wut/mk4 (3-D)": {
+  "s1 alone": 0.6469533150201724,
+  "method picker (no blur)": 0.6469533150201724,
+  "BLUR + METHOD PICKER": 0.650127268253231,
+  "best method alone (oracle)": 0.9946823058547634,
+  "best blur + method (oracle)": 1.0,
+  "choices": [
+   "blur 0.2 + s1",
+   "blur 0.2 + s1",
+   "blur 0.1 + s1"
+  ]
+ },
+ "wut/olympic (2-D)": {
+  "s1 alone": 0.0,
+  "method picker (no blur)": 0.0,
+  "BLUR + METHOD PICKER": 0.0,
+  "best method alone (oracle)": 0.16571781621241422,
+  "best blur + method (oracle)": 0.1850676306706108,
+  "choices": [
+   "blur 0.0 + spectral",
+   "blur 0.0 + k-means",
+   "blur 0.0 + k-means"
+  ]
+ },
+ "wut/smile (2-D)": {
+  "s1 alone": 0.9947910595622429,
+  "method picker (no blur)": 0.9947910595622429,
+  "BLUR + METHOD PICKER": 0.9629466888740034,
+  "best method alone (oracle)": 0.9947910595622429,
+  "best blur + method (oracle)": 1.0,
+  "choices": [
+   "blur 0.2 + s1",
+   "blur 0.05 + s1",
+   "blur 0.2 + mean shift"
+  ]
+ },
+ "wut/stripes (2-D)": {
+  "s1 alone": 0.0,
+  "method picker (no blur)": 0.0,
+  "BLUR + METHOD PICKER": 0.0,
+  "best method alone (oracle)": 0.20805950152064775,
+  "best blur + method (oracle)": 0.228004216890898,
+  "choices": [
+   "blur 0.35 + k-means",
+   "blur 0.0 + spectral",
+   "blur 0.35 + k-means"
+  ]
+ },
+ "wut/trajectories (2-D)": {
+  "s1 alone": 0.8096515762421005,
+  "method picker (no blur)": 0.8096515762421005,
+  "BLUR + METHOD PICKER": 0.7339892931053535,
+  "best method alone (oracle)": 0.9684333624468335,
+  "best blur + method (oracle)": 0.9953740948528838,
+  "choices": [
+   "blur 0.0 + s1",
+   "blur 0.05 + s1",
+   "blur 0.1 + s1"
+  ]
+ },
+ "wut/trapped_lovers (3-D)": {
+  "s1 alone": 0.8137485346606524,
+  "method picker (no blur)": 0.8137485346606524,
+  "BLUR + METHOD PICKER": 0.7929242926440555,
+  "best method alone (oracle)": 0.842244474674843,
+  "best blur + method (oracle)": 0.9133569608665417,
+  "choices": [
+   "blur 0.2 + s1",
+   "blur 0.2 + s1",
+   "blur 0.2 + s1"
+  ]
+ },
+ "wut/twosplashes (2-D)": {
+  "s1 alone": 0.0,
+  "method picker (no blur)": 0.0,
+  "BLUR + METHOD PICKER": 0.0,
+  "best method alone (oracle)": 0.3995423548908032,
+  "best blur + method (oracle)": 0.3995423548908032,
+  "choices": [
+   "blur 0.05 + k-means",
+   "blur 0.05 + k-means",
+   "blur 0.05 + k-means"
+  ]
+ },
+ "wut/windows (2-D)": {
+  "s1 alone": 0.06424314855334667,
+  "method picker (no blur)": 0.06424314855334667,
+  "BLUR + METHOD PICKER": 0.06398412417089212,
+  "best method alone (oracle)": 0.6573725259185753,
+  "best blur + method (oracle)": 0.9096268016397354,
+  "choices": [
+   "blur 0.0 + s1",
+   "blur 0.35 + s1",
+   "blur 0.35 + s1"
+  ]
+ },
+ "wut/x1 (2-D)": {
+  "s1 alone": 1.0,
+  "method picker (no blur)": 0.990774735789513,
+  "BLUR + METHOD PICKER": 1.0,
+  "best method alone (oracle)": 1.0,
+  "best blur + method (oracle)": 1.0,
+  "choices": [
+   "blur 0.35 + s1",
+   "blur 0.35 + s1",
+   "blur 0.35 + s1"
+  ]
+ },
+ "wut/x2 (2-D)": {
+  "s1 alone": 0.6307788009005477,
+  "method picker (no blur)": 0.5681563467238632,
+  "BLUR + METHOD PICKER": 0.576839209634674,
+  "best method alone (oracle)": 0.6699145345942942,
+  "best blur + method (oracle)": 0.8327025316067497,
+  "choices": [
+   "blur 0.2 + s1",
+   "blur 0.2 + s1",
+   "blur 0.2 + s1"
+  ]
+ },
+ "wut/x3 (2-D)": {
+  "s1 alone": 0.8959519427925939,
+  "method picker (no blur)": 0.8993240526420676,
+  "BLUR + METHOD PICKER": 0.790627075931256,
+  "best method alone (oracle)": 0.8993240526420676,
+  "best blur + method (oracle)": 0.9072445316569038,
+  "choices": [
+   "blur 0.2 + s1",
+   "blur 0.2 + s1",
+   "blur 0.2 + s1"
+  ]
+ },
+ "wut/z1 (2-D)": {
+  "s1 alone": 0.8167755440074437,
+  "method picker (no blur)": 0.5658714028837107,
+  "BLUR + METHOD PICKER": 0.7012478680905407,
+  "best method alone (oracle)": 0.8167755440074437,
+  "best blur + method (oracle)": 0.8167755440074437,
+  "choices": [
+   "blur 0.1 + s1",
+   "blur 0.05 + s1",
+   "blur 0.1 + s1"
+  ]
+ },
+ "wut/z2 (2-D)": {
+  "s1 alone": 0.9608852798095181,
+  "method picker (no blur)": 0.9608852798095181,
+  "BLUR + METHOD PICKER": 0.9608852798095181,
+  "best method alone (oracle)": 0.9836947438852447,
+  "best blur + method (oracle)": 1.0,
+  "choices": [
+   "blur 0.0 + s1",
+   "blur 0.0 + GMM + BIC",
+   "blur 0.0 + s1"
+  ]
+ },
+ "wut/z3 (2-D)": {
+  "s1 alone": 0.945381300796563,
+  "method picker (no blur)": 0.945381300796563,
+  "BLUR + METHOD PICKER": 0.9871454127204199,
+  "best method alone (oracle)": 0.9950891837028562,
+  "best blur + method (oracle)": 0.9958844657194157,
+  "choices": [
+   "blur 0.0 + s1",
+   "blur 0.05 + s1",
+   "blur 0.1 + s1"
+  ]
+ }
+}

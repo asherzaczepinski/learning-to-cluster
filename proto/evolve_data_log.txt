@@ -1,0 +1,26 @@
+smoke batch (12, 267, 16) labels 7 noise 0.04525593008739076 switch 1
+smoke batch (12, 366, 16) labels 3 noise 0.06989981785063752 switch 1
+smoke batch (12, 261, 16) labels 3 noise 0.04821200510855683 switch 1
+smoke batch (12, 329, 16) labels 2 noise 0.04331306990881459 switch 1
+smoke batch (12, 217, 16) labels 4 noise 0.043394777265745005 switch 1
+smoke batch (12, 243, 16) labels 3 noise 0.05281207133058985 switch 1
+s1, no fine-tune: dev A 0.614 (2-D 0.543, higher-D 0.685)
+control (s1's own recipe, 12 min): dev A 0.610
+gen 0: best dev A 0.611 (2-D 0.538, higher-D 0.684) | all 0.611 0.610 0.605 0.603 0.601 0.596 0.584 0.581 | best data: mix 100% | high-D share 40% | noise 0.00 many_kmax 30 nested_ratio 3.3
+gen 1: best dev A 0.620 (2-D 0.524, higher-D 0.716) | all 0.620 0.618 0.611 0.610 0.605 0.603 0.599 0.581 | best data: mix 100% | high-D share 40% | noise 0.00 many_kmax 12 nested_ratio 5.7
+gen 2: best dev A 0.625 (2-D 0.541, higher-D 0.710) | all 0.625 0.620 0.618 0.611 0.610 0.601 0.595 0.577 | best data: mix 100% | high-D share 40% | noise 0.00 many_kmax 30 nested_ratio 6.0
+gen 3: best dev A 0.625 (2-D 0.541, higher-D 0.710) | all 0.625 0.620 0.618 0.611 0.601 0.589 0.587 0.541 | best data: mix 100% | high-D share 40% | noise 0.00 many_kmax 30 nested_ratio 6.0
+champion data: mix 100% | high-D share 40% | noise 0.00 many_kmax 30 nested_ratio 6.0
+final: champion and control, 60 min each, scored on dev half B
+# Asher's evolving DATA, version 1: DEV data
+
+Data genomes (datagen.py) evolve: fitness = dev half A after a 12-min fine-tune of s1 on that data; population
+8, best half survives, 4 generations. Control = s1's own recipe, same fine-tune. Final: 60-min fine-tunes
+scored on dev half B (never used by evolution).
+
+- s1 without fine-tuning: dev A 0.614
+- control recipe, 12 min: dev A 0.610
+- best evolved data, 12 min: dev A 0.625
+- **held-out half B, 60-min fine-tunes: evolved data 0.540 (2-D 0.666, higher-D 0.414) vs control data 0.556 (2-D 0.666, higher-D 0.446)**
+
+Champion data: mix 100% | high-D share 40% | noise 0.00 many_kmax 30 nested_ratio 6.0
