@@ -16,3 +16,7 @@
    No other pool dataset name matches a test-4 source (name scan of all 618 pool datasets, Dec 20).
 4. Note: levine13_allcells shows the same 24 groups as the gated set (the unassigned cells of Levine_13dim carry a
    population label that finish() reads as one of the 24); it is a secondary analysis only.
+5. **TabClustPFN in its own process (bug fix, written before any test result).** The smoke run on two DEV datasets
+   crashed before touching test data: proto/model.py shadows TabClustPFN's `model` package when both are on the path.
+   As in test 2 (baselines/run_baselines.py runs in its own process), TabClustPFN now runs in a separate process on
+   exactly the same samples (run4.py tabclust); no method or setting changed.

@@ -98,13 +98,14 @@ def cpu_baselines(xs):
 
 
 class TabClust:
-    """TabClustPFN choosing K, exactly as baselines/run_baselines.py tabclustpfn() 'auto K' (test 2)."""
+    """TabClustPFN choosing K, exactly as baselines/run_baselines.py tabclustpfn() 'auto K' (test 2). Runs in its own
+    process (run4.py tabclust ...), with only its repo on the path: proto/model.py would shadow its 'model' package."""
 
     def __init__(self):
         import pandas as pd
 
         repo = os.path.join(ROOT, "baselines", "TabClustPFN")
-        sys.path.insert(0, repo)
+        sys.path[:] = [repo] + [q for q in sys.path if not q.startswith(ROOT)]
         from cluster import load_model
         from configs.inference_config import InferenceConfig, MgrConfig
         from utils.preprocess import DataPreprocessor
@@ -138,11 +139,26 @@ def run(smoke=False):
     main = bp.S1()                                                    # the main model (ckpt_vbig_control_q2.pt)
     picker = joblib.load(os.path.join(ROOT, "proto", "results", "blur_picker_big4h800.joblib"))
     ens, s1 = Ens(WINNER), Ours("ckpt_conv_s1.pt", 8)
-    tab = TabClust()
+    # TabClustPFN first, in its own process, on exactly the samples used below
+    data = list(datasets(smoke))
+    tin = {}
+    for name, x, y in data:
+        for seed in SEEDS:
+            pm = np.random.default_rng([seed, len(x)]).permutation(len(x))
+            tin[f"{name}|{seed}"] = x[pm[:min(NS, len(x))]].astype(np.float64)
+    fin, fout = os.path.join(HERE, "tab_in.npz"), os.path.join(HERE, "tab_out.npz")
+    np.savez(fin, **tin)
+    import subprocess
+
+    r = subprocess.run([sys.executable, os.path.abspath(__file__), "tabclust", fin, fout], capture_output=True, text=True)
+    print(r.stdout[-2000:], r.stderr[-2000:], flush=True)
+    if r.returncode != 0:
+        raise RuntimeError("TabClustPFN process failed")
+    tout = np.load(fout)
     out = {}
     t0 = time.time()
     with Pool(20) as pool:
-        for name, x, y in datasets(smoke):
+        for name, x, y in data:
             x = x.astype(np.float64)
             rec = {m: [] for m in METHODS}
             rec["choice"], rec["tab_points"] = [], []
@@ -159,11 +175,8 @@ def run(smoke=False):
                 cb = pool.apply(cpu_baselines, (xs,))
                 for k, lab in cb.items():
                     rec[k].append(ari(y, spread(x, xs, lab)))
-                try:
-                    lab, used = tab(xs), len(xs)
-                except Exception as e:  # noqa: BLE001  (fallback fixed in the plan)
-                    print(f"   TabClustPFN on {len(xs)} points failed ({e!r}); using the first 400", flush=True)
-                    lab, used = np.concatenate([tab(xs[:400]), -np.ones(len(xs) - 400, int)]), 400
+                lab = tout[f"{name}|{seed}|lab"]
+                used = int(tout[f"{name}|{seed}|used"])
                 rec["tab_points"].append(used)
                 rec["TabClustPFN"].append(ari(y, spread(x, xs[:used], lab[:used])))
                 rec["Ensemble (test 2)"].append(ari(y, spread(x, xs, ens.auto(xs))))
@@ -220,5 +233,25 @@ def analyze():
     print("\n".join(L))
 
 
+def tabclust_process(fin, fout):
+    """Own process: TabClustPFN on every sample in fin; fallback to the first 400 points if 800 fails (plan)."""
+    tab = TabClust()
+    z = np.load(fin)
+    out = {}
+    for k in z.files:
+        xs = z[k]
+        try:
+            lab, used = tab(xs), len(xs)
+        except Exception as e:  # noqa: BLE001
+            print(f"TabClustPFN on {len(xs)} points failed for {k} ({e!r}); using the first 400", flush=True)
+            lab, used = np.concatenate([tab(xs[:400]), -np.ones(len(xs) - 400, int)]), 400
+        out[k + "|lab"], out[k + "|used"] = np.asarray(lab, int), np.array(used)
+    np.savez(fout, **out)
+    print(f"TabClustPFN done: {len(z.files)} samples", flush=True)
+
+
 if __name__ == "__main__":
-    {"smoke": lambda: run(True), "run": run, "analyze": analyze}[sys.argv[1]]()
+    if sys.argv[1] == "tabclust":
+        tabclust_process(sys.argv[2], sys.argv[3])
+    else:
+        {"smoke": lambda: run(True), "run": run, "analyze": analyze}[sys.argv[1]]()
