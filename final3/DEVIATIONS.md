@@ -27,3 +27,12 @@
    comparisons drop those items (as planned for DNFs); because dropping them flatters the grid model, every grid
    comparison is also reported with those items scored as ARI 0. A resume step was added so the finished item is
    kept after the crash (worms_2 is not re-run).
+
+4. **The last 2 items run on a rented GPU** (written Dec 19 evening, before either result exists). The Mac run stopped
+   after 29 of 31 items (after gmix 2-D, n = 1,000,000). The remaining two (gmix 8-D and shapes 2-D at n = 1,000,000)
+   run on a rented Vast box via `cloud/finish_scale.sh`: resumed from raw_scale.json (the 29 finished items are kept as
+   they are, unchanged; a copy of the Mac file is in raw_scale_mac29.json, whose `_meta` describes the Mac run), grid
+   checkpoint fixed at ckpt_grid.pt (deviation 2), HDBSCAN and nearest neighbour on 6 cores (NJOBS=6) like the Mac run,
+   same 900-second HDBSCAN limit. Our models run on the box's GPU instead of the Mac's, so their times for these
+   2 items are not comparable with the other 29; ARI is unaffected. The `_meta` line in raw_scale.json / RESULTS.md
+   now describes the rented box.
