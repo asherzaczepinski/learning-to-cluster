@@ -516,3 +516,14 @@ top-k + s1 vs s1: +0.046 [-0.011, +0.112] (bootstrap over datasets, not signific
 the 3-D sets (+0.106: atom 0.66 -> 1.00, chainlink 0.56 -> 0.89, mk4 0.82 -> 0.99; mk3 -0.08), none on 7-16-D
 (-0.006). Averaging every pair fails (ecoli 0.74 -> 0.04): focus is essential. Next if pursued: a transformer that
 learns which planes to trust (plane tokens) and tests on more high-D data.
+
+### Dec 20 ~10:50 Asher's every-pair idea, TRAINED (planes_model.py, planes2_model.py; results/eval_planes*.md)
+s1 frozen; a focus transformer reads one token per plane (feature pair, all-features plane) and sets trust; trusted
+planes vote. Full version adds 4 blur levels per plane (one mean-shift step), variance shape per plane and a final
+point transformer (gated). Two design fixes needed: a near-one-hot start froze the trust; then a dial shut the pairs
+out before the picker learned -> mix dial + even softmax + the picker's own loss. 4 h each on a 4090.
+Validation pair loss: full 0.130 vs s1 0.142 (-8%); simple 0.143 (worse). DEV clustering accuracy (15 sets, 3+ feat.):
+- s1 0.531; hand rule top-k + s1 0.571 (+0.040, n.s.); FULL 1/2/3/4 h: 0.545 / 0.533 / 0.505 / 0.557 (+0.027
+  [-0.017, +0.071], n.s.; 7-16-D 0.286 vs 0.273); SIMPLE 4 h: 0.529 (+0.000).
+Lesson: an 8% better validation loss on synthetic puzzles did not become a reliable dev gain; checkpoint scores swing.
+Full > simple (blur + variance + final transformer help) but neither beats s1 or the hand rule clearly.

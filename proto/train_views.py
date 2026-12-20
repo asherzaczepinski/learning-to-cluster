@@ -24,6 +24,7 @@ torch.multiprocessing.set_sharing_strategy("file_system")
 from convention import sample  # noqa: E402
 from model import loss_fn  # noqa: E402
 from train_convention import load_conv  # noqa: E402
+from graphs_model import GraphsClusterer  # noqa: E402
 from views_model import ViewsClusterer  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -86,27 +87,39 @@ def main():
     ap.add_argument("--init", default="ckpt_conv_s1.pt")
     ap.add_argument("--out", default="ckpt_views.pt")
     ap.add_argument("--control", action="store_true", help="s1 alone on the same puzzles (no views)")
+    ap.add_argument("--graphs", action="store_true", help="Asher's graphs model (graphs_model.py) instead of views")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--resume", default="", help="continue from this checkpoint (model weights, step, elapsed time; optimizer restarts)")
+    ap.add_argument("--resume-min", type=float, default=0.0, help="elapsed minutes, for checkpoints saved before elapsed time was recorded")
+    ap.add_argument("--best-start", type=float, default=float("inf"), help="best validation loss so far (keeps _best.pt honest)")
     args = ap.parse_args()
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     torch.manual_seed(args.seed)
     base = load_conv(os.path.join(HERE, args.init), dev).train()
-    model = base if args.control else ViewsClusterer(base).to(dev)
+    model = base if args.control else (GraphsClusterer(base) if args.graphs else ViewsClusterer(base)).to(dev)
     new = [p for n, p in model.named_parameters() if not n.startswith("base.")] if not args.control else []
     old = [p for n, p in model.named_parameters() if args.control or n.startswith("base.")]
     opt = torch.optim.AdamW([{"params": old, "lr": args.lr, "base_lr": args.lr}] +
                             ([{"params": new, "lr": args.lr_new, "base_lr": args.lr_new}] if new else []), weight_decay=0.01)
-    print(f"device {dev} | {'CONTROL (s1, no views)' if args.control else 'VIEWS model'} | params {sum(p.numel() for p in model.parameters()):,}"
+    print(f"device {dev} | {'CONTROL (no views)' if args.control else ('GRAPHS model' if args.graphs else 'VIEWS model')} | params {sum(p.numel() for p in model.parameters()):,}"
           f" (new {sum(p.numel() for p in new):,}) | batch {args.bs}", flush=True)
     dl = DataLoader(Stream(args.bs, 11 + 1000 * args.seed), batch_size=None, num_workers=args.workers, persistent_workers=True, prefetch_factor=4)
     vr = np.random.default_rng(909)  # same validation puzzles for both runs
     val = [puzzle_batch(16, vr) for _ in range(8)]
-    t0, step, ema, best = time.time(), 0, None, float("inf")
+    t0, step, ema, best = time.time(), 0, None, args.best_start
     budget = args.minutes * 60
-    marks = {f"_q{k}": k * budget / 4 for k in (1, 2, 3)}  # checkpoints at 1/4, 1/2, 3/4 of the time
+    if args.resume:  # Dec 20: box 1 was restarted by its host twice; continue where the checkpoint left off
+        ck = torch.load(os.path.join(HERE, args.resume), map_location=dev)
+        model.load_state_dict(ck["model"])
+        step = ck["step"]
+        t0 = time.time() - 60 * ck.get("elapsed_min", args.resume_min)
+        print(f"resumed from {args.resume}: step {step}, {(time.time() - t0) / 60:.1f} min elapsed (optimizer restarted)", flush=True)
+    start_step = step
+    marks = {f"_q{k}": k * budget / 4 for k in (1, 2, 3) if k * budget / 4 > time.time() - t0}  # 1/4, 1/2, 3/4 of the time
 
     def save(path):
-        torch.save({"model": model.state_dict(), "views": not args.control, "init": args.init, "step": step,
+        torch.save({"model": model.state_dict(), "views": not args.control, "graphs": args.graphs, "init": args.init, "step": step,
+                    "elapsed_min": (time.time() - t0) / 60,
                     "args": torch.load(os.path.join(HERE, args.init), map_location="cpu")["args"]}, path)
 
     for xp, yp, xa, c in dl:
@@ -114,7 +127,7 @@ def main():
         if el > budget:
             break
         for g in opt.param_groups:
-            g["lr"] = g["base_lr"] * min(1, step / 200) * (0.5 * (1 + math.cos(math.pi * el / budget)) * 0.95 + 0.05)
+            g["lr"] = g["base_lr"] * min(1, (step - start_step) / 200) * (0.5 * (1 + math.cos(math.pi * el / budget)) * 0.95 + 0.05)
         xp, yp, xa = xp.to(dev), yp.to(dev), xa.to(dev)
         model.train()
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=dev == "cuda"):
@@ -136,7 +149,8 @@ def main():
             with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16, enabled=dev == "cuda"):
                 vl = np.mean([loss_fn(*[t.float() for t in run(model, torch.from_numpy(a).to(dev), torch.from_numpy(xx).to(dev), cc, args.control)],
                                       torch.from_numpy(b).to(dev))[1] for a, b, xx, cc in val])
-            gate = "" if args.control else "  gates " + " ".join(f"{math.tanh(v):+.2f}" for v in model.gate.tolist())
+            gate = "" if args.control else (f"  graph attention bias {model.g_bias.item():+.2f}  read-out size {model.pt_in.weight.norm().item():.2f}"
+                                            if args.graphs else "  gates " + " ".join(f"{math.tanh(v):+.2f}" for v in model.gate.tolist()))
             print(f"step {step:6d}  {el / 60:5.1f} min  train {ema:.4f}  val {vl:.4f}{gate}", flush=True)
             save(os.path.join(HERE, args.out))
             if vl < best:

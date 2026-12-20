@@ -32,7 +32,12 @@ def load_views(path):
     ck = torch.load(os.path.join(HERE, path), map_location="cpu")
     a = ck["args"]
     base = PairClusterer(d=a["d"], layers=a["layers"], heads=a["heads"], in_dim=a["in_dim"], sigma=a["sigma"], focus=True)
-    m = ViewsClusterer(base)
+    if ck.get("graphs"):
+        from graphs_model import GraphsClusterer
+
+        m = GraphsClusterer(base)
+    else:
+        m = ViewsClusterer(base)
     m.load_state_dict(ck["model"])
     return m.to(DEV).eval()
 
