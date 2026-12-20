@@ -540,3 +540,10 @@ Picker on dev: s1 163, spectral 18, k-means 17, HDBSCAN 10, GMM 5 (of 213). Best
 headroom is in choosing the technique (oracle +0.16), not in new architectures -> next: a better picker.
 Ops: box 6 restart/kill bugs (pkill/pgrep matching its own ssh command line; scale bug in the transform caught by the
 smoke test: s1 inputs are a sample of a dataset scaled as a whole, keep the sample's own centre and spread).
+
+### Dec 20 ~13:20 Asher's "blur -> heat map -> hills" idea: perfect-blur ceiling (proto/blur_oracle.py, no training)
+Mean shift (points climb to the top of their hill of the blurred density) on all 71 dev sets, 3 x 400 + NN.
+Rule-of-thumb blur 0.339; best fixed blur 0.409; **perfect blur per dataset (oracle of 6) 0.518** (2-D 0.588,
+higher-D 0.449) vs s1 0.573, HDBSCAN 0.580. Choosing the blur is worth +0.18 over the rule, but one global blur +
+hill-climbing tops out below s1: mixed densities and long/curved shapes. The learned part must also READ the heat map
+(merge hills, handle density changes), i.e. the graphs / views models, not only choose the blur.
