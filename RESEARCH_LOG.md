@@ -547,3 +547,8 @@ Rule-of-thumb blur 0.339; best fixed blur 0.409; **perfect blur per dataset (ora
 higher-D 0.449) vs s1 0.573, HDBSCAN 0.580. Choosing the blur is worth +0.18 over the rule, but one global blur +
 hill-climbing tops out below s1: mixed densities and long/curved shapes. The learned part must also READ the heat map
 (merge hills, handle density changes), i.e. the graphs / views models, not only choose the blur.
+
+### Dec 20 ~13:40 Transformer start + classical polish (proto/refine_test.py, no training)
+Gaussian mixtures (full / diag / spherical / tied) started from s1's groups, EM, best by BIC: dev 0.509-0.516 vs
+s1 alone 0.571 (-0.06, significant); GMM from scratch 0.519; best of s1 and polished per dataset 0.619. The blob fits
+wreck s1's rings and curves: negative. Site: new "Idea lab" section listing every Dec 19-20 idea and result.

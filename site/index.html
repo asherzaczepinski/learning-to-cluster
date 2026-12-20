@@ -98,6 +98,9 @@
   td.num { text-align: right; font-variant-numeric: tabular-nums; }
   .tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 1px 9px; border-radius: 6px; white-space: nowrap; }
   .tag.done { background: #fde8ef; color: #b8245a; } .tag.open { background: #e5f6ef; color: #0b7a57; } .tag.part { background: #fdf1dc; color: #a56a00; }
+  .tag.win { background: #e5f6ef; color: #0b7a57; } .tag.no { background: #fde8ef; color: #b8245a; } .tag.maybe { background: #fdf1dc; color: #a56a00; } .tag.run { background: #e6eefc; color: #2456b8; }
+  .lab td:nth-child(1) { min-width: 180px; } .lab td:nth-child(4) { white-space: nowrap; }
+  .lessons { margin: 18px 0 0; padding-left: 22px; color: var(--ink2); } .lessons li { margin-bottom: 8px; } .lessons b { color: var(--ink); }
   .tbl-scroll { overflow-x: auto; }
   .ideas { counter-reset: i; list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 32px; }
   .ideas li { counter-increment: i; padding-left: 44px; position: relative; color: var(--ink2); }
@@ -166,7 +169,7 @@
   <section id="away" class="away">
     <h2>Where the project stands</h2>
     <p class="lede"><a href="/paper.pdf" style="font-weight:750">Read the paper (PDF)</a>: <em>Learning What a Cluster Is: Three Pre-Registered Evaluations of an Amortized Clusterer with a Definition Switch</em>.</p>
-    <p class="lede" id="away-updated">Updated Dec 19, late evening. Details: <code>final3/RESULTS.md</code>, <code>RESEARCH_LOG.md</code>, <code>NEXT_STEPS.md</code>.</p>
+    <p class="lede" id="away-updated">Updated Dec 20, early afternoon (see the Idea lab below for the night&rsquo;s experiments). Details: <code>final3/RESULTS.md</code>, <code>RESEARCH_LOG.md</code>, <code>NEXT_STEPS.md</code>.</p>
     <div class="tbl-scroll"><table>
       <thead><tr><th>Test (plan committed before any run)</th><th>Data</th><th>Result</th></tr></thead>
       <tbody>
@@ -182,6 +185,38 @@
       <li id="away-grid3"><b>Grid model, trained 60 more minutes on the rented 4090:</b> no real change (full dev data 0.577 vs 0.575 before). Its limit is the boxes, not training.</li>
       <li id="away-views"><b>Your 5th idea, &ldquo;views&rdquo;:</b> squash the data into many 2-D angles, blur each into a heat map so big groups stand out, and let attention combine them. Quick test with no training (old grid model + a hand-written combining rule): more angles help a lot (one view 0.29 &rarr; several 0.40) but the fixed rule stays below the existing models (0.50&ndash;0.54). The real version, a transformer that <em>learns</em> to combine 16 views, is training now on a rented 4090 for 8 hours next to a fair control; results about 1:30&nbsp;PM Dec 20.</li>
       <li><b>Next:</b> let the sample grow with the data (400 points loses small clusters), more real datasets, then a mentor read and an arXiv endorser.</li>
+    </ol>
+  </section>
+
+  <section id="lab">
+    <h2>Idea lab: every idea tested (Dec 19&ndash;20)</h2>
+    <p class="lede">Your ideas from the night, each built and tested on rented GPUs. Scores are ARI on the development datasets (1 = perfect); the untouched test sets are saved for the next pre-registered test. Ideas in bold are yours.</p>
+    <div class="tbl-scroll"><table class="lab">
+      <thead><tr><th>Idea</th><th>What we built</th><th>Result</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Size test</td><td>The paper's 3rd pre-registered test: does it work on FULL datasets (4,000 to 1,000,000 points)?</td><td>31 datasets. Ensemble on 400 sampled points + nearest neighbour ties HDBSCAN (0.500 vs 0.505) and is much faster at 1M points (about 1 s vs 22&ndash;279 s). Grid model worse.</td><td><span class="tag maybe">Tie, faster</span></td></tr>
+        <tr><td>&ldquo;Train the grid longer&rdquo;</td><td>60 more minutes of grid training on a rented 4090.</td><td>Dev 0.577 vs 0.575 before. The boxes are the limit, not training.</td><td><span class="tag no">No change</span></td></tr>
+        <tr><td><b>Views</b> (squash to many 2-D angles, blur into heat maps)</td><td>Quick test: old grid model on 2-D views + a hand-written combining rule.</td><td>One view 0.29 &rarr; several 0.40, but below the existing models (0.50&ndash;0.54).</td><td><span class="tag no">Rule too crude</span></td></tr>
+        <tr><td><b>Views, trained</b> (transformer reads the heat maps)</td><td>Big model + 16 views, 8 h, next to a fair control (same training, no views).</td><td>Ahead of the control on practice puzzles all run. Real dev data: 0.566 (2 h) &rarr; 0.591 &rarr; <b>0.601</b> (6 h) &rarr; 0.592. Control's real-data score is stuck on a box whose GPU someone else rented.</td><td><span class="tag run">Waiting on control</span></td></tr>
+        <tr><td><b>Cluster each dimension</b>, then combine (after an ICA rotation)</td><td>Cut each axis's histogram at its valleys; a point's code = its bump on every axis.</td><td>Best 0.359 vs about 0.575. Rings and curves have no valley on a single axis; in 16-D the codes shatter.</td><td><span class="tag no">Too crude</span></td></tr>
+        <tr><td><b>Every pair of features</b>, focus on the clear ones</td><td>Quick test: s1 on every 2-D pair; keep the clearest pairs + s1.</td><td>0.571 vs s1 0.525 (+0.046, not significant), all from 3-D sets (atom 0.66 &rarr; 1.00).</td><td><span class="tag maybe">Promising in 3-D</span></td></tr>
+        <tr><td><b>Every pair, trained</b> (learned blur per pair + final transformer)</td><td>Transformer learns which pair pictures and blur levels to trust, 4 h.</td><td>8% better on practice puzzles, but real dev data only +0.027 (0.557 vs 0.531, not significant). Simple version: no gain.</td><td><span class="tag maybe">Small, unproven</span></td></tr>
+        <tr><td><b>Graphs</b>: one histogram per dimension, plain transformer</td><td>Big model's 12 blocks see the points + every dimension's histogram (from ALL points), 4 h.</td><td>Ahead of the views control on practice puzzles at every stage. Real-data scores due this afternoon.</td><td><span class="tag run">Scoring soon</span></td></tr>
+        <tr><td><b>Pipeline</b>: blur &rarr; weight dimensions &rarr; pick the method &rarr; cluster</td><td>Planner (per-dimension blur + weight) + a picker that chooses s1 / k-means / GMM / HDBSCAN / spectral.</td><td>Blur and weights switched themselves off. The picker: <b>0.583 vs s1 0.558</b> (+0.024; higher-D +0.041). A perfect picker would reach <b>0.720</b>.</td><td><span class="tag win">Best of the day</span></td></tr>
+        <tr><td><b>Blur &rarr; heat map &rarr; hills</b> (like squinting)</td><td>Ceiling test: mean shift with the PERFECT blur chosen per dataset.</td><td>Perfect blur 0.518 &lt; s1 0.573. Choosing blur matters (+0.18 over the usual rule), but one blur + hills tops out low.</td><td><span class="tag no">Ceiling too low</span></td></tr>
+        <tr><td><b>Pick the blur, then pick the method</b></td><td>5 blur levels &times; 6 methods; a picker trained on practice puzzles chooses the pair.</td><td>Running on box 8.</td><td><span class="tag run">Running</span></td></tr>
+        <tr><td><b>Transformer start + classical polish</b></td><td>Start Gaussian mixtures (4 shapes) from s1's groups, polish by EM, keep the best by BIC.</td><td>Worse: 0.509 vs s1 0.571. The blob fits wreck s1's rings and curves.</td><td><span class="tag no">Worse</span></td></tr>
+        <tr><td><b>Evolving pipelines</b> (best survives, worst goes away)</td><td>24 pipelines per generation built from 9 trained models; fitness = real accuracy on half the dev data, checked on the other half.</td><td>Queued on box 1 (starts when the graphs model arrives).</td><td><span class="tag run">Queued</span></td></tr>
+        <tr><td><b>Evolving data</b> (the practice puzzles evolve)</td><td>8 puzzle recipes per round; each fine-tunes s1 12 min, graded on real data; best half survives.</td><td>Rounds 1&ndash;3: the best recipe is still s1's own (0.611&ndash;0.625 vs 0.614 untouched). Final check on held-out data this afternoon.</td><td><span class="tag run">Running</span></td></tr>
+        <tr><td><b>Shift the ensemble's vote split per dataset</b></td><td>Start from 50/50, step to better splits; no answer key, so climb on stability (two samples agree).</td><td>Queued after the evolution; a cheating run with the answer key gives the ceiling.</td><td><span class="tag run">Queued</span></td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3" style="margin-top:26px">What the night taught us</h3>
+    <ol class="lessons">
+      <li><b>Practice-puzzle scores can mislead.</b> Every-pair was 8% better on practice puzzles and almost no better on real data. Only real-data scores count.</li>
+      <li><b>Choosing the method beats building a fancier model.</b> A perfect per-dataset choice reaches 0.720 vs 0.558 for s1; the picker already gets +0.024 of that. Your router idea is where the headroom is.</li>
+      <li><b>Changing the data before s1 sees it doesn't help s1</b> (blur, weights, Gaussian polish all hurt or switched off). s1 already handles what those try to fix on shapes.</li>
+      <li><b>The gap is made-up vs real data.</b> Your models are near-perfect on practice puzzles (about 0.88) and much lower on real data (about 0.56). The ideas that target that gap (picker, evolving data) are the ones to push.</li>
     </ol>
   </section>
 
