@@ -1,0 +1,177 @@
+[
+ {
+  "name": "levine32_H1",
+  "kind": "cytometry",
+  "n": 20000,
+  "d": 16,
+  "K": 14,
+  "secondary": {
+   "name": "levine32_H1_allcells",
+   "kind": "cytometry (secondary: unassigned kept)",
+   "n": 20000,
+   "d": 16,
+   "K": 15
+  }
+ },
+ {
+  "name": "levine13",
+  "kind": "cytometry",
+  "n": 20000,
+  "d": 13,
+  "K": 24,
+  "secondary": {
+   "name": "levine13_allcells",
+   "kind": "cytometry (secondary: unassigned kept)",
+   "n": 20000,
+   "d": 13,
+   "K": 24
+  }
+ },
+ {
+  "name": "samusik01",
+  "kind": "cytometry",
+  "n": 20000,
+  "d": 16,
+  "K": 24,
+  "secondary": {
+   "name": "samusik01_allcells",
+   "kind": "cytometry (secondary: unassigned kept)",
+   "n": 20000,
+   "d": 16,
+   "K": 25
+  }
+ },
+ {
+  "name": "zhengmix4eq",
+  "kind": "scRNA-seq",
+  "n": 3994,
+  "d": 16,
+  "K": 4
+ },
+ {
+  "name": "koh2016",
+  "kind": "scRNA-seq",
+  "n": 531,
+  "d": 16,
+  "K": 9
+ },
+ {
+  "name": "kolodziejczyk",
+  "kind": "scRNA-seq",
+  "n": 704,
+  "d": 16,
+  "K": 3
+ },
+ {
+  "name": "cellbench3",
+  "kind": "scRNA-seq",
+  "n": 1401,
+  "d": 16,
+  "K": 3
+ },
+ {
+  "name": "cellbench5",
+  "kind": "scRNA-seq",
+  "n": 3918,
+  "d": 16,
+  "K": 5
+ },
+ {
+  "name": "cifar10",
+  "kind": "image (CLIP)",
+  "n": 10000,
+  "d": 16,
+  "K": 10
+ },
+ {
+  "name": "stl10",
+  "kind": "image (CLIP)",
+  "n": 13000,
+  "d": 16,
+  "K": 10
+ },
+ {
+  "name": "imagenette",
+  "kind": "image (CLIP)",
+  "n": 13394,
+  "d": 16,
+  "K": 10
+ },
+ {
+  "name": "pets",
+  "kind": "image (CLIP)",
+  "n": 7390,
+  "d": 16,
+  "K": 37
+ },
+ {
+  "name": "coil20",
+  "kind": "image (CLIP)",
+  "n": 1440,
+  "d": 16,
+  "K": 20
+ },
+ {
+  "name": "agnews",
+  "kind": "text (mpnet)",
+  "n": 7600,
+  "d": 16,
+  "K": 4
+ },
+ {
+  "name": "bbcnews",
+  "kind": "text (mpnet)",
+  "n": 2225,
+  "d": 16,
+  "K": 5
+ },
+ {
+  "name": "dbpedia",
+  "kind": "text (mpnet)",
+  "n": 20000,
+  "d": 16,
+  "K": 14
+ },
+ {
+  "name": "pendigits",
+  "kind": "table",
+  "n": 10992,
+  "d": 16,
+  "K": 10
+ },
+ {
+  "name": "optdigits",
+  "kind": "table",
+  "n": 5620,
+  "d": 16,
+  "K": 10
+ },
+ {
+  "name": "usps",
+  "kind": "table",
+  "n": 9298,
+  "d": 16,
+  "K": 10
+ },
+ {
+  "name": "eurosat",
+  "kind": "image (CLIP, HF mirror)",
+  "n": 20000,
+  "d": 16,
+  "K": 10
+ },
+ {
+  "name": "stackoverflow",
+  "kind": "text (mpnet)",
+  "n": 20000,
+  "d": 16,
+  "K": 20
+ },
+ {
+  "name": "searchsnippets",
+  "kind": "text (mpnet)",
+  "n": 12340,
+  "d": 16,
+  "K": 8
+ }
+]
