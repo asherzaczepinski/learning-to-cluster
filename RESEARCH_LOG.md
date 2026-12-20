@@ -466,3 +466,18 @@ and TabClustPFN. One analysis NOT pre-registered, labelled as such in the paper:
 +0.065 [+0.023, +0.109]; k-means, Genie, TabClustPFN given K all above 0) and the grid model (vs HDBSCAN +0.067
 [+0.011, +0.124], vs TabClustPFN +0.113 [+0.038, +0.186], vs GMM +0.033 [-0.028, +0.095]). Abstract 1,713 characters
 (arXiv limit 1,920). arxiv_source.zip compiles standalone (tectonic).
+
+### Dec 19 ~22:45 SIZE TEST (third pre-registered test) results (final3/RESULTS.md; plan 49d60dd, deviations 1-4)
+31 full datasets (4,000 to 1,000,000 points), 12 families. 29 items ran on the Mac (deviation 1), the last 2 (8-D
+mixture and shapes at 1M) on rented 4090 66888878 (deviation 4, committed f910e80 before either result). Grid
+checkpoint ckpt_grid.pt (deviation 2). Verdicts (paired bootstrap over families):
+- S1 grid vs HDBSCAN default: -0.121 [-0.325, +0.065] inconclusive. S2 grid vs HDBSCAN scaled: -0.125 inconclusive.
+- S3 winner + NN vs HDBSCAN default: -0.005 [-0.155, +0.140] inconclusive. S4 vs scaled: -0.014 inconclusive.
+- S5 grid vs winner + NN: -0.141 [-0.287, -0.026] WORSE.
+No pre-registered claim holds ("beats HDBSCAN at scale" / "as accurate and faster" both fail). Mean ARI: grid 0.384
+(7 cannot-run, all 16-feature), winner + NN 0.500, HDBSCAN 0.505 / scaled 0.513. Speed at 1M: winner 0.5-2.2 s, grid
+0.3-1.8 s, HDBSCAN 22-125 s, scaled 55-279 s or DNF (900 s). HDBSCAN wins birch2 (100 clusters) and the disk family
+(ours 0 on all five); ours win dry bean, anuran, Fashion-MNIST and overlapping 2-D Gaussians (HDBSCAN 0.054 at 1M).
+Paper: new Section 8, title now "Three Pre-Registered Evaluations", abstract 1,899 chars.
+Launcher note: on slow connections upload only what the job needs (this job: 8 checkpoints + code, not explore/,
+realpool/, testsets/); grid.py's eval helpers need zoom/multiscale.py.

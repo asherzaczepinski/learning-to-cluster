@@ -1,4 +1,18 @@
-# Next steps (written Dec 17, 2026; updated Dec 18, 03:40)
+# Next steps (written Dec 17, 2026; updated Dec 19, late evening)
+
+## Update after the size test (Dec 19)
+- DONE: third pre-registered test (final3/): 31 full datasets up to 1M points. No claim holds. Ensemble on 400 points +
+  nearest neighbour ties HDBSCAN (0.500 vs 0.505, CI [-0.155, +0.140]) at 0.4-2.2 s vs 22-279 s; the grid model is
+  significantly worse than that (-0.141) and cannot run on large 16-feature data. Paper Section 8; title "Three ...".
+- Weak spots it exposed: many small clusters (birch2 100 clusters: 0.036 vs HDBSCAN 0.995; 400 sampled points = ~4 per
+  cluster) and the disk family (ours 0 on all five sets).
+
+## Best next steps now
+1. Let the sample grow with the data: e.g. cluster several 400-point samples (or a larger sample with the grid model in
+   2-D only) and merge, so small clusters survive. Test on DEV data first (birch-like many-cluster synthetic sets).
+2. Look at why the disk family scores 0 (one cluster? wrong split?) on dev copies, not the test sets.
+3. More real datasets for the next pre-registered test (the weak point of tests 2 and 3).
+4. Teacher/mentor read of paper/paper.pdf; arXiv endorser; pick a workshop deadline.
 
 ## Update after the overnight run (Dec 18)
 - DONE: universal model (6.5M params, 5.8M puzzles, 2-16 dims) on a rented 4090. Best on every synthetic suite;

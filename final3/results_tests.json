@@ -1,0 +1,106 @@
+{
+ "S1": {
+  "a": "grid model (all points)",
+  "b": "HDBSCAN default (mcs=10, all points)",
+  "diff": -0.12136726984016762,
+  "ci": [
+   -0.3252473902834073,
+   0.06483900888281639
+  ],
+  "verdict": "inconclusive",
+  "items": 24,
+  "families": 12,
+  "dnf_dropped": 7
+ },
+ "S2": {
+  "a": "grid model (all points)",
+  "b": "HDBSCAN scaled (mcs=max(10, n/1000), all points)",
+  "diff": -0.12493592339238015,
+  "ci": [
+   -0.32122234922413756,
+   0.05331999088218079
+  ],
+  "verdict": "inconclusive",
+  "items": 23,
+  "families": 12,
+  "dnf_dropped": 8
+ },
+ "S3": {
+  "a": "winner, 400 pts + nearest neighbour",
+  "b": "HDBSCAN default (mcs=10, all points)",
+  "diff": -0.005273747116563102,
+  "ci": [
+   -0.1551467991382838,
+   0.14022590015972172
+  ],
+  "verdict": "inconclusive",
+  "items": 31,
+  "families": 12,
+  "dnf_dropped": 0
+ },
+ "S4": {
+  "a": "winner, 400 pts + nearest neighbour",
+  "b": "HDBSCAN scaled (mcs=max(10, n/1000), all points)",
+  "diff": -0.013584725157807778,
+  "ci": [
+   -0.15755378528389427,
+   0.12979288043028983
+  ],
+  "verdict": "inconclusive",
+  "items": 30,
+  "families": 12,
+  "dnf_dropped": 1
+ },
+ "S5": {
+  "a": "grid model (all points)",
+  "b": "winner, 400 pts + nearest neighbour",
+  "diff": -0.1414024177299981,
+  "ci": [
+   -0.28744711241495885,
+   -0.025832014184651548
+  ],
+  "verdict": "worse",
+  "items": 24,
+  "families": 12,
+  "dnf_dropped": 7
+ },
+ "S1 (fails = 0)": {
+  "a": "grid model (all points)",
+  "b": "HDBSCAN default (mcs=10, all points)",
+  "diff": -0.1322962025465689,
+  "ci": [
+   -0.3308481925190524,
+   0.04596850618865053
+  ],
+  "verdict": "inconclusive",
+  "items": 31,
+  "families": 12,
+  "dnf_dropped": 0
+ },
+ "S2 (fails = 0)": {
+  "a": "grid model (all points)",
+  "b": "HDBSCAN scaled (mcs=max(10, n/1000), all points)",
+  "diff": -0.1374363875285073,
+  "ci": [
+   -0.32841367185979314,
+   0.030761839960203805
+  ],
+  "verdict": "inconclusive",
+  "items": 30,
+  "families": 12,
+  "dnf_dropped": 1
+ },
+ "S5 (fails = 0)": {
+  "a": "grid model (all points)",
+  "b": "winner, 400 pts + nearest neighbour",
+  "diff": -0.1270224554300058,
+  "ci": [
+   -0.27364929779530434,
+   -0.020132897032325105
+  ],
+  "verdict": "worse",
+  "items": 31,
+  "families": 12,
+  "dnf_dropped": 0
+ }
+}

@@ -3,9 +3,9 @@
   "grid_ckpt": "ckpt_grid.pt",
   "hdbscan_impl": "hdbscan (McInnes et al.)",
   "hdb_limit_s": 900,
-  "cpus": 10,
+  "cpus": 24,
   "njobs": 6,
-  "gpu": "mps"
+  "gpu": "NVIDIA GeForce RTX 4090"
  },
  "sipu__worms_2": {
   "family": "worms",
@@ -440,5 +440,35 @@
   "sec HDBSCAN default (mcs=10, all points)": 22.286524295806885,
   "HDBSCAN scaled (mcs=max(10, n/1000), all points)": null,
   "sec HDBSCAN scaled (mcs=max(10, n/1000), all points)": 960.6482298374176
+ },
+ "gmix 8-D, n=1000000": {
+  "family": "gmix 8-D",
+  "n": 1000000,
+  "D": 8,
+  "K": 6,
+  "grid cubes": 501,
+  "grid model (all points)": 0.9850545102295543,
+  "sec grid model (all points)": 1.763885259628296,
+  "winner, 400 pts + nearest neighbour": 0.9993702573162426,
+  "sec winner, 400 pts + nearest neighbour": 2.1823160648345947,
+  "HDBSCAN default (mcs=10, all points)": 0.999615817923536,
+  "sec HDBSCAN default (mcs=10, all points)": 125.1890914440155,
+  "HDBSCAN scaled (mcs=max(10, n/1000), all points)": 0.9830024567948357,
+  "sec HDBSCAN scaled (mcs=max(10, n/1000), all points)": 279.3821141719818
+ },
+ "shapes 2-D, n=1000000": {
+  "family": "shapes 2-D",
+  "n": 1000000,
+  "D": 2,
+  "K": 4,
+  "grid cubes": 570,
+  "grid model (all points)": 0.6885277640408402,
+  "sec grid model (all points)": 0.2795226573944092,
+  "winner, 400 pts + nearest neighbour": 0.9883693082246737,
+  "sec winner, 400 pts + nearest neighbour": 0.6413094997406006,
+  "HDBSCAN default (mcs=10, all points)": 0.8820536810083839,
+  "sec HDBSCAN default (mcs=10, all points)": 22.07872247695923,
+  "HDBSCAN scaled (mcs=max(10, n/1000), all points)": 0.9123906237935878,
+  "sec HDBSCAN scaled (mcs=max(10, n/1000), all points)": 54.913146018981934
  }
 }

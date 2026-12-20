@@ -10,7 +10,7 @@
 \captionsetup{font=small}
 \emergencystretch=2em
 
-\title{Learning What a Cluster Is:\\Two Pre-Registered Evaluations of an Amortized Clusterer with a Definition Switch}
+\title{Learning What a Cluster Is:\\Three Pre-Registered Evaluations of an Amortized Clusterer with a Definition Switch}
 \author{Asher Zaczepinski\\\small{(affiliation)}}
 \date{December 2026}
 
@@ -21,7 +21,7 @@
 Amortized clusterers, networks trained on synthetic datasets that cluster new data in one forward pass, are usually
 evaluated on benchmarks their authors have already seen. We train transformers that predict same-cluster probabilities
 for every pair of points in 2 to 16 dimensions, add a one-bit definition switch (whether touching regions count as one
-cluster or several), and evaluate them in two pre-registered tests, each freezing the model, its decoding, untouched
+cluster or several), and evaluate them in three pre-registered tests, each freezing the model, its decoding, untouched
 test data and the hypotheses before any run. In the first (primary group: 47 real datasets), a 6.5M-parameter model
 beat HDBSCAN (adjusted Rand index 0.416 vs 0.331; difference $+0.084$, 95\% CI $[+0.010, +0.162]$) and Cluster-PFN,
 and tied TabClustPFN and a Gaussian mixture chosen by BIC. In the second (99 new datasets in 66 families), an ensemble
@@ -31,7 +31,9 @@ $[-0.005, +0.045]$). 72 of these 99 datasets are artificial shape benchmarks tha
 datasets the ensemble beats HDBSCAN but ties the Gaussian mixture and TabClustPFN. Given the true number of clusters
 it was the most accurate method in the second test, but not in the first, where $k$-means led on tabular data. Unlike
 the learned competitors our models can answer ``one cluster'' (92\% of fresh single-cluster datasets, against 48\% for
-HDBSCAN). We also describe zoom-in clustering with a learned clusterability test for fixed-resolution clusterers, and
+HDBSCAN). On full datasets of up to a million points (third test), the ensemble on 400 sampled points plus
+nearest-neighbour labelling tied HDBSCAN (0.500 vs 0.505) in at most 2.2\,s per dataset. We also describe zoom-in
+clustering with a learned clusterability test for fixed-resolution clusterers, and
 report negative results, including a learned merge judge and a direct cluster-assignment head.
 \end{abstract}
 
@@ -50,20 +52,23 @@ at? Clustering papers usually tune on the same public benchmarks they report, an
 design choices made after looking at results can decide the comparison.
 
 We address the first question with a \emph{definition switch}, one input bit that selects between two labelling
-conventions, and the second with two \emph{pre-registered} evaluations: each time, the model, its decoding, the test
+conventions, and the second with three \emph{pre-registered} evaluations: each time, the model, its decoding, the test
 datasets and the hypotheses were frozen and committed to a public repository before any model or baseline was run on
 the test data, and every competitor was run on identical subsamples. The second test, on 99 datasets gathered after
-the first, checks whether the first result holds up and whether the improvements we made in between are real.
+the first, checks whether the first result holds up and whether the improvements we made in between are real. The third
+runs the methods on full datasets of 4{,}000 to 1{,}000{,}000 points instead of 400-point subsamples.
 
 \paragraph{Contributions.}
 \begin{enumerate}
 \item \textbf{A universal pairwise clusterer with a definition switch} for 2--16 features
 (Section~\ref{sec:method}), trained only on synthetic problems.
-\item \textbf{Two pre-registered evaluations} against HDBSCAN, a Gaussian mixture with BIC, given-$K$ methods and
+\item \textbf{Three pre-registered evaluations} against HDBSCAN, a Gaussian mixture with BIC, given-$K$ methods and
 published learned clusterers. In the first (193 datasets, Section~\ref{sec:prereg}) the model significantly beats
 HDBSCAN and Cluster-PFN and ties TabClustPFN; in the second (99 new datasets, Section~\ref{sec:prereg2}) an ensemble
 significantly beats HDBSCAN, the Gaussian mixture and TabClustPFN, but not the first model. We report where each
-loses, including that the second test is dominated by artificial shape benchmarks.
+loses, including that the second test is dominated by artificial shape benchmarks. In the third (31 full datasets
+of up to a million points, Section~\ref{sec:size}) no method is significantly better than HDBSCAN; ours are much
+faster.
 \item \textbf{A capability the learned competitors lack}: answering ``there is only one cluster''
 (Section~\ref{sec:onecluster}).
 \item \textbf{Zoom-in clustering with a calibrated learned clusterability test} for clusterers that see one scale
@@ -445,7 +450,97 @@ $k$-means and 0.706 for TabClustPFN.
 $[+0.011, +0.124]$) and TabClustPFN ($+0.113$ $[+0.038, +0.186]$), tied with the Gaussian mixture ($+0.033$
 $[-0.028, +0.095]$), and below \texttt{s1} (0.693). It is weakest on ELKI (0.360), where cells in 10--40 dimensions are
 coarse. Because every test uses subsamples of at most 400 points, this test does not measure what the grid is for,
-clustering many points at once.
+clustering many points at once; Section~\ref{sec:size} does.
+
+\section{Size test: full datasets up to one million points}\label{sec:size}
+
+Both tests above score every method on subsamples of at most 400 points. A third pre-registered test asks whether the
+approach still works on \emph{full} datasets of 4{,}000 to 1{,}000{,}000 points, and how fast it is there.
+
+\subsection{Protocol}
+\paragraph{Methods.} (i) The grid model of Section~\ref{sec:explore} on all points; (ii) the second test's ensemble on
+400 random points, every other point taking the group of its nearest sampled point; (iii) HDBSCAN with
+min\_cluster\_size 10, as in every earlier table, and (iv) HDBSCAN with min\_cluster\_size $\max(10, n/1000)$, so the
+setting grows with the data, both on all points with a 900-second limit (a run past it is \emph{DNF}).
+
+\paragraph{Data.} 31 items in 12 families, fixed in the plan: six large Gagolewski sets (\texttt{worms\_2},
+\texttt{worms\_64}, \texttt{birch1}, \texttt{birch2}, MNIST digits and Fashion-MNIST, 70{,}000 to 105{,}600 points),
+the 16 second-test datasets with at least 4{,}000 points at full size, and synthetic data generated with fixed seeds (a
+6-component Gaussian mixture in 2-D and in 8-D, and 2-D shapes with 3\% noise) at $n =$ 10{,}000, 100{,}000 and
+1{,}000{,}000.
+
+\paragraph{Hypotheses.} Paired bootstrap over families (4000 resamples), on the items where both methods finished:
+\textbf{S1}, \textbf{S2} grid model vs the two HDBSCAN settings; \textbf{S3}, \textbf{S4} ensemble + nearest neighbour vs
+the two HDBSCAN settings; \textbf{S5} grid model vs ensemble + nearest neighbour. \emph{Better} if the whole 95\%
+interval is above zero, \emph{not worse} if its lower end is above $-0.05$, \emph{worse} if the whole interval is below
+zero, otherwise inconclusive. We committed to claim ``beats HDBSCAN at scale'' only for a method better than both
+settings, and ``as accurate and faster'' only for one not worse than both and faster at a million points. Speed is
+descriptive.
+
+\paragraph{Deviations.} Four, each committed before the results it could affect. (1) The test ran on a laptop
+(Apple M-series, 16\,GB) because a travel connection could not upload the models to a rented GPU; HDBSCAN and nearest
+neighbour used 6 CPU cores. (2) The planned 60 more minutes of grid training ran out of the laptop's memory; the
+committed development rule then kept the existing grid model. (3) In 16 features even two slices per axis can give
+far more than 1{,}024 occupied cells, which the grid model cannot attend over; such items are recorded as ``cannot
+run'' and every grid comparison is also reported with them scored as ARI 0. (4) The last two items (8-D mixture and
+shapes at one million points) ran on a rented RTX 4090 with the same 6-core setting; our models' times on those two
+come from that GPU.
+
+\subsection{Results}
+
+\begin{table}[t]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrlr}\toprule
+ & Comparison (12 families) & Difference [95\% CI] & Verdict & Items (dropped) \\\midrule
+S1 & grid model $-$ HDBSCAN default & $-0.121$ $[-0.325, +0.065]$ & inconclusive & 24 (7) \\
+S2 & grid model $-$ HDBSCAN scaled & $-0.125$ $[-0.321, +0.053]$ & inconclusive & 23 (8) \\
+S3 & ensemble + NN $-$ HDBSCAN default & $-0.005$ $[-0.155, +0.140]$ & inconclusive & 31 (0) \\
+S4 & ensemble + NN $-$ HDBSCAN scaled & $-0.014$ $[-0.158, +0.130]$ & inconclusive & 30 (1) \\
+S5 & grid model $-$ ensemble + NN & $-0.141$ $[-0.287, -0.026]$ & \textbf{worse} & 24 (7) \\\bottomrule
+\end{tabular}
+\caption{The five pre-registered comparisons of the size test. Scoring the grid model's 7 cannot-run items as ARI 0
+gives S1 $-0.132$, S2 $-0.137$ (both inconclusive) and S5 $-0.127$ $[-0.274, -0.020]$ (worse).}\label{tab:size}
+\end{table}
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lrrrrr}\toprule
+ & Mean ARI & Cannot run / DNF & \multicolumn{3}{c}{Median seconds per dataset} \\
+ & (families) & & $n<$ 20k (19) & 20k--200k (9) & 1M (3) \\\midrule
+Grid model (all points) & 0.384 & 7 & 0.0 & 0.1 & 0.3 \\
+Ensemble, 400 points + NN & 0.500 & 0 & 0.4 & 0.4 & 0.6 \\
+HDBSCAN default & 0.505 & 0 & 0.7 & 2.1 & 22.3 \\
+HDBSCAN scaled & 0.513 & 1 & 0.7 & 2.5 & 279.4 \\\bottomrule
+\end{tabular}
+\caption{Size test: accuracy (family-weighted, items where the method finished) and run time. Our models run on a GPU,
+HDBSCAN on 6 CPU cores, so the times compare practical set-ups, not algorithms on equal hardware.}\label{tab:sizetime}
+\end{table}
+
+\paragraph{No pre-registered claim holds.} No comparison with HDBSCAN is significant in either direction
+(Table~\ref{tab:size}). The ensemble with nearest-neighbour labelling matches HDBSCAN on average (0.500 vs 0.505), but
+its interval reaches $-0.155$, so ``not worse'' (lower end above $-0.05$) is not shown either; with 12 families the
+test cannot separate methods whose per-family results differ this much. The grid model, which was meant for exactly
+this setting, is worse than the subsample-and-propagate ensemble (S5) and cannot run on 7 of the 31 items, all with 16
+features.
+
+\paragraph{Where each method wins.} The family results are far apart in both directions. HDBSCAN wins clearly on
+\texttt{birch2} (100 clusters on a sine curve: 0.995 vs 0.036), where 400 sampled points leave about four per cluster,
+and on the \texttt{disk} family (a disk inside a touching ring that differs from it only in density), where both our
+methods score 0 on all five sets and HDBSCAN averages 0.44. Ours win on the real tabular sets (dry bean 0.545 vs 0.034, anuran calls 0.905 vs 0.735,
+Fashion-MNIST 0.357 vs 0.106) and on overlapping Gaussians in 2-D, where HDBSCAN at a million points collapses
+(0.054, and DNF for the scaled setting) while the ensemble holds 0.560 and the grid model 0.588. On the ELKI sets with
+100 Gaussian clusters every method scores about 0.
+
+\paragraph{Speed.} At a million points the ensemble labelled every point in 0.5--2.2 seconds and the grid model in
+0.3--1.8 seconds, against 22--125 seconds for HDBSCAN default and 55--279 seconds, or no result within 900 seconds,
+for the scaled setting (Table~\ref{tab:sizetime}). Most of our time is the fixed cost of 400 points or 1{,}024 cells;
+HDBSCAN's grows with $n$. The comparison mixes hardware (a GPU for our models, 6 CPU cores for HDBSCAN) and was
+descriptive by plan.
+
+\paragraph{What this says.} Clustering a 400-point sample and propagating by nearest neighbour keeps accuracy level with
+HDBSCAN on full data at a small, nearly constant cost, but the sample limits it: many small clusters (\texttt{birch},
+100-cluster ELKI sets) are lost before the model sees them. Grouping occupied hypercubes, our attempt to see every point,
+does not help: cells in many dimensions are either too many to attend over or too coarse.
+%GRID3%
 
 \section{Zoom-in clustering for fixed-resolution clusterers}\label{sec:zoomall}
 Before the universal model, our 2-D clusterer failed on multi-scale data: after normalization, four tiny groups next to
@@ -610,8 +705,10 @@ features. The second test's wins are larger, but 72 of its 99 datasets are artif
 prior, and it has only 10 real datasets; on real data, in both tests, our models tie the Gaussian mixture and
 TabClustPFN rather than beat them. The second test did not show that the ensemble is better than the first model
 (H4). The ensemble is costly: seven networks (60.6M parameters) run on 8 views each, 56 forward passes per dataset.
-All test results use subsamples of at most 400 points and inputs of at most 16 features after PCA; the grid model,
-meant for large datasets, has not been tested at scale. Calibration of the learned clusterability test on truly novel
+The first two tests use subsamples of at most 400 points. On full datasets (Section~\ref{sec:size}) our best route
+to scale, a 400-point sample with nearest-neighbour labelling, only ties HDBSCAN and loses data with many small
+clusters, and the grid model built for large data is worse and cannot run on large data with 16 features; that test
+has only 12 families. All inputs have at most 16 features after PCA. Calibration of the learned clusterability test on truly novel
 shapes is not exact and depends on the training recipe. Attention cost grows quadratically with the number of points.
 
 \section{Conclusion}
@@ -620,9 +717,11 @@ untouched data in two pre-registered tests. In the second, an ensemble chosen by
 BIC-selected Gaussian mixture and TabClustPFN, the strongest published learned clusterer, though mostly on artificial
 shape benchmarks; on real data the three remain statistically tied, and the ensemble's gain over the first model is
 not significant. Given the true number of clusters, our pair probabilities were the most accurate method in the second
-test. The models can also report that data contain a single cluster, which the learned competitors cannot. A learned
+test. On full datasets of up to a million points, the ensemble run on a 400-point sample and propagated by nearest
+neighbour ties HDBSCAN in a small, nearly constant time, but a fixed sample misses many small clusters. The models can
+also report that data contain a single cluster, which the learned competitors cannot. A learned
 clusterer's strengths follow its prior: shapes for ours, Gaussian-like tabular mixtures for TabClustPFN. The next test
-should use many more real datasets, chosen before any model sees them, and larger samples.
+should use many more real datasets, chosen before any model sees them, and samples that grow with the data.
 
 \paragraph{Code and data.} All code, trained models, the pre-registration commits and result tables:
 \url{https://github.com/asherzaczepinski/learning-to-cluster} (MIT license).

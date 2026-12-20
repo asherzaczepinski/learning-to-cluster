@@ -164,17 +164,23 @@
 
 
   <section id="away" class="away">
-    <h2>Good morning: what happened overnight</h2>
-    <p class="lede"><a href="/paper.pdf" style="font-weight:750">Read the paper draft (PDF)</a>: <em>Zoom In, Then Decide: Multi-Scale Amortized Clustering with a Calibrated Learned Clusterability Test</em>. Red [TBD] marks fill in when the universal model's results arrive.</p>
-    <p class="lede" id="away-updated">Updated Dec 18, early morning. Next steps: <code>NEXT_STEPS.md</code>. Full details: <code>RESEARCH_LOG.md</code> and <code>PAPER_DRAFT.md</code> in the project folder.</p>
-    <ol class="away-list">
-      <li><b>Universal model (rented RTX 4090):</b> best on every synthetic test, including 16-D data (0.93 vs HDBSCAN 0.62), multi-scale in one pass, and 100% right on &ldquo;just one cluster.&rdquo;</li>
-      <li><b>Real data:</b> at first worse than the narrower model (0.51 vs 0.64), because it learned &ldquo;a gap = a new cluster.&rdquo;</li>
-      <li><b>Fixed with a &ldquo;definition switch&rdquo;:</b> real 2-D 0.51 &rarr; 0.59&ndash;0.60 in two independent runs, tied with HDBSCAN, no loss on synthetic data.</li>
-      <li><b>Zoom-in now works on multi-dimensional data</b> (new 16-D test). It isn't needed on top of the universal model, which already handles multi-scale data.</li>
-      <li><b>Paper complete</b> (<a href="/paper.pdf">PDF</a>, 10 pages), with honest caveats and trade-off figures. Full night summary: <code>MORNING_SUMMARY.md</code>.</li>
-      <li><b>Beats the published state of the art:</b> on real 2-D data, your switch model significantly beats TabClustPFN (2026) and Cluster-PFN (2025), even when they're given the true number of clusters.</li>
-      <li><b>Money:</b> $10.66 Vast credit left. One run was lost to a download bug (now fixed with checksums).</li>
+    <h2>Where the project stands</h2>
+    <p class="lede"><a href="/paper.pdf" style="font-weight:750">Read the paper (PDF)</a>: <em>Learning What a Cluster Is: Three Pre-Registered Evaluations of an Amortized Clusterer with a Definition Switch</em>.</p>
+    <p class="lede" id="away-updated">Updated Dec 19, late evening. Details: <code>final3/RESULTS.md</code>, <code>RESEARCH_LOG.md</code>, <code>NEXT_STEPS.md</code>.</p>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>Test (plan committed before any run)</th><th>Data</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td><b>1st</b>: switch model <code>s1</code></td><td>193 untouched datasets (47 real, primary)</td><td>Beats HDBSCAN (0.416 vs 0.331) and Cluster-PFN; ties TabClustPFN and GMM + BIC</td></tr>
+        <tr><td><b>2nd</b>: big + 6-model ensemble</td><td>99 new datasets, 66 families</td><td>Beats HDBSCAN (0.713 vs 0.587), GMM + BIC and TabClustPFN; not significantly better than <code>s1</code>. 72 of 99 are artificial shapes</td></tr>
+        <tr><td><b>3rd (new): size test</b></td><td>31 <em>full</em> datasets, 4,000 to 1,000,000 points</td><td>No claim holds: ensemble on 400 points + nearest neighbour <b>ties</b> HDBSCAN (0.500 vs 0.505), much faster; grid model <b>worse</b> than that</td></tr>
+      </tbody>
+    </table></div>
+    <ol class="away-list" style="margin-top:18px">
+      <li><b>Size test, the honest verdict:</b> all four comparisons with HDBSCAN are inconclusive (intervals cross zero), so the paper can't say &ldquo;beats HDBSCAN at scale&rdquo; or &ldquo;as accurate and faster.&rdquo; Your grid model is significantly worse than sampling 400 points (&minus;0.14) and can't run on big 16-feature data (7 of 31 items).</li>
+      <li><b>Speed:</b> at a million points the ensemble took 0.5&ndash;2.2 s and the grid model 0.3&ndash;1.8 s; HDBSCAN took 22&ndash;125 s, and its scaled setting up to 279 s or didn't finish in 15 minutes. (Ours on a GPU, HDBSCAN on 6 CPU cores.)</li>
+      <li><b>Who wins where:</b> HDBSCAN on many small clusters (birch2: 0.995 vs 0.036, only ~4 sampled points per cluster) and on the disk sets (ours 0 on all five). Ours on real tabular data (dry bean 0.545 vs 0.034, anuran calls 0.905 vs 0.735, Fashion-MNIST 0.357 vs 0.106) and overlapping 2-D Gaussians, where HDBSCAN at 1M points falls to 0.054.</li>
+      <li id="away-grid3"><b>Grid model, trained 60 more minutes on the rented 4090:</b> running now (exploratory; it can't change the size test).</li>
+      <li><b>Next:</b> let the sample grow with the data (400 points loses small clusters), more real datasets, then a mentor read and an arXiv endorser.</li>
     </ol>
   </section>
 
