@@ -498,3 +498,12 @@ points <-> points) and decide the groups, instead of high-D boxes.
   Checkpoints at 2/4/6/8 h scored on dev (eval_views_model.py, merged by merge_views.py). Budget cap $15 (Asher).
 - Ops: box 66888878 was restarted by its host at ~00:20 (job + auto-stop lost, relaunched); box 2's first control run
   crashed on a missing clusterability/prior2.py (slim upload), fixed and relaunched.
+
+### Dec 20 ~05:50 Asher's 6th idea: cluster each dimension, combine across dimensions (proto/perfeature.py)
+Quick test, no training, all 71 dev sets, all points: transform (raw / PCA whitened / ICA), cut each axis's smoothed
+histogram at deep valleys, a point's code = its bump on every axis, codes with >= 1% of points are clusters.
+Best: ICA, valley 0.75, smooth 6: 0.359 (2-D 0.471, higher-D 0.247) vs HDBSCAN 0.580, grid 0.575, s1 + NN 0.573.
+ICA beats raw features in 2-D (0.471 vs 0.387 at the best settings), so the transform helps; but shapes without a
+valley on any single axis (rings, curves, touching groups) are lost, and in high-D the codes fragment (2 bumps on 16
+axes = up to 65,536 codes). Negative as a hand-made algorithm. Possible learned version: one token per feature
+(its histogram), attention across features = covariance; close to TabPFN-style feature attention, check prior work.
