@@ -1,0 +1,1575 @@
+{
+ "fcps/engytime (2-D)": {
+  "fixed split": 0.8095693848059052,
+  "stability-descended split": 0.7741391794768852,
+  "stability weights": {
+   "big": 0.375,
+   "gauss": 0.125,
+   "ens1": 0.25,
+   "ens2": 0.125,
+   "ens3": 0.125
+  },
+  "oracle-descended split": 0.8234429423671814,
+  "oracle weights": {
+   "s1": 0.05,
+   "big": 0.6,
+   "gauss": 0.1,
+   "ab_control": 0.1,
+   "ens2": 0.05,
+   "ens3": 0.1
+  }
+ },
+ "fcps/hepta (3-D)": {
+  "fixed split": 1.0,
+  "stability-descended split": 1.0,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 1.0,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "fcps/lsun (2-D)": {
+  "fixed split": 0.6744036160084789,
+  "stability-descended split": 0.6719564016631112,
+  "stability weights": {
+   "s1": 0.111,
+   "big": 0.333,
+   "gauss": 0.111,
+   "ab_control": 0.111,
+   "ens1": 0.111,
+   "ens2": 0.111,
+   "ens3": 0.111
+  },
+  "oracle-descended split": 1.0,
+  "oracle weights": {
+   "gauss": 0.111,
+   "ab_control": 0.444,
+   "ens1": 0.222,
+   "ens2": 0.222
+  }
+ },
+ "fcps/target (2-D)": {
+  "fixed split": 0.9776835323012883,
+  "stability-descended split": 0.9776835323012883,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.9814504946068034,
+  "oracle weights": {
+   "s1": 0.111,
+   "big": 0.333,
+   "gauss": 0.111,
+   "ab_control": 0.111,
+   "ens1": 0.111,
+   "ens2": 0.111,
+   "ens3": 0.111
+  }
+ },
+ "fcps/twodiamonds (2-D)": {
+  "fixed split": 0.9949999922070802,
+  "stability-descended split": 0.9949999922070802,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.9949999922070802,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "fcps/wingnut (2-D)": {
+  "fixed split": 0.7001310108119108,
+  "stability-descended split": 0.8372776425709716,
+  "stability weights": {
+   "s1": 0.059,
+   "big": 0.353,
+   "gauss": 0.118,
+   "ab_control": 0.118,
+   "ens1": 0.118,
+   "ens2": 0.118,
+   "ens3": 0.118
+  },
+  "oracle-descended split": 0.8468628269663518,
+  "oracle weights": {
+   "s1": 0.027,
+   "big": 0.649,
+   "gauss": 0.108,
+   "ab_control": 0.054,
+   "ens1": 0.054,
+   "ens2": 0.054,
+   "ens3": 0.054
+  }
+ },
+ "graves/dense (2-D)": {
+  "fixed split": 1.0,
+  "stability-descended split": 1.0,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 1.0,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "graves/fuzzyx (2-D)": {
+  "fixed split": 0.8190890810137341,
+  "stability-descended split": 0.8427121843192905,
+  "stability weights": {
+   "s1": 0.091,
+   "big": 0.545,
+   "gauss": 0.091,
+   "ens1": 0.091,
+   "ens2": 0.091,
+   "ens3": 0.091
+  },
+  "oracle-descended split": 0.8595291868602908,
+  "oracle weights": {
+   "big": 0.6,
+   "ab_control": 0.1,
+   "ens1": 0.1,
+   "ens2": 0.1,
+   "ens3": 0.1
+  }
+ },
+ "graves/line (2-D)": {
+  "fixed split": 1.0,
+  "stability-descended split": 1.0,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 1.0,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "graves/parabolic (2-D)": {
+  "fixed split": 0.16120209355015833,
+  "stability-descended split": 0.9682282070552167,
+  "stability weights": {
+   "s1": 0.143,
+   "ab_control": 0.143,
+   "ens2": 0.143,
+   "ens3": 0.143,
+   "views_8h": 0.429
+  },
+  "oracle-descended split": 0.9584484178432803,
+  "oracle weights": {
+   "s1": 0.167,
+   "gauss": 0.167,
+   "ab_control": 0.167,
+   "ens2": 0.167,
+   "ens3": 0.333
+  }
+ },
+ "graves/ring (2-D)": {
+  "fixed split": 1.0,
+  "stability-descended split": 1.0,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 1.0,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "graves/ring_noisy (2-D)": {
+  "fixed split": 1.0,
+  "stability-descended split": 1.0,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 1.0,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "graves/ring_outliers (2-D)": {
+  "fixed split": 0.9988640564715208,
+  "stability-descended split": 0.9988640564715208,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.9988640564715208,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "graves/zigzag (2-D)": {
+  "fixed split": 0.6710962204179126,
+  "stability-descended split": 0.6710962204179126,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.6710962204179126,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "graves/zigzag_noisy (2-D)": {
+  "fixed split": 0.6039176828051086,
+  "stability-descended split": 0.6039176828051086,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.6542863438353034,
+  "oracle weights": {
+   "s1": 0.105,
+   "big": 0.632,
+   "gauss": 0.053,
+   "ab_control": 0.053,
+   "ens1": 0.053,
+   "ens2": 0.053,
+   "ens3": 0.053
+  }
+ },
+ "graves/zigzag_outliers (2-D)": {
+  "fixed split": 0.4807139267113308,
+  "stability-descended split": 0.4807139267113308,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.4807139267113308,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "fcps/atom (3-D)": {
+  "fixed split": 0.6639566625496035,
+  "stability-descended split": 0.6730635032349293,
+  "stability weights": {
+   "s1": 0.2,
+   "gauss": 0.2,
+   "ab_control": 0.2,
+   "ens1": 0.2,
+   "ens3": 0.2
+  },
+  "oracle-descended split": 0.7895855791360984,
+  "oracle weights": {
+   "s1": 0.2,
+   "ab_control": 0.2,
+   "ens1": 0.2,
+   "ens2": 0.2,
+   "ens3": 0.2
+  }
+ },
+ "fcps/chainlink (3-D)": {
+  "fixed split": 0.918122635080846,
+  "stability-descended split": 1.0,
+  "stability weights": {
+   "s1": 0.056,
+   "big": 0.667,
+   "gauss": 0.056,
+   "ab_control": 0.056,
+   "ens1": 0.056,
+   "ens2": 0.056,
+   "ens3": 0.056
+  },
+  "oracle-descended split": 1.0,
+  "oracle weights": {
+   "s1": 0.056,
+   "big": 0.667,
+   "gauss": 0.056,
+   "ab_control": 0.056,
+   "ens1": 0.056,
+   "ens2": 0.056,
+   "ens3": 0.056
+  }
+ },
+ "fcps/tetra (3-D)": {
+  "fixed split": 1.0,
+  "stability-descended split": 1.0,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 1.0,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "uci/ecoli (7-D)": {
+  "fixed split": 0.7289372996421131,
+  "stability-descended split": 0.7289372996421131,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.7441839434439979,
+  "oracle weights": {
+   "s1": 0.2,
+   "big": 0.3,
+   "gauss": 0.1,
+   "ab_control": 0.1,
+   "ens1": 0.1,
+   "ens2": 0.1,
+   "ens3": 0.1
+  }
+ },
+ "uci/glass (9-D)": {
+  "fixed split": 0.2032141553090213,
+  "stability-descended split": 0.2032141553090213,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.21190502501772926,
+  "oracle weights": {
+   "s1": 0.154,
+   "big": 0.462,
+   "gauss": 0.077,
+   "ab_control": 0.077,
+   "ens1": 0.077,
+   "ens2": 0.077,
+   "ens3": 0.077
+  }
+ },
+ "uci/ionosphere (16-D)": {
+  "fixed split": 0.2045503709365048,
+  "stability-descended split": 0.1988672778112731,
+  "stability weights": {
+   "s1": 0.154,
+   "big": 0.462,
+   "gauss": 0.077,
+   "ab_control": 0.077,
+   "ens1": 0.077,
+   "ens2": 0.077,
+   "ens3": 0.077
+  },
+  "oracle-descended split": 0.22324095947982736,
+  "oracle weights": {
+   "big": 0.706,
+   "gauss": 0.059,
+   "ab_control": 0.059,
+   "ens1": 0.059,
+   "ens2": 0.059,
+   "ens3": 0.059
+  }
+ },
+ "uci/sonar (16-D)": {
+  "fixed split": 0.011087876661871603,
+  "stability-descended split": 0.0036906290988055618,
+  "stability weights": {
+   "s1": 0.154,
+   "big": 0.462,
+   "gauss": 0.077,
+   "ab_control": 0.077,
+   "ens1": 0.077,
+   "ens2": 0.077,
+   "ens3": 0.077
+  },
+  "oracle-descended split": 0.021182046306378783,
+  "oracle weights": {
+   "s1": 0.053,
+   "big": 0.316,
+   "gauss": 0.105,
+   "ab_control": 0.105,
+   "ens1": 0.211,
+   "ens2": 0.105,
+   "ens3": 0.105
+  }
+ },
+ "uci/statlog (16-D)": {
+  "fixed split": 0.44028602129342165,
+  "stability-descended split": 0.5030670701840203,
+  "stability weights": {
+   "s1": 0.19,
+   "big": 0.143,
+   "gauss": 0.19,
+   "ab_control": 0.095,
+   "ens1": 0.19,
+   "ens2": 0.095,
+   "ens3": 0.095
+  },
+  "oracle-descended split": 0.5137968317658363,
+  "oracle weights": {
+   "s1": 0.154,
+   "big": 0.231,
+   "gauss": 0.308,
+   "ab_control": 0.077,
+   "ens1": 0.077,
+   "ens2": 0.077,
+   "ens3": 0.077
+  }
+ },
+ "uci/wdbc (16-D)": {
+  "fixed split": 0.0,
+  "stability-descended split": 0.0,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.0,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "uci/wine (13-D)": {
+  "fixed split": 0.8290992798403246,
+  "stability-descended split": 0.8290992798403246,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.8734810059709847,
+  "oracle weights": {
+   "big": 0.706,
+   "gauss": 0.059,
+   "ab_control": 0.059,
+   "ens1": 0.059,
+   "ens2": 0.059,
+   "ens3": 0.059
+  }
+ },
+ "uci/yeast (8-D)": {
+  "fixed split": 0.0,
+  "stability-descended split": 0.0,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.0,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "other/chameleon_t4_8k (2-D)": {
+  "fixed split": 0.0,
+  "stability-descended split": 0.0,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.0,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "other/chameleon_t5_8k (2-D)": {
+  "fixed split": 0.1356074050406759,
+  "stability-descended split": 0.34929201688404293,
+  "stability weights": {
+   "s1": 0.16,
+   "big": 0.48,
+   "gauss": 0.04,
+   "ab_control": 0.08,
+   "ens1": 0.08,
+   "ens2": 0.08,
+   "ens3": 0.08
+  },
+  "oracle-descended split": 0.34929201688404293,
+  "oracle weights": {
+   "s1": 0.16,
+   "big": 0.48,
+   "gauss": 0.04,
+   "ab_control": 0.08,
+   "ens1": 0.08,
+   "ens2": 0.08,
+   "ens3": 0.08
+  }
+ },
+ "other/chameleon_t7_10k (2-D)": {
+  "fixed split": 0.0,
+  "stability-descended split": 0.0,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.0,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "other/chameleon_t8_8k (2-D)": {
+  "fixed split": 0.0,
+  "stability-descended split": 0.0,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.0,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "other/hdbscan (2-D)": {
+  "fixed split": 0.7695932099534235,
+  "stability-descended split": 0.7761875609162383,
+  "stability weights": {
+   "s1": 0.1,
+   "big": 0.6,
+   "gauss": 0.05,
+   "ab_control": 0.05,
+   "ens2": 0.1,
+   "ens3": 0.1
+  },
+  "oracle-descended split": 0.8257651766381471,
+  "oracle weights": {
+   "s1": 0.069,
+   "big": 0.207,
+   "gauss": 0.034,
+   "ab_control": 0.138,
+   "ens3": 0.138,
+   "views_8h": 0.414
+  }
+ },
+ "other/square (2-D)": {
+  "fixed split": 0.0,
+  "stability-descended split": 0.0,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 1.0,
+  "oracle weights": {
+   "big": 0.706,
+   "gauss": 0.059,
+   "ab_control": 0.059,
+   "ens1": 0.059,
+   "ens2": 0.059,
+   "ens3": 0.059
+  }
+ },
+ "sipu/a1 (2-D)": {
+  "fixed split": 0.655982026128799,
+  "stability-descended split": 0.9091764353019722,
+  "stability weights": {
+   "ab_control": 0.143,
+   "ens1": 0.143,
+   "ens2": 0.143,
+   "ens3": 0.143,
+   "views_8h": 0.429
+  },
+  "oracle-descended split": 0.910841074251519,
+  "oracle weights": {
+   "ens1": 0.167,
+   "ens2": 0.167,
+   "ens3": 0.167,
+   "views_8h": 0.5
+  }
+ },
+ "sipu/a2 (2-D)": {
+  "fixed split": 0.4119364900241812,
+  "stability-descended split": 0.9057824292281572,
+  "stability weights": {
+   "ens1": 0.067,
+   "ens2": 0.133,
+   "views_8h": 0.8
+  },
+  "oracle-descended split": 0.9070154497059308,
+  "oracle weights": {
+   "ens2": 0.25,
+   "views_8h": 0.75
+  }
+ },
+ "sipu/a3 (2-D)": {
+  "fixed split": 0.0,
+  "stability-descended split": 0.0,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.0,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "sipu/aggregation (2-D)": {
+  "fixed split": 0.9555411160758769,
+  "stability-descended split": 0.9887209805928221,
+  "stability weights": {
+   "s1": 0.067,
+   "big": 0.4,
+   "gauss": 0.067,
+   "ab_control": 0.067,
+   "ens1": 0.067,
+   "ens2": 0.067,
+   "ens3": 0.067,
+   "views_8h": 0.2
+  },
+  "oracle-descended split": 0.9887209805928221,
+  "oracle weights": {
+   "big": 0.462,
+   "gauss": 0.077,
+   "ab_control": 0.077,
+   "ens1": 0.077,
+   "ens2": 0.077,
+   "views_8h": 0.231
+  }
+ },
+ "sipu/compound (2-D)": {
+  "fixed split": 0.9070328570331869,
+  "stability-descended split": 0.9108406613859102,
+  "stability weights": {
+   "big": 0.545,
+   "gauss": 0.091,
+   "ab_control": 0.091,
+   "ens1": 0.091,
+   "ens2": 0.091,
+   "ens3": 0.091
+  },
+  "oracle-descended split": 0.9108406613859102,
+  "oracle weights": {
+   "big": 0.545,
+   "gauss": 0.091,
+   "ab_control": 0.091,
+   "ens1": 0.091,
+   "ens2": 0.091,
+   "ens3": 0.091
+  }
+ },
+ "sipu/d31 (2-D)": {
+  "fixed split": 0.9048360539619078,
+  "stability-descended split": 0.9160476858590622,
+  "stability weights": {
+   "s1": 0.024,
+   "big": 0.585,
+   "gauss": 0.049,
+   "ab_control": 0.049,
+   "ens1": 0.049,
+   "ens2": 0.049,
+   "ens3": 0.049,
+   "views_8h": 0.146
+  },
+  "oracle-descended split": 0.9160476858590622,
+  "oracle weights": {
+   "s1": 0.024,
+   "big": 0.585,
+   "gauss": 0.049,
+   "ab_control": 0.049,
+   "ens1": 0.049,
+   "ens2": 0.049,
+   "ens3": 0.049,
+   "views_8h": 0.146
+  }
+ },
+ "sipu/flame (2-D)": {
+  "fixed split": 0.8984537819844188,
+  "stability-descended split": 0.8984537819844188,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.9637834331254364,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.25,
+   "gauss": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.167,
+   "ens3": 0.333
+  }
+ },
+ "sipu/jain (2-D)": {
+  "fixed split": 1.0,
+  "stability-descended split": 1.0,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 1.0,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "sipu/pathbased (2-D)": {
+  "fixed split": 0.838451660964746,
+  "stability-descended split": 0.838451660964746,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.838451660964746,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "sipu/r15 (2-D)": {
+  "fixed split": 0.9821130040806552,
+  "stability-descended split": 0.9821130040806552,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.9821130040806552,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "sipu/s1 (2-D)": {
+  "fixed split": 0.9822631240829967,
+  "stability-descended split": 0.9822631240829967,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.9822631240829967,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "sipu/s2 (2-D)": {
+  "fixed split": 0.8991148572090584,
+  "stability-descended split": 0.8994657950289913,
+  "stability weights": {
+   "s1": 0.154,
+   "big": 0.462,
+   "gauss": 0.154,
+   "ab_control": 0.077,
+   "ens1": 0.077,
+   "ens3": 0.077
+  },
+  "oracle-descended split": 0.9063220590868852,
+  "oracle weights": {
+   "big": 0.857,
+   "ens1": 0.071,
+   "ens3": 0.071
+  }
+ },
+ "sipu/s3 (2-D)": {
+  "fixed split": 0.6613566528338903,
+  "stability-descended split": 0.6675550290148701,
+  "stability weights": {
+   "s1": 0.182,
+   "gauss": 0.091,
+   "ab_control": 0.182,
+   "ens1": 0.182,
+   "ens2": 0.182,
+   "ens3": 0.182
+  },
+  "oracle-descended split": 0.6803418079550023,
+  "oracle weights": {
+   "gauss": 0.2,
+   "ab_control": 0.4,
+   "ens1": 0.1,
+   "views_8h": 0.3
+  }
+ },
+ "sipu/s4 (2-D)": {
+  "fixed split": 0.5588440035772975,
+  "stability-descended split": 0.5614611465550838,
+  "stability weights": {
+   "s1": 0.077,
+   "gauss": 0.154,
+   "ab_control": 0.308,
+   "ens2": 0.154,
+   "ens3": 0.308
+  },
+  "oracle-descended split": 0.5711145921208768,
+  "oracle weights": {
+   "big": 0.842,
+   "ab_control": 0.018,
+   "ens1": 0.035,
+   "ens2": 0.07,
+   "ens3": 0.035
+  }
+ },
+ "sipu/spiral (2-D)": {
+  "fixed split": -0.004756536823949933,
+  "stability-descended split": -0.006286258532781258,
+  "stability weights": {
+   "gauss": 0.125,
+   "ab_control": 0.125,
+   "ens1": 0.125,
+   "ens2": 0.125,
+   "ens3": 0.125,
+   "views_8h": 0.375
+  },
+  "oracle-descended split": -0.003570511862606215,
+  "oracle weights": {
+   "big": 0.48,
+   "gauss": 0.04,
+   "ab_control": 0.16,
+   "ens1": 0.08,
+   "ens2": 0.16,
+   "ens3": 0.08
+  }
+ },
+ "sipu/unbalance (2-D)": {
+  "fixed split": 0.9884431988840294,
+  "stability-descended split": 0.9884431988840294,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.9884431988840294,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "wut/circles (2-D)": {
+  "fixed split": 1.0,
+  "stability-descended split": 1.0,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 1.0,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "wut/cross (2-D)": {
+  "fixed split": 0.0,
+  "stability-descended split": 0.0,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.0,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "wut/graph (2-D)": {
+  "fixed split": 0.0,
+  "stability-descended split": 0.0,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.0,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "wut/isolation (2-D)": {
+  "fixed split": 0.9785372680324003,
+  "stability-descended split": 0.9785372680324003,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.9785372680324003,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "wut/labirynth (2-D)": {
+  "fixed split": 0.27218299785226585,
+  "stability-descended split": 0.2503213273886308,
+  "stability weights": {
+   "s1": 0.057,
+   "big": 0.686,
+   "gauss": 0.114,
+   "ens1": 0.029,
+   "ens2": 0.057,
+   "ens3": 0.057
+  },
+  "oracle-descended split": 0.3997505232914704,
+  "oracle weights": {
+   "big": 0.25,
+   "gauss": 0.167,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.333
+  }
+ },
+ "wut/mk1 (2-D)": {
+  "fixed split": 0.9899831669528851,
+  "stability-descended split": 0.9899831669528851,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.9899831669528851,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "wut/mk2 (2-D)": {
+  "fixed split": 0.0012360654201061597,
+  "stability-descended split": 0.0012861594717526483,
+  "stability weights": {
+   "s1": 0.056,
+   "big": 0.667,
+   "gauss": 0.056,
+   "ab_control": 0.056,
+   "ens1": 0.056,
+   "ens2": 0.056,
+   "ens3": 0.056
+  },
+  "oracle-descended split": 0.0021903403445183546,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.25,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083,
+   "views_8h": 0.25
+  }
+ },
+ "wut/mk3 (3-D)": {
+  "fixed split": 0.8653147816186886,
+  "stability-descended split": 0.8653147816186886,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.870935163029184,
+  "oracle weights": {
+   "s1": 0.056,
+   "big": 0.667,
+   "gauss": 0.056,
+   "ab_control": 0.056,
+   "ens1": 0.056,
+   "ens2": 0.056,
+   "ens3": 0.056
+  }
+ },
+ "wut/mk4 (3-D)": {
+  "fixed split": 0.9950184367322377,
+  "stability-descended split": 0.9930291443811778,
+  "stability weights": {
+   "s1": 0.077,
+   "big": 0.462,
+   "gauss": 0.077,
+   "ab_control": 0.154,
+   "ens1": 0.077,
+   "ens2": 0.077,
+   "ens3": 0.077
+  },
+  "oracle-descended split": 0.9950184367322377,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "wut/olympic (2-D)": {
+  "fixed split": 0.0,
+  "stability-descended split": 0.0,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.0,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "wut/smile (2-D)": {
+  "fixed split": 1.0,
+  "stability-descended split": 1.0,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 1.0,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "wut/stripes (2-D)": {
+  "fixed split": 0.0,
+  "stability-descended split": 0.0,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.0,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "wut/trajectories (2-D)": {
+  "fixed split": 0.8923635343007086,
+  "stability-descended split": 0.792860142100051,
+  "stability weights": {
+   "s1": 0.091,
+   "gauss": 0.182,
+   "ab_control": 0.182,
+   "ens1": 0.091,
+   "ens2": 0.091,
+   "ens3": 0.091,
+   "views_8h": 0.273
+  },
+  "oracle-descended split": 0.9111643428482173,
+  "oracle weights": {
+   "s1": 0.056,
+   "big": 0.667,
+   "gauss": 0.056,
+   "ab_control": 0.056,
+   "ens1": 0.056,
+   "ens2": 0.056,
+   "ens3": 0.056
+  }
+ },
+ "wut/trapped_lovers (3-D)": {
+  "fixed split": 0.994812787811075,
+  "stability-descended split": 0.994812787811075,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.994812787811075,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "wut/twosplashes (2-D)": {
+  "fixed split": 0.0,
+  "stability-descended split": 0.0,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.0,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "wut/windows (2-D)": {
+  "fixed split": 0.0736957131651308,
+  "stability-descended split": 0.07363192240461233,
+  "stability weights": {
+   "s1": 0.077,
+   "big": 0.462,
+   "gauss": 0.077,
+   "ab_control": 0.154,
+   "ens1": 0.077,
+   "ens2": 0.077,
+   "ens3": 0.077
+  },
+  "oracle-descended split": 0.08392187629445716,
+  "oracle weights": {
+   "s1": 0.1,
+   "gauss": 0.1,
+   "ens1": 0.4,
+   "ens2": 0.2,
+   "ens3": 0.2
+  }
+ },
+ "wut/x1 (2-D)": {
+  "fixed split": 1.0,
+  "stability-descended split": 1.0,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 1.0,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ },
+ "wut/x2 (2-D)": {
+  "fixed split": 0.7044570628500311,
+  "stability-descended split": 0.7044570628500311,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.8691393622968302,
+  "oracle weights": {
+   "s1": 0.067,
+   "ab_control": 0.133,
+   "ens1": 0.133,
+   "ens2": 0.133,
+   "ens3": 0.133,
+   "views_8h": 0.4
+  }
+ },
+ "wut/x3 (2-D)": {
+  "fixed split": 0.818012422474263,
+  "stability-descended split": 0.818012422474263,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.8384875688560153,
+  "oracle weights": {
+   "s1": 0.167,
+   "gauss": 0.167,
+   "ab_control": 0.167,
+   "ens1": 0.167,
+   "ens2": 0.167,
+   "ens3": 0.167
+  }
+ },
+ "wut/z1 (2-D)": {
+  "fixed split": 0.8451984959939829,
+  "stability-descended split": 0.8246340917683186,
+  "stability weights": {
+   "s1": 0.154,
+   "big": 0.462,
+   "gauss": 0.077,
+   "ab_control": 0.077,
+   "ens1": 0.077,
+   "ens2": 0.077,
+   "ens3": 0.077
+  },
+  "oracle-descended split": 0.8659378342748066,
+  "oracle weights": {
+   "s1": 0.059,
+   "big": 0.706,
+   "ab_control": 0.059,
+   "ens1": 0.059,
+   "ens2": 0.059,
+   "ens3": 0.059
+  }
+ },
+ "wut/z2 (2-D)": {
+  "fixed split": 0.8195871091491074,
+  "stability-descended split": 0.8067368170728285,
+  "stability weights": {
+   "s1": 0.091,
+   "ab_control": 0.182,
+   "ens1": 0.182,
+   "ens2": 0.182,
+   "ens3": 0.364
+  },
+  "oracle-descended split": 0.9678437110960453,
+  "oracle weights": {
+   "s1": 0.133,
+   "big": 0.4,
+   "ab_control": 0.067,
+   "ens1": 0.067,
+   "ens2": 0.067,
+   "ens3": 0.067,
+   "views_8h": 0.2
+  }
+ },
+ "wut/z3 (2-D)": {
+  "fixed split": 0.984742625704617,
+  "stability-descended split": 0.984742625704617,
+  "stability weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  },
+  "oracle-descended split": 0.984742625704617,
+  "oracle weights": {
+   "s1": 0.083,
+   "big": 0.5,
+   "gauss": 0.083,
+   "ab_control": 0.083,
+   "ens1": 0.083,
+   "ens2": 0.083,
+   "ens3": 0.083
+  }
+ }
+}

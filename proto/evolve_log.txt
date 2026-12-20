@@ -1,0 +1,46 @@
+pool ['s1', 'big', 'gauss', 'ab_control', 'ens1', 'ens2', 'ens3', 'views_8h']
+half A: 33 datasets, half B: 38 datasets (B never used by evolution)
+half A reference: winner (second test) 0.665  s1 + 8 views 0.646
+gen  0  best fitness 0.6457  dev A 0.676  cost 8  n 400 tta 8 cut 0.54 noise 0.79 spread 1  models {views_8h: 1.00}
+gen  1  best fitness 0.6457  dev A 0.676  cost 8  n 400 tta 8 cut 0.54 noise 0.79 spread 1  models {views_8h: 1.00}
+gen  2  best fitness 0.6573  dev A 0.667  cost 2  n 400 tta 1 cut 0.45 noise 0.50 spread 5  models {gauss: 1.00, ab_control: 0.92}
+gen  3  best fitness 0.6573  dev A 0.667  cost 2  n 400 tta 1 cut 0.45 noise 0.50 spread 5  models {gauss: 1.00, ab_control: 0.92}
+gen  4  best fitness 0.6573  dev A 0.667  cost 2  n 400 tta 1 cut 0.45 noise 0.50 spread 5  models {gauss: 1.00, ab_control: 0.92}
+gen  5  best fitness 0.6573  dev A 0.667  cost 2  n 400 tta 1 cut 0.45 noise 0.50 spread 5  models {gauss: 1.00, ab_control: 0.92}
+gen  6  best fitness 0.6573  dev A 0.667  cost 2  n 400 tta 1 cut 0.45 noise 0.50 spread 5  models {gauss: 1.00, ab_control: 0.92}
+gen  7  best fitness 0.6573  dev A 0.667  cost 2  n 400 tta 1 cut 0.45 noise 0.50 spread 5  models {gauss: 1.00, ab_control: 0.92}
+gen  8  best fitness 0.6573  dev A 0.667  cost 2  n 400 tta 1 cut 0.45 noise 0.50 spread 5  models {gauss: 1.00, ab_control: 0.92}
+gen  9  best fitness 0.6575  dev A 0.668  cost 2  n 400 tta 1 cut 0.45 noise 0.61 spread 5  models {gauss: 1.00, ab_control: 0.92}
+gen 10  best fitness 0.6575  dev A 0.668  cost 2  n 400 tta 1 cut 0.45 noise 0.61 spread 5  models {gauss: 1.00, ab_control: 0.92}
+gen 11  best fitness 0.6575  dev A 0.668  cost 2  n 400 tta 1 cut 0.45 noise 0.61 spread 5  models {gauss: 1.00, ab_control: 0.92}
+gen 12  best fitness 0.6578  dev A 0.668  cost 2  n 400 tta 1 cut 0.45 noise 0.61 spread 1  models {gauss: 1.00, ab_control: 0.92}
+gen 13  best fitness 0.6578  dev A 0.668  cost 2  n 400 tta 1 cut 0.45 noise 0.61 spread 1  models {gauss: 1.00, ab_control: 0.92}
+gen 14  best fitness 0.6578  dev A 0.668  cost 2  n 400 tta 1 cut 0.45 noise 0.61 spread 1  models {gauss: 1.00, ab_control: 0.92}
+gen 15  best fitness 0.6578  dev A 0.668  cost 2  n 400 tta 1 cut 0.45 noise 0.61 spread 1  models {gauss: 1.00, ab_control: 0.92}
+gen 16  best fitness 0.6578  dev A 0.668  cost 2  n 400 tta 1 cut 0.45 noise 0.61 spread 1  models {gauss: 1.00, ab_control: 0.92}
+gen 17  best fitness 0.6578  dev A 0.668  cost 2  n 400 tta 1 cut 0.45 noise 0.61 spread 1  models {gauss: 1.00, ab_control: 0.92}
+gen 18  best fitness 0.6578  dev A 0.668  cost 2  n 400 tta 1 cut 0.45 noise 0.61 spread 1  models {gauss: 1.00, ab_control: 0.92}
+gen 19  best fitness 0.6578  dev A 0.668  cost 2  n 400 tta 1 cut 0.45 noise 0.61 spread 1  models {gauss: 1.00, ab_control: 0.92}
+gen 20  best fitness 0.6578  dev A 0.668  cost 2  n 400 tta 1 cut 0.45 noise 0.61 spread 1  models {gauss: 1.00, ab_control: 0.92}
+gen 21  best fitness 0.6578  dev A 0.668  cost 2  n 400 tta 1 cut 0.45 noise 0.61 spread 1  models {gauss: 1.00, ab_control: 0.92}
+gen 22  best fitness 0.6578  dev A 0.668  cost 2  n 400 tta 1 cut 0.45 noise 0.60 spread 1  models {gauss: 1.00, ab_control: 0.85}
+gen 23  best fitness 0.6578  dev A 0.668  cost 2  n 400 tta 1 cut 0.45 noise 0.60 spread 1  models {gauss: 1.00, ab_control: 0.85}
+gen 24  best fitness 0.6578  dev A 0.668  cost 2  n 400 tta 1 cut 0.45 noise 0.60 spread 1  models {gauss: 1.00, ab_control: 0.85}
+gen 25  best fitness 0.6578  dev A 0.668  cost 2  n 400 tta 1 cut 0.45 noise 0.60 spread 1  models {gauss: 1.00, ab_control: 0.85}
+gen 26  best fitness 0.6578  dev A 0.668  cost 2  n 400 tta 1 cut 0.45 noise 0.60 spread 1  models {gauss: 1.00, ab_control: 0.85}
+gen 27  best fitness 0.6578  dev A 0.668  cost 2  n 400 tta 1 cut 0.45 noise 0.60 spread 1  models {gauss: 1.00, ab_control: 0.85}
+gen 28  best fitness 0.6578  dev A 0.668  cost 2  n 400 tta 1 cut 0.45 noise 0.60 spread 1  models {gauss: 1.00, ab_control: 0.85}
+gen 29  best fitness 0.6578  dev A 0.668  cost 2  n 400 tta 1 cut 0.45 noise 0.60 spread 1  models {gauss: 1.00, ab_control: 0.85}
+# Asher's evolving clustering pipeline, version 1 (no training per candidate): DEV data
+
+Population 24, 30 generations; best third survives; mutation + crossover. Fitness = dev score on half A
+minus 0.01 x log2(cost). Half B (other families) never used by evolution.
+
+| Pipeline | dev half A (evolved on) | dev half B (held out) | cost |
+|---|---:|---:|---:|
+| winner of the second test | 0.665 | 0.576 | 56 |
+| s1 + 8 views | 0.646 | 0.566 | 8 |
+| **evolved champion** | 0.668 | 0.596 | 2 |
+
+Champion genome: {"n": 400, "tta": 1, "cut": 0.4460502070949076, "noise": 0.5996254589319703, "spread": 1}  models: gauss 1.00, ab_control 0.85
+done in 0.6 min

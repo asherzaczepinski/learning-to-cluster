@@ -552,3 +552,18 @@ hill-climbing tops out below s1: mixed densities and long/curved shapes. The lea
 Gaussian mixtures (full / diag / spherical / tied) started from s1's groups, EM, best by BIC: dev 0.509-0.516 vs
 s1 alone 0.571 (-0.06, significant); GMM from scratch 0.519; best of s1 and polished per dataset 0.619. The blob fits
 wreck s1's rings and curves: negative. Site: new "Idea lab" section listing every Dec 19-20 idea and result.
+
+### Dec 20 ~14:00 Ensemble experiments on the cached answers (box 1; pool: s1, big, gauss, ab_control, ens1-3, views_8h)
+Dev split by family: half A (train/evolve) / half B (held out). 400 points, 8 views.
+- **Transformer first guess (Asher; gate_test.py):** a 2-layer transformer over one token per model -> vote shares,
+  trained by gradient descent on half A's pair labels. Half B: **0.615 vs fixed 50/50 split 0.575** (+0.039
+  [-0.012, +0.103], 20 wins / 11 losses of 38, not significant); best single model per dataset 0.658. Shares on B:
+  views_8h 49%, ens3 27%, ab_control 10%, big 7%, gauss 5%.
+- Vote search by stability (no labels; weights_test.py), all 71 sets: 0.627 vs fixed 0.606, **+0.021 [+0.004,
+  +0.042], significant**; oracle descent 0.655.
+- Evolving pipelines (evolve.py): champion = gauss + ab_control, 1 view, cut 0.446: half A 0.668, **half B 0.596 vs
+  the second test's winner 0.576 (cost 2 vs 56)** and s1 + 8 views 0.566.
+- Graphs model dev (800 pts): 1/2/3/4 h 0.612 / 0.552 / 0.601 / 0.579 (higher-D 0.564 at 1 h); views 0.566 / 0.591 /
+  0.601 / 0.592. Fair control (big trained 8 h without views) stuck on box 66899082 (GPU rented by someone else).
+- Blur + method picker (box 66998721): synthetic held-out: picker 0.848 < always-s1 0.864; dev results on that box,
+  also waiting for its GPU.
