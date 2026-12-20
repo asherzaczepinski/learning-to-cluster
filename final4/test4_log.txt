@@ -1,0 +1,117 @@
+baselines/TabClustPFN/checkpoints/step-10000.ckpt: OK
+data/agnews.npz: OK
+data/bbcnews.npz: OK
+data/cellbench3.npz: OK
+data/cellbench5.npz: OK
+data/cifar10.npz: OK
+data/coil20.npz: OK
+data/dbpedia.npz: OK
+data/eurosat.npz: OK
+data/imagenette.npz: OK
+data/koh2016.npz: OK
+data/kolodziejczyk.npz: OK
+data/levine13.npz: OK
+data/levine13_allcells.npz: OK
+data/levine32_H1.npz: OK
+data/levine32_H1_allcells.npz: OK
+data/optdigits.npz: OK
+data/pendigits.npz: OK
+data/pets.npz: OK
+data/samusik01.npz: OK
+data/samusik01_allcells.npz: OK
+data/searchsnippets.npz: OK
+data/stackoverflow.npz: OK
+data/stl10.npz: OK
+data/usps.npz: OK
+data/zhengmix4eq.npz: OK
+Loading checkpoint from: /root/ltc/final4/../baselines/TabClustPFN/checkpoints/step-10000.ckpt
+Model (TabClusterIMAB) loaded successfully.
+TabClustPFN done: 6 samples
+ 
+     5s fcps/hepta (3-D)       OURS: 1.000  GMM + BIC: 1.000  TabClustPFN: 1.000  HDBSCAN: 1.000  Ensemble (test 2): 1.000  Main model alone: 1.000  s1 + TTA: 1.000  | blur 0.0 + HDBSCAN
+     9s uci/wine (13-D)        OURS: 0.755  GMM + BIC: 0.436  TabClustPFN: 0.808  HDBSCAN: 0.469  Ensemble (test 2): 0.829  Main model alone: 0.751  s1 + TTA: 0.840  | blur 0.35 + s1
+saved /root/ltc/final4/raw4_smoke.json
+Loading checkpoint from: /root/ltc/final4/../baselines/TabClustPFN/checkpoints/step-10000.ckpt
+Model (TabClusterIMAB) loaded successfully.
+TabClustPFN done: 66 samples
+ 
+    14s levine32_H1            OURS: 0.177  GMM + BIC: 0.620  TabClustPFN: 0.867  HDBSCAN: 0.073  Ensemble (test 2): 0.353  Main model alone: 0.215  s1 + TTA: 0.347  | blur 0.05 + s1
+    28s levine32_H1_allcells   OURS: 0.030  GMM + BIC: 0.068  TabClustPFN: 0.074  HDBSCAN: 0.010  Ensemble (test 2): 0.053  Main model alone: 0.026  s1 + TTA: -0.018  | blur 0.2 + mean shift
+    54s levine13               OURS: 0.645  GMM + BIC: 0.607  TabClustPFN: 0.635  HDBSCAN: 0.552  Ensemble (test 2): 0.648  Main model alone: 0.565  s1 + TTA: 0.648  | blur 0.0 + s1
+    84s levine13_allcells      OURS: 0.119  GMM + BIC: 0.083  TabClustPFN: 0.115  HDBSCAN: 0.038  Ensemble (test 2): 0.133  Main model alone: 0.128  s1 + TTA: 0.007  | blur 0.35 + s1
+    97s samusik01              OURS: 0.431  GMM + BIC: 0.556  TabClustPFN: 0.528  HDBSCAN: 0.129  Ensemble (test 2): 0.501  Main model alone: 0.542  s1 + TTA: 0.198  | blur 0.2 + mean shift
+   111s samusik01_allcells     OURS: 0.193  GMM + BIC: 0.151  TabClustPFN: 0.251  HDBSCAN: 0.031  Ensemble (test 2): 0.171  Main model alone: 0.152  s1 + TTA: 0.107  | blur 0.2 + s1
+   119s zhengmix4eq            OURS: 0.644  GMM + BIC: 0.760  TabClustPFN: 0.782  HDBSCAN: 0.235  Ensemble (test 2): 0.573  Main model alone: 0.472  s1 + TTA: 0.569  | blur 0.35 + s1
+   124s koh2016                OURS: 0.873  GMM + BIC: 0.770  TabClustPFN: 0.155  HDBSCAN: 0.794  Ensemble (test 2): 0.515  Main model alone: 0.837  s1 + TTA: 0.364  | blur 0.35 + s1
+   130s kolodziejczyk          OURS: 0.536  GMM + BIC: 0.625  TabClustPFN: 0.425  HDBSCAN: 0.593  Ensemble (test 2): -0.006  Main model alone: 0.424  s1 + TTA: -0.007  | blur 0.2 + GMM + BIC
+   138s cellbench3             OURS: 0.482  GMM + BIC: 0.408  TabClustPFN: 0.472  HDBSCAN: 0.022  Ensemble (test 2): 0.000  Main model alone: 0.014  s1 + TTA: 0.000  | blur 0.35 + HDBSCAN
+   147s cellbench5             OURS: 0.616  GMM + BIC: 0.928  TabClustPFN: 0.691  HDBSCAN: 0.042  Ensemble (test 2): 0.226  Main model alone: 0.482  s1 + TTA: 0.460  | blur 0.35 + s1
+   157s cifar10                OURS: 0.655  GMM + BIC: 0.527  TabClustPFN: 0.271  HDBSCAN: 0.664  Ensemble (test 2): 0.031  Main model alone: 0.052  s1 + TTA: 0.072  | blur 0.35 + HDBSCAN
+   168s stl10                  OURS: 0.893  GMM + BIC: 0.781  TabClustPFN: 0.088  HDBSCAN: 0.876  Ensemble (test 2): 0.174  Main model alone: 0.277  s1 + TTA: 0.226  | blur 0.35 + HDBSCAN
+   179s imagenette             OURS: 0.917  GMM + BIC: 0.880  TabClustPFN: 0.048  HDBSCAN: 0.957  Ensemble (test 2): 0.191  Main model alone: 0.163  s1 + TTA: 0.151  | blur 0.35 + HDBSCAN
+   189s pets                   OURS: 0.128  GMM + BIC: 0.146  TabClustPFN: 0.244  HDBSCAN: 0.003  Ensemble (test 2): 0.040  Main model alone: 0.000  s1 + TTA: 0.045  | blur 0.05 + GMM + BIC
+   197s coil20                 OURS: 0.553  GMM + BIC: 0.430  TabClustPFN: 0.472  HDBSCAN: 0.712  Ensemble (test 2): 0.665  Main model alone: 0.543  s1 + TTA: 0.376  | blur 0.2 + s1
+   208s agnews                 OURS: 0.273  GMM + BIC: 0.463  TabClustPFN: 0.253  HDBSCAN: 0.021  Ensemble (test 2): 0.010  Main model alone: 0.038  s1 + TTA: 0.000  | blur 0.05 + GMM + BIC
+   217s bbcnews                OURS: 0.017  GMM + BIC: 0.574  TabClustPFN: 0.363  HDBSCAN: 0.004  Ensemble (test 2): 0.065  Main model alone: 0.006  s1 + TTA: 0.200  | blur 0.2 + s1
+   230s dbpedia                OURS: 0.342  GMM + BIC: 0.262  TabClustPFN: 0.340  HDBSCAN: 0.004  Ensemble (test 2): 0.001  Main model alone: 0.028  s1 + TTA: 0.000  | blur 0.2 + k-means
+   244s eurosat                OURS: 0.028  GMM + BIC: 0.242  TabClustPFN: 0.093  HDBSCAN: 0.025  Ensemble (test 2): 0.160  Main model alone: 0.129  s1 + TTA: 0.164  | blur 0.05 + k-means
+   258s stackoverflow          OURS: 0.105  GMM + BIC: 0.177  TabClustPFN: 0.099  HDBSCAN: 0.064  Ensemble (test 2): 0.020  Main model alone: 0.004  s1 + TTA: 0.026  | blur 0.35 + s1
+   270s searchsnippets         OURS: 0.248  GMM + BIC: 0.313  TabClustPFN: 0.362  HDBSCAN: 0.079  Ensemble (test 2): 0.000  Main model alone: 0.022  s1 + TTA: 0.000  | blur 0.1 + GMM + BIC
+saved /root/ltc/final4/raw4.json
+# Test 4 results (real data, 4 kinds; plan in PREREGISTRATION.md, committed before the run)
+
+19 datasets, 17 families. ARI on all points, mean of 3 samples of 800 points; family-weighted.
+
+## Pre-registered hypotheses (paired bootstrap over families, 4,000 resamples)
+
+| | Comparison | OURS | other | Difference [95% CI] | Verdict |
+|---|---|---:|---:|---:|---|
+| H1 | OURS vs GMM + BIC | 0.418 | 0.504 | -0.086 [-0.180, -0.005] | **worse** |
+| H2 | OURS vs TabClustPFN | 0.418 | 0.385 | +0.034 [-0.119, +0.198] | not significant |
+| H3 | OURS vs HDBSCAN | 0.418 | 0.288 | +0.130 [+0.049, +0.219] | **better** |
+| H4 | OURS vs Ensemble (test 2) | 0.418 | 0.228 | +0.190 [+0.061, +0.317] | **better** |
+
+Claim rule (H1 and H2 both better): **NOT MET**
+
+## Every method (family-weighted mean ARI) and by kind (secondary)
+
+| Method | All | cytometry | image (CLIP) | image (CLIP, HF mirror) | scRNA-seq | text (mpnet) |
+|---|---:|---:|---:|---:|---:|---:|
+| OURS | 0.418 | 0.418 | 0.629 | 0.028 | 0.630 | 0.197 |
+| GMM + BIC | 0.504 | 0.594 | 0.553 | 0.242 | 0.698 | 0.358 |
+| TabClustPFN | 0.385 | 0.677 | 0.225 | 0.093 | 0.505 | 0.283 |
+| HDBSCAN | 0.288 | 0.251 | 0.642 | 0.025 | 0.337 | 0.035 |
+| Ensemble (test 2) | 0.228 | 0.501 | 0.220 | 0.160 | 0.262 | 0.019 |
+| Main model alone | 0.256 | 0.441 | 0.207 | 0.129 | 0.446 | 0.020 |
+| s1 + TTA | 0.201 | 0.398 | 0.174 | 0.164 | 0.277 | 0.045 |
+
+Cytometry with all cells kept (secondary): levine32_H1_allcells: OURS 0.030, GMM 0.068, TabClustPFN 0.074, levine13_allcells: OURS 0.119, GMM 0.083, TabClustPFN 0.115, samusik01_allcells: OURS 0.193, GMM 0.151, TabClustPFN 0.251
+
+OURS chose: blur 0.35 + HDBSCAN (14), blur 0.35 + s1 (10), blur 0.2 + s1 (9), blur 0.05 + GMM + BIC (4), blur 0.1 + GMM + BIC (4), blur 0.2 + mean shift (3), blur 0.0 + s1 (3), blur 0.05 + s1 (2), blur 0.2 + GMM + BIC (2), blur 0.35 + GMM + BIC (2), blur 0.05 + k-means (1), blur 0.35 + k-means (1), blur 0.05 + spectral (1), blur 0.2 + k-means (1)
+
+## Every dataset
+
+| Dataset | kind | n | OURS | GMM + BIC | TabClustPFN | HDBSCAN | Ensemble (test 2) | Main model alone | s1 + TTA |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| levine32_H1 | cytometry | 20,000 | 0.177 | 0.620 | 0.867 | 0.073 | 0.353 | 0.215 | 0.347 |
+| levine32_H1_allcells | secondary: cytometry (secondary: unassigned kept) | 20,000 | 0.030 | 0.068 | 0.074 | 0.010 | 0.053 | 0.026 | -0.018 |
+| levine13 | cytometry | 20,000 | 0.645 | 0.607 | 0.635 | 0.552 | 0.648 | 0.565 | 0.648 |
+| levine13_allcells | secondary: cytometry (secondary: unassigned kept) | 20,000 | 0.119 | 0.083 | 0.115 | 0.038 | 0.133 | 0.128 | 0.007 |
+| samusik01 | cytometry | 20,000 | 0.431 | 0.556 | 0.528 | 0.129 | 0.501 | 0.542 | 0.198 |
+| samusik01_allcells | secondary: cytometry (secondary: unassigned kept) | 20,000 | 0.193 | 0.151 | 0.251 | 0.031 | 0.171 | 0.152 | 0.107 |
+| zhengmix4eq | scRNA-seq | 3,994 | 0.644 | 0.760 | 0.782 | 0.235 | 0.573 | 0.472 | 0.569 |
+| koh2016 | scRNA-seq | 531 | 0.873 | 0.770 | 0.155 | 0.794 | 0.515 | 0.837 | 0.364 |
+| kolodziejczyk | scRNA-seq | 704 | 0.536 | 0.625 | 0.425 | 0.593 | -0.006 | 0.424 | -0.007 |
+| cellbench3 | scRNA-seq | 1,401 | 0.482 | 0.408 | 0.472 | 0.022 | 0.000 | 0.014 | 0.000 |
+| cellbench5 | scRNA-seq | 3,918 | 0.616 | 0.928 | 0.691 | 0.042 | 0.226 | 0.482 | 0.460 |
+| cifar10 | image (CLIP) | 10,000 | 0.655 | 0.527 | 0.271 | 0.664 | 0.031 | 0.052 | 0.072 |
+| stl10 | image (CLIP) | 13,000 | 0.893 | 0.781 | 0.088 | 0.876 | 0.174 | 0.277 | 0.226 |
+| imagenette | image (CLIP) | 13,394 | 0.917 | 0.880 | 0.048 | 0.957 | 0.191 | 0.163 | 0.151 |
+| pets | image (CLIP) | 7,390 | 0.128 | 0.146 | 0.244 | 0.003 | 0.040 | 0.000 | 0.045 |
+| coil20 | image (CLIP) | 1,440 | 0.553 | 0.430 | 0.472 | 0.712 | 0.665 | 0.543 | 0.376 |
+| agnews | text (mpnet) | 7,600 | 0.273 | 0.463 | 0.253 | 0.021 | 0.010 | 0.038 | 0.000 |
+| bbcnews | text (mpnet) | 2,225 | 0.017 | 0.574 | 0.363 | 0.004 | 0.065 | 0.006 | 0.200 |
+| dbpedia | text (mpnet) | 20,000 | 0.342 | 0.262 | 0.340 | 0.004 | 0.001 | 0.028 | 0.000 |
+| eurosat | image (CLIP, HF mirror) | 20,000 | 0.028 | 0.242 | 0.093 | 0.025 | 0.160 | 0.129 | 0.164 |
+| stackoverflow | text (mpnet) | 20,000 | 0.105 | 0.177 | 0.099 | 0.064 | 0.020 | 0.004 | 0.026 |
+| searchsnippets | text (mpnet) | 12,340 | 0.248 | 0.313 | 0.362 | 0.079 | 0.000 | 0.022 | 0.000 |
