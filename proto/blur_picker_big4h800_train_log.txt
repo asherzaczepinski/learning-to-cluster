@@ -1,0 +1,1 @@
+held-out practice: s1 0.892 | method picker 0.888 | blur+method picker 0.883 | oracle pair 0.905
