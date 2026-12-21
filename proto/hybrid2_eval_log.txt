@@ -1,0 +1,85 @@
+fcps/engytime (2-D)                GMM 0.862 ours 0.842 v2 0.849
+fcps/hepta (3-D)                   GMM 1.000 ours 1.000 v2 1.000
+fcps/lsun (2-D)                    GMM 0.733 ours 0.661 v2 0.661
+fcps/target (2-D)                  GMM 0.456 ours 0.970 v2 0.659
+fcps/twodiamonds (2-D)             GMM 0.337 ours 1.000 v2 1.000
+fcps/wingnut (2-D)                 GMM 0.308 ours 0.578 v2 0.578
+graves/dense (2-D)                 GMM 1.000 ours 0.827 v2 0.942
+graves/fuzzyx (2-D)                GMM 0.729 ours 0.843 v2 0.843
+graves/line (2-D)                  GMM 1.000 ours 1.000 v2 1.000
+graves/parabolic (2-D)             GMM 0.235 ours 0.644 v2 0.644
+graves/ring (2-D)                  GMM 0.262 ours 0.704 v2 0.704
+graves/ring_noisy (2-D)            GMM 0.240 ours 1.000 v2 1.000
+graves/ring_outliers (2-D)         GMM 0.243 ours 0.987 v2 0.987
+graves/zigzag (2-D)                GMM 0.479 ours 0.656 v2 0.656
+graves/zigzag_noisy (2-D)          GMM 0.454 ours 1.000 v2 1.000
+graves/zigzag_outliers (2-D)       GMM 0.479 ours 0.480 v2 0.479
+fcps/atom (3-D)                    GMM 0.561 ours 1.000 v2 1.000
+fcps/chainlink (3-D)               GMM 0.203 ours 0.945 v2 0.945
+fcps/tetra (3-D)                   GMM 1.000 ours 1.000 v2 1.000
+uci/ecoli (7-D)                    GMM 0.586 ours 0.735 v2 0.680
+uci/glass (9-D)                    GMM 0.162 ours 0.143 v2 0.162
+uci/ionosphere (16-D)              GMM 0.354 ours 0.172 v2 0.354
+uci/sonar (16-D)                   GMM 0.005 ours 0.012 v2 0.005
+uci/statlog (16-D)                 GMM 0.479 ours 0.331 v2 0.401
+uci/wdbc (16-D)                    GMM 0.361 ours 0.361 v2 0.361
+uci/wine (13-D)                    GMM 0.436 ours 0.755 v2 0.755
+uci/yeast (8-D)                    GMM 0.047 ours 0.020 v2 0.047
+other/chameleon_t4_8k (2-D)        GMM 0.507 ours 0.224 v2 0.224
+other/chameleon_t5_8k (2-D)        GMM 0.885 ours 1.000 v2 1.000
+other/chameleon_t7_10k (2-D)       GMM 0.392 ours 0.071 v2 0.071
+other/chameleon_t8_8k (2-D)        GMM 0.444 ours 0.000 v2 0.000
+other/hdbscan (2-D)                GMM 0.832 ours 0.704 v2 0.704
+other/square (2-D)                 GMM 0.285 ours 0.808 v2 0.285
+sipu/a1 (2-D)                      GMM 0.574 ours 0.863 v2 0.863
+sipu/a2 (2-D)                      GMM 0.337 ours 0.936 v2 0.936
+sipu/a3 (2-D)                      GMM 0.244 ours 0.771 v2 0.771
+sipu/aggregation (2-D)             GMM 0.789 ours 0.790 v2 0.790
+sipu/compound (2-D)                GMM 0.545 ours 0.897 v2 0.897
+sipu/d31 (2-D)                     GMM 0.392 ours 0.915 v2 0.915
+sipu/flame (2-D)                   GMM 0.586 ours 0.634 v2 0.634
+sipu/jain (2-D)                    GMM 0.237 ours 1.000 v2 1.000
+sipu/pathbased (2-D)               GMM 0.670 ours 0.806 v2 0.806
+sipu/r15 (2-D)                     GMM 0.592 ours 0.993 v2 0.592
+sipu/s1 (2-D)                      GMM 0.715 ours 0.980 v2 0.980
+sipu/s2 (2-D)                      GMM 0.662 ours 0.923 v2 0.923
+sipu/s3 (2-D)                      GMM 0.486 ours 0.704 v2 0.704
+sipu/s4 (2-D)                      GMM 0.363 ours 0.609 v2 0.609
+sipu/spiral (2-D)                  GMM 0.117 ours -0.003 v2 -0.003
+sipu/unbalance (2-D)               GMM 0.998 ours 0.998 v2 0.998
+wut/circles (2-D)                  GMM 0.388 ours 1.000 v2 1.000
+wut/cross (2-D)                    GMM 0.439 ours 0.000 v2 0.000
+wut/graph (2-D)                    GMM 0.853 ours 0.401 v2 0.853
+wut/isolation (2-D)                GMM 0.075 ours 0.993 v2 0.993
+wut/labirynth (2-D)                GMM 0.470 ours 0.337 v2 0.337
+wut/mk1 (2-D)                      GMM 0.990 ours 0.990 v2 0.990
+wut/mk2 (2-D)                      GMM 0.005 ours 0.001 v2 0.001
+wut/mk3 (3-D)                      GMM 0.882 ours 0.866 v2 0.866
+wut/mk4 (3-D)                      GMM 0.851 ours 0.921 v2 0.921
+wut/olympic (2-D)                  GMM 0.139 ours 0.000 v2 0.000
+wut/smile (2-D)                    GMM 0.413 ours 0.927 v2 0.927
+wut/stripes (2-D)                  GMM 0.162 ours 0.000 v2 0.000
+wut/trajectories (2-D)             GMM 0.570 ours 0.887 v2 0.887
+wut/trapped_lovers (3-D)           GMM 0.320 ours 0.733 v2 0.733
+wut/twosplashes (2-D)              GMM 0.280 ours 0.000 v2 0.000
+wut/windows (2-D)                  GMM 0.279 ours 0.061 v2 0.061
+wut/x1 (2-D)                       GMM 1.000 ours 1.000 v2 1.000
+wut/x2 (2-D)                       GMM 0.688 ours 0.597 v2 0.688
+wut/x3 (2-D)                       GMM 0.899 ours 0.857 v2 0.857
+wut/z1 (2-D)                       GMM 0.050 ours 0.798 v2 0.798
+wut/z2 (2-D)                       GMM 1.000 ours 0.975 v2 1.000
+wut/z3 (2-D)                       GMM 0.703 ours 0.996 v2 0.996
+# Hybrid v2 on the DEV datasets (3 x 800 + NN), margin 0.0
+
+| Method | Dev score | 2-D | higher-D |
+|---|---:|---:|---:|
+| GMM + BIC | 0.499 | 0.516 | 0.483 |
+| ours | 0.645 | 0.690 | 0.600 |
+| HYBRID v2 | 0.648 | 0.680 | 0.615 |
+| perfect switch | 0.695 | 0.757 | 0.633 |
+
+Hybrid v2 minus GMM + BIC: +0.148 [+0.081, +0.221]
+
+Hybrid v2 minus ours: +0.003 [-0.017, +0.024]
+
+Uses ours on 74% of samples

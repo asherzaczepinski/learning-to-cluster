@@ -328,7 +328,7 @@ def yahoo():
 def trec():
     from datasets import concatenate_datasets, load_dataset
 
-    d = load_dataset("CogComp/trec", trust_remote_code=True)
+    d = load_dataset("CogComp/trec", revision="refs/convert/parquet")   # same repo, auto-converted copy (scripts unsupported)
     d = concatenate_datasets([d[k] for k in d])
     return finish("trec", text_embed(d["text"]), np.array(d["coarse_label"]), "text (mpnet)")
 
@@ -336,7 +336,7 @@ def trec():
 def wos():
     from datasets import load_dataset
 
-    d = load_dataset("web_of_science", "WOS46985", split="train", trust_remote_code=True)
+    d = load_dataset("web_of_science", "WOS46985", split="train", revision="refs/convert/parquet")   # same repo, auto-converted copy
     keep = np.sort(np.random.default_rng(6).permutation(len(d))[:MAXN]) if len(d) > MAXN else np.arange(len(d))
     sub = d.select(keep)
     return finish("wos", text_embed(sub["input_data"]), np.array(sub["label_level_1"]), "text (mpnet)")
@@ -361,8 +361,10 @@ def esc50():
     with torch.no_grad():
         for k in range(0, len(m), 32):
             wavs = [librosa.load(os.path.join(audio_dir, f), sr=48000)[0] for f in m["filename"][k:k + 32]]
-            inp = proc(audios=wavs, sampling_rate=48000, return_tensors="pt").to("cuda")
+            inp = proc(audio=wavs, sampling_rate=48000, return_tensors="pt").to("cuda")
             f = model.get_audio_features(**inp)
+            if not torch.is_tensor(f):   # newer transformers return an output object (Dec 20)
+                f = f.pooler_output
             feats.append(torch.nn.functional.normalize(f, dim=-1).cpu().numpy())
     return finish("esc50", np.concatenate(feats), (m["target"].values // 10), "audio (CLAP)")
 

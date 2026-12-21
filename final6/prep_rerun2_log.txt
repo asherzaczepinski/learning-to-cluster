@@ -1,0 +1,43 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 5452 examples [00:00, 538321.18 examples/s]
+Generating test split: 0 examples [00:00, ? examples/s]Generating test split: 500 examples [00:00, 141260.41 examples/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4101.80it/s]
+OK trec: 5952 points, 16 features, 6 groups (text (mpnet))
+FAILED wos: HfUriError("Invalid HF URI 'hf://datasets/web_of_science@20aa6bf288342beadb828f15d1d8f5e81bc3087b/.huggingface.yaml'. Repository id must be 'namespace/name', got 'web_of_science'.")
+Traceback (most recent call last):
+  File "/root/ltc/final6/prep6.py", line 76, in safe
+    return fn()
+           ^^^^
+  File "/root/ltc/final6/prep6.py", line 339, in wos
+    d = load_dataset("web_of_science", "WOS46985", split="train", revision="refs/convert/parquet")   # same repo, auto-converted copy
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datasets/load.py", line 1667, in load_dataset
+    builder_instance = load_dataset_builder(
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datasets/load.py", line 1290, in load_dataset_builder
+    dataset_module = dataset_module_factory(
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datasets/load.py", line 1182, in dataset_module_factory
+    raise e1 from None
+  File "/opt/conda/lib/python3.11/site-packages/datasets/load.py", line 1157, in dataset_module_factory
+    ).get_module()
+      ^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datasets/load.py", line 600, in get_module
+    standalone_yaml_path = cached_path(
+                           ^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datasets/utils/file_utils.py", line 175, in cached_path
+    ).resolve_path(url_or_filename)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/hf_file_system.py", line 550, in resolve_path
+    parsed = parse_hf_uri(f"{constants.HF_PROTOCOL}{path}")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_hf_uris.py", line 327, in parse_hf_uri
+    return _parse_repo_body(location, type_, raw=raw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_hf_uris.py", line 633, in _parse_repo_body
+    raise HfUriError(uri=raw, msg=f"Repository id must be 'namespace/name', got '{repo_id}'.")
+huggingface_hub.errors.HfUriError: Invalid HF URI 'hf://datasets/web_of_science@20aa6bf288342beadb828f15d1d8f5e81bc3087b/.huggingface.yaml'. Repository id must be 'namespace/name', got 'web_of_science'.
+
+52 datasets built, 2 failed:
+wos: HfUriError("Invalid HF URI 'hf://datasets/web_of_science@20aa6bf288342beadb828f15d1d8f5e81bc3087b/.huggingface.yaml'. Repository id must be 'namespace/name', got 'web_of_science'.")
+(R) stoeckius invalid subscript type 'list'

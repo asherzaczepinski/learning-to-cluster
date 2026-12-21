@@ -1,4 +1,6 @@
-"""Test 6 (PREREGISTRATION.md): hybrid v2 (proto/hybrid2.py) vs GMM + BIC (and the rest) on the frozen test-6 data.
+"""Test 6 (PREREGISTRATION.md): the hybrid (v1, proto/hybrid.py switch; primary) and hybrid v2 (secondary) vs GMM + BIC
+(and the rest) on the frozen test-6 data. Both switches decide on the same GMM and OURS answers; v1 reads its 35
+features out of v2's 41 (v2 = v1 + entropies + sample size).
 
     python run6.py smoke     # 2 DEV datasets only (never test data)
     python run6.py run       # -> raw5.json
@@ -25,7 +27,8 @@ ROOT = os.path.join(HERE, "..")
 for sub in ("proto", "final", "final2", "final4"):
     sys.path.insert(0, os.path.join(ROOT, sub))
 SEEDS = (0, 1, 2)
-METHODS = ["HYBRID v2", "GMM + BIC", "OURS (test 4 method)", "TabClustPFN", "HDBSCAN"]
+METHODS = ["HYBRID", "HYBRID v2", "GMM + BIC", "OURS (test 4 method)", "TabClustPFN", "HDBSCAN"]
+V1_IDX = [0, 1] + list(range(3, 9)) + list(range(10, 36)) + [40]   # v1 features inside v2's
 MARGIN = 0.05
 
 
@@ -65,6 +68,7 @@ def run(smoke=False):
 
     ours = hy.Ours2()
     sw = joblib.load(os.path.join(ROOT, "proto", "results", "hybrid2_switch.joblib"))
+    sw1 = joblib.load(os.path.join(ROOT, "proto", "results", "hybrid_switch.joblib"))
     out = {}
     t0 = time.time()
     with Pool(22) as pool:
@@ -73,8 +77,10 @@ def run(smoke=False):
             rec = {m: [] for m in METHODS}
             rec["uses ours"] = []
             for (tag, seed, feat, a_ours, a_gmm) in rows:
-                use = sw["model"].predict(np.array(feat)[None])[0] > sw["margin"]
-                rec["HYBRID v2"].append(a_ours if use else a_gmm)
+                use = sw1.predict(np.array(feat)[V1_IDX][None])[0] > 0
+                use2 = sw["model"].predict(np.array(feat)[None])[0] > sw["margin"]
+                rec["HYBRID"].append(a_ours if use else a_gmm)
+                rec["HYBRID v2"].append(a_ours if use2 else a_gmm)
                 rec["GMM + BIC"].append(a_gmm)
                 rec["OURS (test 4 method)"].append(a_ours)
                 rec["uses ours"].append(bool(use))
@@ -101,18 +107,18 @@ def analyze():
     syn = {n: v for n, v in raw.items() if v["group"] == "synthetic"}
     rb = np.random.default_rng(0)
     res = {}
-    d = np.array([v["HYBRID v2"] - v["GMM + BIC"] for v in real.values()])
+    d = np.array([v["HYBRID"] - v["GMM + BIC"] for v in real.values()])
     m, lo, hi = boot(d, rb)
     res["H1"] = {"diff": m, "lo": lo, "hi": hi, "verdict": "**not worse**" if lo > -MARGIN else "not shown"}
-    d = np.array([v["HYBRID v2"] - v["GMM + BIC"] for v in syn.values()])
+    d = np.array([v["HYBRID"] - v["GMM + BIC"] for v in syn.values()])
     m2, lo2, hi2 = boot(d, rb)
     res["H2"] = {"diff": m2, "lo": lo2, "hi": hi2, "verdict": "**better**" if lo2 > 0 else ("**worse**" if hi2 < 0 else "not significant")}
     res["H3"] = {"diff": m, "lo": lo, "hi": hi, "verdict": "**better**" if lo > 0 else ("**worse**" if hi < 0 else "not significant")}
     L = ["# Test 6 results (plan in PREREGISTRATION.md, committed and pushed before the run)", "",
          f"{len(real)} real datasets, {len(syn)} fresh synthetic shape datasets; ARI on all points, mean of 3 samples of 800.", "",
          "| | Question | Hybrid | GMM | Difference [95% CI] | Verdict |", "|---|---|---:|---:|---:|---|",
-         f"| H1 | not worse than GMM on real data (margin {MARGIN}) | {np.mean([v['HYBRID v2'] for v in real.values()]):.3f} | {np.mean([v['GMM + BIC'] for v in real.values()]):.3f} | {m:+.3f} [{lo:+.3f}, {hi:+.3f}] | {res['H1']['verdict']} |",
-         f"| H2 | better than GMM on fresh shapes | {np.mean([v['HYBRID v2'] for v in syn.values()]):.3f} | {np.mean([v['GMM + BIC'] for v in syn.values()]):.3f} | {m2:+.3f} [{lo2:+.3f}, {hi2:+.3f}] | {res['H2']['verdict']} |",
+         f"| H1 | not worse than GMM on real data (margin {MARGIN}) | {np.mean([v['HYBRID'] for v in real.values()]):.3f} | {np.mean([v['GMM + BIC'] for v in real.values()]):.3f} | {m:+.3f} [{lo:+.3f}, {hi:+.3f}] | {res['H1']['verdict']} |",
+         f"| H2 | better than GMM on fresh shapes | {np.mean([v['HYBRID'] for v in syn.values()]):.3f} | {np.mean([v['GMM + BIC'] for v in syn.values()]):.3f} | {m2:+.3f} [{lo2:+.3f}, {hi2:+.3f}] | {res['H2']['verdict']} |",
          f"| H3 | better than GMM on real data | | | {m:+.3f} [{lo:+.3f}, {hi:+.3f}] | {res['H3']['verdict']} |", "",
          "## Every method (secondary)", "", "| Method | Real | Shapes |", "|---|---:|---:|"]
     for meth in METHODS:

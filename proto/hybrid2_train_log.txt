@@ -1,0 +1,7 @@
+margin 0.00: held-out hybrid 0.469 (uses ours 65%)
+margin 0.01: held-out hybrid 0.469 (uses ours 58%)
+margin 0.02: held-out hybrid 0.466 (uses ours 52%)
+margin 0.05: held-out hybrid 0.465 (uses ours 42%)
+margin 0.10: held-out hybrid 0.466 (uses ours 38%)
+margin 0.15: held-out hybrid 0.468 (uses ours 35%)
+held-out: GMM 0.269 | ours 0.449 | perfect 0.473 | chosen margin 0.0

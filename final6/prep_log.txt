@@ -1,0 +1,689 @@
+Channels:
+ - conda-forge
+ - bioconda
+Platform: linux-64
+Collecting package metadata (repodata.json): ...working... done
+Solving environment: ...working... done
+
+## Package Plan ##
+
+  environment location: /opt/conda/envs/rbio
+
+  added / updated specs:
+    - bioconductor-scrnaseq
+    - bioconductor-singlecellexperiment
+    - bioconductor-summarizedexperiment
+    - r-base
+    - r-matrix
+
+
+The following packages will be downloaded:
+
+    package                    |            build
+    ---------------------------|-----------------
+    _openmp_mutex-4.5          |           20_gnu          28 KB  conda-forge
+    _r-mutex-1.0.1             |      anacondar_1           3 KB  conda-forge
+    argcomplete-3.9.3          |     pyh5ded981_0          48 KB  conda-forge
+    binutils_impl_linux-64-2.46.1|bootstrap_h59bd682_3         3.5 MB  conda-forge
+    binutils_linux-64-2.46.1   |bootstrap_h4852527_3          35 KB  conda-forge
+    bioconductor-alabaster.base-1.10.0|    r45ha27e39d_0         2.3 MB  bioconda
+    bioconductor-alabaster.matrix-1.10.0|    r45ha27e39d_0         640 KB  bioconda
+    bioconductor-alabaster.ranges-1.10.0|    r45hdfd78af_0         311 KB  bioconda
+    bioconductor-alabaster.sce-1.10.0|    r45hdfd78af_0         296 KB  bioconda
+    bioconductor-alabaster.schemas-1.10.0|    r45hdfd78af_0         228 KB  bioconda
+    bioconductor-alabaster.se-1.10.0|    r45hdfd78af_0         299 KB  bioconda
+    bioconductor-annotationdbi-1.72.0|    r45hdfd78af_0         4.6 MB  bioconda
+    bioconductor-annotationfilter-1.34.0|    r45hdfd78af_0         511 KB  bioconda
+    bioconductor-annotationhub-4.0.0|    r45hdfd78af_0         785 KB  bioconda
+    bioconductor-assorthead-1.4.0|    r45hdfd78af_0         1.4 MB  bioconda
+    bioconductor-biobase-2.70.0|    r45h01b2380_0         2.2 MB  bioconda
+    bioconductor-biocbaseutils-1.12.0|    r45hdfd78af_0         244 KB  bioconda
+    bioconductor-biocfilecache-3.0.0|    r45hdfd78af_0         511 KB  bioconda
+    bioconductor-biocgenerics-0.56.0|    r45hdfd78af_2         638 KB  bioconda
+    bioconductor-biocio-1.20.0 |    r45hdfd78af_0         408 KB  bioconda
+    bioconductor-biocparallel-1.44.0|    r45ha27e39d_1         981 KB  bioconda
+    bioconductor-biocversion-3.22.0|    r45hdfd78af_0          16 KB  bioconda
+    bioconductor-biostrings-2.78.0|    r45h01b2380_0        13.2 MB  bioconda
+    bioconductor-cigarillo-1.0.0|    r45h01b2380_0         345 KB  bioconda
+    bioconductor-data-packages-20260207|       hdfd78af_3         267 KB  bioconda
+    bioconductor-delayedarray-0.36.1|    r45h262fe30_0         2.1 MB  bioconda
+    bioconductor-ensembldb-2.34.0|    r45hdfd78af_0         2.4 MB  bioconda
+    bioconductor-experimenthub-3.0.0|    r45hdfd78af_0         532 KB  bioconda
+    bioconductor-genomeinfodb-1.46.2|    r45hdfd78af_0         3.6 MB  bioconda
+    bioconductor-genomicalignments-1.46.0|    r45h01b2380_0         2.1 MB  bioconda
+    bioconductor-genomicfeatures-1.62.0|    r45hdfd78af_0         1.2 MB  bioconda
+    bioconductor-genomicranges-1.62.1|    r45h01b2380_0         2.2 MB  bioconda
+    bioconductor-gypsum-1.6.0  |    r45hdfd78af_0         414 KB  bioconda
+    bioconductor-h5mread-1.2.1 |    r45h01b2380_1         3.9 MB  bioconda
+    bioconductor-hdf5array-1.38.0|    r45hdfd78af_0         8.5 MB  bioconda
+    bioconductor-iranges-2.44.0|    r45h01b2380_1         2.2 MB  bioconda
+    bioconductor-keggrest-1.50.0|    r45hdfd78af_0         388 KB  bioconda
+    bioconductor-matrixgenerics-1.22.0|    r45hdfd78af_1         439 KB  bioconda
+    bioconductor-protgenerics-1.42.0|    r45hdfd78af_0         252 KB  bioconda
+    bioconductor-rhdf5-2.54.1  |    r45h882589e_0         2.4 MB  bioconda
+    bioconductor-rhdf5filters-1.22.0|    r45ha27e39d_0         500 KB  bioconda
+    bioconductor-rhdf5lib-1.32.0|    r45h01b2380_0         3.0 MB  bioconda
+    bioconductor-rhtslib-3.6.0 |    r45h01b2380_0         1.6 MB  bioconda
+    bioconductor-rsamtools-2.26.0|    r45ha27e39d_0         2.8 MB  bioconda
+    bioconductor-rtracklayer-1.70.1|    r45h01b2380_0         5.0 MB  bioconda
+    bioconductor-s4arrays-1.10.1|    r45h01b2380_0        1003 KB  bioconda
+    bioconductor-s4vectors-0.48.1|    r45h262fe30_0         2.0 MB  bioconda
+    bioconductor-scrnaseq-2.24.0|    r45hdfd78af_0          12 KB  bioconda
+    bioconductor-seqinfo-1.0.0 |    r45hdfd78af_0         584 KB  bioconda
+    bioconductor-singlecellexperiment-1.32.0|    r45hdfd78af_0         1.1 MB  bioconda
+    bioconductor-sparsearray-1.10.10|    r45h262fe30_0         1.6 MB  bioconda
+    bioconductor-summarizedexperiment-1.40.0|    r45hdfd78af_0         1.4 MB  bioconda
+    bioconductor-ucsc.utils-1.6.1|    r45hdfd78af_0         279 KB  bioconda
+    bioconductor-xvector-0.50.0|    r45h01b2380_0         627 KB  bioconda
+    bwidget-1.10.1             |       hfc2019e_3         131 KB  conda-forge
+    bzip2-1.0.8                |      hda65f42_10         252 KB  conda-forge
+    c-ares-1.34.9              |       hebe6cf0_0         228 KB  conda-forge
+    ca-certificates-2026.11.20 |       hbd8a1cb_0         121 KB  conda-forge
+    cairo-1.18.6               |       h9f5ca07_3         987 KB  conda-forge
+    curl-8.24.0                |       h4c5f8ca_0         194 KB  conda-forge
+    font-ttf-dejavu-sans-mono-2.37|       hc364b38_1         362 KB  conda-forge
+    font-ttf-inconsolata-3.000 |       hc364b38_1          80 KB  conda-forge
+    font-ttf-source-code-pro-2.038|       hc364b38_1         584 KB  conda-forge
+    font-ttf-ubuntu-0.83       |       hc364b38_5         1.6 MB  conda-forge
+    fontconfig-2.18.4          |       h4db4eae_0         291 KB  conda-forge
+    fonts-conda-ecosystem-1    |       hc364b38_1           3 KB  conda-forge
+    fonts-conda-forge-1        |       hc364b38_1           4 KB  conda-forge
+    fribidi-1.0.18             |       h7cc23a3_0          63 KB  conda-forge
+    gcc_impl_linux-64-16.2.0   |       hf10c6be_8        82.6 MB  conda-forge
+    gcc_linux-64-16.2.0        |       h0ab548f_4          29 KB  conda-forge
+    gfortran_impl_linux-64-16.2.0|       hf930d89_8        20.1 MB  conda-forge
+    graphite2-1.3.15           |       h54a6638_1         100 KB  conda-forge
+    gsl-2.8                    |       h3cd6761_2         2.4 MB  conda-forge
+    gxx_impl_linux-64-16.2.0   |       h0d273dc_8        16.2 MB  conda-forge
+    gxx_linux-64-16.2.0        |       h223162a_4          28 KB  conda-forge
+    icu-79.1                   |  py314hb486520_0        13.9 MB  conda-forge
+    jq-1.8.2                   |       h280c20c_1         310 KB  conda-forge
+    kernel-headers_linux-64-5.14.0|       he073ed8_3         1.3 MB  conda-forge
+    keyutils-1.6.3             |       hebe6cf0_2         141 KB  conda-forge
+    krb5-1.22.5                |       h60a1d8a_1         1.5 MB  conda-forge
+    ld_impl_linux-64-2.46.1    |bootstrap_ha15bf96_3         728 KB  conda-forge
+    lerc-4.3.0                 |       he78707d_0         264 KB  conda-forge
+    libblas-3.11.0             |12_h4a7cf45_openblas          18 KB  conda-forge
+    libbrotlicommon-1.2.1      |       h39a168f_1          79 KB  conda-forge
+    libbrotlidec-1.2.1         |       ha411449_1          34 KB  conda-forge
+    libcblas-3.11.0            |12_h0358290_openblas          18 KB  conda-forge
+    libcurl-8.24.0             |       h4c5f8ca_0         507 KB  conda-forge
+    libdeflate-1.27            |       h3e2fecd_0          79 KB  conda-forge
+    libedit-3.1.20260512       | pl5321h373387f_0         133 KB  conda-forge
+    libev-4.33                 |       h280c20c_3          42 KB  conda-forge
+    libexpat-2.11.0            |       hd2095e1_0          82 KB  conda-forge
+    libffi-3.7.0               |       h81df57d_1          66 KB  conda-forge
+    libfreetype-2.15.0         |       hfc2019e_2          14 KB  conda-forge
+    libfreetype6-2.15.0        |       h2c64f3f_2         450 KB  conda-forge
+    libgcc-16.2.0              |       ha9f2e26_8         1.0 MB  conda-forge
+    libgcc-devel_linux-64-16.2.0|     he3ce08f_108         3.0 MB  conda-forge
+    libgfortran-16.2.0         |       h69a702a_8          29 KB  conda-forge
+    libgfortran5-16.2.0        |       h6b99dfc_8         2.4 MB  conda-forge
+    libglib-2.90.3             |       hb382ddc_0         4.6 MB  conda-forge
+    libgomp-16.2.0             |       he0feb66_8         627 KB  conda-forge
+    libharfbuzz-15.2.0         |       h3ca84f1_1         1.6 MB  conda-forge
+    libiconv-1.18              |       h0cb94f2_3         771 KB  conda-forge
+    libjpeg-turbo-3.2.2        |       hebe6cf0_2         714 KB  conda-forge
+    liblapack-3.11.0           |12_h47877c9_openblas          18 KB  conda-forge
+    liblzma-5.8.5              |       h7cc23a3_0         113 KB  conda-forge
+    libmpdec-4.0.0             |       hb03c661_2          91 KB  conda-forge
+    libnghttp2-1.71.0          |       hc5e5977_1         804 KB  conda-forge
+    libopenblas-0.3.34         |pthreads_hf13c14d_2         6.5 MB  conda-forge
+    libpango-1.58.3            |       hce4e988_1         337 KB  conda-forge
+    libpng-1.6.59              |       h922cc85_0         309 KB  conda-forge
+    libpsl-0.23.1              |       h7fe8442_4          71 KB  conda-forge
+    libsanitizer-16.2.0        |       h3048135_8         8.0 MB  conda-forge
+    libsqlite-3.55.0           |       hf739112_0         979 KB  conda-forge
+    libssh2-1.11.1             |       h1814cea_3         304 KB  conda-forge
+    libstdcxx-16.2.0           |       h934c35e_8         6.3 MB  conda-forge
+    libstdcxx-devel_linux-64-16.2.0|     h86e191b_108        21.5 MB  conda-forge
+    libtiff-4.7.2              |       h57b6509_4         449 KB  conda-forge
+    libuuid-2.42.4             |       hcfc3c73_1          35 KB  conda-forge
+    libwebp-base-1.6.0         |       hd42ef1d_1         418 KB  conda-forge
+    libxcb-1.17.0              |       hb83e432_3         390 KB  conda-forge
+    libxml2-2.15.4             |       he62e462_2          46 KB  conda-forge
+    libxml2-16-2.15.4          |       h8e18bcb_2         556 KB  conda-forge
+    libxml2-devel-2.15.4       |       he62e462_2          79 KB  conda-forge
+    libzlib-1.3.2              |       hc0fcb76_4          63 KB  conda-forge
+    make-4.4.1                 |       h1114479_4         540 KB  conda-forge
+    ncurses-6.6                |       hdb14827_1         890 KB  conda-forge
+    oniguruma-6.9.10           |       hebe6cf0_1         275 KB  conda-forge
+    openssl-3.6.5              |       h781a0a9_0         3.0 MB  conda-forge
+    pcre2-10.49                |       h8b3dc9c_0         1.2 MB  conda-forge
+    pip-26.3.1                 |     pyh145f28c_0         1.1 MB  conda-forge
+    pixman-0.46.4              |       h54a6638_3         368 KB  conda-forge
+    pthread-stubs-0.4          |    h7cc23a3_1004           9 KB  conda-forge
+    python-3.15.3              |hbb36913_101_cp315        27.7 MB  conda-forge
+    python_abi-3.15            |          9_cp315           7 KB  conda-forge
+    pyyaml-6.0.5               |  py315h4aa9e2b_0         225 KB  conda-forge
+    r-abind-1.4_8              |    r45hacb3a79_2          81 KB  conda-forge
+    r-askpass-1.2.1            |    r45hddc5280_2          32 KB  conda-forge
+    r-base-4.5.3               |       h06db8f6_9        26.0 MB  conda-forge
+    r-bh-1.93.0_1              |    r45hacb3a79_0        11.8 MB  conda-forge
+    r-biocmanager-1.30.28      |    r45hacb3a79_0         634 KB  conda-forge
+    r-bit-4.6.0                |    r45hddc5280_2         608 KB  conda-forge
+    r-bit64-4.8.6              |    r45hddc5280_1         562 KB  conda-forge
+    r-bitops-1.1_0             |    r45hddc5280_1          45 KB  conda-forge
+    r-blob-1.3.0               |    r45hacb3a79_1          69 KB  conda-forge
+    r-cachem-1.1.0             |    r45hddc5280_3          76 KB  conda-forge
+    r-cli-3.6.6                |    r45hfa9885e_1         1.3 MB  conda-forge
+    r-codetools-0.2_20         |    r45hacb3a79_3         108 KB  conda-forge
+    r-cpp11-0.5.5              |    r45h9cad52b_1         243 KB  conda-forge
+    r-crayon-1.5.3             |    r45hacb3a79_3         165 KB  conda-forge
+    r-curl-8.3.0               |    r45h444973c_1         491 KB  conda-forge
+    r-dbi-1.4.0                |    r45hacb3a79_1         883 KB  conda-forge
+    r-dbplyr-2.6.1             |    r45hacb3a79_0         1.3 MB  conda-forge
+    r-dplyr-1.2.1              |    r45hfa9885e_1         1.4 MB  conda-forge
+    r-ellipsis-0.3.3           |    r45hddc5280_1          33 KB  conda-forge
+    r-fansi-1.0.7              |    r45hddc5280_1         324 KB  conda-forge
+    r-fastmap-1.2.0            |    r45hfa9885e_3          74 KB  conda-forge
+    r-filelock-1.0.3           |    r45hddc5280_3          34 KB  conda-forge
+    r-formatr-1.14             |    r45hacb3a79_4         163 KB  conda-forge
+    r-futile.logger-1.4.9      |    r45hacb3a79_1         120 KB  conda-forge
+    r-futile.options-1.0.1     | r45hacb3a79_1007          30 KB  conda-forge
+    r-generics-0.1.4           |    r45hacb3a79_2          88 KB  conda-forge
+    r-glue-1.8.1               |    r45hddc5280_1         168 KB  conda-forge
+    r-httr-1.4.9               |    r45hacb3a79_1         463 KB  conda-forge
+    r-httr2-1.3.0              |    r45hacb3a79_1         914 KB  conda-forge
+    r-jsonlite-2.0.0           |    r45hddc5280_2         624 KB  conda-forge
+    r-jsonvalidate-1.5.0       |    r45hacb3a79_2         167 KB  conda-forge
+    r-lambda.r-1.2.6           |    r45hacb3a79_0         119 KB  conda-forge
+    r-lattice-0.23_1           |    r45hddc5280_1         1.4 MB  conda-forge
+    r-lazyeval-0.2.3           |    r45hddc5280_1         190 KB  conda-forge
+    r-lifecycle-1.0.5          |    r45hacb3a79_1         130 KB  conda-forge
+    r-magrittr-2.0.5           |    r45hddc5280_1         208 KB  conda-forge
+    r-matrix-1.7_6             |    r45h235e1a0_1         4.1 MB  conda-forge
+    r-matrixstats-1.6.0        |    r45hddc5280_0         475 KB  conda-forge
+    r-memoise-2.0.1            |    r45hacb3a79_5          57 KB  conda-forge
+    r-mime-0.13                |    r45hddc5280_2          64 KB  conda-forge
+    r-openssl-2.6.0            |    r45haecc533_1         660 KB  conda-forge
+    r-pillar-1.11.1            |    r45hacb3a79_1         616 KB  conda-forge
+    r-pkgconfig-2.0.3          |    r45hacb3a79_6          28 KB  conda-forge
+    r-png-0.1_9                |    r45h210986c_1          62 KB  conda-forge
+    r-purrr-1.2.2              |    r45hddc5280_1         535 KB  conda-forge
+    r-r6-2.6.1                 |    r45hacb3a79_2          94 KB  conda-forge
+    r-rappdirs-0.3.4           |    r45hddc5280_1          54 KB  conda-forge
+    r-rcpp-1.1.2               |    r45hfa9885e_1         2.0 MB  conda-forge
+    r-rcurl-1.98_1.20          |    r45h3e381db_0         818 KB  conda-forge
+    r-restfulr-0.0.17          |    r45hcdf289b_0         390 KB  bioconda
+    r-rjson-0.2.23             |    r45hfa9885e_2         116 KB  conda-forge
+    r-rlang-1.3.0              |    r45hfa9885e_1         1.5 MB  conda-forge
+    r-rsqlite-3.54.1           |    r45h99e4faf_1         1.3 MB  conda-forge
+    r-snow-0.4_4               |    r45hacb3a79_5         115 KB  conda-forge
+    r-stringi-1.8.9            |    r45h7fbea75_2         927 KB  conda-forge
+    r-stringr-1.6.0            |    r45h9cad52b_1         313 KB  conda-forge
+    r-sys-3.4.3                |    r45hddc5280_2          50 KB  conda-forge
+    r-tibble-3.3.1             |    r45hddc5280_1         578 KB  conda-forge
+    r-tidyr-1.3.2              |    r45hfa9885e_1         1.1 MB  conda-forge
+    r-tidyselect-1.2.1         |    r45hacb3a79_3         216 KB  conda-forge
+    r-utf8-1.2.6               |    r45hddc5280_2         148 KB  conda-forge
+    r-v8-8.3.0                 |    r45hfa9885e_1        10.2 MB  conda-forge
+    r-vctrs-0.7.3              |    r45hfa9885e_1         1.7 MB  conda-forge
+    r-withr-3.0.3              |    r45hacb3a79_1         231 KB  conda-forge
+    r-xml-3.99_0.25            |    r45hc4f0289_1         1.7 MB  conda-forge
+    r-yaml-2.3.12              |    r45hddc5280_1         123 KB  conda-forge
+    readline-8.3               |       h45f7bd0_2         368 KB  conda-forge
+    sed-4.10                   |       h529d415_1         263 KB  conda-forge
+    sysroot_linux-64-2.34      |       h087de78_3        38.9 MB  conda-forge
+    tk-8.6.13                  | noxft_h1df4ec4_4         3.4 MB  conda-forge
+    tktable-2.10               |      h0eb2ad0_11         101 KB  conda-forge
+    tomlkit-0.15.3             |     pyh5ded981_0          53 KB  conda-forge
+    tzdata-2026e               |       h5d301ff_0         116 KB  conda-forge
+    xmltodict-1.1.1            |     pyh5ded981_0          21 KB  conda-forge
+    xorg-libice-1.1.2          |       h280c20c_0          61 KB  conda-forge
+    xorg-libsm-1.2.6           |       h0d788c3_1          30 KB  conda-forge
+    xorg-libx11-1.8.14         |       hb83e432_0         827 KB  conda-forge
+    xorg-libxau-1.0.12         |       h7cc23a3_2          18 KB  conda-forge
+    xorg-libxdmcp-1.1.5        |       h7cc23a3_2          22 KB  conda-forge
+    xorg-libxext-1.3.7         |       h7cc23a3_1          52 KB  conda-forge
+    xorg-libxrender-0.9.13     |       h7cc23a3_0          34 KB  conda-forge
+    xorg-libxt-1.3.1           |       h7cc23a3_1         375 KB  conda-forge
+    yaml-0.2.7                 |       hebe6cf0_0          84 KB  conda-forge
+    yq-4.4.5                   |     pyh5ded981_0          38 KB  conda-forge
+    zstd-1.6.0                 |       h5c3369b_0         495 KB  conda-forge
+    ------------------------------------------------------------
+                                           Total:       456.7 MB
+
+The following NEW packages will be INSTALLED:
+
+  _openmp_mutex      conda-forge/linux-64::_openmp_mutex-4.5-20_gnu 
+  _r-mutex           conda-forge/noarch::_r-mutex-1.0.1-anacondar_1 
+  argcomplete        conda-forge/noarch::argcomplete-3.9.3-pyh5ded981_0 
+  binutils_impl_lin~ conda-forge/linux-64::binutils_impl_linux-64-2.46.1-bootstrap_h59bd682_3 
+  binutils_linux-64  conda-forge/linux-64::binutils_linux-64-2.46.1-bootstrap_h4852527_3 
+  bioconductor-alab~ bioconda/linux-64::bioconductor-alabaster.base-1.10.0-r45ha27e39d_0 
+  bioconductor-alab~ bioconda/linux-64::bioconductor-alabaster.matrix-1.10.0-r45ha27e39d_0 
+  bioconductor-alab~ bioconda/noarch::bioconductor-alabaster.ranges-1.10.0-r45hdfd78af_0 
+  bioconductor-alab~ bioconda/noarch::bioconductor-alabaster.sce-1.10.0-r45hdfd78af_0 
+  bioconductor-alab~ bioconda/noarch::bioconductor-alabaster.schemas-1.10.0-r45hdfd78af_0 
+  bioconductor-alab~ bioconda/noarch::bioconductor-alabaster.se-1.10.0-r45hdfd78af_0 
+  bioconductor-anno~ bioconda/noarch::bioconductor-annotationdbi-1.72.0-r45hdfd78af_0 
+  bioconductor-anno~ bioconda/noarch::bioconductor-annotationfilter-1.34.0-r45hdfd78af_0 
+  bioconductor-anno~ bioconda/noarch::bioconductor-annotationhub-4.0.0-r45hdfd78af_0 
+  bioconductor-asso~ bioconda/noarch::bioconductor-assorthead-1.4.0-r45hdfd78af_0 
+  bioconductor-biob~ bioconda/linux-64::bioconductor-biobase-2.70.0-r45h01b2380_0 
+  bioconductor-bioc~ bioconda/noarch::bioconductor-biocbaseutils-1.12.0-r45hdfd78af_0 
+  bioconductor-bioc~ bioconda/noarch::bioconductor-biocfilecache-3.0.0-r45hdfd78af_0 
+  bioconductor-bioc~ bioconda/noarch::bioconductor-biocgenerics-0.56.0-r45hdfd78af_2 
+  bioconductor-bioc~ bioconda/noarch::bioconductor-biocio-1.20.0-r45hdfd78af_0 
+  bioconductor-bioc~ bioconda/linux-64::bioconductor-biocparallel-1.44.0-r45ha27e39d_1 
+  bioconductor-bioc~ bioconda/noarch::bioconductor-biocversion-3.22.0-r45hdfd78af_0 
+  bioconductor-bios~ bioconda/linux-64::bioconductor-biostrings-2.78.0-r45h01b2380_0 
+  bioconductor-ciga~ bioconda/linux-64::bioconductor-cigarillo-1.0.0-r45h01b2380_0 
+  bioconductor-data~ bioconda/noarch::bioconductor-data-packages-20260207-hdfd78af_3 
+  bioconductor-dela~ bioconda/linux-64::bioconductor-delayedarray-0.36.1-r45h262fe30_0 
+  bioconductor-ense~ bioconda/noarch::bioconductor-ensembldb-2.34.0-r45hdfd78af_0 
+  bioconductor-expe~ bioconda/noarch::bioconductor-experimenthub-3.0.0-r45hdfd78af_0 
+  bioconductor-geno~ bioconda/noarch::bioconductor-genomeinfodb-1.46.2-r45hdfd78af_0 
+  bioconductor-geno~ bioconda/linux-64::bioconductor-genomicalignments-1.46.0-r45h01b2380_0 
+  bioconductor-geno~ bioconda/noarch::bioconductor-genomicfeatures-1.62.0-r45hdfd78af_0 
+  bioconductor-geno~ bioconda/linux-64::bioconductor-genomicranges-1.62.1-r45h01b2380_0 
+  bioconductor-gyps~ bioconda/noarch::bioconductor-gypsum-1.6.0-r45hdfd78af_0 
+  bioconductor-h5mr~ bioconda/linux-64::bioconductor-h5mread-1.2.1-r45h01b2380_1 
+  bioconductor-hdf5~ bioconda/noarch::bioconductor-hdf5array-1.38.0-r45hdfd78af_0 
+  bioconductor-iran~ bioconda/linux-64::bioconductor-iranges-2.44.0-r45h01b2380_1 
+  bioconductor-kegg~ bioconda/noarch::bioconductor-keggrest-1.50.0-r45hdfd78af_0 
+  bioconductor-matr~ bioconda/noarch::bioconductor-matrixgenerics-1.22.0-r45hdfd78af_1 
+  bioconductor-prot~ bioconda/noarch::bioconductor-protgenerics-1.42.0-r45hdfd78af_0 
+  bioconductor-rhdf5 bioconda/linux-64::bioconductor-rhdf5-2.54.1-r45h882589e_0 
+  bioconductor-rhdf~ bioconda/linux-64::bioconductor-rhdf5filters-1.22.0-r45ha27e39d_0 
+  bioconductor-rhdf~ bioconda/linux-64::bioconductor-rhdf5lib-1.32.0-r45h01b2380_0 
+  bioconductor-rhts~ bioconda/linux-64::bioconductor-rhtslib-3.6.0-r45h01b2380_0 
+  bioconductor-rsam~ bioconda/linux-64::bioconductor-rsamtools-2.26.0-r45ha27e39d_0 
+  bioconductor-rtra~ bioconda/linux-64::bioconductor-rtracklayer-1.70.1-r45h01b2380_0 
+  bioconductor-s4ar~ bioconda/linux-64::bioconductor-s4arrays-1.10.1-r45h01b2380_0 
+  bioconductor-s4ve~ bioconda/linux-64::bioconductor-s4vectors-0.48.1-r45h262fe30_0 
+  bioconductor-scrn~ bioconda/noarch::bioconductor-scrnaseq-2.24.0-r45hdfd78af_0 
+  bioconductor-seqi~ bioconda/noarch::bioconductor-seqinfo-1.0.0-r45hdfd78af_0 
+  bioconductor-sing~ bioconda/noarch::bioconductor-singlecellexperiment-1.32.0-r45hdfd78af_0 
+  bioconductor-spar~ bioconda/linux-64::bioconductor-sparsearray-1.10.10-r45h262fe30_0 
+  bioconductor-summ~ bioconda/noarch::bioconductor-summarizedexperiment-1.40.0-r45hdfd78af_0 
+  bioconductor-ucsc~ bioconda/noarch::bioconductor-ucsc.utils-1.6.1-r45hdfd78af_0 
+  bioconductor-xvec~ bioconda/linux-64::bioconductor-xvector-0.50.0-r45h01b2380_0 
+  bwidget            conda-forge/linux-64::bwidget-1.10.1-hfc2019e_3 
+  bzip2              conda-forge/linux-64::bzip2-1.0.8-hda65f42_10 
+  c-ares             conda-forge/linux-64::c-ares-1.34.9-hebe6cf0_0 
+  ca-certificates    conda-forge/noarch::ca-certificates-2026.11.20-hbd8a1cb_0 
+  cairo              conda-forge/linux-64::cairo-1.18.6-h9f5ca07_3 
+  curl               conda-forge/linux-64::curl-8.24.0-h4c5f8ca_0 
+  font-ttf-dejavu-s~ conda-forge/noarch::font-ttf-dejavu-sans-mono-2.37-hc364b38_1 
+  font-ttf-inconsol~ conda-forge/noarch::font-ttf-inconsolata-3.000-hc364b38_1 
+  font-ttf-source-c~ conda-forge/noarch::font-ttf-source-code-pro-2.038-hc364b38_1 
+  font-ttf-ubuntu    conda-forge/noarch::font-ttf-ubuntu-0.83-hc364b38_5 
+  fontconfig         conda-forge/linux-64::fontconfig-2.18.4-h4db4eae_0 
+  fonts-conda-ecosy~ conda-forge/noarch::fonts-conda-ecosystem-1-hc364b38_1 
+  fonts-conda-forge  conda-forge/noarch::fonts-conda-forge-1-hc364b38_1 
+  fribidi            conda-forge/linux-64::fribidi-1.0.18-h7cc23a3_0 
+  gcc_impl_linux-64  conda-forge/linux-64::gcc_impl_linux-64-16.2.0-hf10c6be_8 
+  gcc_linux-64       conda-forge/linux-64::gcc_linux-64-16.2.0-h0ab548f_4 
+  gfortran_impl_lin~ conda-forge/linux-64::gfortran_impl_linux-64-16.2.0-hf930d89_8 
+  graphite2          conda-forge/linux-64::graphite2-1.3.15-h54a6638_1 
+  gsl                conda-forge/linux-64::gsl-2.8-h3cd6761_2 
+  gxx_impl_linux-64  conda-forge/linux-64::gxx_impl_linux-64-16.2.0-h0d273dc_8 
+  gxx_linux-64       conda-forge/linux-64::gxx_linux-64-16.2.0-h223162a_4 
+  icu                conda-forge/linux-64::icu-79.1-py314hb486520_0 
+  jq                 conda-forge/linux-64::jq-1.8.2-h280c20c_1 
+  kernel-headers_li~ conda-forge/noarch::kernel-headers_linux-64-5.14.0-he073ed8_3 
+  keyutils           conda-forge/linux-64::keyutils-1.6.3-hebe6cf0_2 
+  krb5               conda-forge/linux-64::krb5-1.22.5-h60a1d8a_1 
+  ld_impl_linux-64   conda-forge/linux-64::ld_impl_linux-64-2.46.1-bootstrap_ha15bf96_3 
+  lerc               conda-forge/linux-64::lerc-4.3.0-he78707d_0 
+  libblas            conda-forge/linux-64::libblas-3.11.0-12_h4a7cf45_openblas 
+  libbrotlicommon    conda-forge/linux-64::libbrotlicommon-1.2.1-h39a168f_1 
+  libbrotlidec       conda-forge/linux-64::libbrotlidec-1.2.1-ha411449_1 
+  libcblas           conda-forge/linux-64::libcblas-3.11.0-12_h0358290_openblas 
+  libcurl            conda-forge/linux-64::libcurl-8.24.0-h4c5f8ca_0 
+  libdeflate         conda-forge/linux-64::libdeflate-1.27-h3e2fecd_0 
+  libedit            conda-forge/linux-64::libedit-3.1.20260512-pl5321h373387f_0 
+  libev              conda-forge/linux-64::libev-4.33-h280c20c_3 
+  libexpat           conda-forge/linux-64::libexpat-2.11.0-hd2095e1_0 
+  libffi             conda-forge/linux-64::libffi-3.7.0-h81df57d_1 
+  libfreetype        conda-forge/linux-64::libfreetype-2.15.0-hfc2019e_2 
+  libfreetype6       conda-forge/linux-64::libfreetype6-2.15.0-h2c64f3f_2 
+  libgcc             conda-forge/linux-64::libgcc-16.2.0-ha9f2e26_8 
+  libgcc-devel_linu~ conda-forge/noarch::libgcc-devel_linux-64-16.2.0-he3ce08f_108 
+  libgfortran        conda-forge/linux-64::libgfortran-16.2.0-h69a702a_8 
+  libgfortran5       conda-forge/linux-64::libgfortran5-16.2.0-h6b99dfc_8 
+  libglib            conda-forge/linux-64::libglib-2.90.3-hb382ddc_0 
+  libgomp            conda-forge/linux-64::libgomp-16.2.0-he0feb66_8 
+  libharfbuzz        conda-forge/linux-64::libharfbuzz-15.2.0-h3ca84f1_1 
+  libiconv           conda-forge/linux-64::libiconv-1.18-h0cb94f2_3 
+  libjpeg-turbo      conda-forge/linux-64::libjpeg-turbo-3.2.2-hebe6cf0_2 
+  liblapack          conda-forge/linux-64::liblapack-3.11.0-12_h47877c9_openblas 
+  liblzma            conda-forge/linux-64::liblzma-5.8.5-h7cc23a3_0 
+  libmpdec           conda-forge/linux-64::libmpdec-4.0.0-hb03c661_2 
+  libnghttp2         conda-forge/linux-64::libnghttp2-1.71.0-hc5e5977_1 
+  libopenblas        conda-forge/linux-64::libopenblas-0.3.34-pthreads_hf13c14d_2 
+  libpango           conda-forge/linux-64::libpango-1.58.3-hce4e988_1 
+  libpng             conda-forge/linux-64::libpng-1.6.59-h922cc85_0 
+  libpsl             conda-forge/linux-64::libpsl-0.23.1-h7fe8442_4 
+  libsanitizer       conda-forge/linux-64::libsanitizer-16.2.0-h3048135_8 
+  libsqlite          conda-forge/linux-64::libsqlite-3.55.0-hf739112_0 
+  libssh2            conda-forge/linux-64::libssh2-1.11.1-h1814cea_3 
+  libstdcxx          conda-forge/linux-64::libstdcxx-16.2.0-h934c35e_8 
+  libstdcxx-devel_l~ conda-forge/noarch::libstdcxx-devel_linux-64-16.2.0-h86e191b_108 
+  libtiff            conda-forge/linux-64::libtiff-4.7.2-h57b6509_4 
+  libuuid            conda-forge/linux-64::libuuid-2.42.4-hcfc3c73_1 
+  libwebp-base       conda-forge/linux-64::libwebp-base-1.6.0-hd42ef1d_1 
+  libxcb             conda-forge/linux-64::libxcb-1.17.0-hb83e432_3 
+  libxml2            conda-forge/linux-64::libxml2-2.15.4-he62e462_2 
+  libxml2-16         conda-forge/linux-64::libxml2-16-2.15.4-h8e18bcb_2 
+  libxml2-devel      conda-forge/linux-64::libxml2-devel-2.15.4-he62e462_2 
+  libzlib            conda-forge/linux-64::libzlib-1.3.2-hc0fcb76_4 
+  make               conda-forge/linux-64::make-4.4.1-h1114479_4 
+  ncurses            conda-forge/linux-64::ncurses-6.6-hdb14827_1 
+  oniguruma          conda-forge/linux-64::oniguruma-6.9.10-hebe6cf0_1 
+  openssl            conda-forge/linux-64::openssl-3.6.5-h781a0a9_0 
+  pcre2              conda-forge/linux-64::pcre2-10.49-h8b3dc9c_0 
+  pip                conda-forge/noarch::pip-26.3.1-pyh145f28c_0 
+  pixman             conda-forge/linux-64::pixman-0.46.4-h54a6638_3 
+  pthread-stubs      conda-forge/linux-64::pthread-stubs-0.4-h7cc23a3_1004 
+  python             conda-forge/linux-64::python-3.15.3-hbb36913_101_cp315 
+  python_abi         conda-forge/noarch::python_abi-3.15-9_cp315 
+  pyyaml             conda-forge/linux-64::pyyaml-6.0.5-py315h4aa9e2b_0 
+  r-abind            conda-forge/noarch::r-abind-1.4_8-r45hacb3a79_2 
+  r-askpass          conda-forge/linux-64::r-askpass-1.2.1-r45hddc5280_2 
+  r-base             conda-forge/linux-64::r-base-4.5.3-h06db8f6_9 
+  r-bh               conda-forge/noarch::r-bh-1.93.0_1-r45hacb3a79_0 
+  r-biocmanager      conda-forge/noarch::r-biocmanager-1.30.28-r45hacb3a79_0 
+  r-bit              conda-forge/linux-64::r-bit-4.6.0-r45hddc5280_2 
+  r-bit64            conda-forge/linux-64::r-bit64-4.8.6-r45hddc5280_1 
+  r-bitops           conda-forge/linux-64::r-bitops-1.1_0-r45hddc5280_1 
+  r-blob             conda-forge/noarch::r-blob-1.3.0-r45hacb3a79_1 
+  r-cachem           conda-forge/linux-64::r-cachem-1.1.0-r45hddc5280_3 
+  r-cli              conda-forge/linux-64::r-cli-3.6.6-r45hfa9885e_1 
+  r-codetools        conda-forge/noarch::r-codetools-0.2_20-r45hacb3a79_3 
+  r-cpp11            conda-forge/noarch::r-cpp11-0.5.5-r45h9cad52b_1 
+  r-crayon           conda-forge/noarch::r-crayon-1.5.3-r45hacb3a79_3 
+  r-curl             conda-forge/linux-64::r-curl-8.3.0-r45h444973c_1 
+  r-dbi              conda-forge/noarch::r-dbi-1.4.0-r45hacb3a79_1 
+  r-dbplyr           conda-forge/noarch::r-dbplyr-2.6.1-r45hacb3a79_0 
+  r-dplyr            conda-forge/linux-64::r-dplyr-1.2.1-r45hfa9885e_1 
+  r-ellipsis         conda-forge/linux-64::r-ellipsis-0.3.3-r45hddc5280_1 
+  r-fansi            conda-forge/linux-64::r-fansi-1.0.7-r45hddc5280_1 
+  r-fastmap          conda-forge/linux-64::r-fastmap-1.2.0-r45hfa9885e_3 
+  r-filelock         conda-forge/linux-64::r-filelock-1.0.3-r45hddc5280_3 
+  r-formatr          conda-forge/noarch::r-formatr-1.14-r45hacb3a79_4 
+  r-futile.logger    conda-forge/noarch::r-futile.logger-1.4.9-r45hacb3a79_1 
+  r-futile.options   conda-forge/noarch::r-futile.options-1.0.1-r45hacb3a79_1007 
+  r-generics         conda-forge/noarch::r-generics-0.1.4-r45hacb3a79_2 
+  r-glue             conda-forge/linux-64::r-glue-1.8.1-r45hddc5280_1 
+  r-httr             conda-forge/noarch::r-httr-1.4.9-r45hacb3a79_1 
+  r-httr2            conda-forge/noarch::r-httr2-1.3.0-r45hacb3a79_1 
+  r-jsonlite         conda-forge/linux-64::r-jsonlite-2.0.0-r45hddc5280_2 
+  r-jsonvalidate     conda-forge/noarch::r-jsonvalidate-1.5.0-r45hacb3a79_2 
+  r-lambda.r         conda-forge/noarch::r-lambda.r-1.2.6-r45hacb3a79_0 
+  r-lattice          conda-forge/linux-64::r-lattice-0.23_1-r45hddc5280_1 
+  r-lazyeval         conda-forge/linux-64::r-lazyeval-0.2.3-r45hddc5280_1 
+  r-lifecycle        conda-forge/noarch::r-lifecycle-1.0.5-r45hacb3a79_1 
+  r-magrittr         conda-forge/linux-64::r-magrittr-2.0.5-r45hddc5280_1 
+  r-matrix           conda-forge/linux-64::r-matrix-1.7_6-r45h235e1a0_1 
+  r-matrixstats      conda-forge/linux-64::r-matrixstats-1.6.0-r45hddc5280_0 
+  r-memoise          conda-forge/noarch::r-memoise-2.0.1-r45hacb3a79_5 
+  r-mime             conda-forge/linux-64::r-mime-0.13-r45hddc5280_2 
+  r-openssl          conda-forge/linux-64::r-openssl-2.6.0-r45haecc533_1 
+  r-pillar           conda-forge/noarch::r-pillar-1.11.1-r45hacb3a79_1 
+  r-pkgconfig        conda-forge/noarch::r-pkgconfig-2.0.3-r45hacb3a79_6 
+  r-png              conda-forge/linux-64::r-png-0.1_9-r45h210986c_1 
+  r-purrr            conda-forge/linux-64::r-purrr-1.2.2-r45hddc5280_1 
+  r-r6               conda-forge/noarch::r-r6-2.6.1-r45hacb3a79_2 
+  r-rappdirs         conda-forge/linux-64::r-rappdirs-0.3.4-r45hddc5280_1 
+  r-rcpp             conda-forge/linux-64::r-rcpp-1.1.2-r45hfa9885e_1 
+  r-rcurl            conda-forge/linux-64::r-rcurl-1.98_1.20-r45h3e381db_0 
+  r-restfulr         bioconda/linux-64::r-restfulr-0.0.17-r45hcdf289b_0 
+  r-rjson            conda-forge/linux-64::r-rjson-0.2.23-r45hfa9885e_2 
+  r-rlang            conda-forge/linux-64::r-rlang-1.3.0-r45hfa9885e_1 
+  r-rsqlite          conda-forge/linux-64::r-rsqlite-3.54.1-r45h99e4faf_1 
+  r-snow             conda-forge/noarch::r-snow-0.4_4-r45hacb3a79_5 
+  r-stringi          conda-forge/linux-64::r-stringi-1.8.9-r45h7fbea75_2 
+  r-stringr          conda-forge/noarch::r-stringr-1.6.0-r45h9cad52b_1 
+  r-sys              conda-forge/linux-64::r-sys-3.4.3-r45hddc5280_2 
+  r-tibble           conda-forge/linux-64::r-tibble-3.3.1-r45hddc5280_1 
+  r-tidyr            conda-forge/linux-64::r-tidyr-1.3.2-r45hfa9885e_1 
+  r-tidyselect       conda-forge/noarch::r-tidyselect-1.2.1-r45hacb3a79_3 
+  r-utf8             conda-forge/linux-64::r-utf8-1.2.6-r45hddc5280_2 
+  r-v8               conda-forge/linux-64::r-v8-8.3.0-r45hfa9885e_1 
+  r-vctrs            conda-forge/linux-64::r-vctrs-0.7.3-r45hfa9885e_1 
+  r-withr            conda-forge/noarch::r-withr-3.0.3-r45hacb3a79_1 
+  r-xml              conda-forge/linux-64::r-xml-3.99_0.25-r45hc4f0289_1 
+  r-yaml             conda-forge/linux-64::r-yaml-2.3.12-r45hddc5280_1 
+  readline           conda-forge/linux-64::readline-8.3-h45f7bd0_2 
+  sed                conda-forge/linux-64::sed-4.10-h529d415_1 
+  sysroot_linux-64   conda-forge/noarch::sysroot_linux-64-2.34-h087de78_3 
+  tk                 conda-forge/linux-64::tk-8.6.13-noxft_h1df4ec4_4 
+  tktable            conda-forge/linux-64::tktable-2.10-h0eb2ad0_11 
+  tomlkit            conda-forge/noarch::tomlkit-0.15.3-pyh5ded981_0 
+  tzdata             conda-forge/noarch::tzdata-2026e-h5d301ff_0 
+  xmltodict          conda-forge/noarch::xmltodict-1.1.1-pyh5ded981_0 
+  xorg-libice        conda-forge/linux-64::xorg-libice-1.1.2-h280c20c_0 
+  xorg-libsm         conda-forge/linux-64::xorg-libsm-1.2.6-h0d788c3_1 
+  xorg-libx11        conda-forge/linux-64::xorg-libx11-1.8.14-hb83e432_0 
+  xorg-libxau        conda-forge/linux-64::xorg-libxau-1.0.12-h7cc23a3_2 
+  xorg-libxdmcp      conda-forge/linux-64::xorg-libxdmcp-1.1.5-h7cc23a3_2 
+  xorg-libxext       conda-forge/linux-64::xorg-libxext-1.3.7-h7cc23a3_1 
+  xorg-libxrender    conda-forge/linux-64::xorg-libxrender-0.9.13-h7cc23a3_0 
+  xorg-libxt         conda-forge/linux-64::xorg-libxt-1.3.1-h7cc23a3_1 
+  yaml               conda-forge/linux-64::yaml-0.2.7-hebe6cf0_0 
+  yq                 conda-forge/noarch::yq-4.4.5-pyh5ded981_0 
+  zstd               conda-forge/linux-64::zstd-1.6.0-h5c3369b_0 
+
+
+Preparing transaction: ...working... done
+Verifying transaction: ...working... done
+Executing transaction: ...working... done
+colData columns:  
+FAILED stoeckius invalid subscript type 'list' 
+
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+torchaudio 2.5.1+cu124 requires torch==2.5.1, but you have torch 2.16.0 which is incompatible.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+  downloading http://ufldl.stanford.edu/housenumbers/test_32x32.mat
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK svhn: 20000 points, 16 features, 10 groups (image (CLIP))
+  downloading https://www.cs.toronto.edu/~kriz/cifar-100-python.tar.gz
+OK cifar100_20: 10000 points, 16 features, 20 groups (image (CLIP))
+  downloading https://s3.amazonaws.com/fast-ai-imageclas/imagewoof2.tgz
+OK imagewoof: 12954 points, 16 features, 10 groups (image (CLIP))
+Generating train split:   0%|          | 0/1400000 [00:00<?, ? examples/s]Generating train split:   3%|▎         | 44000/1400000 [00:00<00:03, 428596.52 examples/s]Generating train split:   8%|▊         | 110000/1400000 [00:00<00:02, 556466.63 examples/s]Generating train split:  14%|█▍        | 197000/1400000 [00:00<00:01, 692155.43 examples/s]Generating train split:  22%|██▏       | 305000/1400000 [00:00<00:01, 651112.72 examples/s]Generating train split:  27%|██▋       | 372000/1400000 [00:00<00:01, 654226.08 examples/s]Generating train split:  32%|███▏      | 444000/1400000 [00:00<00:01, 581242.14 examples/s]Generating train split:  37%|███▋      | 521000/1400000 [00:00<00:01, 551702.63 examples/s]Generating train split:  42%|████▏     | 590000/1400000 [00:01<00:01, 498995.99 examples/s]Generating train split:  47%|████▋     | 658000/1400000 [00:01<00:01, 480912.69 examples/s]Generating train split:  52%|█████▏    | 723000/1400000 [00:01<00:01, 390732.85 examples/s]Generating train split:  56%|█████▌    | 778000/1400000 [00:01<00:01, 420295.80 examples/s]Generating train split:  60%|█████▉    | 835000/1400000 [00:01<00:01, 452662.87 examples/s]Generating train split:  64%|██████▎   | 891000/1400000 [00:01<00:01, 475998.11 examples/s]Generating train split:  69%|██████▊   | 960000/1400000 [00:01<00:00, 529018.43 examples/s]Generating train split:  75%|███████▍  | 1044000/1400000 [00:02<00:00, 536712.57 examples/s]Generating train split:  80%|███████▉  | 1114000/1400000 [00:02<00:00, 511851.14 examples/s]Generating train split:  85%|████████▍ | 1185000/1400000 [00:02<00:00, 492628.18 examples/s]Generating train split:  90%|████████▉ | 1254000/1400000 [00:02<00:00, 512566.58 examples/s]Generating train split:  94%|█████████▎| 1309000/1400000 [00:02<00:00, 518640.54 examples/s]Generating train split:  98%|█████████▊| 1379000/1400000 [00:02<00:00, 496353.46 examples/s]Generating train split: 100%|██████████| 1400000/1400000 [00:02<00:00, 502490.11 examples/s]
+Generating test split:   0%|          | 0/60000 [00:00<?, ? examples/s]Generating test split:  87%|████████▋ | 52000/60000 [00:00<00:00, 504219.81 examples/s]Generating test split: 100%|██████████| 60000/60000 [00:00<00:00, 533767.94 examples/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4002.49it/s]
+OK yahoo: 20000 points, 16 features, 10 groups (text (mpnet))
+`trust_remote_code` is not supported anymore.
+Please check that the Hugging Face dataset 'CogComp/trec' isn't based on a loading script and remove `trust_remote_code`.
+If the dataset is based on a loading script, please ask the dataset author to remove it and convert it to a standard format like Parquet.
+FAILED trec: TypeError('process() takes no keyword arguments')
+Traceback (most recent call last):
+  File "/root/ltc/final6/prep6.py", line 76, in safe
+    return fn()
+           ^^^^
+  File "/root/ltc/final6/prep6.py", line 331, in trec
+    d = load_dataset("CogComp/trec", trust_remote_code=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datasets/load.py", line 1667, in load_dataset
+    builder_instance = load_dataset_builder(
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datasets/load.py", line 1290, in load_dataset_builder
+    dataset_module = dataset_module_factory(
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datasets/load.py", line 1182, in dataset_module_factory
+    raise e1 from None
+  File "/opt/conda/lib/python3.11/site-packages/datasets/load.py", line 1136, in dataset_module_factory
+    api.hf_hub_download(
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/hf_api.py", line 6802, in hf_hub_download
+    return hf_hub_download(
+           ^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1081, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1324, in _hf_hub_download_to_cache_dir
+    _download_to_tmp_and_move(
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 2100, in _download_to_tmp_and_move
+    http_get(
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 463, in http_get
+    for chunk in response.iter_bytes(chunk_size=constants.DOWNLOAD_CHUNK_SIZE):
+  File "/opt/conda/lib/python3.11/site-packages/httpx2/_models.py", line 908, in iter_bytes
+    for decoded in decoder.decode(raw_bytes):
+  File "/opt/conda/lib/python3.11/site-packages/httpx2/_decoders.py", line 192, in decode
+    decompressed = self._decompress(data, output_buffer_limit=output_buffer_limit)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: process() takes no keyword arguments
+`trust_remote_code` is not supported anymore.
+Please check that the Hugging Face dataset 'web_of_science' isn't based on a loading script and remove `trust_remote_code`.
+If the dataset is based on a loading script, please ask the dataset author to remove it and convert it to a standard format like Parquet.
+FAILED wos: TypeError('process() takes no keyword arguments')
+Traceback (most recent call last):
+  File "/root/ltc/final6/prep6.py", line 76, in safe
+    return fn()
+           ^^^^
+  File "/root/ltc/final6/prep6.py", line 339, in wos
+    d = load_dataset("web_of_science", "WOS46985", split="train", trust_remote_code=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datasets/load.py", line 1667, in load_dataset
+    builder_instance = load_dataset_builder(
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datasets/load.py", line 1290, in load_dataset_builder
+    dataset_module = dataset_module_factory(
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/datasets/load.py", line 1182, in dataset_module_factory
+    raise e1 from None
+  File "/opt/conda/lib/python3.11/site-packages/datasets/load.py", line 1106, in dataset_module_factory
+    dataset_readme_path = api.hf_hub_download(
+                          ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/hf_api.py", line 6802, in hf_hub_download
+    return hf_hub_download(
+           ^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1081, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1324, in _hf_hub_download_to_cache_dir
+    _download_to_tmp_and_move(
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 2100, in _download_to_tmp_and_move
+    http_get(
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 463, in http_get
+    for chunk in response.iter_bytes(chunk_size=constants.DOWNLOAD_CHUNK_SIZE):
+  File "/opt/conda/lib/python3.11/site-packages/httpx2/_models.py", line 908, in iter_bytes
+    for decoded in decoder.decode(raw_bytes):
+  File "/opt/conda/lib/python3.11/site-packages/httpx2/_decoders.py", line 192, in decode
+    decompressed = self._decompress(data, output_buffer_limit=output_buffer_limit)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: process() takes no keyword arguments
+  downloading https://github.com/karolpiczak/ESC-50/archive/master.zip
+Loading weights:   0%|          | 0/447 [00:00<?, ?it/s]Loading weights: 100%|██████████| 447/447 [00:00<00:00, 17703.84it/s]
+FAILED esc50: ValueError('You passed keyword argument `audios` which is deprecated. Please use `audio` instead.')
+Traceback (most recent call last):
+  File "/root/ltc/final6/prep6.py", line 76, in safe
+    return fn()
+           ^^^^
+  File "/root/ltc/final6/prep6.py", line 364, in esc50
+    inp = proc(audios=wavs, sampling_rate=48000, return_tensors="pt").to("cuda")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/transformers/processing_utils.py", line 754, in __call__
+    self.validate_inputs(images=images, text=unmarked_text, videos=videos, audio=audio, **kwargs)
+  File "/opt/conda/lib/python3.11/site-packages/transformers/processing_utils.py", line 849, in validate_inputs
+    raise ValueError("You passed keyword argument `audios` which is deprecated. Please use `audio` instead.")
+ValueError: You passed keyword argument `audios` which is deprecated. Please use `audio` instead.
+FAILED stoeckius: FileNotFoundError('The source file does not exist: /root/ltc/final6/raw/stoeckius_counts.mtx')
+Traceback (most recent call last):
+  File "/root/ltc/final6/prep6.py", line 76, in safe
+    return fn()
+           ^^^^
+  File "/root/ltc/final6/prep6.py", line 464, in <lambda>
+    ("esc50", esc50), ("stoeckius", lambda: scrna("stoeckius")), ("raisin", raisin), ("avila", avila),
+                                            ^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final6/prep6.py", line 102, in scrna
+    C = scipy.io.mmread(os.path.join(RAW, name + "_counts.mtx")).tocsc().astype(np.float64)   # genes x cells
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/scipy/io/_fast_matrix_market/__init__.py", line 360, in mmread
+    cursor, stream_to_close = _get_read_cursor(source)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/scipy/io/_fast_matrix_market/__init__.py", line 198, in _get_read_cursor
+    raise FileNotFoundError(f"The source file does not exist: {path}")
+FileNotFoundError: The source file does not exist: /root/ltc/final6/raw/stoeckius_counts.mtx
+  downloading https://archive.ics.uci.edu/static/public/850/raisin.zip
+OK raisin: 900 points, 7 features, 2 groups (table)
+  downloading https://archive.ics.uci.edu/static/public/459/avila.zip
+OK avila: 20000 points, 10 features, 12 groups (table)
+  downloading https://archive.ics.uci.edu/static/public/342/mice+protein+expression.zip
+/root/ltc/final6/prep6.py:405: Pandas4Warning: The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'.
+  df = pd.read_excel(io.BytesIO(z.read(f)))
+OK mice_protein: 1080 points, 16 features, 8 groups (table)
+  downloading https://archive.ics.uci.edu/static/public/333/forest+type+mapping.zip
+OK forest_type: 523 points, 16 features, 4 groups (table)
+  downloading https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip
+OK har: 10299 points, 16 features, 6 groups (table)
+  downloading https://skyserver.sdss.org/dr18/SkyServerWS/SearchTools/SqlSearch?cmd=SELECT+TOP+20000+p.u%2C+p.g%2C+p.r%2C+p.i%2C+p.z%2C+s.class+FROM+PhotoObj+AS+p+JOIN+SpecObj+AS+s+ON+s.bestobjid+%3D+p.objid+WHERE+s.zWarning+%3D+0+ORDER+BY+s.specobjid&format=csv
+OK sdss: 19953 points, 4 features, 3 groups (table)
+OK synth6000: 2000 points, 4 features, 2 groups (synthetic shapes)
+OK synth6001: 2000 points, 8 features, 27 groups (synthetic shapes)
+OK synth6002: 2000 points, 3 features, 40 groups (synthetic shapes)
+OK synth6003: 2000 points, 2 features, 3 groups (synthetic shapes)
+OK synth6004: 2000 points, 8 features, 2 groups (synthetic shapes)
+OK synth6005: 2000 points, 2 features, 4 groups (synthetic shapes)
+OK synth6006: 2000 points, 8 features, 4 groups (synthetic shapes)
+OK synth6007: 2000 points, 2 features, 7 groups (synthetic shapes)
+OK synth6008: 2000 points, 2 features, 3 groups (synthetic shapes)
+OK synth6009: 2000 points, 2 features, 5 groups (synthetic shapes)
+OK synth6010: 2000 points, 8 features, 7 groups (synthetic shapes)
+OK synth6011: 2000 points, 3 features, 5 groups (synthetic shapes)
+OK synth6012: 2000 points, 3 features, 24 groups (synthetic shapes)
+OK synth6013: 2000 points, 3 features, 19 groups (synthetic shapes)
+OK synth6014: 2000 points, 3 features, 4 groups (synthetic shapes)
+OK synth6015: 2000 points, 2 features, 3 groups (synthetic shapes)
+OK synth6016: 2000 points, 3 features, 32 groups (synthetic shapes)
+OK synth6017: 2000 points, 2 features, 5 groups (synthetic shapes)
+OK synth6018: 2000 points, 3 features, 2 groups (synthetic shapes)
+OK synth6019: 2000 points, 4 features, 2 groups (synthetic shapes)
+OK synth6020: 2000 points, 4 features, 3 groups (synthetic shapes)
+OK synth6021: 2000 points, 2 features, 2 groups (synthetic shapes)
+OK synth6022: 2000 points, 8 features, 4 groups (synthetic shapes)
+OK synth6023: 2000 points, 2 features, 5 groups (synthetic shapes)
+OK synth6024: 2000 points, 2 features, 2 groups (synthetic shapes)
+OK synth6025: 2000 points, 2 features, 3 groups (synthetic shapes)
+OK synth6026: 2000 points, 2 features, 2 groups (synthetic shapes)
+OK synth6027: 2000 points, 3 features, 4 groups (synthetic shapes)
+OK synth6028: 2000 points, 2 features, 36 groups (synthetic shapes)
+OK synth6029: 2000 points, 2 features, 4 groups (synthetic shapes)
+OK synth6030: 2000 points, 2 features, 6 groups (synthetic shapes)
+OK synth6031: 2000 points, 2 features, 5 groups (synthetic shapes)
+OK synth6032: 2000 points, 2 features, 4 groups (synthetic shapes)
+OK synth6033: 2000 points, 2 features, 8 groups (synthetic shapes)
+OK synth6034: 2000 points, 4 features, 4 groups (synthetic shapes)
+OK synth6035: 2000 points, 2 features, 3 groups (synthetic shapes)
+OK synth6036: 2000 points, 8 features, 2 groups (synthetic shapes)
+OK synth6037: 2000 points, 2 features, 8 groups (synthetic shapes)
+OK synth6038: 2000 points, 2 features, 6 groups (synthetic shapes)
+OK synth6039: 2000 points, 2 features, 2 groups (synthetic shapes)
+
+50 datasets built, 5 failed:
+trec: TypeError('process() takes no keyword arguments')
+wos: TypeError('process() takes no keyword arguments')
+esc50: ValueError('You passed keyword argument `audios` which is deprecated. Please use `audio` instead.')
+stoeckius: FileNotFoundError('The source file does not exist: /root/ltc/final6/raw/stoeckius_counts.mtx')
+(R) stoeckius invalid subscript type 'list'
+== done
