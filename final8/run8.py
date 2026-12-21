@@ -22,7 +22,8 @@ ROOT = os.path.join(HERE, "..")
 sys.path.insert(0, os.path.join(ROOT, "picker"))
 SEEDS = (0, 1, 2)
 OPTIONS = ["GMM", "SPHERE", "HDBSCAN", "SHAPES", "GRAPH"]
-METHODS = ["PICKER", "GMM + BIC", "ClustRecNet"] + [f"alone: {o}" for o in OPTIONS if o != "GMM"]
+METHODS = ["PICKER", "GMM + BIC", "ClustRecNet", "TabClustPFN"] + [f"alone: {o}" for o in OPTIONS if o != "GMM"]
+# TabClustPFN: added Dec 21 before any run (DEVIATIONS.md 4), secondary, no claims; auto K exactly as tests 4-7
 MARGIN = 0.05
 CRN = os.path.join(ROOT, "baselines", "ClustRecNet")
 
@@ -61,6 +62,12 @@ def run(smoke=False):
     crn = dict(np.load(fout)) if r.returncode == 0 and os.path.exists(fout) else None
     if crn is None:
         print("!! ClustRecNet failed: recorded as a deviation, its column is empty", flush=True)
+    tout = os.path.join(HERE, "tab_out.npz")
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "final4", "run4.py"), "tabclust", fin, tout], capture_output=True, text=True)
+    print(r.stdout[-1500:], r.stderr[-1500:], flush=True)
+    tab = dict(np.load(tout)) if r.returncode == 0 and os.path.exists(tout) else None
+    if tab is None:
+        print("!! TabClustPFN failed: its column is empty", flush=True)
     models = joblib.load(os.path.join(ROOT, "picker", "results", "picker_v2.joblib"))
     pool = Pool(max(2, (os.cpu_count() or 4) - 2))   # before CUDA
     gpu = pick.GPU()
@@ -87,6 +94,9 @@ def run(smoke=False):
             for o in OPTIONS[1:]:
                 rec[f"alone: {o}"].append(sc[o])
             rec["perfect pick"].append(max(sc.values()))
+            if tab is not None and f"{key[name, seed]}|lab" in tab:
+                u = int(tab[f"{key[name, seed]}|used"])
+                rec["TabClustPFN"].append(ari(y, spread(x, xs[:u], tab[f"{key[name, seed]}|lab"][:u])))
             if crn is not None and f"{key[name, seed]}|lab" in crn:
                 rec["ClustRecNet"].append(ari(y, spread(x, xs, crn[f"{key[name, seed]}|lab"])))
         res[name] = {m: (float(np.mean(v)) if v else None) for m, v in rec.items()}
@@ -143,12 +153,13 @@ def analyze():
             L.append(f"| {m} | {mean(real, m):.3f} | {mean(syn, m):.3f} |")
         except Exception:  # noqa: BLE001
             L.append(f"| {m} | - | - |")
-    L += ["", "## Real datasets (ARI)", "", "| Dataset | n | groups | PICKER | picks | GMM + BIC | ClustRecNet | best option | perfect |",
-          "|---|---:|---:|---:|---|---:|---:|---:|---:|"]
+    L += ["", "## Real datasets (ARI)", "", "| Dataset | n | groups | PICKER | picks | GMM + BIC | ClustRecNet | TabClustPFN | best option | perfect |",
+          "|---|---:|---:|---:|---|---:|---:|---:|---:|---:|"]
     for n, v in real.items():
         best = max(OPTIONS[1:], key=lambda o: v[f"alone: {o}"])
         L.append(f"| {n} | {v['n']:,} | {v['true groups']} | {v['PICKER']:.3f} | {' '.join(v['picks'])} | {v['GMM + BIC']:.3f} | "
-                 + (f"{v['ClustRecNet']:.3f}" if v["ClustRecNet"] is not None else "-")
+                 + (f"{v['ClustRecNet']:.3f}" if v["ClustRecNet"] is not None else "-") + " | "
+                 + (f"{v['TabClustPFN']:.3f}" if v["TabClustPFN"] is not None else "-")
                  + f" | {max(v['GMM + BIC'], v[f'alone: {best}']):.3f} | {v['perfect pick']:.3f} |")
     open(os.path.join(HERE, "RESULTS.md"), "w").write("\n".join(L) + "\n")
     json.dump(res, open(os.path.join(HERE, "results_tests.json"), "w"), indent=1)
