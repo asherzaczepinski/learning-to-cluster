@@ -1,0 +1,50 @@
+{
+ "fcps/hepta (3-D)": {
+  "PICKER": 1.0,
+  "GMM + BIC": 1.0,
+  "ClustRecNet": 1.0,
+  "TabClustPFN": 1.0,
+  "alone: SPHERE": 0.7975065950225123,
+  "alone: HDBSCAN": 1.0,
+  "alone: SHAPES": 1.0,
+  "alone: GRAPH": 1.0,
+  "perfect pick": 1.0,
+  "group": "dev",
+  "n": 212,
+  "true groups": 7,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "GMM"
+  ],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "uci/wine (13-D)": {
+  "PICKER": 0.748688026286108,
+  "GMM + BIC": 0.43597274461630614,
+  "ClustRecNet": 0.0,
+  "TabClustPFN": 0.8076571646868511,
+  "alone: SPHERE": 0.1344032504129646,
+  "alone: HDBSCAN": 0.46867969972228013,
+  "alone: SHAPES": 0.748688026286108,
+  "alone: GRAPH": 0.45356971295106,
+  "perfect pick": 0.748688026286108,
+  "group": "dev",
+  "n": 178,
+  "true groups": 3,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "ClustRecNet algos": [
+   "dbscan",
+   "dbscan",
+   "dbscan"
+  ]
+ }
+}

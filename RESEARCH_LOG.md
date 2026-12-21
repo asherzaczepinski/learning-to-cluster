@@ -695,3 +695,17 @@ rows only for >= 3 columns. Validation: known copies (realpool/cache_banned) cau
 none lost (the other 18 were banned by name, not detectable numerically). Random tables shaped like the ones tests 7-8
 dropped: old rule 36 false hits (58,509 x 48 vs 200 pool tables), new rule 0 of 618. Test 8 lost dry_bean,
 sensorless_drive, codon_usage, anuran_species, crop_mapping, daily_sports to the old rule (likely all false).
+
+## Dec 21 ~15:00 EIGHTH PRE-REGISTERED TEST: Asher's hard picker -- CLAIM MET (H1 borderline)
+final8/ (data list 8aed393, plan 4c0738f, data frozen 777df02; all before any model run). 29 fresh real sets (14 image,
+10 text, 5 table) + 40 fresh shapes; 3 x 800 points + NN; ARI on all points.
+- **H1 picker vs GMM + BIC, real: 0.418 vs 0.376, +0.042 [+0.0003, +0.088] -> better (borderline).**
+- **H2 shapes: 0.865 vs 0.595, +0.270 [+0.178, +0.371] -> better.**
+- **H3 vs ClustRecNet (published picker, its own recipe): 0.418 vs 0.214, +0.203 [+0.144, +0.263] -> better.**
+- Secondary: TabClustPFN 0.263 real / 0.556 shapes; HDBSCAN 0.238; graph 0.313; sphere 0.365; shapes model 0.145;
+  perfect pick 0.457. Wins 15 / loses 11 / ties 3 vs GMM. Biggest wins: whu_rs19 0.789 vs 0.431, language_id 0.836
+  vs 0.464, hcv 0.577 vs 0.313, mtop_domain 0.663 vs 0.427, scene15 0.562 vs 0.360. Biggest losses: fashion_master
+  0.364 vs 0.466, kather2016, brain_tumor_mri, libras, galaxy10.
+- First pre-registered test in eight where a learned method beats GMM on fresh real data. Deviations: 6 tables lost
+  to the (since fixed) leak check, 2 MedMNIST sets unobtainable (Zenodo 403), all in final8/DEVIATIONS.md.
+Cost of test 8 incl. prep and failed boxes ~$1.40; credit $12.37; no boxes running.

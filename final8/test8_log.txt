@@ -1,0 +1,276 @@
+baselines/TabClustPFN/checkpoints/step-10000.ckpt: OK
+../picker/results/picker_v2.joblib: OK
+../proto/ckpt_vbig_control_q2.pt: OK
+../baselines/ClustRecNet/models/resnet.pth: OK
+data/trashnet.npz: OK
+data/fmd_materials.npz: OK
+data/kth_tips.npz: OK
+data/scene15.npz: OK
+data/intel_scenes.npz: OK
+data/whu_rs19.npz: OK
+data/galaxy10_decals.npz: OK
+data/kvasir_v2.npz: OK
+data/rsscn7.npz: OK
+data/siri_whu.npz: OK
+data/kather2016.npz: OK
+data/brain_tumor_mri.npz: OK
+data/deepweeds.npz: OK
+data/fashion_master.npz: OK
+data/massive_scenario.npz: OK
+data/mtop_domain.npz: OK
+data/medical_abstracts.npz: OK
+data/reuters_r8.npz: OK
+data/patent_cpc.npz: OK
+data/scotus_issue.npz: OK
+data/bitext_support.npz: OK
+data/code_language.npz: OK
+data/language_id.npz: OK
+data/nigeria_news.npz: OK
+data/pavia_university.npz: OK
+data/urban_land_cover.npz: OK
+data/wireless_indoor.npz: OK
+data/hcv.npz: OK
+data/libras.npz: OK
+data/synth8000.npz: OK
+data/synth8002.npz: OK
+data/synth8003.npz: OK
+data/synth8004.npz: OK
+data/synth8005.npz: OK
+data/synth8006.npz: OK
+data/synth8007.npz: OK
+data/synth8008.npz: OK
+data/synth8009.npz: OK
+data/synth8010.npz: OK
+data/synth8011.npz: OK
+data/synth8012.npz: OK
+data/synth8013.npz: OK
+data/synth8014.npz: OK
+data/synth8015.npz: OK
+data/synth8016.npz: OK
+data/synth8018.npz: OK
+data/synth8019.npz: OK
+data/synth8020.npz: OK
+data/synth8021.npz: OK
+data/synth8022.npz: OK
+data/synth8023.npz: OK
+data/synth8024.npz: OK
+data/synth8026.npz: OK
+data/synth8027.npz: OK
+data/synth8028.npz: OK
+data/synth8029.npz: OK
+data/synth8030.npz: OK
+data/synth8031.npz: OK
+data/synth8032.npz: OK
+data/synth8034.npz: OK
+data/synth8035.npz: OK
+data/synth8036.npz: OK
+data/synth8037.npz: OK
+data/synth8038.npz: OK
+data/synth8039.npz: OK
+data/synth8040.npz: OK
+data/synth8041.npz: OK
+data/synth8042.npz: OK
+data/synth8043.npz: OK
+
+📥 Loading model from: /root/ltc/final8/../baselines/ClustRecNet/models/resnet.pth
+✅ Model loaded and set to eval mode.
+s0: gaussian, 7 groups
+s1: gaussian, 7 groups
+s2: gaussian, 7 groups
+s3: dbscan, 1 groups
+s4: dbscan, 1 groups
+s5: dbscan, 1 groups
+ 
+Loading checkpoint from: /root/ltc/final4/../baselines/TabClustPFN/checkpoints/step-10000.ckpt
+Model (TabClusterIMAB) loaded successfully.
+TabClustPFN done: 6 samples
+ 
+     0s fcps/hepta (3-D)     dev       picks SHAPES SHAPES GMM        PICKER: 1.000  GMM + BIC: 1.000  ClustRecNet: 1.000  TabClustPFN: 1.000  alone: SPHERE: 0.798  alone: HDBSCAN: 1.000  alone: SHAPES: 1.000  alone: GRAPH: 1.000
+     1s uci/wine (13-D)      dev       picks SHAPES SHAPES SHAPES     PICKER: 0.749  GMM + BIC: 0.436  ClustRecNet: 0.000  TabClustPFN: 0.808  alone: SPHERE: 0.134  alone: HDBSCAN: 0.469  alone: SHAPES: 0.749  alone: GRAPH: 0.454
+
+s52: spectral_clustering, 2 groups
+s53: gaussian, 15 groups
+s54: spectral_clustering, 2 groups
+s55: spectral_clustering, 2 groups
+s56: spectral_clustering, 2 groups
+s57: spectral_clustering, 10 groups
+s58: spectral_clustering, 9 groups
+s59: gaussian, 15 groups
+s6: spectral_clustering, 15 groups
+s60: spectral_clustering, 15 groups
+s61: spectral_clustering, 14 groups
+s62: gaussian, 15 groups
+s63: spectral_clustering, 2 groups
+s64: spectral_clustering, 2 groups
+s65: spectral_clustering, 2 groups
+s66: spectral_clustering, 15 groups
+s67: spectral_clustering, 15 groups
+s68: spectral_clustering, 15 groups
+s69: spectral_clustering, 2 groups
+s7: spectral_clustering, 15 groups
+s70: spectral_clustering, 2 groups
+s71: spectral_clustering, 2 groups
+s72: spectral_clustering, 2 groups
+s73: gaussian, 2 groups
+s74: gaussian, 2 groups
+s75: gaussian, 2 groups
+s76: dbscan, 1 groups
+s77: gaussian, 2 groups
+s78: gaussian, 4 groups
+s79: spectral_clustering, 2 groups
+s8: spectral_clustering, 15 groups
+s80: gaussian, 2 groups
+s81: dbscan, 1 groups
+s82: dbscan, 1 groups
+s83: dbscan, 1 groups
+s84: dbscan, 1 groups
+s85: dbscan, 1 groups
+s86: dbscan, 1 groups
+s87: kmedians, 6 groups
+s88: gaussian, 10 groups
+s89: gaussian, 7 groups
+s9: spectral_clustering, 9 groups
+s90: gaussian, 14 groups
+s91: gaussian, 14 groups
+s92: gaussian, 12 groups
+s93: gaussian, 5 groups
+s94: gaussian, 5 groups
+s95: kmedians, 2 groups
+s96: gaussian, 4 groups
+s97: gaussian, 4 groups
+s98: gaussian, 5 groups
+s99: gaussian, 3 groups
+ 
+Loading checkpoint from: /root/ltc/final4/../baselines/TabClustPFN/checkpoints/step-10000.ckpt
+Model (TabClusterIMAB) loaded successfully.
+TabClustPFN done: 207 samples
+ 
+     2s trashnet             real      picks GRAPH GRAPH GRAPH        PICKER: 0.422  GMM + BIC: 0.389  ClustRecNet: -0.000  TabClustPFN: 0.379  alone: SPHERE: 0.425  alone: HDBSCAN: 0.089  alone: SHAPES: 0.028  alone: GRAPH: 0.422
+     3s fmd_materials        real      picks GMM HDBSCAN SPHERE       PICKER: 0.294  GMM + BIC: 0.330  ClustRecNet: 0.305  TabClustPFN: 0.034  alone: SPHERE: 0.309  alone: HDBSCAN: 0.147  alone: SHAPES: 0.062  alone: GRAPH: 0.248
+     4s kth_tips             real      picks GRAPH GMM GRAPH          PICKER: 0.786  GMM + BIC: 0.815  ClustRecNet: 0.747  TabClustPFN: 0.122  alone: SPHERE: 0.808  alone: HDBSCAN: 0.726  alone: SHAPES: 0.194  alone: GRAPH: 0.748
+     5s scene15              real      picks GRAPH GRAPH GRAPH        PICKER: 0.562  GMM + BIC: 0.360  ClustRecNet: 0.497  TabClustPFN: 0.368  alone: SPHERE: 0.352  alone: HDBSCAN: 0.411  alone: SHAPES: 0.113  alone: GRAPH: 0.562
+     6s intel_scenes         real      picks SPHERE GRAPH GMM         PICKER: 0.675  GMM + BIC: 0.625  ClustRecNet: 0.362  TabClustPFN: 0.573  alone: SPHERE: 0.673  alone: HDBSCAN: 0.201  alone: SHAPES: 0.303  alone: GRAPH: 0.580
+     7s whu_rs19             real      picks HDBSCAN HDBSCAN HDBSCAN  PICKER: 0.789  GMM + BIC: 0.431  ClustRecNet: 0.526  TabClustPFN: 0.035  alone: SPHERE: 0.500  alone: HDBSCAN: 0.789  alone: SHAPES: 0.039  alone: GRAPH: 0.890
+     8s galaxy10_decals      real      picks GRAPH GMM GRAPH          PICKER: 0.052  GMM + BIC: 0.103  ClustRecNet: 0.000  TabClustPFN: 0.109  alone: SPHERE: 0.113  alone: HDBSCAN: 0.000  alone: SHAPES: 0.005  alone: GRAPH: 0.000
+     9s kvasir_v2            real      picks GMM GMM GRAPH            PICKER: 0.249  GMM + BIC: 0.290  ClustRecNet: 0.189  TabClustPFN: 0.336  alone: SPHERE: 0.257  alone: HDBSCAN: 0.131  alone: SHAPES: 0.064  alone: GRAPH: 0.208
+    10s rsscn7               real      picks GRAPH GRAPH GRAPH        PICKER: 0.596  GMM + BIC: 0.522  ClustRecNet: 0.199  TabClustPFN: 0.479  alone: SPHERE: 0.459  alone: HDBSCAN: 0.162  alone: SHAPES: 0.278  alone: GRAPH: 0.596
+    11s siri_whu             real      picks HDBSCAN GMM GRAPH        PICKER: 0.344  GMM + BIC: 0.303  ClustRecNet: 0.177  TabClustPFN: 0.271  alone: SPHERE: 0.288  alone: HDBSCAN: 0.147  alone: SHAPES: 0.040  alone: GRAPH: 0.276
+    12s kather2016           real      picks GMM HDBSCAN GMM          PICKER: 0.283  GMM + BIC: 0.333  ClustRecNet: 0.001  TabClustPFN: 0.183  alone: SPHERE: 0.330  alone: HDBSCAN: 0.152  alone: SHAPES: 0.037  alone: GRAPH: 0.219
+    13s brain_tumor_mri      real      picks GRAPH SPHERE GRAPH       PICKER: 0.244  GMM + BIC: 0.304  ClustRecNet: 0.042  TabClustPFN: 0.177  alone: SPHERE: 0.301  alone: HDBSCAN: 0.037  alone: SHAPES: 0.192  alone: GRAPH: 0.221
+    15s deepweeds            real      picks GMM SPHERE GMM           PICKER: 0.158  GMM + BIC: 0.150  ClustRecNet: 0.069  TabClustPFN: 0.157  alone: SPHERE: 0.138  alone: HDBSCAN: 0.016  alone: SHAPES: 0.045  alone: GRAPH: 0.004
+    16s fashion_master       real      picks GRAPH GRAPH GRAPH        PICKER: 0.364  GMM + BIC: 0.466  ClustRecNet: 0.109  TabClustPFN: 0.321  alone: SPHERE: 0.555  alone: HDBSCAN: 0.264  alone: SHAPES: 0.385  alone: GRAPH: 0.364
+    17s massive_scenario     real      picks GRAPH GRAPH GRAPH        PICKER: 0.265  GMM + BIC: 0.267  ClustRecNet: 0.129  TabClustPFN: 0.117  alone: SPHERE: 0.274  alone: HDBSCAN: 0.030  alone: SHAPES: 0.048  alone: GRAPH: 0.265
+    19s mtop_domain          real      picks GRAPH GRAPH HDBSCAN      PICKER: 0.663  GMM + BIC: 0.427  ClustRecNet: 0.648  TabClustPFN: 0.054  alone: SPHERE: 0.438  alone: HDBSCAN: 0.626  alone: SHAPES: 0.069  alone: GRAPH: 0.673
+    20s medical_abstracts    real      picks HDBSCAN GMM SPHERE       PICKER: 0.144  GMM + BIC: 0.125  ClustRecNet: 0.076  TabClustPFN: 0.088  alone: SPHERE: 0.158  alone: HDBSCAN: 0.160  alone: SHAPES: 0.000  alone: GRAPH: -0.000
+    21s reuters_r8           real      picks GMM SPHERE GMM           PICKER: 0.474  GMM + BIC: 0.500  ClustRecNet: 0.178  TabClustPFN: 0.390  alone: SPHERE: 0.508  alone: HDBSCAN: 0.146  alone: SHAPES: 0.315  alone: GRAPH: 0.083
+    23s patent_cpc           real      picks SPHERE SPHERE GMM        PICKER: 0.108  GMM + BIC: 0.084  ClustRecNet: 0.000  TabClustPFN: 0.070  alone: SPHERE: 0.098  alone: HDBSCAN: 0.020  alone: SHAPES: -0.004  alone: GRAPH: 0.008
+    24s scotus_issue         real      picks SPHERE GMM GMM           PICKER: 0.178  GMM + BIC: 0.167  ClustRecNet: 0.160  TabClustPFN: 0.193  alone: SPHERE: 0.186  alone: HDBSCAN: 0.128  alone: SHAPES: 0.013  alone: GRAPH: 0.088
+    25s bitext_support       real      picks HDBSCAN GMM HDBSCAN      PICKER: 0.581  GMM + BIC: 0.573  ClustRecNet: 0.608  TabClustPFN: 0.283  alone: SPHERE: 0.586  alone: HDBSCAN: 0.605  alone: SHAPES: 0.051  alone: GRAPH: 0.623
+    27s code_language        real      picks SPHERE GMM GMM           PICKER: 0.454  GMM + BIC: 0.457  ClustRecNet: 0.010  TabClustPFN: 0.600  alone: SPHERE: 0.366  alone: HDBSCAN: 0.010  alone: SHAPES: 0.055  alone: GRAPH: 0.006
+    27s language_id          real      picks HDBSCAN HDBSCAN HDBSCAN  PICKER: 0.836  GMM + BIC: 0.464  ClustRecNet: 0.706  TabClustPFN: 0.331  alone: SPHERE: 0.418  alone: HDBSCAN: 0.836  alone: SHAPES: 0.088  alone: GRAPH: 0.878
+    28s nigeria_news         real      picks GMM GMM SPHERE           PICKER: 0.511  GMM + BIC: 0.520  ClustRecNet: 0.047  TabClustPFN: 0.270  alone: SPHERE: 0.456  alone: HDBSCAN: 0.111  alone: SHAPES: 0.127  alone: GRAPH: 0.169
+    30s pavia_university     real      picks GMM SPHERE GMM           PICKER: 0.423  GMM + BIC: 0.426  ClustRecNet: 0.033  TabClustPFN: 0.078  alone: SPHERE: 0.381  alone: HDBSCAN: 0.183  alone: SHAPES: 0.086  alone: GRAPH: 0.039
+    31s urban_land_cover     real      picks SPHERE SPHERE SPHERE     PICKER: 0.061  GMM + BIC: 0.054  ClustRecNet: 0.007  TabClustPFN: 0.003  alone: SPHERE: 0.061  alone: HDBSCAN: 0.000  alone: SHAPES: 0.000  alone: GRAPH: -0.001
+    32s wireless_indoor      real      picks GMM SHAPES SHAPES        PICKER: 0.854  GMM + BIC: 0.893  ClustRecNet: 0.391  TabClustPFN: 0.660  alone: SPHERE: 0.792  alone: HDBSCAN: 0.770  alone: SHAPES: 0.835  alone: GRAPH: 0.896
+    33s hcv                  real      picks SHAPES SHAPES SHAPES     PICKER: 0.577  GMM + BIC: 0.313  ClustRecNet: 0.000  TabClustPFN: 0.623  alone: SPHERE: 0.188  alone: HDBSCAN: 0.000  alone: SHAPES: 0.577  alone: GRAPH: 0.000
+    33s libras               real      picks SPHERE SPHERE SPHERE     PICKER: 0.165  GMM + BIC: 0.213  ClustRecNet: 0.000  TabClustPFN: 0.317  alone: SPHERE: 0.165  alone: HDBSCAN: 0.000  alone: SHAPES: 0.153  alone: GRAPH: 0.000
+    34s synth8000            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.968  GMM + BIC: 0.492  ClustRecNet: 0.518  TabClustPFN: 0.539  alone: SPHERE: 0.573  alone: HDBSCAN: 0.829  alone: SHAPES: 0.968  alone: GRAPH: 0.376
+    34s synth8002            synthetic picks HDBSCAN HDBSCAN HDBSCAN  PICKER: 1.000  GMM + BIC: 0.157  ClustRecNet: 0.117  TabClustPFN: 0.108  alone: SPHERE: -0.001  alone: HDBSCAN: 1.000  alone: SHAPES: 1.000  alone: GRAPH: 0.066
+    35s synth8003            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.760  GMM + BIC: 0.467  ClustRecNet: 0.602  TabClustPFN: 0.690  alone: SPHERE: 0.342  alone: HDBSCAN: 0.524  alone: SHAPES: 0.760  alone: GRAPH: 0.231
+    35s synth8004            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.992  GMM + BIC: 0.995  ClustRecNet: 0.785  TabClustPFN: 0.770  alone: SPHERE: 0.475  alone: HDBSCAN: 0.970  alone: SHAPES: 0.992  alone: GRAPH: 0.221
+    35s synth8005            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.775  GMM + BIC: 0.322  ClustRecNet: 0.359  TabClustPFN: 0.359  alone: SPHERE: 0.482  alone: HDBSCAN: 0.556  alone: SHAPES: 0.775  alone: GRAPH: 0.415
+    36s synth8006            synthetic picks GMM GMM GMM              PICKER: 0.999  GMM + BIC: 0.999  ClustRecNet: 0.971  TabClustPFN: 0.216  alone: SPHERE: 0.121  alone: HDBSCAN: 0.847  alone: SHAPES: 0.999  alone: GRAPH: 0.185
+    37s synth8007            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.878  GMM + BIC: 0.928  ClustRecNet: 0.700  TabClustPFN: 0.507  alone: SPHERE: 0.565  alone: HDBSCAN: 0.828  alone: SHAPES: 0.878  alone: GRAPH: 0.477
+    37s synth8008            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.922  GMM + BIC: 0.904  ClustRecNet: 0.904  TabClustPFN: 0.251  alone: SPHERE: 0.232  alone: HDBSCAN: 0.656  alone: SHAPES: 0.922  alone: GRAPH: 0.245
+    38s synth8009            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.740  GMM + BIC: 0.971  ClustRecNet: 0.325  TabClustPFN: 0.863  alone: SPHERE: 0.229  alone: HDBSCAN: 0.439  alone: SHAPES: 0.740  alone: GRAPH: 0.311
+    39s synth8010            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.958  GMM + BIC: 0.972  ClustRecNet: 0.958  TabClustPFN: 0.956  alone: SPHERE: 0.616  alone: HDBSCAN: 0.892  alone: SHAPES: 0.958  alone: GRAPH: 0.626
+    39s synth8011            synthetic picks GMM SHAPES GMM           PICKER: 0.998  GMM + BIC: 0.982  ClustRecNet: 0.606  TabClustPFN: 0.900  alone: SPHERE: 0.619  alone: HDBSCAN: 0.963  alone: SHAPES: 0.998  alone: GRAPH: 0.559
+    40s synth8012            synthetic picks SHAPES SHAPES SHAPES     PICKER: 1.000  GMM + BIC: 0.206  ClustRecNet: 0.972  TabClustPFN: 0.659  alone: SPHERE: 0.234  alone: HDBSCAN: 0.769  alone: SHAPES: 1.000  alone: GRAPH: 0.099
+    40s synth8013            synthetic picks HDBSCAN SHAPES SHAPES    PICKER: 0.987  GMM + BIC: 0.991  ClustRecNet: 0.970  TabClustPFN: 0.876  alone: SPHERE: 0.417  alone: HDBSCAN: 0.974  alone: SHAPES: 0.990  alone: GRAPH: 0.681
+    41s synth8014            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.920  GMM + BIC: 0.530  ClustRecNet: 0.906  TabClustPFN: 0.606  alone: SPHERE: 0.347  alone: HDBSCAN: 0.910  alone: SHAPES: 0.920  alone: GRAPH: 0.232
+    41s synth8015            synthetic picks SHAPES SHAPES HDBSCAN    PICKER: 0.858  GMM + BIC: 0.926  ClustRecNet: 0.921  TabClustPFN: 0.885  alone: SPHERE: 0.475  alone: HDBSCAN: 0.860  alone: SHAPES: 0.858  alone: GRAPH: 0.352
+    42s synth8016            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.913  GMM + BIC: 0.841  ClustRecNet: 0.722  TabClustPFN: 0.803  alone: SPHERE: 0.500  alone: HDBSCAN: 0.802  alone: SHAPES: 0.913  alone: GRAPH: 0.426
+    42s synth8018            synthetic picks GMM GMM GMM              PICKER: 0.997  GMM + BIC: 0.997  ClustRecNet: 0.744  TabClustPFN: 0.997  alone: SPHERE: 0.223  alone: HDBSCAN: 0.730  alone: SHAPES: 0.997  alone: GRAPH: 0.326
+    43s synth8019            synthetic picks SHAPES GMM SHAPES        PICKER: 0.996  GMM + BIC: 0.996  ClustRecNet: 0.988  TabClustPFN: 0.372  alone: SPHERE: 0.188  alone: HDBSCAN: 0.993  alone: SHAPES: 0.996  alone: GRAPH: 0.201
+    43s synth8020            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.995  GMM + BIC: 0.712  ClustRecNet: 0.871  TabClustPFN: 0.439  alone: SPHERE: 0.685  alone: HDBSCAN: 0.920  alone: SHAPES: 0.995  alone: GRAPH: 0.867
+    44s synth8021            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.998  GMM + BIC: 0.148  ClustRecNet: 0.165  TabClustPFN: 0.447  alone: SPHERE: 0.086  alone: HDBSCAN: 0.565  alone: SHAPES: 0.998  alone: GRAPH: 0.066
+    45s synth8022            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.936  GMM + BIC: 0.574  ClustRecNet: 0.360  TabClustPFN: 0.656  alone: SPHERE: 0.789  alone: HDBSCAN: 0.390  alone: SHAPES: 0.936  alone: GRAPH: 0.894
+    45s synth8023            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.988  GMM + BIC: 0.505  ClustRecNet: 1.000  TabClustPFN: 0.844  alone: SPHERE: 0.658  alone: HDBSCAN: 0.884  alone: SHAPES: 0.988  alone: GRAPH: 0.204
+    46s synth8024            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.294  GMM + BIC: 0.000  ClustRecNet: 0.054  TabClustPFN: 0.180  alone: SPHERE: 0.157  alone: HDBSCAN: 0.044  alone: SHAPES: 0.294  alone: GRAPH: 0.152
+    46s synth8026            synthetic picks SHAPES HDBSCAN HDBSCAN   PICKER: 0.989  GMM + BIC: 0.948  ClustRecNet: 0.823  TabClustPFN: 0.765  alone: SPHERE: 0.709  alone: HDBSCAN: 0.984  alone: SHAPES: 0.999  alone: GRAPH: 0.558
+    47s synth8027            synthetic picks GRAPH GRAPH GRAPH        PICKER: 0.735  GMM + BIC: 0.503  ClustRecNet: 0.286  TabClustPFN: 0.414  alone: SPHERE: 0.437  alone: HDBSCAN: 0.629  alone: SHAPES: 0.817  alone: GRAPH: 0.735
+    48s synth8028            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.458  GMM + BIC: 0.063  ClustRecNet: 0.034  TabClustPFN: 0.256  alone: SPHERE: 0.249  alone: HDBSCAN: 0.004  alone: SHAPES: 0.458  alone: GRAPH: 0.376
+    48s synth8029            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.690  GMM + BIC: 0.000  ClustRecNet: 0.668  TabClustPFN: 0.479  alone: SPHERE: 0.290  alone: HDBSCAN: 0.285  alone: SHAPES: 0.690  alone: GRAPH: 0.257
+    49s synth8030            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.851  GMM + BIC: 0.418  ClustRecNet: 0.382  TabClustPFN: 0.251  alone: SPHERE: 0.192  alone: HDBSCAN: 0.111  alone: SHAPES: 0.851  alone: GRAPH: 0.147
+    49s synth8031            synthetic picks GRAPH SHAPES GRAPH       PICKER: 0.978  GMM + BIC: 0.494  ClustRecNet: 0.705  TabClustPFN: 0.429  alone: SPHERE: 0.505  alone: HDBSCAN: 0.926  alone: SHAPES: 0.950  alone: GRAPH: 0.992
+    50s synth8032            synthetic picks SHAPES SHAPES SHAPES     PICKER: 1.000  GMM + BIC: 0.229  ClustRecNet: 0.353  TabClustPFN: 0.540  alone: SPHERE: 0.139  alone: HDBSCAN: 0.963  alone: SHAPES: 1.000  alone: GRAPH: 0.062
+    51s synth8034            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.483  GMM + BIC: 0.354  ClustRecNet: 0.234  TabClustPFN: 0.093  alone: SPHERE: 0.340  alone: HDBSCAN: 0.000  alone: SHAPES: 0.483  alone: GRAPH: 0.000
+    52s synth8035            synthetic picks HDBSCAN SHAPES HDBSCAN   PICKER: 0.928  GMM + BIC: 0.373  ClustRecNet: 0.698  TabClustPFN: 0.867  alone: SPHERE: 0.376  alone: HDBSCAN: 0.944  alone: SHAPES: 0.927  alone: GRAPH: 0.151
+    52s synth8036            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.862  GMM + BIC: 0.871  ClustRecNet: 0.871  TabClustPFN: 0.848  alone: SPHERE: 0.377  alone: HDBSCAN: 0.860  alone: SHAPES: 0.862  alone: GRAPH: 0.365
+    53s synth8037            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.040  GMM + BIC: 0.082  ClustRecNet: 0.040  TabClustPFN: 0.074  alone: SPHERE: 0.123  alone: HDBSCAN: 0.056  alone: SHAPES: 0.040  alone: GRAPH: 0.144
+    53s synth8038            synthetic picks HDBSCAN HDBSCAN HDBSCAN  PICKER: 1.000  GMM + BIC: 1.000  ClustRecNet: 1.000  TabClustPFN: 1.000  alone: SPHERE: 1.000  alone: HDBSCAN: 1.000  alone: SHAPES: 1.000  alone: GRAPH: 0.171
+    54s synth8039            synthetic picks SHAPES SHAPES SHAPES     PICKER: 1.000  GMM + BIC: 0.550  ClustRecNet: 0.997  TabClustPFN: 0.796  alone: SPHERE: 0.388  alone: HDBSCAN: 0.644  alone: SHAPES: 1.000  alone: GRAPH: 0.231
+    55s synth8040            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.830  GMM + BIC: 0.939  ClustRecNet: 0.939  TabClustPFN: 0.250  alone: SPHERE: 0.282  alone: HDBSCAN: 0.689  alone: SHAPES: 0.830  alone: GRAPH: 0.226
+    55s synth8041            synthetic picks SHAPES SHAPES HDBSCAN    PICKER: 0.922  GMM + BIC: 0.865  ClustRecNet: 0.823  TabClustPFN: 0.853  alone: SPHERE: 0.581  alone: HDBSCAN: 0.926  alone: SHAPES: 0.921  alone: GRAPH: 0.494
+    56s synth8042            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.990  GMM + BIC: 0.245  ClustRecNet: 0.275  TabClustPFN: 0.234  alone: SPHERE: 0.320  alone: HDBSCAN: 0.946  alone: SHAPES: 0.990  alone: GRAPH: 0.872
+    56s synth8043            synthetic picks SHAPES SHAPES SHAPES     PICKER: 0.970  GMM + BIC: 0.265  ClustRecNet: 0.205  TabClustPFN: 0.173  alone: SPHERE: 0.290  alone: HDBSCAN: 0.828  alone: SHAPES: 0.970  alone: GRAPH: 0.716
+# Test 8 results (plan in PREREGISTRATION.md, committed and pushed before any download)
+
+29 fresh real datasets, 40 fresh synthetic shape datasets; ARI on all points, mean of 3 samples of 800.
+
+| | Question | Picker | Other | Difference [95% CI] | Verdict |
+|---|---|---:|---:|---:|---|
+| H1 | better than GMM on real data | 0.418 | 0.376 | +0.042 [+0.000, +0.088] | **better** |
+| H2 | better than GMM on fresh shapes | 0.865 | 0.595 | +0.270 [+0.178, +0.371] | **better** |
+| H3 | better than ClustRecNet on real data | 0.418 | 0.214 | +0.203 [+0.144, +0.263] | **better** |
+| H4 | not worse than GMM on real data (margin 0.05) | | | +0.042 [+0.000, +0.088] | **not worse** |
+
+**Claim met: beats the Gaussian mixture on fresh real data with 2-20 groups and on shapes. Beats an existing published picker (ClustRecNet).**
+
+## Every method (secondary)
+
+| Method | Real | Shapes |
+|---|---:|---:|
+| PICKER | 0.418 | 0.865 |
+| GMM + BIC | 0.376 | 0.595 |
+| ClustRecNet | 0.214 | 0.621 |
+| TabClustPFN | 0.263 | 0.556 |
+| alone: SPHERE | 0.365 | 0.390 |
+| alone: HDBSCAN | 0.238 | 0.703 |
+| alone: SHAPES | 0.145 | 0.867 |
+| alone: GRAPH | 0.313 | 0.368 |
+| perfect pick | 0.457 | 0.884 |
+
+## Real datasets (ARI)
+
+| Dataset | n | groups | PICKER | picks | GMM + BIC | ClustRecNet | TabClustPFN | best option | perfect |
+|---|---:|---:|---:|---|---:|---:|---:|---:|---:|
+| trashnet | 5,048 | 6 | 0.422 | GRAPH GRAPH GRAPH | 0.389 | -0.000 | 0.379 | 0.425 | 0.471 |
+| fmd_materials | 1,000 | 10 | 0.294 | GMM HDBSCAN SPHERE | 0.330 | 0.305 | 0.034 | 0.330 | 0.343 |
+| kth_tips | 810 | 10 | 0.786 | GRAPH GMM GRAPH | 0.815 | 0.747 | 0.122 | 0.815 | 0.832 |
+| scene15 | 4,461 | 15 | 0.562 | GRAPH GRAPH GRAPH | 0.360 | 0.497 | 0.368 | 0.562 | 0.562 |
+| intel_scenes | 17,016 | 6 | 0.675 | SPHERE GRAPH GMM | 0.625 | 0.362 | 0.573 | 0.673 | 0.685 |
+| whu_rs19 | 1,005 | 19 | 0.789 | HDBSCAN HDBSCAN HDBSCAN | 0.431 | 0.526 | 0.035 | 0.890 | 0.892 |
+| galaxy10_decals | 17,675 | 10 | 0.052 | GRAPH GMM GRAPH | 0.103 | 0.000 | 0.109 | 0.113 | 0.135 |
+| kvasir_v2 | 7,988 | 8 | 0.249 | GMM GMM GRAPH | 0.290 | 0.189 | 0.336 | 0.290 | 0.290 |
+| rsscn7 | 2,800 | 7 | 0.596 | GRAPH GRAPH GRAPH | 0.522 | 0.199 | 0.479 | 0.596 | 0.596 |
+| siri_whu | 2,394 | 12 | 0.344 | HDBSCAN GMM GRAPH | 0.303 | 0.177 | 0.271 | 0.303 | 0.344 |
+| kather2016 | 5,000 | 8 | 0.283 | GMM HDBSCAN GMM | 0.333 | 0.001 | 0.183 | 0.333 | 0.335 |
+| brain_tumor_mri | 7,013 | 4 | 0.244 | GRAPH SPHERE GRAPH | 0.304 | 0.042 | 0.177 | 0.304 | 0.324 |
+| deepweeds | 8,403 | 8 | 0.158 | GMM SPHERE GMM | 0.150 | 0.069 | 0.157 | 0.150 | 0.158 |
+| fashion_master | 20,000 | 4 | 0.364 | GRAPH GRAPH GRAPH | 0.466 | 0.109 | 0.321 | 0.555 | 0.628 |
+| massive_scenario | 16,432 | 18 | 0.265 | GRAPH GRAPH GRAPH | 0.267 | 0.129 | 0.117 | 0.274 | 0.299 |
+| mtop_domain | 20,000 | 11 | 0.663 | GRAPH GRAPH HDBSCAN | 0.427 | 0.648 | 0.054 | 0.673 | 0.673 |
+| medical_abstracts | 11,227 | 5 | 0.144 | HDBSCAN GMM SPHERE | 0.125 | 0.076 | 0.088 | 0.160 | 0.162 |
+| reuters_r8 | 7,595 | 8 | 0.474 | GMM SPHERE GMM | 0.500 | 0.178 | 0.390 | 0.508 | 0.534 |
+| patent_cpc | 20,000 | 9 | 0.108 | SPHERE SPHERE GMM | 0.084 | 0.000 | 0.070 | 0.098 | 0.108 |
+| scotus_issue | 7,800 | 13 | 0.178 | SPHERE GMM GMM | 0.167 | 0.160 | 0.193 | 0.186 | 0.193 |
+| bitext_support | 20,000 | 11 | 0.581 | HDBSCAN GMM HDBSCAN | 0.573 | 0.608 | 0.283 | 0.623 | 0.623 |
+| code_language | 20,000 | 6 | 0.454 | SPHERE GMM GMM | 0.457 | 0.010 | 0.600 | 0.457 | 0.457 |
+| language_id | 9,333 | 20 | 0.836 | HDBSCAN HDBSCAN HDBSCAN | 0.464 | 0.706 | 0.331 | 0.878 | 0.878 |
+| nigeria_news | 5,317 | 6 | 0.511 | GMM GMM SPHERE | 0.520 | 0.047 | 0.270 | 0.520 | 0.520 |
+| pavia_university | 20,000 | 9 | 0.423 | GMM SPHERE GMM | 0.426 | 0.033 | 0.078 | 0.426 | 0.426 |
+| urban_land_cover | 674 | 9 | 0.061 | SPHERE SPHERE SPHERE | 0.054 | 0.007 | 0.003 | 0.061 | 0.070 |
+| wireless_indoor | 2,000 | 4 | 0.854 | GMM SHAPES SHAPES | 0.893 | 0.391 | 0.660 | 0.896 | 0.904 |
+| hcv | 615 | 5 | 0.577 | SHAPES SHAPES SHAPES | 0.313 | 0.000 | 0.623 | 0.577 | 0.577 |
+| libras | 330 | 15 | 0.165 | SPHERE SPHERE SPHERE | 0.213 | 0.000 | 0.317 | 0.213 | 0.219 |
