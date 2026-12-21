@@ -137,7 +137,8 @@ def main():
                         gs.append(gv.float().mean().item())
             vl = float(np.mean(vls))
             if args.full:
-                print(f"step {step:6d}  {el / 60:5.1f} min  train {ema:.4f}  val {vl:.4f}", flush=True)
+                print(f"step {step:6d}  {el / 60:5.1f} min  train {ema:.4f}  val {vl:.4f}  rescale "
+                      + " ".join(f"{NAMES[e]} x{model.log_s[e].exp().item():.2f}{model.t[e].item():+.2f}" for e in range(len(NAMES))), flush=True)
                 if step % 500 == 0:
                     for fam, sh in fam_share.items():
                         sh = np.mean(sh, 0)

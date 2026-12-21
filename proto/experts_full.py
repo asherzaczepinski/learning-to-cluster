@@ -11,6 +11,9 @@ Gate (attention over experts): for pair (i, j) and expert e,
   score_e = <a_e(h_i), a_e(h_j)>  +  w_e * logit(P_e)  +  v_e * |logit(P_e)|  +  prior_e(whole dataset)
 where h is what the transformer sees around each point; weights = softmax over the five experts; final P = sum_e
 weight_e * P_e. Every expert starts with the same share (1/5).
+Calibration (Dec 20, restart): each expert's answer is first rescaled, logit -> s_e * logit + t_e + c_e(dataset), so an
+expert that says "probably together" for nearly every pair (the graph expert) can be read correctly; the gate mixes the
+rescaled answers. s_e starts at 1, t_e and c_e at 0 (no change).
 """
 
 import math
@@ -70,6 +73,10 @@ class FullExperts(nn.Module):
         nn.init.normal_(self.a.weight, std=0.01), nn.init.zeros_(self.a.bias)
         self.prior = nn.Linear(d, E)
         nn.init.zeros_(self.prior.weight), nn.init.zeros_(self.prior.bias)
+        self.log_s = nn.Parameter(torch.zeros(E))    # calibration: scale (log), shift, dataset-dependent shift
+        self.t = nn.Parameter(torch.zeros(E))
+        self.cal = nn.Linear(d, E)
+        nn.init.zeros_(self.cal.weight), nn.init.zeros_(self.cal.bias)
         self.w = nn.Parameter(torch.zeros(E))
         self.v = nn.Parameter(torch.zeros(E))
         self.logT = nn.Parameter(torch.zeros(()))
@@ -82,10 +89,11 @@ class FullExperts(nn.Module):
         nl = base.noise(h).squeeze(-1)
         with torch.autocast("cuda", enabled=False):
             Ps = [torch.sigmoid(lg_s).clamp(1e-5, 1 - 1e-5)] + fixed_experts(x, self.logT.exp())
-            P = torch.stack(Ps, 1)                                        # [B, E, n, n]
-            L = logit(P)
             hf = h.float()
             B, n, _ = hf.shape
+            L = (logit(torch.stack(Ps, 1)) * self.log_s.exp()[:, None, None] + self.t[:, None, None]
+                 + self.cal(hf.mean(1))[:, :, None, None])                 # [B, E, n, n], calibrated
+            P = torch.sigmoid(L).clamp(1e-5, 1 - 1e-5)
             a = self.a(hf).view(B, n, len(NAMES), self.dk)
             score = (torch.einsum("bied,bjed->beij", a, a) / math.sqrt(self.dk) + self.w[:, None, None] * L
                      + self.v[:, None, None] * L.abs() + self.prior(hf.mean(1))[:, :, None, None])
