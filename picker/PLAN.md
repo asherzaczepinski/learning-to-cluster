@@ -78,3 +78,10 @@ sets; otherwise v1.** Choosing v2 this way is still development; only test 8 cou
 Whole real sets (50, held out by family): v2 0.410 vs GMM 0.357, +0.053 [+0.020, +0.086]; v1 on the same problems
 0.398 (+0.042 [+0.009, +0.074]); v2 minus v1 +0.012 [+0.002, +0.023]. Shapes 0.917 vs GMM 0.610. 2,900 problems
 (one-group problems skipped by rule). **Test 8 uses picker v2 (results/picker_v2.joblib).**
+
+## v3 (Dec 21 ~13:35, written before running it; for the NEXT test, not test 8)
+Asher: (a) do not weigh every practice problem evenly, weigh them by how much they look like the real data the picker
+is for: real and dev problems 1, synthetic 0.5, pool tables 0.25 (all methods score ~0.06 there); (b) start from GMM
+and switch only when another method is predicted better by more than 0.05. Same problems, folds and settings as v2;
+margins 0.02 / 0.1 reported for sensitivity only. Adoption rule: v3 ("both") replaces v2 for the next test only if it
+passes the gate and beats v2 on the held-out whole real sets. Test 8 stays on v2 (frozen in final8/).

@@ -399,9 +399,21 @@ def _model():
     return HistGradientBoostingRegressor(max_iter=300, learning_rate=0.05, min_samples_leaf=20, random_state=0)
 
 
-def fit_predict(Ftr, Str, Fte):
+def fit_predict(Ftr, Str, Fte, w=None):
     rel = Str - Str.mean(1, keepdims=True)
-    return np.stack([_model().fit(Ftr, rel[:, j]).predict(Fte) for j in range(len(METHODS))], 1)
+    return np.stack([_model().fit(Ftr, rel[:, j], sample_weight=w).predict(Fte) for j in range(len(METHODS))], 1)
+
+
+# v3 (Asher, Dec 21; fixed before running): (a) practice problems count by how much they look like the real data the
+# picker is for; (b) start from GMM and switch only when another method is predicted clearly better.
+KIND_W = {"real-whole": 1.0, "real-subset": 1.0, "dev-whole": 1.0, "dev-subset": 1.0, "synthetic": 0.5, "pool": 0.25}
+MARGIN3 = 0.05   # switch away from GMM only if predicted gain over GMM > 0.05 (the H4 margin of tests 7-8)
+
+
+def pick_with_margin(pred, margin):
+    gi = METHODS.index("GMM")
+    best = pred.argmax(1)
+    return np.where(pred[np.arange(len(pred)), best] - pred[:, gi] > margin, best, gi)
 
 
 def boot(d, seed=0):
@@ -418,6 +430,55 @@ def cv(F, S, fam):
         pred[te] = fit_predict(F[tr], S[tr], F[te])
     pick = pred.argmax(1)
     return pick, S[np.arange(len(S)), pick]
+
+
+def train3():
+    """v2 vs v3a (weights) vs v3b (GMM default, margin) vs v3 (both): same problems and folds as cv_v2.md."""
+    from sklearn.model_selection import GroupKFold
+
+    d = np.load(os.path.join(RES, "practice.npz"))
+    F, S = d["F"], d["S"]
+    META = [json.loads(m) for m in d["META"]]
+    kind = np.array([m["kind"] for m in META])
+    fam = np.array([m["fam"] for m in META])
+    src = np.array([m["src"] for m in META])
+    w = np.array([KIND_W[k] for k in kind])
+    gi = METHODS.index("GMM")
+    P = {"plain": np.zeros_like(S), "weighted": np.zeros_like(S)}
+    for tr, te in GroupKFold(5).split(F, S, fam):
+        P["plain"][te] = fit_predict(F[tr], S[tr], F[te])
+        P["weighted"][te] = fit_predict(F[tr], S[tr], F[te], w[tr])
+    picks = {"v2": P["plain"].argmax(1), "v3a weights": P["weighted"].argmax(1),
+             "v3b GMM default": pick_with_margin(P["plain"], MARGIN3), "v3 both": pick_with_margin(P["weighted"], MARGIN3)}
+    for mg in (0.02, 0.1):   # sensitivity only; not used to choose
+        picks[f"(v3 both, margin {mg})"] = pick_with_margin(P["weighted"], mg)
+    wr = kind == "real-whole"
+    names = sorted(set(src[wr]))
+    syn = kind == "synthetic"
+    gmm = np.array([S[wr & (src == n), gi].mean() for n in names])
+    L = ["# Picker v3 (Asher's weighting + GMM default) vs v2: leave-family-out CV, same problems and folds", "",
+         f"Weights by kind {KIND_W}; margin {MARGIN3} (fixed before the run). Whole real sets: {len(names)}.", "",
+         "| Version | whole real | vs GMM [95% CI] | vs v2 [95% CI] | worst loss to GMM | shapes | GMM picked |", "|---|---:|---:|---:|---:|---:|---:|"]
+    per = {}
+    for v, pk in picks.items():
+        got = S[np.arange(len(S)), pk]
+        per[v] = np.array([got[wr & (src == n)].mean() for n in names])
+    out = {}
+    for v, pk in picks.items():
+        got = S[np.arange(len(S)), pk]
+        m, lo, hi = boot(per[v] - gmm)
+        m2, lo2, hi2 = boot(per[v] - per["v2"])
+        out[v] = {"real": float(per[v].mean()), "vs_gmm": [m, lo, hi], "vs_v2": [m2, lo2, hi2], "syn": float(got[syn].mean()),
+                  "gate": bool(lo > 0 and got[syn].mean() >= S[syn, gi].mean())}
+        L.append(f"| {v} | {per[v].mean():.3f} | {m:+.3f} [{lo:+.3f}, {hi:+.3f}] | {m2:+.3f} [{lo2:+.3f}, {hi2:+.3f}] | "
+                 f"{(per[v] - gmm).min():+.3f} | {got[syn].mean():.3f} | {np.mean(pk == gi):.0%} |")
+    best = "v3 both" if out["v3 both"]["gate"] and out["v3 both"]["real"] > out["v2"]["real"] else "v2"
+    L += ["", f"GMM + BIC alone: whole real {gmm.mean():.3f}.", "",
+          f"**Adoption rule (fixed before the run): v3 ('both') replaces v2 for the NEXT test only if it passes the gate and beats v2 "
+          f"on whole real sets: {best}.** Test 8 uses v2 regardless (frozen)."]
+    open(os.path.join(RES, "cv_v3.md"), "w").write("\n".join(L) + "\n")
+    json.dump(out | {"use_next": best}, open(os.path.join(RES, "cv_v3.json"), "w"), indent=1)
+    print("\n".join(L), flush=True)
 
 
 def train():
@@ -473,4 +534,4 @@ def train():
 
 
 if __name__ == "__main__":
-    {"smoke": lambda: gen(True), "gen": gen, "train": train}[sys.argv[1]]()
+    {"smoke": lambda: gen(True), "gen": gen, "train": train, "train3": train3}[sys.argv[1]]()
