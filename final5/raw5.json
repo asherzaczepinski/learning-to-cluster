@@ -1,0 +1,716 @@
+{
+ "newsgroups20": {
+  "HYBRID": 0.13348655144174915,
+  "GMM + BIC": 0.13348655144174915,
+  "OURS (test 4 method)": 0.009223797615446,
+  "TabClustPFN": 0.10867581768527068,
+  "HDBSCAN": 2.483593675711635e-05,
+  "uses ours": [
+   false,
+   false,
+   false
+  ],
+  "group": "real",
+  "n": 18846
+ },
+ "reddit": {
+  "HYBRID": 0.22139896654225613,
+  "GMM + BIC": 0.22139896654225613,
+  "OURS (test 4 method)": 0.015696457481603424,
+  "TabClustPFN": 0.18325908531867152,
+  "HDBSCAN": 0.0030716590392027717,
+  "uses ours": [
+   false,
+   false,
+   false
+  ],
+  "group": "real",
+  "n": 7194
+ },
+ "stackexchange": {
+  "HYBRID": 0.10957970889372076,
+  "GMM + BIC": 0.10957970889372076,
+  "OURS (test 4 method)": 0.03149211261708944,
+  "TabClustPFN": 0.08735627036897277,
+  "HDBSCAN": 0.008650520860690505,
+  "uses ours": [
+   false,
+   false,
+   false
+  ],
+  "group": "real",
+  "n": 11057
+ },
+ "isolet": {
+  "HYBRID": 0.12213743839153259,
+  "GMM + BIC": 0.12213743839153259,
+  "OURS (test 4 method)": 0.07391764538609497,
+  "TabClustPFN": 0.2574891738067027,
+  "HDBSCAN": 0.004125902184278445,
+  "uses ours": [
+   false,
+   false,
+   false
+  ],
+  "group": "real",
+  "n": 7797
+ },
+ "rice": {
+  "HYBRID": 0.42267995132058317,
+  "GMM + BIC": 0.30945797566208266,
+  "OURS (test 4 method)": 0.42267995132058317,
+  "TabClustPFN": 0.2005592657209173,
+  "HDBSCAN": 0.33135921367071186,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "real",
+  "n": 3810
+ },
+ "coil100": {
+  "HYBRID": 0.11920423865765262,
+  "GMM + BIC": 0.11920423865765262,
+  "OURS (test 4 method)": 0.08611623254552948,
+  "TabClustPFN": 0.0071897886174779975,
+  "HDBSCAN": 0.2363433006228628,
+  "uses ours": [
+   false,
+   false,
+   false
+  ],
+  "group": "real",
+  "n": 7200
+ },
+ "gtsrb": {
+  "HYBRID": 0.17378655277423838,
+  "GMM + BIC": 0.17378655277423838,
+  "OURS (test 4 method)": 0.04796063331876685,
+  "TabClustPFN": 0.026996384386462607,
+  "HDBSCAN": 0.023306468903246873,
+  "uses ours": [
+   false,
+   false,
+   false
+  ],
+  "group": "real",
+  "n": 20000
+ },
+ "caltech101": {
+  "HYBRID": 0.2210706006885569,
+  "GMM + BIC": 0.2210706006885569,
+  "OURS (test 4 method)": 0.01364990201008156,
+  "TabClustPFN": 0.12537794394669652,
+  "HDBSCAN": 0.14581114284545535,
+  "uses ours": [
+   false,
+   false,
+   false
+  ],
+  "group": "real",
+  "n": 8677
+ },
+ "food101": {
+  "HYBRID": 0.04020253701871048,
+  "GMM + BIC": 0.04020253701871048,
+  "OURS (test 4 method)": 0.003133700011573436,
+  "TabClustPFN": 0.08473942167964678,
+  "HDBSCAN": 0.0028245475664229465,
+  "uses ours": [
+   false,
+   false,
+   false
+  ],
+  "group": "real",
+  "n": 20000
+ },
+ "flowers102": {
+  "HYBRID": 0.08916858951343305,
+  "GMM + BIC": 0.08916858951343305,
+  "OURS (test 4 method)": 0.0029472377933659408,
+  "TabClustPFN": 0.05010905021079442,
+  "HDBSCAN": 0.07018537356173617,
+  "uses ours": [
+   false,
+   false,
+   false
+  ],
+  "group": "real",
+  "n": 8189
+ },
+ "kumar2014": {
+  "HYBRID": 0.14308035054222135,
+  "GMM + BIC": 0.7965960787227644,
+  "OURS (test 4 method)": 0.14308035054222135,
+  "TabClustPFN": 0.5078792352657752,
+  "HDBSCAN": 0.4594377754110919,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "real",
+  "n": 246
+ },
+ "synth5000": {
+  "HYBRID": 1.0,
+  "GMM + BIC": 1.0,
+  "OURS (test 4 method)": 1.0,
+  "TabClustPFN": 0.9992554438348223,
+  "HDBSCAN": 1.0,
+  "uses ours": [
+   false,
+   false,
+   false
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5001": {
+  "HYBRID": 0.9267755840824342,
+  "GMM + BIC": 0.7279064659723337,
+  "OURS (test 4 method)": 0.9267755840824342,
+  "TabClustPFN": 0.8917125110124878,
+  "HDBSCAN": 0.8486307032017276,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5002": {
+  "HYBRID": 1.0,
+  "GMM + BIC": 1.0,
+  "OURS (test 4 method)": 1.0,
+  "TabClustPFN": 1.0,
+  "HDBSCAN": 1.0,
+  "uses ours": [
+   false,
+   false,
+   false
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5003": {
+  "HYBRID": 0.9248655125727572,
+  "GMM + BIC": 0.9078008910103414,
+  "OURS (test 4 method)": 0.9248655125727572,
+  "TabClustPFN": 0.44039557786723565,
+  "HDBSCAN": 0.2236080144216116,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5004": {
+  "HYBRID": 0.9045422883633383,
+  "GMM + BIC": 0.8329824330175092,
+  "OURS (test 4 method)": 0.9964325421388706,
+  "TabClustPFN": 0.8688365805378627,
+  "HDBSCAN": 0.9964325421388706,
+  "uses ours": [
+   true,
+   true,
+   false
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5005": {
+  "HYBRID": 0.0,
+  "GMM + BIC": 0.0,
+  "OURS (test 4 method)": 0.0,
+  "TabClustPFN": -0.014136567810132243,
+  "HDBSCAN": -0.05451551557038988,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5006": {
+  "HYBRID": 0.874779350554297,
+  "GMM + BIC": 0.874779350554297,
+  "OURS (test 4 method)": 0.8907662920849164,
+  "TabClustPFN": 0.42583592776475837,
+  "HDBSCAN": 0.8962464089977816,
+  "uses ours": [
+   false,
+   false,
+   false
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5007": {
+  "HYBRID": 0.9001231436836816,
+  "GMM + BIC": 0.27555074987203126,
+  "OURS (test 4 method)": 0.9001231436836816,
+  "TabClustPFN": 0.14671421277771937,
+  "HDBSCAN": 0.627259761988242,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5008": {
+  "HYBRID": 0.9182128006769773,
+  "GMM + BIC": 0.46668851716140436,
+  "OURS (test 4 method)": 0.9182128006769773,
+  "TabClustPFN": 0.6551351905371711,
+  "HDBSCAN": 0.392763206326104,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5009": {
+  "HYBRID": 0.8320373669559745,
+  "GMM + BIC": 0.5883232389795436,
+  "OURS (test 4 method)": 0.8320373669559745,
+  "TabClustPFN": 0.5305735624689704,
+  "HDBSCAN": 0.8145113950370347,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5010": {
+  "HYBRID": 0.9127805318336377,
+  "GMM + BIC": 0.255156801304651,
+  "OURS (test 4 method)": 0.9127805318336377,
+  "TabClustPFN": 0.2339086331874806,
+  "HDBSCAN": 0.366101614731375,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5011": {
+  "HYBRID": 0.961776208863023,
+  "GMM + BIC": 0.9642872875712215,
+  "OURS (test 4 method)": 0.9570638841768323,
+  "TabClustPFN": 0.8945231468368213,
+  "HDBSCAN": 0.8422525590206282,
+  "uses ours": [
+   true,
+   true,
+   false
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5012": {
+  "HYBRID": 0.7128126153637749,
+  "GMM + BIC": 0.255030475715942,
+  "OURS (test 4 method)": 0.7128126153637749,
+  "TabClustPFN": 0.27152632944465,
+  "HDBSCAN": 0.7214081134328637,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5013": {
+  "HYBRID": 0.9372866033063424,
+  "GMM + BIC": 0.6304881596635789,
+  "OURS (test 4 method)": 0.9372866033063424,
+  "TabClustPFN": 0.270690287966103,
+  "HDBSCAN": 0.938141936155824,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5014": {
+  "HYBRID": 0.9921903884920993,
+  "GMM + BIC": 0.9931542294013961,
+  "OURS (test 4 method)": 0.9887277771668738,
+  "TabClustPFN": 0.9867278354676237,
+  "HDBSCAN": 0.9911834299851267,
+  "uses ours": [
+   true,
+   false,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5015": {
+  "HYBRID": 0.9996156161233358,
+  "GMM + BIC": 0.24553774178497745,
+  "OURS (test 4 method)": 0.9996156161233358,
+  "TabClustPFN": 0.16766112947931333,
+  "HDBSCAN": 1.0,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5016": {
+  "HYBRID": 0.9425655747225706,
+  "GMM + BIC": 0.9425655747225706,
+  "OURS (test 4 method)": 0.9425655747225706,
+  "TabClustPFN": 0.18900157113267854,
+  "HDBSCAN": 0.65960983039467,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5017": {
+  "HYBRID": 0.9972480026488361,
+  "GMM + BIC": 0.8292395479350629,
+  "OURS (test 4 method)": 0.9972480026488361,
+  "TabClustPFN": 0.6447089146289519,
+  "HDBSCAN": 0.9028440706712,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5018": {
+  "HYBRID": 0.9987430866495709,
+  "GMM + BIC": 0.999438427182522,
+  "OURS (test 4 method)": 0.9987430866495709,
+  "TabClustPFN": 0.46832934518831704,
+  "HDBSCAN": 0.999786696168307,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5019": {
+  "HYBRID": 0.940162294695189,
+  "GMM + BIC": 0.4114014244273019,
+  "OURS (test 4 method)": 0.940162294695189,
+  "TabClustPFN": 0.6760271454276742,
+  "HDBSCAN": 0.7150506611764808,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5020": {
+  "HYBRID": 0.9904998558135958,
+  "GMM + BIC": 0.9899755768643836,
+  "OURS (test 4 method)": 0.9904998558135958,
+  "TabClustPFN": 0.6944694732640543,
+  "HDBSCAN": 0.5246581019917971,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5021": {
+  "HYBRID": 1.0,
+  "GMM + BIC": 0.20329227495819113,
+  "OURS (test 4 method)": 1.0,
+  "TabClustPFN": 0.2089373141193478,
+  "HDBSCAN": 1.0,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5022": {
+  "HYBRID": 0.9461418030273059,
+  "GMM + BIC": 0.6751411792999722,
+  "OURS (test 4 method)": 0.9461418030273059,
+  "TabClustPFN": 0.5094987430569122,
+  "HDBSCAN": 0.9408798390280658,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5023": {
+  "HYBRID": 0.9506002322678532,
+  "GMM + BIC": 0.20580363057166262,
+  "OURS (test 4 method)": 0.9506002322678532,
+  "TabClustPFN": 0.24383883027535372,
+  "HDBSCAN": 0.8670364938966361,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5024": {
+  "HYBRID": 0.9902079139785559,
+  "GMM + BIC": 0.30271723714286597,
+  "OURS (test 4 method)": 0.9902079139785559,
+  "TabClustPFN": 0.16473635807220668,
+  "HDBSCAN": 0.9872771115861929,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5025": {
+  "HYBRID": 0.3766721740025342,
+  "GMM + BIC": 0.4117243717857899,
+  "OURS (test 4 method)": 0.3925425084789533,
+  "TabClustPFN": 0.36338090831104924,
+  "HDBSCAN": 0.4367092702145632,
+  "uses ours": [
+   false,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5026": {
+  "HYBRID": 0.9777026958543354,
+  "GMM + BIC": 0.48163482392666007,
+  "OURS (test 4 method)": 0.9777026958543354,
+  "TabClustPFN": 0.8228715875345417,
+  "HDBSCAN": 0.8872482874409505,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5027": {
+  "HYBRID": 0.2733510002627327,
+  "GMM + BIC": 0.13710350726746087,
+  "OURS (test 4 method)": 0.2733510002627327,
+  "TabClustPFN": 0.23033599021363452,
+  "HDBSCAN": 0.10358790209476494,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5028": {
+  "HYBRID": 0.8265367017128806,
+  "GMM + BIC": 0.5344236520703425,
+  "OURS (test 4 method)": 0.8265367017128806,
+  "TabClustPFN": 0.3345461804209067,
+  "HDBSCAN": 0.827461726336233,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5029": {
+  "HYBRID": 0.9810958719453993,
+  "GMM + BIC": 0.38569333020305363,
+  "OURS (test 4 method)": 0.9810958719453993,
+  "TabClustPFN": 0.3059770572464106,
+  "HDBSCAN": 0.8687299636736698,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5030": {
+  "HYBRID": 0.6297687797218036,
+  "GMM + BIC": 0.9986654683911685,
+  "OURS (test 4 method)": 0.6297687797218036,
+  "TabClustPFN": 0.7683966996646774,
+  "HDBSCAN": 0.8939895883877841,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5031": {
+  "HYBRID": 0.6241421820042445,
+  "GMM + BIC": 0.6241421820042445,
+  "OURS (test 4 method)": 0.9076396084320351,
+  "TabClustPFN": 0.8542839850981121,
+  "HDBSCAN": 0.4663172461487232,
+  "uses ours": [
+   false,
+   false,
+   false
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5032": {
+  "HYBRID": 0.42621900067378554,
+  "GMM + BIC": 0.026001789881856818,
+  "OURS (test 4 method)": 0.42621900067378554,
+  "TabClustPFN": 0.21177066827955468,
+  "HDBSCAN": 0.08330269636744907,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5033": {
+  "HYBRID": 0.8851201328872884,
+  "GMM + BIC": 1.0,
+  "OURS (test 4 method)": 0.8851201328872884,
+  "TabClustPFN": 0.9995377741756245,
+  "HDBSCAN": 1.0,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5034": {
+  "HYBRID": 0.6639260351593382,
+  "GMM + BIC": 0.3818376987680962,
+  "OURS (test 4 method)": 0.6639260351593382,
+  "TabClustPFN": 0.20356638737315125,
+  "HDBSCAN": 0.2680133393282857,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5035": {
+  "HYBRID": 1.0,
+  "GMM + BIC": 1.0,
+  "OURS (test 4 method)": 1.0,
+  "TabClustPFN": 0.9973985898317782,
+  "HDBSCAN": 1.0,
+  "uses ours": [
+   true,
+   false,
+   false
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5036": {
+  "HYBRID": 0.9957217413418512,
+  "GMM + BIC": 0.7739458857968332,
+  "OURS (test 4 method)": 0.9957217413418512,
+  "TabClustPFN": 0.8752089983065948,
+  "HDBSCAN": 0.9957217413418512,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5037": {
+  "HYBRID": 0.9706901069818694,
+  "GMM + BIC": 0.9002708777805388,
+  "OURS (test 4 method)": 0.9706901069818694,
+  "TabClustPFN": 0.5392965678758651,
+  "HDBSCAN": 0.706370285067163,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5038": {
+  "HYBRID": 1.0,
+  "GMM + BIC": 0.5355620314357554,
+  "OURS (test 4 method)": 1.0,
+  "TabClustPFN": 0.7092676289244007,
+  "HDBSCAN": 0.8816246718351518,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ },
+ "synth5039": {
+  "HYBRID": 1.0,
+  "GMM + BIC": 1.0,
+  "OURS (test 4 method)": 1.0,
+  "TabClustPFN": 0.7908046422222448,
+  "HDBSCAN": 1.0,
+  "uses ours": [
+   true,
+   true,
+   true
+  ],
+  "group": "synthetic",
+  "n": 2000
+ }
+}

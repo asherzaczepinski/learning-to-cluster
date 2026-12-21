@@ -1,0 +1,150 @@
+baselines/TabClustPFN/checkpoints/step-10000.ckpt: OK
+data/caltech101.npz: OK
+data/coil100.npz: OK
+data/flowers102.npz: OK
+data/food101.npz: OK
+data/gtsrb.npz: OK
+data/isolet.npz: OK
+data/kumar2014.npz: OK
+data/newsgroups20.npz: OK
+data/reddit.npz: OK
+data/rice.npz: OK
+data/stackexchange.npz: OK
+data/synth5000.npz: OK
+data/synth5001.npz: OK
+data/synth5002.npz: OK
+data/synth5003.npz: OK
+data/synth5004.npz: OK
+data/synth5005.npz: OK
+data/synth5006.npz: OK
+data/synth5007.npz: OK
+data/synth5008.npz: OK
+data/synth5009.npz: OK
+data/synth5010.npz: OK
+data/synth5011.npz: OK
+data/synth5012.npz: OK
+data/synth5013.npz: OK
+data/synth5014.npz: OK
+data/synth5015.npz: OK
+data/synth5016.npz: OK
+data/synth5017.npz: OK
+data/synth5018.npz: OK
+data/synth5019.npz: OK
+data/synth5020.npz: OK
+data/synth5021.npz: OK
+data/synth5022.npz: OK
+data/synth5023.npz: OK
+data/synth5024.npz: OK
+data/synth5025.npz: OK
+data/synth5026.npz: OK
+data/synth5027.npz: OK
+data/synth5028.npz: OK
+data/synth5029.npz: OK
+data/synth5030.npz: OK
+data/synth5031.npz: OK
+data/synth5032.npz: OK
+data/synth5033.npz: OK
+data/synth5034.npz: OK
+data/synth5035.npz: OK
+data/synth5036.npz: OK
+data/synth5037.npz: OK
+data/synth5038.npz: OK
+data/synth5039.npz: OK
+Loading checkpoint from: /root/ltc/final4/../baselines/TabClustPFN/checkpoints/step-10000.ckpt
+Model (TabClusterIMAB) loaded successfully.
+TabClustPFN done: 6 samples
+ 
+     2s fcps/hepta (3-D) dev       HYBRID: 1.000  GMM + BIC: 1.000  OURS (test 4 method): 1.000  TabClustPFN: 1.000  HDBSCAN: 1.000  | switch -> ours 0/3
+     4s uci/wine (13-D)  dev       HYBRID: 0.755  GMM + BIC: 0.436  OURS (test 4 method): 0.755  TabClustPFN: 0.808  HDBSCAN: 0.469  | switch -> ours 3/3
+Loading checkpoint from: /root/ltc/final4/../baselines/TabClustPFN/checkpoints/step-10000.ckpt
+Model (TabClusterIMAB) loaded successfully.
+TabClustPFN done: 153 samples
+ 
+     6s newsgroups20     real      HYBRID: 0.133  GMM + BIC: 0.133  OURS (test 4 method): 0.009  TabClustPFN: 0.109  HDBSCAN: 0.000  | switch -> ours 0/3
+    10s reddit           real      HYBRID: 0.221  GMM + BIC: 0.221  OURS (test 4 method): 0.016  TabClustPFN: 0.183  HDBSCAN: 0.003  | switch -> ours 0/3
+    14s stackexchange    real      HYBRID: 0.110  GMM + BIC: 0.110  OURS (test 4 method): 0.031  TabClustPFN: 0.087  HDBSCAN: 0.009  | switch -> ours 0/3
+    18s isolet           real      HYBRID: 0.122  GMM + BIC: 0.122  OURS (test 4 method): 0.074  TabClustPFN: 0.257  HDBSCAN: 0.004  | switch -> ours 0/3
+    26s rice             real      HYBRID: 0.423  GMM + BIC: 0.309  OURS (test 4 method): 0.423  TabClustPFN: 0.201  HDBSCAN: 0.331  | switch -> ours 3/3
+    30s coil100          real      HYBRID: 0.119  GMM + BIC: 0.119  OURS (test 4 method): 0.086  TabClustPFN: 0.007  HDBSCAN: 0.236  | switch -> ours 0/3
+    35s gtsrb            real      HYBRID: 0.174  GMM + BIC: 0.174  OURS (test 4 method): 0.048  TabClustPFN: 0.027  HDBSCAN: 0.023  | switch -> ours 0/3
+    39s caltech101       real      HYBRID: 0.221  GMM + BIC: 0.221  OURS (test 4 method): 0.014  TabClustPFN: 0.125  HDBSCAN: 0.146  | switch -> ours 0/3
+    43s food101          real      HYBRID: 0.040  GMM + BIC: 0.040  OURS (test 4 method): 0.003  TabClustPFN: 0.085  HDBSCAN: 0.003  | switch -> ours 0/3
+    47s flowers102       real      HYBRID: 0.089  GMM + BIC: 0.089  OURS (test 4 method): 0.003  TabClustPFN: 0.050  HDBSCAN: 0.070  | switch -> ours 0/3
+    48s kumar2014        real      HYBRID: 0.143  GMM + BIC: 0.797  OURS (test 4 method): 0.143  TabClustPFN: 0.508  HDBSCAN: 0.459  | switch -> ours 3/3
+    51s synth5000        synthetic HYBRID: 1.000  GMM + BIC: 1.000  OURS (test 4 method): 1.000  TabClustPFN: 0.999  HDBSCAN: 1.000  | switch -> ours 0/3
+    53s synth5001        synthetic HYBRID: 0.927  GMM + BIC: 0.728  OURS (test 4 method): 0.927  TabClustPFN: 0.892  HDBSCAN: 0.849  | switch -> ours 3/3
+    56s synth5002        synthetic HYBRID: 1.000  GMM + BIC: 1.000  OURS (test 4 method): 1.000  TabClustPFN: 1.000  HDBSCAN: 1.000  | switch -> ours 0/3
+    63s synth5003        synthetic HYBRID: 0.925  GMM + BIC: 0.908  OURS (test 4 method): 0.925  TabClustPFN: 0.440  HDBSCAN: 0.224  | switch -> ours 3/3
+    65s synth5004        synthetic HYBRID: 0.905  GMM + BIC: 0.833  OURS (test 4 method): 0.996  TabClustPFN: 0.869  HDBSCAN: 0.996  | switch -> ours 2/3
+    74s synth5005        synthetic HYBRID: 0.000  GMM + BIC: 0.000  OURS (test 4 method): 0.000  TabClustPFN: -0.014  HDBSCAN: -0.055  | switch -> ours 3/3
+    79s synth5006        synthetic HYBRID: 0.875  GMM + BIC: 0.875  OURS (test 4 method): 0.891  TabClustPFN: 0.426  HDBSCAN: 0.896  | switch -> ours 0/3
+    88s synth5007        synthetic HYBRID: 0.900  GMM + BIC: 0.276  OURS (test 4 method): 0.900  TabClustPFN: 0.147  HDBSCAN: 0.627  | switch -> ours 3/3
+    95s synth5008        synthetic HYBRID: 0.918  GMM + BIC: 0.467  OURS (test 4 method): 0.918  TabClustPFN: 0.655  HDBSCAN: 0.393  | switch -> ours 3/3
+    98s synth5009        synthetic HYBRID: 0.832  GMM + BIC: 0.588  OURS (test 4 method): 0.832  TabClustPFN: 0.531  HDBSCAN: 0.815  | switch -> ours 3/3
+   109s synth5010        synthetic HYBRID: 0.913  GMM + BIC: 0.255  OURS (test 4 method): 0.913  TabClustPFN: 0.234  HDBSCAN: 0.366  | switch -> ours 3/3
+   114s synth5011        synthetic HYBRID: 0.962  GMM + BIC: 0.964  OURS (test 4 method): 0.957  TabClustPFN: 0.895  HDBSCAN: 0.842  | switch -> ours 2/3
+   120s synth5012        synthetic HYBRID: 0.713  GMM + BIC: 0.255  OURS (test 4 method): 0.713  TabClustPFN: 0.272  HDBSCAN: 0.721  | switch -> ours 3/3
+   124s synth5013        synthetic HYBRID: 0.937  GMM + BIC: 0.630  OURS (test 4 method): 0.937  TabClustPFN: 0.271  HDBSCAN: 0.938  | switch -> ours 3/3
+   127s synth5014        synthetic HYBRID: 0.992  GMM + BIC: 0.993  OURS (test 4 method): 0.989  TabClustPFN: 0.987  HDBSCAN: 0.991  | switch -> ours 2/3
+   136s synth5015        synthetic HYBRID: 1.000  GMM + BIC: 0.246  OURS (test 4 method): 1.000  TabClustPFN: 0.168  HDBSCAN: 1.000  | switch -> ours 3/3
+   143s synth5016        synthetic HYBRID: 0.943  GMM + BIC: 0.943  OURS (test 4 method): 0.943  TabClustPFN: 0.189  HDBSCAN: 0.660  | switch -> ours 3/3
+   145s synth5017        synthetic HYBRID: 0.997  GMM + BIC: 0.829  OURS (test 4 method): 0.997  TabClustPFN: 0.645  HDBSCAN: 0.903  | switch -> ours 3/3
+   148s synth5018        synthetic HYBRID: 0.999  GMM + BIC: 0.999  OURS (test 4 method): 0.999  TabClustPFN: 0.468  HDBSCAN: 1.000  | switch -> ours 3/3
+   154s synth5019        synthetic HYBRID: 0.940  GMM + BIC: 0.411  OURS (test 4 method): 0.940  TabClustPFN: 0.676  HDBSCAN: 0.715  | switch -> ours 3/3
+   161s synth5020        synthetic HYBRID: 0.990  GMM + BIC: 0.990  OURS (test 4 method): 0.990  TabClustPFN: 0.694  HDBSCAN: 0.525  | switch -> ours 3/3
+   166s synth5021        synthetic HYBRID: 1.000  GMM + BIC: 0.203  OURS (test 4 method): 1.000  TabClustPFN: 0.209  HDBSCAN: 1.000  | switch -> ours 3/3
+   172s synth5022        synthetic HYBRID: 0.946  GMM + BIC: 0.675  OURS (test 4 method): 0.946  TabClustPFN: 0.509  HDBSCAN: 0.941  | switch -> ours 3/3
+   177s synth5023        synthetic HYBRID: 0.951  GMM + BIC: 0.206  OURS (test 4 method): 0.951  TabClustPFN: 0.244  HDBSCAN: 0.867  | switch -> ours 3/3
+   182s synth5024        synthetic HYBRID: 0.990  GMM + BIC: 0.303  OURS (test 4 method): 0.990  TabClustPFN: 0.165  HDBSCAN: 0.987  | switch -> ours 3/3
+   185s synth5025        synthetic HYBRID: 0.377  GMM + BIC: 0.412  OURS (test 4 method): 0.393  TabClustPFN: 0.363  HDBSCAN: 0.437  | switch -> ours 2/3
+   191s synth5026        synthetic HYBRID: 0.978  GMM + BIC: 0.482  OURS (test 4 method): 0.978  TabClustPFN: 0.823  HDBSCAN: 0.887  | switch -> ours 3/3
+   199s synth5027        synthetic HYBRID: 0.273  GMM + BIC: 0.137  OURS (test 4 method): 0.273  TabClustPFN: 0.230  HDBSCAN: 0.104  | switch -> ours 3/3
+   202s synth5028        synthetic HYBRID: 0.827  GMM + BIC: 0.534  OURS (test 4 method): 0.827  TabClustPFN: 0.335  HDBSCAN: 0.827  | switch -> ours 3/3
+   208s synth5029        synthetic HYBRID: 0.981  GMM + BIC: 0.386  OURS (test 4 method): 0.981  TabClustPFN: 0.306  HDBSCAN: 0.869  | switch -> ours 3/3
+   216s synth5030        synthetic HYBRID: 0.630  GMM + BIC: 0.999  OURS (test 4 method): 0.630  TabClustPFN: 0.768  HDBSCAN: 0.894  | switch -> ours 3/3
+   221s synth5031        synthetic HYBRID: 0.624  GMM + BIC: 0.624  OURS (test 4 method): 0.908  TabClustPFN: 0.854  HDBSCAN: 0.466  | switch -> ours 0/3
+   232s synth5032        synthetic HYBRID: 0.426  GMM + BIC: 0.026  OURS (test 4 method): 0.426  TabClustPFN: 0.212  HDBSCAN: 0.083  | switch -> ours 3/3
+   237s synth5033        synthetic HYBRID: 0.885  GMM + BIC: 1.000  OURS (test 4 method): 0.885  TabClustPFN: 1.000  HDBSCAN: 1.000  | switch -> ours 3/3
+   243s synth5034        synthetic HYBRID: 0.664  GMM + BIC: 0.382  OURS (test 4 method): 0.664  TabClustPFN: 0.204  HDBSCAN: 0.268  | switch -> ours 3/3
+   246s synth5035        synthetic HYBRID: 1.000  GMM + BIC: 1.000  OURS (test 4 method): 1.000  TabClustPFN: 0.997  HDBSCAN: 1.000  | switch -> ours 1/3
+   250s synth5036        synthetic HYBRID: 0.996  GMM + BIC: 0.774  OURS (test 4 method): 0.996  TabClustPFN: 0.875  HDBSCAN: 0.996  | switch -> ours 3/3
+   254s synth5037        synthetic HYBRID: 0.971  GMM + BIC: 0.900  OURS (test 4 method): 0.971  TabClustPFN: 0.539  HDBSCAN: 0.706  | switch -> ours 3/3
+   258s synth5038        synthetic HYBRID: 1.000  GMM + BIC: 0.536  OURS (test 4 method): 1.000  TabClustPFN: 0.709  HDBSCAN: 0.882  | switch -> ours 3/3
+   262s synth5039        synthetic HYBRID: 1.000  GMM + BIC: 1.000  OURS (test 4 method): 1.000  TabClustPFN: 0.791  HDBSCAN: 1.000  | switch -> ours 3/3
+# Test 5 results (plan in PREREGISTRATION.md, committed and pushed before the run)
+
+11 real datasets, 40 fresh synthetic shape datasets; ARI on all points, mean of 3 samples of 800.
+
+| | Question | Hybrid | GMM | Difference [95% CI] | Verdict |
+|---|---|---:|---:|---:|---|
+| H1 | not worse than GMM on real data (margin 0.05) | 0.163 | 0.212 | -0.049 [-0.178, +0.031] | not shown |
+| H2 | better than GMM on fresh shapes | 0.855 | 0.619 | +0.235 [+0.147, +0.323] | **better** |
+| H3 | better than GMM on real data | | | -0.049 [-0.178, +0.031] | not significant |
+
+## Every method (secondary)
+
+| Method | Real | Shapes |
+|---|---:|---:|
+| HYBRID | 0.163 | 0.855 |
+| GMM + BIC | 0.212 | 0.619 |
+| OURS (test 4 method) | 0.077 | 0.865 |
+| TabClustPFN | 0.149 | 0.539 |
+| HDBSCAN | 0.117 | 0.741 |
+
+Switch chose ours on 18% of real samples and 85% of shape samples.
+
+## Real datasets
+
+| Dataset | n | HYBRID | GMM + BIC | OURS (test 4 method) | TabClustPFN | HDBSCAN |
+|---|---:|---:|---:|---:|---:|---:|
+| newsgroups20 | 18,846 | 0.133 | 0.133 | 0.009 | 0.109 | 0.000 |
+| reddit | 7,194 | 0.221 | 0.221 | 0.016 | 0.183 | 0.003 |
+| stackexchange | 11,057 | 0.110 | 0.110 | 0.031 | 0.087 | 0.009 |
+| isolet | 7,797 | 0.122 | 0.122 | 0.074 | 0.257 | 0.004 |
+| rice | 3,810 | 0.423 | 0.309 | 0.423 | 0.201 | 0.331 |
+| coil100 | 7,200 | 0.119 | 0.119 | 0.086 | 0.007 | 0.236 |
+| gtsrb | 20,000 | 0.174 | 0.174 | 0.048 | 0.027 | 0.023 |
+| caltech101 | 8,677 | 0.221 | 0.221 | 0.014 | 0.125 | 0.146 |
+| food101 | 20,000 | 0.040 | 0.040 | 0.003 | 0.085 | 0.003 |
+| flowers102 | 8,189 | 0.089 | 0.089 | 0.003 | 0.050 | 0.070 |
+| kumar2014 | 246 | 0.143 | 0.797 | 0.143 | 0.508 | 0.459 |
