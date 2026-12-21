@@ -18,3 +18,14 @@
 5. **trashnet** looked doubled (5,054 rows vs 2,527 in the original) but only 6 rows were byte-identical; the
    frozen rule removes exact duplicates only, so 5,048 images remain.
 6. **Synthetic shapes:** seeds 8000-8043; seeds 8001, 8017, 8025, 8033 had one group and were skipped by the rule.
+7. **Images, sources:** dermamnist and organamnist could not be obtained: Zenodo answers 403 Forbidden to every file
+   download (from the box and from the Mac; its record API answers). Replaced by the first two image reserves in the
+   frozen order, **rsscn7** and **siri_whu** (both aerial scenes, like whu_rs19; the order was followed, not chosen).
+   **kvasir_v2** first failed on our side: the server sends an incomplete certificate chain, then a download ended
+   159 bytes short. Fixed without dropping verification (the issuer's intermediate certificate, from the address in
+   the server's own certificate, added to the trust store; download resumed; exact size 2,489,312,085 bytes; zip
+   opens with 8,009 members), so kvasir_v2 is in and no reserve replaces it. pacs_art_cartoon was built while kvasir
+   was failing and is not used (final8/unused/).
+8. **Final data (frozen in FROZEN_SHA256.txt, 69 files):** 29 real sets (14 image, 10 text, 5 table; 4-20 groups)
+   and 40 synthetic shapes. Exact duplicates removed: trashnet 6, kvasir_v2 12, brain_tumor_mri 187, urban_land_cover 1
+   row, plus text duplicates (logs: prep_log.txt, prep_image_log.txt, prep_kvasir_log.txt).

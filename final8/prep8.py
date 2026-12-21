@@ -35,7 +35,12 @@ def fetch(url, name=None):
     if not os.path.exists(f):
         log("  downloading", url)
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=600) as r, open(f + ".part", "wb") as w:
+        import ssl
+
+        import certifi   # Dec 21: the box's own CA store could not verify zenodo / simula (infrastructure, not data)
+
+        ctx = ssl.create_default_context(cafile=certifi.where())
+        with urllib.request.urlopen(req, timeout=600, context=ctx) as r, open(f + ".part", "wb") as w:
             while True:
                 b = r.read(1 << 22)
                 if not b:
@@ -267,12 +272,15 @@ def folder_images(name, url, fname=None):
 def medmnist(name, key):
     from PIL import Image
 
+    f = None
     for size in ("_128", "_64", ""):
         try:
             f = fetch(f"https://zenodo.org/records/10519652/files/{key}{size}.npz")
             break
         except Exception as e:  # noqa: BLE001
             log(f"  {key}{size}: {e!r}")
+    if f is None:
+        raise RuntimeError(f"{key}: no MedMNIST file could be downloaded")
     z = np.load(f)
     X = np.concatenate([z[f"{s}_images"] for s in ("train", "val", "test")])
     y = np.concatenate([z[f"{s}_labels"] for s in ("train", "val", "test")]).ravel()

@@ -1,0 +1,730 @@
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+torchaudio 2.5.1+cu124 requires torch==2.5.1, but you have torch 2.16.0 which is incompatible.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+  dry_bean: (13611, 16), label 'Class', 68 exact duplicate rows removed, groups ['BARBUNYA', 'BOMBAY', 'CALI', 'DERMASON', 'HOROZ', 'SEKER', 'SIRA']
+  leak check dry_bean: 7 hits
+    41766.npz (FOREX_eurgbp-day-High): 8/10 matching columns
+    41801.npz (FOREX_eursgd-day-High): 6/10 matching columns
+    41829.npz (FOREX_nzdusd-day-Close): 8/10 matching columns
+    41830.npz (FOREX_nzdusd-day-High): 8/10 matching columns
+    41844.npz (FOREX_eurgbp-day-Close): 8/10 matching columns
+    41874.npz (FOREX_eursgd-day-Close): 6/10 matching columns
+    46951.npz (Pumpkin_Seeds): 5/10 matching columns
+FAILED dry_bean: RuntimeError("leak check: dry_bean matches the training pool: ['41766.npz (FOREX_eurgbp-day-High): 8/10 matching columns', '41801.npz (FOREX_eursgd-day-High): 6/10 matching columns', '41829.npz (FOREX_nzdusd-day-Close): 8/10 matching columns', '41830.npz (FOREX_nzdusd-day-High): 8/10 matching columns', '41844.npz (FOREX_eurgbp-day-Close): 8/10 matching columns', '41874.npz (FOREX_eursgd-day-Close): 6/10 matching columns', '46951.npz (Pumpkin_Seeds): 5/10 matching columns']")
+Traceback (most recent call last):
+  File "/root/ltc/final8/prep8.py", line 71, in safe
+    return fn()
+           ^^^^
+  File "/root/ltc/final8/prep8.py", line 362, in dry_bean
+    return table("dry_bean", pd.concat([r.data.features, r.data.targets], axis=1), "Class")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final8/prep8.py", line 342, in table
+    leak_check(name, X)
+  File "/root/ltc/final8/prep8.py", line 165, in leak_check
+    raise RuntimeError(f"leak check: {name} matches the training pool: {hits}")
+RuntimeError: leak check: dry_bean matches the training pool: ['41766.npz (FOREX_eurgbp-day-High): 8/10 matching columns', '41801.npz (FOREX_eursgd-day-High): 6/10 matching columns', '41829.npz (FOREX_nzdusd-day-Close): 8/10 matching columns', '41830.npz (FOREX_nzdusd-day-High): 8/10 matching columns', '41844.npz (FOREX_eurgbp-day-Close): 8/10 matching columns', '41874.npz (FOREX_eursgd-day-Close): 6/10 matching columns', '46951.npz (Pumpkin_Seeds): 5/10 matching columns']
+  -> dry_bean failed: trying reserve wireless_indoor
+  downloading https://archive.ics.uci.edu/static/public/422/wireless+indoor+localization.zip
+  reading wifi_localization.txt (62,000 bytes)
+  wireless_indoor: (2000, 7), label 'room', 0 exact duplicate rows removed, groups ['1', '2', '3', '4']
+  leak check wireless_indoor: 0 hits
+OK wireless_indoor: 2000 points, 7 features, 4 groups (table)
+  downloading https://archive.ics.uci.edu/static/public/325/dataset+for+sensorless+drive+diagnosis.zip
+  reading Sensorless_drive_diagnosis.txt (25,619,870 bytes)
+  sensorless_drive: (58509, 48), label 'label', 0 exact duplicate rows removed, groups ['1', '10', '11', '2', '3', '4', '5', '6', '7', '8', '9']
+  leak check sensorless_drive: 73 hits
+    14.npz (mfeat-fourier): 76/76 matching columns
+    1460.npz (banana): 2/2 matching columns
+    1508.npz (user-knowledge): 2/2 matching columns
+    1527.npz (volcanoes-a1): 1/1 matching columns
+    1528.npz (volcanoes-a2): 1/1 matching columns
+    1529.npz (volcanoes-a3): 1/1 matching columns
+    1530.npz (volcanoes-a4): 1/1 matching columns
+    1531.npz (volcanoes-b1): 1/1 matching columns
+    1532.npz (volcanoes-b2): 1/1 matching columns
+    1533.npz (volcanoes-b3): 1/1 matching columns
+    1534.npz (volcanoes-b4): 1/1 matching columns
+    1535.npz (volcanoes-b5): 1/1 matching columns
+    1536.npz (volcanoes-b6): 1/1 matching columns
+    1537.npz (volcanoes-c1): 1/1 matching columns
+    1540.npz (volcanoes-d3): 1/1 matching columns
+    1542.npz (volcanoes-e1): 1/1 matching columns
+    1543.npz (volcanoes-e2): 1/1 matching columns
+    1544.npz (volcanoes-e3): 1/1 matching columns
+    1545.npz (volcanoes-e4): 1/1 matching columns
+    1546.npz (volcanoes-e5): 1/1 matching columns
+    375.npz (JapaneseVowels): 10/12 matching columns
+    40497.npz (thyroid-ann): 5/5 matching columns
+    41841.npz (FOREX_chfsgd-day-Close): 8/10 matching columns
+    41864.npz (FOREX_chfsgd-day-High): 8/10 matching columns
+    44.npz (spambase): 4/7 matching columns
+    44095.npz (spambase_reproduced): 4/7 matching columns
+    44372.npz (electricity_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/7 matching columns
+    44373.npz (electricity_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/7 matching columns
+    44374.npz (electricity_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/7 matching columns
+    44375.npz (electricity_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/7 matching columns
+    44387.npz (house_16H_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/15 matching columns
+    44388.npz (house_16H_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 11/15 matching columns
+    44389.npz (house_16H_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/15 matching columns
+    44390.npz (house_16H_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/15 matching columns
+    44391.npz (house_16H_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 11/15 matching columns
+    44513.npz (dilbert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 82/100 matching columns
+    44514.npz (dilbert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 83/100 matching columns
+    44515.npz (dilbert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 82/100 matching columns
+    44516.npz (dilbert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 76/100 matching columns
+    44517.npz (dilbert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 84/100 matching columns
+    44518.npz (fabert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 34/34 matching columns
+    44519.npz (fabert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 34/34 matching columns
+    44520.npz (fabert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 31/32 matching columns
+    44521.npz (fabert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 26/26 matching columns
+    44522.npz (fabert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 25/25 matching columns
+    44653.npz (Bioresponse_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 11/12 matching columns
+    44654.npz (Bioresponse_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/10 matching columns
+    44655.npz (Bioresponse_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 3/4 matching columns
+    44656.npz (Bioresponse_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/6 matching columns
+    44657.npz (Bioresponse_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/5 matching columns
+    44733.npz (volkert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 73/85 matching columns
+    44734.npz (volkert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 72/82 matching columns
+    44735.npz (volkert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 69/81 matching columns
+    44736.npz (volkert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 71/83 matching columns
+    44737.npz (volkert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 72/84 matching columns
+    45019.npz (Bioresponse): 121/174 matching columns
+    46372.npz (Multiclass_Classification_for_Corporate_Credit_Ratings): 4/6 matching columns
+    46382.npz (company_quality_and_valuation_finance): 4/8 matching columns
+    46505.npz (total_score): 4/8 matching columns
+    46652.npz (news_channel): 5/9 matching columns
+    46764.npz (football-player-position): 4/5 matching columns
+    46868.npz (Phishing_Legitimate_full): 2/3 matching columns
+    46930.npz (hazelnut-spread-contaminant-detection): 28/28 matching columns
+    46962.npz (taiwanese_bankruptcy_prediction): 63/92 matching columns
+    47153.npz (spam): 4/7 matching columns
+    48301.npz (opengames-mulberry32-seed42): 1/2 matching columns
+    725.npz (bank8FM): 4/7 matching columns
+    734.npz (ailerons): 16/16 matching columns
+    803.npz (delta_ailerons): 5/5 matching columns
+    819.npz (delta_elevators): 2/2 matching columns
+    821.npz (house_16H): 11/15 matching columns
+    843.npz (house_8L): 4/7 matching columns
+    846.npz (elevators): 6/6 matching columns
+FAILED sensorless_drive: RuntimeError("leak check: sensorless_drive matches the training pool: ['14.npz (mfeat-fourier): 76/76 matching columns', '1460.npz (banana): 2/2 matching columns', '1508.npz (user-knowledge): 2/2 matching columns', '1527.npz (volcanoes-a1): 1/1 matching columns', '1528.npz (volcanoes-a2): 1/1 matching columns', '1529.npz (volcanoes-a3): 1/1 matching columns', '1530.npz (volcanoes-a4): 1/1 matching columns', '1531.npz (volcanoes-b1): 1/1 matching columns', '1532.npz (volcanoes-b2): 1/1 matching columns', '1533.npz (volcanoes-b3): 1/1 matching columns', '1534.npz (volcanoes-b4): 1/1 matching columns', '1535.npz (volcanoes-b5): 1/1 matching columns', '1536.npz (volcanoes-b6): 1/1 matching columns', '1537.npz (volcanoes-c1): 1/1 matching columns', '1540.npz (volcanoes-d3): 1/1 matching columns', '1542.npz (volcanoes-e1): 1/1 matching columns', '1543.npz (volcanoes-e2): 1/1 matching columns', '1544.npz (volcanoes-e3): 1/1 matching columns', '1545.npz (volcanoes-e4): 1/1 matching columns', '1546.npz (volcanoes-e5): 1/1 matching columns', '375.npz (JapaneseVowels): 10/12 matching columns', '40497.npz (thyroid-ann): 5/5 matching columns', '41841.npz (FOREX_chfsgd-day-Close): 8/10 matching columns', '41864.npz (FOREX_chfsgd-day-High): 8/10 matching columns', '44.npz (spambase): 4/7 matching columns', '44095.npz (spambase_reproduced): 4/7 matching columns', '44372.npz (electricity_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/7 matching columns', '44373.npz (electricity_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/7 matching columns', '44374.npz (electricity_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/7 matching columns', '44375.npz (electricity_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/7 matching columns', '44387.npz (house_16H_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/15 matching columns', '44388.npz (house_16H_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 11/15 matching columns', '44389.npz (house_16H_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/15 matching columns', '44390.npz (house_16H_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/15 matching columns', '44391.npz (house_16H_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 11/15 matching columns', '44513.npz (dilbert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 82/100 matching columns', '44514.npz (dilbert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 83/100 matching columns', '44515.npz (dilbert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 82/100 matching columns', '44516.npz (dilbert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 76/100 matching columns', '44517.npz (dilbert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 84/100 matching columns', '44518.npz (fabert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 34/34 matching columns', '44519.npz (fabert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 34/34 matching columns', '44520.npz (fabert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 31/32 matching columns', '44521.npz (fabert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 26/26 matching columns', '44522.npz (fabert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 25/25 matching columns', '44653.npz (Bioresponse_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 11/12 matching columns', '44654.npz (Bioresponse_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/10 matching columns', '44655.npz (Bioresponse_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 3/4 matching columns', '44656.npz (Bioresponse_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/6 matching columns', '44657.npz (Bioresponse_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/5 matching columns', '44733.npz (volkert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 73/85 matching columns', '44734.npz (volkert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 72/82 matching columns', '44735.npz (volkert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 69/81 matching columns', '44736.npz (volkert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 71/83 matching columns', '44737.npz (volkert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 72/84 matching columns', '45019.npz (Bioresponse): 121/174 matching columns', '46372.npz (Multiclass_Classification_for_Corporate_Credit_Ratings): 4/6 matching columns', '46382.npz (company_quality_and_valuation_finance): 4/8 matching columns', '46505.npz (total_score): 4/8 matching columns', '46652.npz (news_channel): 5/9 matching columns', '46764.npz (football-player-position): 4/5 matching columns', '46868.npz (Phishing_Legitimate_full): 2/3 matching columns', '46930.npz (hazelnut-spread-contaminant-detection): 28/28 matching columns', '46962.npz (taiwanese_bankruptcy_prediction): 63/92 matching columns', '47153.npz (spam): 4/7 matching columns', '48301.npz (opengames-mulberry32-seed42): 1/2 matching columns', '725.npz (bank8FM): 4/7 matching columns', '734.npz (ailerons): 16/16 matching columns', '803.npz (delta_ailerons): 5/5 matching columns', '819.npz (delta_elevators): 2/2 matching columns', '821.npz (house_16H): 11/15 matching columns', '843.npz (house_8L): 4/7 matching columns', '846.npz (elevators): 6/6 matching columns']")
+Traceback (most recent call last):
+  File "/root/ltc/final8/prep8.py", line 71, in safe
+    return fn()
+           ^^^^
+  File "/root/ltc/final8/prep8.py", line 371, in sensorless_drive
+    return table("sensorless_drive", df, "label")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final8/prep8.py", line 342, in table
+    leak_check(name, X)
+  File "/root/ltc/final8/prep8.py", line 165, in leak_check
+    raise RuntimeError(f"leak check: {name} matches the training pool: {hits}")
+RuntimeError: leak check: sensorless_drive matches the training pool: ['14.npz (mfeat-fourier): 76/76 matching columns', '1460.npz (banana): 2/2 matching columns', '1508.npz (user-knowledge): 2/2 matching columns', '1527.npz (volcanoes-a1): 1/1 matching columns', '1528.npz (volcanoes-a2): 1/1 matching columns', '1529.npz (volcanoes-a3): 1/1 matching columns', '1530.npz (volcanoes-a4): 1/1 matching columns', '1531.npz (volcanoes-b1): 1/1 matching columns', '1532.npz (volcanoes-b2): 1/1 matching columns', '1533.npz (volcanoes-b3): 1/1 matching columns', '1534.npz (volcanoes-b4): 1/1 matching columns', '1535.npz (volcanoes-b5): 1/1 matching columns', '1536.npz (volcanoes-b6): 1/1 matching columns', '1537.npz (volcanoes-c1): 1/1 matching columns', '1540.npz (volcanoes-d3): 1/1 matching columns', '1542.npz (volcanoes-e1): 1/1 matching columns', '1543.npz (volcanoes-e2): 1/1 matching columns', '1544.npz (volcanoes-e3): 1/1 matching columns', '1545.npz (volcanoes-e4): 1/1 matching columns', '1546.npz (volcanoes-e5): 1/1 matching columns', '375.npz (JapaneseVowels): 10/12 matching columns', '40497.npz (thyroid-ann): 5/5 matching columns', '41841.npz (FOREX_chfsgd-day-Close): 8/10 matching columns', '41864.npz (FOREX_chfsgd-day-High): 8/10 matching columns', '44.npz (spambase): 4/7 matching columns', '44095.npz (spambase_reproduced): 4/7 matching columns', '44372.npz (electricity_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/7 matching columns', '44373.npz (electricity_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/7 matching columns', '44374.npz (electricity_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/7 matching columns', '44375.npz (electricity_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/7 matching columns', '44387.npz (house_16H_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/15 matching columns', '44388.npz (house_16H_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 11/15 matching columns', '44389.npz (house_16H_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/15 matching columns', '44390.npz (house_16H_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/15 matching columns', '44391.npz (house_16H_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 11/15 matching columns', '44513.npz (dilbert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 82/100 matching columns', '44514.npz (dilbert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 83/100 matching columns', '44515.npz (dilbert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 82/100 matching columns', '44516.npz (dilbert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 76/100 matching columns', '44517.npz (dilbert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 84/100 matching columns', '44518.npz (fabert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 34/34 matching columns', '44519.npz (fabert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 34/34 matching columns', '44520.npz (fabert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 31/32 matching columns', '44521.npz (fabert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 26/26 matching columns', '44522.npz (fabert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 25/25 matching columns', '44653.npz (Bioresponse_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 11/12 matching columns', '44654.npz (Bioresponse_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/10 matching columns', '44655.npz (Bioresponse_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 3/4 matching columns', '44656.npz (Bioresponse_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/6 matching columns', '44657.npz (Bioresponse_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/5 matching columns', '44733.npz (volkert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 73/85 matching columns', '44734.npz (volkert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 72/82 matching columns', '44735.npz (volkert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 69/81 matching columns', '44736.npz (volkert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 71/83 matching columns', '44737.npz (volkert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 72/84 matching columns', '45019.npz (Bioresponse): 121/174 matching columns', '46372.npz (Multiclass_Classification_for_Corporate_Credit_Ratings): 4/6 matching columns', '46382.npz (company_quality_and_valuation_finance): 4/8 matching columns', '46505.npz (total_score): 4/8 matching columns', '46652.npz (news_channel): 5/9 matching columns', '46764.npz (football-player-position): 4/5 matching columns', '46868.npz (Phishing_Legitimate_full): 2/3 matching columns', '46930.npz (hazelnut-spread-contaminant-detection): 28/28 matching columns', '46962.npz (taiwanese_bankruptcy_prediction): 63/92 matching columns', '47153.npz (spam): 4/7 matching columns', '48301.npz (opengames-mulberry32-seed42): 1/2 matching columns', '725.npz (bank8FM): 4/7 matching columns', '734.npz (ailerons): 16/16 matching columns', '803.npz (delta_ailerons): 5/5 matching columns', '819.npz (delta_elevators): 2/2 matching columns', '821.npz (house_16H): 11/15 matching columns', '843.npz (house_8L): 4/7 matching columns', '846.npz (elevators): 6/6 matching columns']
+  -> sensorless_drive failed: trying reserve hcv
+  hcv: (615, 11), label 'Category', 0 exact duplicate rows removed, groups ['0=Blood Donor', '0s=suspect Blood Donor', '1=Hepatitis', '2=Fibrosis', '3=Cirrhosis']
+  leak check hcv: 0 hits
+OK hcv: 615 points, 11 features, 5 groups (table)
+  downloading https://archive.ics.uci.edu/static/public/577/codon+usage.zip
+  reading codon_usage.csv (7,001,200 bytes)
+  codon_usage: (13028, 66), label 'Kingdom', 37 exact duplicate rows removed, groups ['arc', 'bct', 'inv', 'mam', 'phg', 'plm', 'pln', 'pri', 'rod', 'vrl', 'vrt']
+  leak check codon_usage: 6 hits
+    44733.npz (volkert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 45/85 matching columns
+    44734.npz (volkert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 45/82 matching columns
+    44735.npz (volkert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 41/81 matching columns
+    44736.npz (volkert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 46/83 matching columns
+    44737.npz (volkert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 48/84 matching columns
+    734.npz (ailerons): 15/16 matching columns
+FAILED codon_usage: RuntimeError("leak check: codon_usage matches the training pool: ['44733.npz (volkert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 45/85 matching columns', '44734.npz (volkert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 45/82 matching columns', '44735.npz (volkert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 41/81 matching columns', '44736.npz (volkert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 46/83 matching columns', '44737.npz (volkert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 48/84 matching columns', '734.npz (ailerons): 15/16 matching columns']")
+Traceback (most recent call last):
+  File "/root/ltc/final8/prep8.py", line 71, in safe
+    return fn()
+           ^^^^
+  File "/root/ltc/final8/prep8.py", line 379, in codon_usage
+    return table("codon_usage", df, "Kingdom", drop=("SpeciesID", "SpeciesName"))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final8/prep8.py", line 342, in table
+    leak_check(name, X)
+  File "/root/ltc/final8/prep8.py", line 165, in leak_check
+    raise RuntimeError(f"leak check: {name} matches the training pool: {hits}")
+RuntimeError: leak check: codon_usage matches the training pool: ['44733.npz (volkert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 45/85 matching columns', '44734.npz (volkert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 45/82 matching columns', '44735.npz (volkert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 41/81 matching columns', '44736.npz (volkert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 46/83 matching columns', '44737.npz (volkert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 48/84 matching columns', '734.npz (ailerons): 15/16 matching columns']
+  -> codon_usage failed: trying reserve libras
+  downloading https://archive.ics.uci.edu/static/public/181/libras+movement.zip
+  reading movement_libras.data (256,653 bytes)
+  libras: (360, 90), label 'movement', 30 exact duplicate rows removed, groups ['1', '10', '11', '12', '13', '14', '15', '2', '3', '4', '5', '6', '7', '8', '9']
+  leak check libras: 0 hits
+OK libras: 330 points, 16 features, 15 groups (table)
+  downloading https://archive.ics.uci.edu/static/public/406/anuran+calls+mfccs.zip
+  reading Frogs_MFCCs.csv (3,181,655 bytes)
+  anuran_species: (7195, 22), label 'Species', 0 exact duplicate rows removed, groups ['AdenomeraAndre', 'AdenomeraHylaedactylus', 'Ameeregatrivittata', 'HylaMinuta', 'HypsiboasCinerascens', 'HypsiboasCordobae', 'LeptodactylusFuscus', 'OsteocephalusOophagus', 'Rhinellagranulosa', 'ScinaxRuber']
+  leak check anuran_species: 11 hits
+    1508.npz (user-knowledge): 1/2 matching columns
+    44733.npz (volkert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 52/85 matching columns
+    44734.npz (volkert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 50/82 matching columns
+    44735.npz (volkert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 44/81 matching columns
+    44736.npz (volkert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 50/83 matching columns
+    44737.npz (volkert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 52/84 matching columns
+    46930.npz (hazelnut-spread-contaminant-detection): 28/28 matching columns
+    734.npz (ailerons): 16/16 matching columns
+    803.npz (delta_ailerons): 5/5 matching columns
+    819.npz (delta_elevators): 2/2 matching columns
+    846.npz (elevators): 6/6 matching columns
+FAILED anuran_species: RuntimeError("leak check: anuran_species matches the training pool: ['1508.npz (user-knowledge): 1/2 matching columns', '44733.npz (volkert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 52/85 matching columns', '44734.npz (volkert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 50/82 matching columns', '44735.npz (volkert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 44/81 matching columns', '44736.npz (volkert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 50/83 matching columns', '44737.npz (volkert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 52/84 matching columns', '46930.npz (hazelnut-spread-contaminant-detection): 28/28 matching columns', '734.npz (ailerons): 16/16 matching columns', '803.npz (delta_ailerons): 5/5 matching columns', '819.npz (delta_elevators): 2/2 matching columns', '846.npz (elevators): 6/6 matching columns']")
+Traceback (most recent call last):
+  File "/root/ltc/final8/prep8.py", line 71, in safe
+    return fn()
+           ^^^^
+  File "/root/ltc/final8/prep8.py", line 387, in anuran_species
+    return table("anuran_species", df, "Species", drop=("RecordID", "Family", "Genus"))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final8/prep8.py", line 342, in table
+    leak_check(name, X)
+  File "/root/ltc/final8/prep8.py", line 165, in leak_check
+    raise RuntimeError(f"leak check: {name} matches the training pool: {hits}")
+RuntimeError: leak check: anuran_species matches the training pool: ['1508.npz (user-knowledge): 1/2 matching columns', '44733.npz (volkert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 52/85 matching columns', '44734.npz (volkert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 50/82 matching columns', '44735.npz (volkert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 44/81 matching columns', '44736.npz (volkert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 50/83 matching columns', '44737.npz (volkert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 52/84 matching columns', '46930.npz (hazelnut-spread-contaminant-detection): 28/28 matching columns', '734.npz (ailerons): 16/16 matching columns', '803.npz (delta_ailerons): 5/5 matching columns', '819.npz (delta_elevators): 2/2 matching columns', '846.npz (elevators): 6/6 matching columns']
+  -> anuran_species failed: trying reserve wisdm
+FAILED wisdm: RuntimeError('wisdm: ARFF route not implemented (last reserve)')
+Traceback (most recent call last):
+  File "/root/ltc/final8/prep8.py", line 71, in safe
+    return fn()
+           ^^^^
+  File "/root/ltc/final8/prep8.py", line 469, in wisdm
+    raise RuntimeError("wisdm: ARFF route not implemented (last reserve)")
+RuntimeError: wisdm: ARFF route not implemented (last reserve)
+  downloading https://archive.ics.uci.edu/static/public/525/crop+mapping+using+fused+optical+radar+data+set.zip
+  reading WinnipegDataset.txt (431,113,733 bytes)
+  crop_mapping: (325834, 174), label 'label', 0 exact duplicate rows removed, groups ['1', '2', '3', '4', '5', '6', '7']
+  leak check crop_mapping: 273 hits
+    14.npz (mfeat-fourier): 76/76 matching columns
+    1460.npz (banana): 2/2 matching columns
+    1467.npz (climate-model-simulation-crashes): 17/17 matching columns
+    1475.npz (first-order-theorem-proving): 42/51 matching columns
+    1482.npz (leaf): 14/14 matching columns
+    1489.npz (phoneme): 5/5 matching columns
+    1494.npz (qsar-biodeg): 12/16 matching columns
+    1497.npz (wall-robot-navigation): 24/24 matching columns
+    1504.npz (steel-plates-fault): 12/12 matching columns
+    1507.npz (twonorm): 20/20 matching columns
+    1508.npz (user-knowledge): 2/2 matching columns
+    1527.npz (volcanoes-a1): 1/1 matching columns
+    1528.npz (volcanoes-a2): 1/1 matching columns
+    1529.npz (volcanoes-a3): 1/1 matching columns
+    1530.npz (volcanoes-a4): 1/1 matching columns
+    1531.npz (volcanoes-b1): 1/1 matching columns
+    1532.npz (volcanoes-b2): 1/1 matching columns
+    1533.npz (volcanoes-b3): 1/1 matching columns
+    1534.npz (volcanoes-b4): 1/1 matching columns
+    1535.npz (volcanoes-b5): 1/1 matching columns
+    1536.npz (volcanoes-b6): 1/1 matching columns
+    1537.npz (volcanoes-c1): 1/1 matching columns
+    1538.npz (volcanoes-d1): 1/1 matching columns
+    1539.npz (volcanoes-d2): 1/1 matching columns
+    1540.npz (volcanoes-d3): 1/1 matching columns
+    1541.npz (volcanoes-d4): 1/1 matching columns
+    1542.npz (volcanoes-e1): 1/1 matching columns
+    1543.npz (volcanoes-e2): 1/1 matching columns
+    1544.npz (volcanoes-e3): 1/1 matching columns
+    1545.npz (volcanoes-e4): 1/1 matching columns
+    1546.npz (volcanoes-e5): 1/1 matching columns
+    16.npz (mfeat-karhunen): 37/64 matching columns
+    30.npz (page-blocks): 2/3 matching columns
+    310.npz (mammography): 5/6 matching columns
+    37.npz (diabetes): 1/1 matching columns
+    375.npz (JapaneseVowels): 12/12 matching columns
+    40497.npz (thyroid-ann): 5/5 matching columns
+    40499.npz (texture): 40/40 matching columns
+    40910.npz (Speech): 400/400 matching columns
+    41082.npz (USPS): 256/256 matching columns
+    41145.npz (philippine): 153/264 matching columns
+    4154.npz (CreditCardSubset): 28/28 matching columns
+    41707.npz (FOREX_usddkk-day-High): 8/10 matching columns
+    41713.npz (FOREX_eurnzd-day-High): 8/10 matching columns
+    41716.npz (FOREX_eurcad-day-Close): 8/10 matching columns
+    41720.npz (FOREX_eurusd-day-High): 8/10 matching columns
+    41721.npz (FOREX_audcad-day-High): 8/10 matching columns
+    41725.npz (FOREX_eurcad-day-High): 8/10 matching columns
+    41726.npz (FOREX_audusd-day-High): 8/10 matching columns
+    41730.npz (FOREX_usdchf-day-High): 8/10 matching columns
+    41737.npz (FOREX_audusd-day-Close): 8/10 matching columns
+    41740.npz (FOREX_audchf-day-Close): 8/10 matching columns
+    41746.npz (FOREX_cadchf-day-High): 8/10 matching columns
+    41753.npz (FOREX_usdcad-day-High): 8/10 matching columns
+    41756.npz (FOREX_audsgd-day-High): 8/10 matching columns
+    41764.npz (FOREX_gbpusd-day-High): 8/10 matching columns
+    41765.npz (FOREX_eurtry-day-Close): 8/10 matching columns
+    41766.npz (FOREX_eurgbp-day-High): 8/10 matching columns
+    41769.npz (FOREX_audcad-day-Close): 8/10 matching columns
+    41784.npz (FOREX_gbpusd-day-Close): 8/10 matching columns
+    41785.npz (FOREX_eurtry-day-High): 8/10 matching columns
+    41788.npz (FOREX_audnzd-day-High): 8/10 matching columns
+    41791.npz (FOREX_eurusd-day-Close): 8/10 matching columns
+    41801.npz (FOREX_eursgd-day-High): 8/10 matching columns
+    41803.npz (FOREX_eurchf-day-High): 8/10 matching columns
+    41811.npz (FOREX_cadchf-day-Close): 8/10 matching columns
+    41818.npz (FOREX_euraud-day-Close): 8/10 matching columns
+    41821.npz (FOREX_eurpln-day-Close): 8/10 matching columns
+    41826.npz (FOREX_eurnzd-day-Close): 8/10 matching columns
+    41829.npz (FOREX_nzdusd-day-Close): 8/10 matching columns
+    41830.npz (FOREX_nzdusd-day-High): 8/10 matching columns
+    41834.npz (FOREX_usdcad-day-Close): 8/10 matching columns
+    41841.npz (FOREX_chfsgd-day-Close): 8/10 matching columns
+    41844.npz (FOREX_eurgbp-day-Close): 8/10 matching columns
+    41849.npz (FOREX_audsgd-day-Close): 8/10 matching columns
+    41858.npz (FOREX_usdchf-day-Close): 8/10 matching columns
+    41864.npz (FOREX_chfsgd-day-High): 8/10 matching columns
+    41866.npz (FOREX_euraud-day-High): 8/10 matching columns
+    41867.npz (FOREX_audnzd-day-Close): 8/10 matching columns
+    41868.npz (FOREX_eurpln-day-High): 8/10 matching columns
+    41874.npz (FOREX_eursgd-day-Close): 8/10 matching columns
+    41875.npz (FOREX_audchf-day-High): 8/10 matching columns
+    41894.npz (FOREX_eurchf-day-Close): 8/10 matching columns
+    41897.npz (FOREX_usddkk-day-Close): 8/10 matching columns
+    41919.npz (CPMP-2015-runtime-classification): 8/9 matching columns
+    43979.npz (california): 4/4 matching columns
+    44.npz (spambase): 6/7 matching columns
+    44089.npz (credit): 2/2 matching columns
+    44095.npz (spambase_reproduced): 6/7 matching columns
+    44347.npz (credit_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 2/2 matching columns
+    44349.npz (credit_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 2/2 matching columns
+    44350.npz (credit_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 2/2 matching columns
+    44351.npz (credit_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 2/2 matching columns
+    44352.npz (credit_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 2/2 matching columns
+    44362.npz (california_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/4 matching columns
+    44363.npz (california_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/4 matching columns
+    44364.npz (california_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/4 matching columns
+    44365.npz (california_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/4 matching columns
+    44366.npz (california_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/4 matching columns
+    44372.npz (electricity_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/7 matching columns
+    44373.npz (electricity_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/7 matching columns
+    44374.npz (electricity_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/7 matching columns
+    44375.npz (electricity_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/7 matching columns
+    44376.npz (electricity_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/7 matching columns
+    44377.npz (covertype_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/10 matching columns
+    44378.npz (covertype_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/10 matching columns
+    44379.npz (covertype_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/10 matching columns
+    44380.npz (covertype_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/10 matching columns
+    44381.npz (covertype_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/10 matching columns
+    44387.npz (house_16H_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 15/15 matching columns
+    44388.npz (house_16H_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 15/15 matching columns
+    44389.npz (house_16H_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 15/15 matching columns
+    44390.npz (house_16H_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 15/15 matching columns
+    44391.npz (house_16H_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 15/15 matching columns
+    44407.npz (phoneme_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/5 matching columns
+    44408.npz (phoneme_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/5 matching columns
+    44409.npz (phoneme_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/5 matching columns
+    44410.npz (phoneme_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/5 matching columns
+    44411.npz (phoneme_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/5 matching columns
+    44412.npz (MiniBooNE_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 38/50 matching columns
+    44413.npz (MiniBooNE_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 37/50 matching columns
+    44414.npz (MiniBooNE_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 38/50 matching columns
+    44415.npz (MiniBooNE_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 38/50 matching columns
+    44416.npz (MiniBooNE_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 38/50 matching columns
+    44417.npz (Higgs_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 24/24 matching columns
+    44418.npz (Higgs_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 24/24 matching columns
+    44419.npz (Higgs_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 24/24 matching columns
+    44420.npz (Higgs_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 24/24 matching columns
+    44421.npz (Higgs_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 24/24 matching columns
+    44428.npz (jannis_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 27/54 matching columns
+    44429.npz (jannis_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 27/54 matching columns
+    44430.npz (jannis_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 27/54 matching columns
+    44431.npz (jannis_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 27/54 matching columns
+    44432.npz (jannis_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 27/54 matching columns
+    44493.npz (numerai28.6_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 21/21 matching columns
+    44494.npz (numerai28.6_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 21/21 matching columns
+    44495.npz (numerai28.6_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 21/21 matching columns
+    44496.npz (numerai28.6_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 21/21 matching columns
+    44497.npz (numerai28.6_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 21/21 matching columns
+    44503.npz (steel-plates-fault_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/12 matching columns
+    44504.npz (steel-plates-fault_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/12 matching columns
+    44505.npz (steel-plates-fault_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/12 matching columns
+    44506.npz (steel-plates-fault_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/12 matching columns
+    44507.npz (steel-plates-fault_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/12 matching columns
+    44513.npz (dilbert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns
+    44514.npz (dilbert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns
+    44515.npz (dilbert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns
+    44516.npz (dilbert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns
+    44517.npz (dilbert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns
+    44518.npz (fabert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 34/34 matching columns
+    44519.npz (fabert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 34/34 matching columns
+    44520.npz (fabert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 32/32 matching columns
+    44521.npz (fabert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 26/26 matching columns
+    44522.npz (fabert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 25/25 matching columns
+    44563.npz (philippine_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 56/84 matching columns
+    44564.npz (philippine_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 54/86 matching columns
+    44565.npz (philippine_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 50/84 matching columns
+    44566.npz (philippine_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 57/84 matching columns
+    44567.npz (philippine_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 52/87 matching columns
+    44598.npz (qsar-biodeg_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/16 matching columns
+    44599.npz (qsar-biodeg_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/16 matching columns
+    44600.npz (qsar-biodeg_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/16 matching columns
+    44601.npz (qsar-biodeg_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/16 matching columns
+    44602.npz (qsar-biodeg_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/16 matching columns
+    44653.npz (Bioresponse_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/12 matching columns
+    44654.npz (Bioresponse_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 10/10 matching columns
+    44655.npz (Bioresponse_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/4 matching columns
+    44656.npz (Bioresponse_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 6/6 matching columns
+    44657.npz (Bioresponse_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/5 matching columns
+    44663.npz (first-order-theorem-proving_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 41/50 matching columns
+    44664.npz (first-order-theorem-proving_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 43/51 matching columns
+    44665.npz (first-order-theorem-proving_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 42/49 matching columns
+    44666.npz (first-order-theorem-proving_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 42/49 matching columns
+    44667.npz (first-order-theorem-proving_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 44/51 matching columns
+    44733.npz (volkert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 85/85 matching columns
+    44734.npz (volkert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 82/82 matching columns
+    44735.npz (volkert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 81/81 matching columns
+    44736.npz (volkert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 83/83 matching columns
+    44737.npz (volkert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 84/84 matching columns
+    44748.npz (guillermo_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns
+    44749.npz (guillermo_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 98/98 matching columns
+    44750.npz (guillermo_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 99/99 matching columns
+    44751.npz (guillermo_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns
+    44752.npz (guillermo_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 98/98 matching columns
+    44753.npz (riccardo_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 98/100 matching columns
+    44754.npz (riccardo_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 98/98 matching columns
+    44755.npz (riccardo_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 99/99 matching columns
+    44756.npz (riccardo_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns
+    44757.npz (riccardo_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 97/98 matching columns
+    45019.npz (Bioresponse): 174/174 matching columns
+    45037.npz (BitcoinHeist_Ransomware): 1/1 matching columns
+    45578.npz (California-Housing-Classification): 1/1 matching columns
+    46264.npz (mabbob_ela_as_2d_classify): 37/44 matching columns
+    46270.npz (mabbob_ela_as_5d_classify): 42/44 matching columns
+    46298.npz (electrical_grid_stability_simulated_classification): 8/12 matching columns
+    46372.npz (Multiclass_Classification_for_Corporate_Credit_Ratings): 5/6 matching columns
+    46382.npz (company_quality_and_valuation_finance): 5/8 matching columns
+    46455.npz (Credit_Card_Fraud_Classification): 28/28 matching columns
+    46505.npz (total_score): 5/8 matching columns
+    46525.npz (Corporate_Credit_Rating_Classification): 16/25 matching columns
+    46543.npz (dataset_credit): 2/2 matching columns
+    46549.npz (Corporate_Credit): 16/25 matching columns
+    46568.npz (Credit_Card_Fraud): 28/28 matching columns
+    46571.npz (Corporate_Credit_Ratings): 16/25 matching columns
+    46597.npz (Estimation_of_Obesity_Levels): 6/8 matching columns
+    46652.npz (news_channel): 9/9 matching columns
+    46764.npz (football-player-position): 4/5 matching columns
+    46868.npz (Phishing_Legitimate_full): 3/3 matching columns
+    46930.npz (hazelnut-spread-contaminant-detection): 28/28 matching columns
+    46951.npz (Pumpkin_Seeds): 6/10 matching columns
+    46962.npz (taiwanese_bankruptcy_prediction): 92/92 matching columns
+    47153.npz (spam): 6/7 matching columns
+    47154.npz (vowel): 9/10 matching columns
+    47155.npz (waveform): 19/21 matching columns
+    48184.npz (NovAsia_Property_Listing_Dedup_Synthetic): 3/3 matching columns
+    48301.npz (opengames-mulberry32-seed42): 2/2 matching columns
+    694.npz (diggle_table_a2): 4/4 matching columns
+    715.npz (fri_c3_1000_25): 25/25 matching columns
+    718.npz (fri_c4_1000_100): 100/100 matching columns
+    723.npz (fri_c4_1000_25): 25/25 matching columns
+    725.npz (bank8FM): 5/7 matching columns
+    734.npz (ailerons): 16/16 matching columns
+    740.npz (fri_c3_1000_10): 10/10 matching columns
+    742.npz (fri_c4_500_100): 100/100 matching columns
+    743.npz (fri_c1_1000_5): 5/5 matching columns
+    749.npz (fri_c3_500_5): 5/5 matching columns
+    750.npz (pm10): 1/2 matching columns
+    751.npz (fri_c4_1000_10): 10/10 matching columns
+    752.npz (puma32H): 27/32 matching columns
+    766.npz (fri_c1_500_50): 50/50 matching columns
+    779.npz (fri_c1_500_25): 25/25 matching columns
+    792.npz (fri_c2_500_5): 5/5 matching columns
+    797.npz (fri_c4_1000_50): 50/50 matching columns
+    799.npz (fri_c0_1000_5): 5/5 matching columns
+    803.npz (delta_ailerons): 5/5 matching columns
+    805.npz (fri_c4_500_50): 50/50 matching columns
+    806.npz (fri_c3_1000_50): 50/50 matching columns
+    807.npz (kin8nm): 8/8 matching columns
+    813.npz (fri_c3_1000_5): 5/5 matching columns
+    816.npz (puma8NH): 8/8 matching columns
+    819.npz (delta_elevators): 2/2 matching columns
+    821.npz (house_16H): 15/15 matching columns
+    823.npz (houses): 1/1 matching columns
+    824.npz (fri_c1_500_10): 10/10 matching columns
+    833.npz (bank32nh): 25/28 matching columns
+    837.npz (fri_c1_1000_50): 50/50 matching columns
+    838.npz (fri_c4_500_25): 25/25 matching columns
+    841.npz (stock): 6/9 matching columns
+    843.npz (house_8L): 7/7 matching columns
+    845.npz (fri_c0_1000_10): 10/10 matching columns
+    846.npz (elevators): 6/6 matching columns
+    849.npz (fri_c0_1000_25): 25/25 matching columns
+    855.npz (fri_c4_500_10): 10/10 matching columns
+    866.npz (fri_c2_1000_50): 50/50 matching columns
+    869.npz (fri_c2_500_10): 10/10 matching columns
+    870.npz (fri_c1_500_5): 5/5 matching columns
+    879.npz (fri_c2_500_25): 25/25 matching columns
+    884.npz (fri_c0_500_5): 5/5 matching columns
+    886.npz (no2): 1/2 matching columns
+    896.npz (fri_c3_500_25): 25/25 matching columns
+    903.npz (fri_c2_1000_25): 25/25 matching columns
+    904.npz (fri_c0_1000_50): 50/50 matching columns
+    906.npz (chscase_census5): 7/7 matching columns
+    908.npz (chscase_census3): 7/7 matching columns
+    910.npz (fri_c1_1000_10): 10/10 matching columns
+    912.npz (fri_c2_1000_5): 5/5 matching columns
+    913.npz (fri_c2_1000_10): 10/10 matching columns
+    917.npz (fri_c1_1000_25): 25/25 matching columns
+    920.npz (fri_c2_500_50): 50/50 matching columns
+    926.npz (fri_c0_500_25): 25/25 matching columns
+    936.npz (fri_c3_500_10): 10/10 matching columns
+    937.npz (fri_c3_500_50): 50/50 matching columns
+    943.npz (fri_c0_500_10): 10/10 matching columns
+FAILED crop_mapping: RuntimeError("leak check: crop_mapping matches the training pool: ['14.npz (mfeat-fourier): 76/76 matching columns', '1460.npz (banana): 2/2 matching columns', '1467.npz (climate-model-simulation-crashes): 17/17 matching columns', '1475.npz (first-order-theorem-proving): 42/51 matching columns', '1482.npz (leaf): 14/14 matching columns', '1489.npz (phoneme): 5/5 matching columns', '1494.npz (qsar-biodeg): 12/16 matching columns', '1497.npz (wall-robot-navigation): 24/24 matching columns', '1504.npz (steel-plates-fault): 12/12 matching columns', '1507.npz (twonorm): 20/20 matching columns', '1508.npz (user-knowledge): 2/2 matching columns', '1527.npz (volcanoes-a1): 1/1 matching columns', '1528.npz (volcanoes-a2): 1/1 matching columns', '1529.npz (volcanoes-a3): 1/1 matching columns', '1530.npz (volcanoes-a4): 1/1 matching columns', '1531.npz (volcanoes-b1): 1/1 matching columns', '1532.npz (volcanoes-b2): 1/1 matching columns', '1533.npz (volcanoes-b3): 1/1 matching columns', '1534.npz (volcanoes-b4): 1/1 matching columns', '1535.npz (volcanoes-b5): 1/1 matching columns', '1536.npz (volcanoes-b6): 1/1 matching columns', '1537.npz (volcanoes-c1): 1/1 matching columns', '1538.npz (volcanoes-d1): 1/1 matching columns', '1539.npz (volcanoes-d2): 1/1 matching columns', '1540.npz (volcanoes-d3): 1/1 matching columns', '1541.npz (volcanoes-d4): 1/1 matching columns', '1542.npz (volcanoes-e1): 1/1 matching columns', '1543.npz (volcanoes-e2): 1/1 matching columns', '1544.npz (volcanoes-e3): 1/1 matching columns', '1545.npz (volcanoes-e4): 1/1 matching columns', '1546.npz (volcanoes-e5): 1/1 matching columns', '16.npz (mfeat-karhunen): 37/64 matching columns', '30.npz (page-blocks): 2/3 matching columns', '310.npz (mammography): 5/6 matching columns', '37.npz (diabetes): 1/1 matching columns', '375.npz (JapaneseVowels): 12/12 matching columns', '40497.npz (thyroid-ann): 5/5 matching columns', '40499.npz (texture): 40/40 matching columns', '40910.npz (Speech): 400/400 matching columns', '41082.npz (USPS): 256/256 matching columns', '41145.npz (philippine): 153/264 matching columns', '4154.npz (CreditCardSubset): 28/28 matching columns', '41707.npz (FOREX_usddkk-day-High): 8/10 matching columns', '41713.npz (FOREX_eurnzd-day-High): 8/10 matching columns', '41716.npz (FOREX_eurcad-day-Close): 8/10 matching columns', '41720.npz (FOREX_eurusd-day-High): 8/10 matching columns', '41721.npz (FOREX_audcad-day-High): 8/10 matching columns', '41725.npz (FOREX_eurcad-day-High): 8/10 matching columns', '41726.npz (FOREX_audusd-day-High): 8/10 matching columns', '41730.npz (FOREX_usdchf-day-High): 8/10 matching columns', '41737.npz (FOREX_audusd-day-Close): 8/10 matching columns', '41740.npz (FOREX_audchf-day-Close): 8/10 matching columns', '41746.npz (FOREX_cadchf-day-High): 8/10 matching columns', '41753.npz (FOREX_usdcad-day-High): 8/10 matching columns', '41756.npz (FOREX_audsgd-day-High): 8/10 matching columns', '41764.npz (FOREX_gbpusd-day-High): 8/10 matching columns', '41765.npz (FOREX_eurtry-day-Close): 8/10 matching columns', '41766.npz (FOREX_eurgbp-day-High): 8/10 matching columns', '41769.npz (FOREX_audcad-day-Close): 8/10 matching columns', '41784.npz (FOREX_gbpusd-day-Close): 8/10 matching columns', '41785.npz (FOREX_eurtry-day-High): 8/10 matching columns', '41788.npz (FOREX_audnzd-day-High): 8/10 matching columns', '41791.npz (FOREX_eurusd-day-Close): 8/10 matching columns', '41801.npz (FOREX_eursgd-day-High): 8/10 matching columns', '41803.npz (FOREX_eurchf-day-High): 8/10 matching columns', '41811.npz (FOREX_cadchf-day-Close): 8/10 matching columns', '41818.npz (FOREX_euraud-day-Close): 8/10 matching columns', '41821.npz (FOREX_eurpln-day-Close): 8/10 matching columns', '41826.npz (FOREX_eurnzd-day-Close): 8/10 matching columns', '41829.npz (FOREX_nzdusd-day-Close): 8/10 matching columns', '41830.npz (FOREX_nzdusd-day-High): 8/10 matching columns', '41834.npz (FOREX_usdcad-day-Close): 8/10 matching columns', '41841.npz (FOREX_chfsgd-day-Close): 8/10 matching columns', '41844.npz (FOREX_eurgbp-day-Close): 8/10 matching columns', '41849.npz (FOREX_audsgd-day-Close): 8/10 matching columns', '41858.npz (FOREX_usdchf-day-Close): 8/10 matching columns', '41864.npz (FOREX_chfsgd-day-High): 8/10 matching columns', '41866.npz (FOREX_euraud-day-High): 8/10 matching columns', '41867.npz (FOREX_audnzd-day-Close): 8/10 matching columns', '41868.npz (FOREX_eurpln-day-High): 8/10 matching columns', '41874.npz (FOREX_eursgd-day-Close): 8/10 matching columns', '41875.npz (FOREX_audchf-day-High): 8/10 matching columns', '41894.npz (FOREX_eurchf-day-Close): 8/10 matching columns', '41897.npz (FOREX_usddkk-day-Close): 8/10 matching columns', '41919.npz (CPMP-2015-runtime-classification): 8/9 matching columns', '43979.npz (california): 4/4 matching columns', '44.npz (spambase): 6/7 matching columns', '44089.npz (credit): 2/2 matching columns', '44095.npz (spambase_reproduced): 6/7 matching columns', '44347.npz (credit_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 2/2 matching columns', '44349.npz (credit_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 2/2 matching columns', '44350.npz (credit_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 2/2 matching columns', '44351.npz (credit_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 2/2 matching columns', '44352.npz (credit_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 2/2 matching columns', '44362.npz (california_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/4 matching columns', '44363.npz (california_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/4 matching columns', '44364.npz (california_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/4 matching columns', '44365.npz (california_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/4 matching columns', '44366.npz (california_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/4 matching columns', '44372.npz (electricity_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/7 matching columns', '44373.npz (electricity_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/7 matching columns', '44374.npz (electricity_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/7 matching columns', '44375.npz (electricity_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/7 matching columns', '44376.npz (electricity_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/7 matching columns', '44377.npz (covertype_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/10 matching columns', '44378.npz (covertype_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/10 matching columns', '44379.npz (covertype_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/10 matching columns', '44380.npz (covertype_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/10 matching columns', '44381.npz (covertype_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/10 matching columns', '44387.npz (house_16H_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 15/15 matching columns', '44388.npz (house_16H_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 15/15 matching columns', '44389.npz (house_16H_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 15/15 matching columns', '44390.npz (house_16H_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 15/15 matching columns', '44391.npz (house_16H_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 15/15 matching columns', '44407.npz (phoneme_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/5 matching columns', '44408.npz (phoneme_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/5 matching columns', '44409.npz (phoneme_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/5 matching columns', '44410.npz (phoneme_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/5 matching columns', '44411.npz (phoneme_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/5 matching columns', '44412.npz (MiniBooNE_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 38/50 matching columns', '44413.npz (MiniBooNE_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 37/50 matching columns', '44414.npz (MiniBooNE_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 38/50 matching columns', '44415.npz (MiniBooNE_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 38/50 matching columns', '44416.npz (MiniBooNE_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 38/50 matching columns', '44417.npz (Higgs_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 24/24 matching columns', '44418.npz (Higgs_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 24/24 matching columns', '44419.npz (Higgs_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 24/24 matching columns', '44420.npz (Higgs_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 24/24 matching columns', '44421.npz (Higgs_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 24/24 matching columns', '44428.npz (jannis_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 27/54 matching columns', '44429.npz (jannis_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 27/54 matching columns', '44430.npz (jannis_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 27/54 matching columns', '44431.npz (jannis_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 27/54 matching columns', '44432.npz (jannis_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 27/54 matching columns', '44493.npz (numerai28.6_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 21/21 matching columns', '44494.npz (numerai28.6_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 21/21 matching columns', '44495.npz (numerai28.6_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 21/21 matching columns', '44496.npz (numerai28.6_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 21/21 matching columns', '44497.npz (numerai28.6_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 21/21 matching columns', '44503.npz (steel-plates-fault_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/12 matching columns', '44504.npz (steel-plates-fault_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/12 matching columns', '44505.npz (steel-plates-fault_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/12 matching columns', '44506.npz (steel-plates-fault_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/12 matching columns', '44507.npz (steel-plates-fault_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/12 matching columns', '44513.npz (dilbert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns', '44514.npz (dilbert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns', '44515.npz (dilbert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns', '44516.npz (dilbert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns', '44517.npz (dilbert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns', '44518.npz (fabert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 34/34 matching columns', '44519.npz (fabert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 34/34 matching columns', '44520.npz (fabert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 32/32 matching columns', '44521.npz (fabert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 26/26 matching columns', '44522.npz (fabert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 25/25 matching columns', '44563.npz (philippine_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 56/84 matching columns', '44564.npz (philippine_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 54/86 matching columns', '44565.npz (philippine_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 50/84 matching columns', '44566.npz (philippine_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 57/84 matching columns', '44567.npz (philippine_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 52/87 matching columns', '44598.npz (qsar-biodeg_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/16 matching columns', '44599.npz (qsar-biodeg_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/16 matching columns', '44600.npz (qsar-biodeg_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/16 matching columns', '44601.npz (qsar-biodeg_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/16 matching columns', '44602.npz (qsar-biodeg_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/16 matching columns', '44653.npz (Bioresponse_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/12 matching columns', '44654.npz (Bioresponse_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 10/10 matching columns', '44655.npz (Bioresponse_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/4 matching columns', '44656.npz (Bioresponse_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 6/6 matching columns', '44657.npz (Bioresponse_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/5 matching columns', '44663.npz (first-order-theorem-proving_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 41/50 matching columns', '44664.npz (first-order-theorem-proving_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 43/51 matching columns', '44665.npz (first-order-theorem-proving_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 42/49 matching columns', '44666.npz (first-order-theorem-proving_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 42/49 matching columns', '44667.npz (first-order-theorem-proving_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 44/51 matching columns', '44733.npz (volkert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 85/85 matching columns', '44734.npz (volkert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 82/82 matching columns', '44735.npz (volkert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 81/81 matching columns', '44736.npz (volkert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 83/83 matching columns', '44737.npz (volkert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 84/84 matching columns', '44748.npz (guillermo_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns', '44749.npz (guillermo_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 98/98 matching columns', '44750.npz (guillermo_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 99/99 matching columns', '44751.npz (guillermo_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns', '44752.npz (guillermo_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 98/98 matching columns', '44753.npz (riccardo_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 98/100 matching columns', '44754.npz (riccardo_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 98/98 matching columns', '44755.npz (riccardo_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 99/99 matching columns', '44756.npz (riccardo_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns', '44757.npz (riccardo_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 97/98 matching columns', '45019.npz (Bioresponse): 174/174 matching columns', '45037.npz (BitcoinHeist_Ransomware): 1/1 matching columns', '45578.npz (California-Housing-Classification): 1/1 matching columns', '46264.npz (mabbob_ela_as_2d_classify): 37/44 matching columns', '46270.npz (mabbob_ela_as_5d_classify): 42/44 matching columns', '46298.npz (electrical_grid_stability_simulated_classification): 8/12 matching columns', '46372.npz (Multiclass_Classification_for_Corporate_Credit_Ratings): 5/6 matching columns', '46382.npz (company_quality_and_valuation_finance): 5/8 matching columns', '46455.npz (Credit_Card_Fraud_Classification): 28/28 matching columns', '46505.npz (total_score): 5/8 matching columns', '46525.npz (Corporate_Credit_Rating_Classification): 16/25 matching columns', '46543.npz (dataset_credit): 2/2 matching columns', '46549.npz (Corporate_Credit): 16/25 matching columns', '46568.npz (Credit_Card_Fraud): 28/28 matching columns', '46571.npz (Corporate_Credit_Ratings): 16/25 matching columns', '46597.npz (Estimation_of_Obesity_Levels): 6/8 matching columns', '46652.npz (news_channel): 9/9 matching columns', '46764.npz (football-player-position): 4/5 matching columns', '46868.npz (Phishing_Legitimate_full): 3/3 matching columns', '46930.npz (hazelnut-spread-contaminant-detection): 28/28 matching columns', '46951.npz (Pumpkin_Seeds): 6/10 matching columns', '46962.npz (taiwanese_bankruptcy_prediction): 92/92 matching columns', '47153.npz (spam): 6/7 matching columns', '47154.npz (vowel): 9/10 matching columns', '47155.npz (waveform): 19/21 matching columns', '48184.npz (NovAsia_Property_Listing_Dedup_Synthetic): 3/3 matching columns', '48301.npz (opengames-mulberry32-seed42): 2/2 matching columns', '694.npz (diggle_table_a2): 4/4 matching columns', '715.npz (fri_c3_1000_25): 25/25 matching columns', '718.npz (fri_c4_1000_100): 100/100 matching columns', '723.npz (fri_c4_1000_25): 25/25 matching columns', '725.npz (bank8FM): 5/7 matching columns', '734.npz (ailerons): 16/16 matching columns', '740.npz (fri_c3_1000_10): 10/10 matching columns', '742.npz (fri_c4_500_100): 100/100 matching columns', '743.npz (fri_c1_1000_5): 5/5 matching columns', '749.npz (fri_c3_500_5): 5/5 matching columns', '750.npz (pm10): 1/2 matching columns', '751.npz (fri_c4_1000_10): 10/10 matching columns', '752.npz (puma32H): 27/32 matching columns', '766.npz (fri_c1_500_50): 50/50 matching columns', '779.npz (fri_c1_500_25): 25/25 matching columns', '792.npz (fri_c2_500_5): 5/5 matching columns', '797.npz (fri_c4_1000_50): 50/50 matching columns', '799.npz (fri_c0_1000_5): 5/5 matching columns', '803.npz (delta_ailerons): 5/5 matching columns', '805.npz (fri_c4_500_50): 50/50 matching columns', '806.npz (fri_c3_1000_50): 50/50 matching columns', '807.npz (kin8nm): 8/8 matching columns', '813.npz (fri_c3_1000_5): 5/5 matching columns', '816.npz (puma8NH): 8/8 matching columns', '819.npz (delta_elevators): 2/2 matching columns', '821.npz (house_16H): 15/15 matching columns', '823.npz (houses): 1/1 matching columns', '824.npz (fri_c1_500_10): 10/10 matching columns', '833.npz (bank32nh): 25/28 matching columns', '837.npz (fri_c1_1000_50): 50/50 matching columns', '838.npz (fri_c4_500_25): 25/25 matching columns', '841.npz (stock): 6/9 matching columns', '843.npz (house_8L): 7/7 matching columns', '845.npz (fri_c0_1000_10): 10/10 matching columns', '846.npz (elevators): 6/6 matching columns', '849.npz (fri_c0_1000_25): 25/25 matching columns', '855.npz (fri_c4_500_10): 10/10 matching columns', '866.npz (fri_c2_1000_50): 50/50 matching columns', '869.npz (fri_c2_500_10): 10/10 matching columns', '870.npz (fri_c1_500_5): 5/5 matching columns', '879.npz (fri_c2_500_25): 25/25 matching columns', '884.npz (fri_c0_500_5): 5/5 matching columns', '886.npz (no2): 1/2 matching columns', '896.npz (fri_c3_500_25): 25/25 matching columns', '903.npz (fri_c2_1000_25): 25/25 matching columns', '904.npz (fri_c0_1000_50): 50/50 matching columns', '906.npz (chscase_census5): 7/7 matching columns', '908.npz (chscase_census3): 7/7 matching columns', '910.npz (fri_c1_1000_10): 10/10 matching columns', '912.npz (fri_c2_1000_5): 5/5 matching columns', '913.npz (fri_c2_1000_10): 10/10 matching columns', '917.npz (fri_c1_1000_25): 25/25 matching columns', '920.npz (fri_c2_500_50): 50/50 matching columns', '926.npz (fri_c0_500_25): 25/25 matching columns', '936.npz (fri_c3_500_10): 10/10 matching columns', '937.npz (fri_c3_500_50): 50/50 matching columns', '943.npz (fri_c0_500_10): 10/10 matching columns']")
+Traceback (most recent call last):
+  File "/root/ltc/final8/prep8.py", line 71, in safe
+    return fn()
+           ^^^^
+  File "/root/ltc/final8/prep8.py", line 395, in crop_mapping
+    return table("crop_mapping", df, "label")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final8/prep8.py", line 342, in table
+    leak_check(name, X)
+  File "/root/ltc/final8/prep8.py", line 165, in leak_check
+    raise RuntimeError(f"leak check: {name} matches the training pool: {hits}")
+RuntimeError: leak check: crop_mapping matches the training pool: ['14.npz (mfeat-fourier): 76/76 matching columns', '1460.npz (banana): 2/2 matching columns', '1467.npz (climate-model-simulation-crashes): 17/17 matching columns', '1475.npz (first-order-theorem-proving): 42/51 matching columns', '1482.npz (leaf): 14/14 matching columns', '1489.npz (phoneme): 5/5 matching columns', '1494.npz (qsar-biodeg): 12/16 matching columns', '1497.npz (wall-robot-navigation): 24/24 matching columns', '1504.npz (steel-plates-fault): 12/12 matching columns', '1507.npz (twonorm): 20/20 matching columns', '1508.npz (user-knowledge): 2/2 matching columns', '1527.npz (volcanoes-a1): 1/1 matching columns', '1528.npz (volcanoes-a2): 1/1 matching columns', '1529.npz (volcanoes-a3): 1/1 matching columns', '1530.npz (volcanoes-a4): 1/1 matching columns', '1531.npz (volcanoes-b1): 1/1 matching columns', '1532.npz (volcanoes-b2): 1/1 matching columns', '1533.npz (volcanoes-b3): 1/1 matching columns', '1534.npz (volcanoes-b4): 1/1 matching columns', '1535.npz (volcanoes-b5): 1/1 matching columns', '1536.npz (volcanoes-b6): 1/1 matching columns', '1537.npz (volcanoes-c1): 1/1 matching columns', '1538.npz (volcanoes-d1): 1/1 matching columns', '1539.npz (volcanoes-d2): 1/1 matching columns', '1540.npz (volcanoes-d3): 1/1 matching columns', '1541.npz (volcanoes-d4): 1/1 matching columns', '1542.npz (volcanoes-e1): 1/1 matching columns', '1543.npz (volcanoes-e2): 1/1 matching columns', '1544.npz (volcanoes-e3): 1/1 matching columns', '1545.npz (volcanoes-e4): 1/1 matching columns', '1546.npz (volcanoes-e5): 1/1 matching columns', '16.npz (mfeat-karhunen): 37/64 matching columns', '30.npz (page-blocks): 2/3 matching columns', '310.npz (mammography): 5/6 matching columns', '37.npz (diabetes): 1/1 matching columns', '375.npz (JapaneseVowels): 12/12 matching columns', '40497.npz (thyroid-ann): 5/5 matching columns', '40499.npz (texture): 40/40 matching columns', '40910.npz (Speech): 400/400 matching columns', '41082.npz (USPS): 256/256 matching columns', '41145.npz (philippine): 153/264 matching columns', '4154.npz (CreditCardSubset): 28/28 matching columns', '41707.npz (FOREX_usddkk-day-High): 8/10 matching columns', '41713.npz (FOREX_eurnzd-day-High): 8/10 matching columns', '41716.npz (FOREX_eurcad-day-Close): 8/10 matching columns', '41720.npz (FOREX_eurusd-day-High): 8/10 matching columns', '41721.npz (FOREX_audcad-day-High): 8/10 matching columns', '41725.npz (FOREX_eurcad-day-High): 8/10 matching columns', '41726.npz (FOREX_audusd-day-High): 8/10 matching columns', '41730.npz (FOREX_usdchf-day-High): 8/10 matching columns', '41737.npz (FOREX_audusd-day-Close): 8/10 matching columns', '41740.npz (FOREX_audchf-day-Close): 8/10 matching columns', '41746.npz (FOREX_cadchf-day-High): 8/10 matching columns', '41753.npz (FOREX_usdcad-day-High): 8/10 matching columns', '41756.npz (FOREX_audsgd-day-High): 8/10 matching columns', '41764.npz (FOREX_gbpusd-day-High): 8/10 matching columns', '41765.npz (FOREX_eurtry-day-Close): 8/10 matching columns', '41766.npz (FOREX_eurgbp-day-High): 8/10 matching columns', '41769.npz (FOREX_audcad-day-Close): 8/10 matching columns', '41784.npz (FOREX_gbpusd-day-Close): 8/10 matching columns', '41785.npz (FOREX_eurtry-day-High): 8/10 matching columns', '41788.npz (FOREX_audnzd-day-High): 8/10 matching columns', '41791.npz (FOREX_eurusd-day-Close): 8/10 matching columns', '41801.npz (FOREX_eursgd-day-High): 8/10 matching columns', '41803.npz (FOREX_eurchf-day-High): 8/10 matching columns', '41811.npz (FOREX_cadchf-day-Close): 8/10 matching columns', '41818.npz (FOREX_euraud-day-Close): 8/10 matching columns', '41821.npz (FOREX_eurpln-day-Close): 8/10 matching columns', '41826.npz (FOREX_eurnzd-day-Close): 8/10 matching columns', '41829.npz (FOREX_nzdusd-day-Close): 8/10 matching columns', '41830.npz (FOREX_nzdusd-day-High): 8/10 matching columns', '41834.npz (FOREX_usdcad-day-Close): 8/10 matching columns', '41841.npz (FOREX_chfsgd-day-Close): 8/10 matching columns', '41844.npz (FOREX_eurgbp-day-Close): 8/10 matching columns', '41849.npz (FOREX_audsgd-day-Close): 8/10 matching columns', '41858.npz (FOREX_usdchf-day-Close): 8/10 matching columns', '41864.npz (FOREX_chfsgd-day-High): 8/10 matching columns', '41866.npz (FOREX_euraud-day-High): 8/10 matching columns', '41867.npz (FOREX_audnzd-day-Close): 8/10 matching columns', '41868.npz (FOREX_eurpln-day-High): 8/10 matching columns', '41874.npz (FOREX_eursgd-day-Close): 8/10 matching columns', '41875.npz (FOREX_audchf-day-High): 8/10 matching columns', '41894.npz (FOREX_eurchf-day-Close): 8/10 matching columns', '41897.npz (FOREX_usddkk-day-Close): 8/10 matching columns', '41919.npz (CPMP-2015-runtime-classification): 8/9 matching columns', '43979.npz (california): 4/4 matching columns', '44.npz (spambase): 6/7 matching columns', '44089.npz (credit): 2/2 matching columns', '44095.npz (spambase_reproduced): 6/7 matching columns', '44347.npz (credit_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 2/2 matching columns', '44349.npz (credit_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 2/2 matching columns', '44350.npz (credit_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 2/2 matching columns', '44351.npz (credit_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 2/2 matching columns', '44352.npz (credit_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 2/2 matching columns', '44362.npz (california_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/4 matching columns', '44363.npz (california_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/4 matching columns', '44364.npz (california_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/4 matching columns', '44365.npz (california_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/4 matching columns', '44366.npz (california_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/4 matching columns', '44372.npz (electricity_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/7 matching columns', '44373.npz (electricity_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/7 matching columns', '44374.npz (electricity_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/7 matching columns', '44375.npz (electricity_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/7 matching columns', '44376.npz (electricity_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/7 matching columns', '44377.npz (covertype_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/10 matching columns', '44378.npz (covertype_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/10 matching columns', '44379.npz (covertype_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/10 matching columns', '44380.npz (covertype_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/10 matching columns', '44381.npz (covertype_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 7/10 matching columns', '44387.npz (house_16H_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 15/15 matching columns', '44388.npz (house_16H_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 15/15 matching columns', '44389.npz (house_16H_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 15/15 matching columns', '44390.npz (house_16H_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 15/15 matching columns', '44391.npz (house_16H_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 15/15 matching columns', '44407.npz (phoneme_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/5 matching columns', '44408.npz (phoneme_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/5 matching columns', '44409.npz (phoneme_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/5 matching columns', '44410.npz (phoneme_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/5 matching columns', '44411.npz (phoneme_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/5 matching columns', '44412.npz (MiniBooNE_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 38/50 matching columns', '44413.npz (MiniBooNE_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 37/50 matching columns', '44414.npz (MiniBooNE_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 38/50 matching columns', '44415.npz (MiniBooNE_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 38/50 matching columns', '44416.npz (MiniBooNE_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 38/50 matching columns', '44417.npz (Higgs_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 24/24 matching columns', '44418.npz (Higgs_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 24/24 matching columns', '44419.npz (Higgs_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 24/24 matching columns', '44420.npz (Higgs_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 24/24 matching columns', '44421.npz (Higgs_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 24/24 matching columns', '44428.npz (jannis_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 27/54 matching columns', '44429.npz (jannis_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 27/54 matching columns', '44430.npz (jannis_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 27/54 matching columns', '44431.npz (jannis_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 27/54 matching columns', '44432.npz (jannis_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 27/54 matching columns', '44493.npz (numerai28.6_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 21/21 matching columns', '44494.npz (numerai28.6_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 21/21 matching columns', '44495.npz (numerai28.6_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 21/21 matching columns', '44496.npz (numerai28.6_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 21/21 matching columns', '44497.npz (numerai28.6_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 21/21 matching columns', '44503.npz (steel-plates-fault_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/12 matching columns', '44504.npz (steel-plates-fault_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/12 matching columns', '44505.npz (steel-plates-fault_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/12 matching columns', '44506.npz (steel-plates-fault_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/12 matching columns', '44507.npz (steel-plates-fault_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/12 matching columns', '44513.npz (dilbert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns', '44514.npz (dilbert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns', '44515.npz (dilbert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns', '44516.npz (dilbert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns', '44517.npz (dilbert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns', '44518.npz (fabert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 34/34 matching columns', '44519.npz (fabert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 34/34 matching columns', '44520.npz (fabert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 32/32 matching columns', '44521.npz (fabert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 26/26 matching columns', '44522.npz (fabert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 25/25 matching columns', '44563.npz (philippine_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 56/84 matching columns', '44564.npz (philippine_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 54/86 matching columns', '44565.npz (philippine_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 50/84 matching columns', '44566.npz (philippine_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 57/84 matching columns', '44567.npz (philippine_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 52/87 matching columns', '44598.npz (qsar-biodeg_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/16 matching columns', '44599.npz (qsar-biodeg_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/16 matching columns', '44600.npz (qsar-biodeg_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/16 matching columns', '44601.npz (qsar-biodeg_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/16 matching columns', '44602.npz (qsar-biodeg_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/16 matching columns', '44653.npz (Bioresponse_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 12/12 matching columns', '44654.npz (Bioresponse_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 10/10 matching columns', '44655.npz (Bioresponse_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/4 matching columns', '44656.npz (Bioresponse_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 6/6 matching columns', '44657.npz (Bioresponse_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/5 matching columns', '44663.npz (first-order-theorem-proving_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 41/50 matching columns', '44664.npz (first-order-theorem-proving_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 43/51 matching columns', '44665.npz (first-order-theorem-proving_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 42/49 matching columns', '44666.npz (first-order-theorem-proving_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 42/49 matching columns', '44667.npz (first-order-theorem-proving_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 44/51 matching columns', '44733.npz (volkert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 85/85 matching columns', '44734.npz (volkert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 82/82 matching columns', '44735.npz (volkert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 81/81 matching columns', '44736.npz (volkert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 83/83 matching columns', '44737.npz (volkert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 84/84 matching columns', '44748.npz (guillermo_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns', '44749.npz (guillermo_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 98/98 matching columns', '44750.npz (guillermo_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 99/99 matching columns', '44751.npz (guillermo_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns', '44752.npz (guillermo_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 98/98 matching columns', '44753.npz (riccardo_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 98/100 matching columns', '44754.npz (riccardo_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 98/98 matching columns', '44755.npz (riccardo_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 99/99 matching columns', '44756.npz (riccardo_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 100/100 matching columns', '44757.npz (riccardo_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 97/98 matching columns', '45019.npz (Bioresponse): 174/174 matching columns', '45037.npz (BitcoinHeist_Ransomware): 1/1 matching columns', '45578.npz (California-Housing-Classification): 1/1 matching columns', '46264.npz (mabbob_ela_as_2d_classify): 37/44 matching columns', '46270.npz (mabbob_ela_as_5d_classify): 42/44 matching columns', '46298.npz (electrical_grid_stability_simulated_classification): 8/12 matching columns', '46372.npz (Multiclass_Classification_for_Corporate_Credit_Ratings): 5/6 matching columns', '46382.npz (company_quality_and_valuation_finance): 5/8 matching columns', '46455.npz (Credit_Card_Fraud_Classification): 28/28 matching columns', '46505.npz (total_score): 5/8 matching columns', '46525.npz (Corporate_Credit_Rating_Classification): 16/25 matching columns', '46543.npz (dataset_credit): 2/2 matching columns', '46549.npz (Corporate_Credit): 16/25 matching columns', '46568.npz (Credit_Card_Fraud): 28/28 matching columns', '46571.npz (Corporate_Credit_Ratings): 16/25 matching columns', '46597.npz (Estimation_of_Obesity_Levels): 6/8 matching columns', '46652.npz (news_channel): 9/9 matching columns', '46764.npz (football-player-position): 4/5 matching columns', '46868.npz (Phishing_Legitimate_full): 3/3 matching columns', '46930.npz (hazelnut-spread-contaminant-detection): 28/28 matching columns', '46951.npz (Pumpkin_Seeds): 6/10 matching columns', '46962.npz (taiwanese_bankruptcy_prediction): 92/92 matching columns', '47153.npz (spam): 6/7 matching columns', '47154.npz (vowel): 9/10 matching columns', '47155.npz (waveform): 19/21 matching columns', '48184.npz (NovAsia_Property_Listing_Dedup_Synthetic): 3/3 matching columns', '48301.npz (opengames-mulberry32-seed42): 2/2 matching columns', '694.npz (diggle_table_a2): 4/4 matching columns', '715.npz (fri_c3_1000_25): 25/25 matching columns', '718.npz (fri_c4_1000_100): 100/100 matching columns', '723.npz (fri_c4_1000_25): 25/25 matching columns', '725.npz (bank8FM): 5/7 matching columns', '734.npz (ailerons): 16/16 matching columns', '740.npz (fri_c3_1000_10): 10/10 matching columns', '742.npz (fri_c4_500_100): 100/100 matching columns', '743.npz (fri_c1_1000_5): 5/5 matching columns', '749.npz (fri_c3_500_5): 5/5 matching columns', '750.npz (pm10): 1/2 matching columns', '751.npz (fri_c4_1000_10): 10/10 matching columns', '752.npz (puma32H): 27/32 matching columns', '766.npz (fri_c1_500_50): 50/50 matching columns', '779.npz (fri_c1_500_25): 25/25 matching columns', '792.npz (fri_c2_500_5): 5/5 matching columns', '797.npz (fri_c4_1000_50): 50/50 matching columns', '799.npz (fri_c0_1000_5): 5/5 matching columns', '803.npz (delta_ailerons): 5/5 matching columns', '805.npz (fri_c4_500_50): 50/50 matching columns', '806.npz (fri_c3_1000_50): 50/50 matching columns', '807.npz (kin8nm): 8/8 matching columns', '813.npz (fri_c3_1000_5): 5/5 matching columns', '816.npz (puma8NH): 8/8 matching columns', '819.npz (delta_elevators): 2/2 matching columns', '821.npz (house_16H): 15/15 matching columns', '823.npz (houses): 1/1 matching columns', '824.npz (fri_c1_500_10): 10/10 matching columns', '833.npz (bank32nh): 25/28 matching columns', '837.npz (fri_c1_1000_50): 50/50 matching columns', '838.npz (fri_c4_500_25): 25/25 matching columns', '841.npz (stock): 6/9 matching columns', '843.npz (house_8L): 7/7 matching columns', '845.npz (fri_c0_1000_10): 10/10 matching columns', '846.npz (elevators): 6/6 matching columns', '849.npz (fri_c0_1000_25): 25/25 matching columns', '855.npz (fri_c4_500_10): 10/10 matching columns', '866.npz (fri_c2_1000_50): 50/50 matching columns', '869.npz (fri_c2_500_10): 10/10 matching columns', '870.npz (fri_c1_500_5): 5/5 matching columns', '879.npz (fri_c2_500_25): 25/25 matching columns', '884.npz (fri_c0_500_5): 5/5 matching columns', '886.npz (no2): 1/2 matching columns', '896.npz (fri_c3_500_25): 25/25 matching columns', '903.npz (fri_c2_1000_25): 25/25 matching columns', '904.npz (fri_c0_1000_50): 50/50 matching columns', '906.npz (chscase_census5): 7/7 matching columns', '908.npz (chscase_census3): 7/7 matching columns', '910.npz (fri_c1_1000_10): 10/10 matching columns', '912.npz (fri_c2_1000_5): 5/5 matching columns', '913.npz (fri_c2_1000_10): 10/10 matching columns', '917.npz (fri_c1_1000_25): 25/25 matching columns', '920.npz (fri_c2_500_50): 50/50 matching columns', '926.npz (fri_c0_500_25): 25/25 matching columns', '936.npz (fri_c3_500_10): 10/10 matching columns', '937.npz (fri_c3_500_50): 50/50 matching columns', '943.npz (fri_c0_500_10): 10/10 matching columns']
+  downloading https://archive.ics.uci.edu/static/public/256/daily+and+sports+activities.zip
+  daily_sports: (9120, 180), label 'activity', 0 exact duplicate rows removed, groups ['a01', 'a02', 'a03', 'a04', 'a05', 'a06', 'a07', 'a08', 'a09', 'a10', 'a11', 'a12', 'a13', 'a14', 'a15', 'a16', 'a17', 'a18', 'a19']
+  leak check daily_sports: 13 hits
+    14.npz (mfeat-fourier): 45/76 matching columns
+    1508.npz (user-knowledge): 2/2 matching columns
+    40497.npz (thyroid-ann): 5/5 matching columns
+    44733.npz (volkert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 55/85 matching columns
+    44734.npz (volkert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 52/82 matching columns
+    44735.npz (volkert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 45/81 matching columns
+    44736.npz (volkert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 51/83 matching columns
+    44737.npz (volkert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 53/84 matching columns
+    46930.npz (hazelnut-spread-contaminant-detection): 28/28 matching columns
+    734.npz (ailerons): 16/16 matching columns
+    803.npz (delta_ailerons): 5/5 matching columns
+    819.npz (delta_elevators): 2/2 matching columns
+    846.npz (elevators): 6/6 matching columns
+FAILED daily_sports: RuntimeError("leak check: daily_sports matches the training pool: ['14.npz (mfeat-fourier): 45/76 matching columns', '1508.npz (user-knowledge): 2/2 matching columns', '40497.npz (thyroid-ann): 5/5 matching columns', '44733.npz (volkert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 55/85 matching columns', '44734.npz (volkert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 52/82 matching columns', '44735.npz (volkert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 45/81 matching columns', '44736.npz (volkert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 51/83 matching columns', '44737.npz (volkert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 53/84 matching columns', '46930.npz (hazelnut-spread-contaminant-detection): 28/28 matching columns', '734.npz (ailerons): 16/16 matching columns', '803.npz (delta_ailerons): 5/5 matching columns', '819.npz (delta_elevators): 2/2 matching columns', '846.npz (elevators): 6/6 matching columns']")
+Traceback (most recent call last):
+  File "/root/ltc/final8/prep8.py", line 71, in safe
+    return fn()
+           ^^^^
+  File "/root/ltc/final8/prep8.py", line 416, in daily_sports
+    return table("daily_sports", df, "activity")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final8/prep8.py", line 342, in table
+    leak_check(name, X)
+  File "/root/ltc/final8/prep8.py", line 165, in leak_check
+    raise RuntimeError(f"leak check: {name} matches the training pool: {hits}")
+RuntimeError: leak check: daily_sports matches the training pool: ['14.npz (mfeat-fourier): 45/76 matching columns', '1508.npz (user-knowledge): 2/2 matching columns', '40497.npz (thyroid-ann): 5/5 matching columns', '44733.npz (volkert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 55/85 matching columns', '44734.npz (volkert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 52/82 matching columns', '44735.npz (volkert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 45/81 matching columns', '44736.npz (volkert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 51/83 matching columns', '44737.npz (volkert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 53/84 matching columns', '46930.npz (hazelnut-spread-contaminant-detection): 28/28 matching columns', '734.npz (ailerons): 16/16 matching columns', '803.npz (delta_ailerons): 5/5 matching columns', '819.npz (delta_elevators): 2/2 matching columns', '846.npz (elevators): 6/6 matching columns']
+  downloading https://huggingface.co/datasets/danaroth/pavia/resolve/main/PaviaU.mat
+  downloading https://huggingface.co/datasets/danaroth/pavia/resolve/main/PaviaU_gt.mat
+  pavia_university: (42776, 103), label 'material', 0 exact duplicate rows removed, groups ['1', '2', '3', '4', '5', '6', '7', '8', '9']
+  leak check pavia_university: 0 hits
+OK pavia_university: 20000 points, 16 features, 9 groups (table)
+  downloading https://archive.ics.uci.edu/static/public/295/urban+land+cover.zip
+FAILED urban_land_cover: UnicodeDecodeError('utf-8', b'\x00\x05\x16\x07\x00\x02\x00\x00Mac OS X        \x00\x02\x00\x00\x00\t\x00\x00\x002\x00\x00\x00\xb6\x00\x00\x00\x02\x00\x00\x00\xe8\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00ATTR\x00\x00\x00\x00\x00\x00\x00\xe8\x00\x00\x00\xc0\x00\x00\x00(\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\xc0\x00\x00\x00\x10\x00\x00\x1acom.apple.lastuseddate#PS\x00\x00\x00\x00\x00\x00\x00\xd0\x00\x00\x00\x18\x00\x00\x15com.apple.quarantine\x00\xec/eg\x00\x00\x00\x00\xa9\xc3=\x18\x00\x00\x00\x00q/0081;67652f6f;Chrome;\x00', 37, 38, 'invalid start byte')
+Traceback (most recent call last):
+  File "/root/ltc/final8/prep8.py", line 71, in safe
+    return fn()
+           ^^^^
+  File "/root/ltc/final8/prep8.py", line 437, in urban_land_cover
+    parts = [pd.read_csv(io.BytesIO(z.read(n))) for n in z.namelist() if n.lower().endswith(".csv")]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final8/prep8.py", line 437, in <listcomp>
+    parts = [pd.read_csv(io.BytesIO(z.read(n))) for n in z.namelist() if n.lower().endswith(".csv")]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 1876, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 425, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 2731, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pandas/io/parsers/readers.py", line 3016, in _make_engine
+    return mapping[engine](f, **self.options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/pandas/io/parsers/c_parser_wrapper.py", line 107, in __init__
+    self._reader = parsers.TextReader(src, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/parsers.pyx", line 724, in pandas._libs.parsers.TextReader.__cinit__
+  File "pandas/_libs/parsers.pyx", line 909, in pandas._libs.parsers.TextReader._get_header
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xb6 in position 37: invalid start byte
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating train split:   0%|          | 0/11514 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 11514/11514 [00:00<00:00, 762841.65 examples/s]
+Generating test split:   0%|          | 0/2974 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 2974/2974 [00:00<00:00, 262160.53 examples/s]
+Generating validation split:   0%|          | 0/2033 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 2033/2033 [00:00<00:00, 321253.06 examples/s]
+  mteb/amazon_massive_scenario: 16521 rows, columns ['id', 'label', 'label_text', 'text', 'lang']
+  massive_scenario: 16521 texts, 89 exact duplicates removed
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 14092.91it/s]
+OK massive_scenario: 16432 points, 16 features, 18 groups (text (mpnet))
+Generating train split:   0%|          | 0/15667 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 15667/15667 [00:00<00:00, 962928.41 examples/s]
+Generating validation split:   0%|          | 0/2235 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 2235/2235 [00:00<00:00, 494110.77 examples/s]
+Generating test split:   0%|          | 0/4386 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 4386/4386 [00:00<00:00, 897245.15 examples/s]
+  mteb/MTOPDomainClassification: 22288 rows, columns ['text', 'label']
+  mtop_domain: 22288 texts, 61 exact duplicates removed
+OK mtop_domain: 20000 points, 16 features, 11 groups (text (mpnet))
+Generating train split:   0%|          | 0/11550 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 11550/11550 [00:00<00:00, 247472.42 examples/s]
+Generating test split:   0%|          | 0/2888 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 2888/2888 [00:00<00:00, 164270.60 examples/s]
+  TimSchopf/medical_abstracts: 14438 rows, columns ['condition_label', 'medical_abstract']
+  medical_abstracts: 14438 texts, 3211 exact duplicates removed
+OK medical_abstracts: 11227 points, 16 features, 5 groups (text (mpnet))
+  yangwang825/reuters-21578 revision None: TypeError('process() takes no keyword arguments')
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 5485 examples [00:00, 366724.97 examples/s]
+Generating test split: 0 examples [00:00, ? examples/s]Generating test split: 2189 examples [00:00, 246485.31 examples/s]
+  yangwang825/reuters-21578: 7674 rows, columns ['text', 'label'] (revision refs/convert/parquet)
+  reuters_r8: 7674 texts, 79 exact duplicates removed
+OK reuters_r8: 7595 points, 16 features, 8 groups (text (mpnet))
+Generating train split:   0%|          | 0/25000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 25000/25000 [00:00<00:00, 314054.92 examples/s]
+Generating validation split:   0%|          | 0/5000 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 5000/5000 [00:00<00:00, 293299.77 examples/s]
+Generating test split:   0%|          | 0/5000 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 5000/5000 [00:00<00:00, 291806.09 examples/s]
+  ccdv/patent-classification: 35000 rows, columns ['text', 'label']
+  patent_cpc: 35000 texts, 378 exact duplicates removed
+OK patent_cpc: 20000 points, 16 features, 9 groups (text (mpnet))
+Generating train split:   0%|          | 0/5000 [00:00<?, ? examples/s]Generating train split:  60%|██████    | 3000/5000 [00:00<00:00, 15712.99 examples/s]Generating train split: 100%|██████████| 5000/5000 [00:00<00:00, 18924.75 examples/s]
+Generating test split:   0%|          | 0/1400 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1400/1400 [00:00<00:00, 13778.60 examples/s]Generating test split: 100%|██████████| 1400/1400 [00:00<00:00, 13758.94 examples/s]
+Generating validation split:   0%|          | 0/1400 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 1400/1400 [00:00<00:00, 15089.40 examples/s]
+  coastalcph/lex_glue: 7800 rows, columns ['text', 'label']
+  scotus_issue: 7800 texts, 0 exact duplicates removed
+OK scotus_issue: 7800 points, 16 features, 13 groups (text (mpnet))
+Generating train split:   0%|          | 0/26872 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 26872/26872 [00:00<00:00, 915115.92 examples/s]
+  bitext/Bitext-customer-support-llm-chatbot-training-dataset: 26872 rows, columns ['flags', 'instruction', 'category', 'intent', 'response']
+  bitext_support: 26872 texts, 2237 exact duplicates removed
+OK bitext_support: 20000 points, 16 features, 11 groups (text (mpnet))
+Generating train split:   0%|          | 0/1880853 [00:00<?, ? examples/s]Generating train split:   1%|          | 16000/1880853 [00:00<00:12, 146115.31 examples/s]Generating train split:   2%|▏         | 38000/1880853 [00:00<00:11, 166224.89 examples/s]Generating train split:   3%|▎         | 55000/1880853 [00:00<00:11, 162951.31 examples/s]Generating train split:   4%|▍         | 74000/1880853 [00:00<00:10, 171091.78 examples/s]Generating train split:   5%|▍         | 93000/1880853 [00:00<00:10, 165288.42 examples/s]Generating train split:   6%|▌         | 115000/1880853 [00:00<00:11, 152474.38 examples/s]Generating train split:   7%|▋         | 133000/1880853 [00:00<00:11, 156076.01 examples/s]Generating train split:   8%|▊         | 150000/1880853 [00:00<00:10, 158970.88 examples/s]Generating train split:   9%|▉         | 167000/1880853 [00:01<00:11, 155776.96 examples/s]Generating train split:  10%|▉         | 184000/1880853 [00:01<00:10, 156777.59 examples/s]Generating train split:  11%|█         | 206000/1880853 [00:01<00:11, 149349.20 examples/s]Generating train split:  12%|█▏        | 222000/1880853 [00:01<00:11, 150535.30 examples/s]Generating train split:  13%|█▎        | 247000/1880853 [00:01<00:10, 153509.68 examples/s]Generating train split:  14%|█▍        | 265000/1880853 [00:01<00:10, 157183.62 examples/s]Generating train split:  15%|█▌        | 283000/1880853 [00:01<00:09, 161047.93 examples/s]Generating train split:  16%|█▋        | 306000/1880853 [00:01<00:09, 168492.84 examples/s]Generating train split:  17%|█▋        | 323000/1880853 [00:02<00:09, 166471.60 examples/s]Generating train split:  18%|█▊        | 346000/1880853 [00:02<00:09, 161167.89 examples/s]Generating train split:  20%|█▉        | 371000/1880853 [00:02<00:09, 159671.40 examples/s]Generating train split:  21%|██        | 389000/1880853 [00:02<00:09, 162383.08 examples/s]Generating train split:  22%|██▏       | 414000/1880853 [00:02<00:08, 179660.94 examples/s]Generating train split:  24%|██▎       | 445000/1880853 [00:02<00:06, 210047.76 examples/s]Generating train split:  25%|██▍       | 470000/1880853 [00:02<00:07, 191909.23 examples/s]Generating train split:  26%|██▋       | 495000/1880853 [00:02<00:07, 181599.59 examples/s]Generating train split:  28%|██▊       | 518000/1880853 [00:03<00:07, 188875.21 examples/s]Generating train split:  29%|██▊       | 539000/1880853 [00:03<00:06, 193406.20 examples/s]Generating train split:  30%|███       | 568000/1880853 [00:03<00:06, 189171.65 examples/s]Generating train split:  32%|███▏      | 598000/1880853 [00:03<00:06, 189498.65 examples/s]Generating train split:  33%|███▎      | 629000/1880853 [00:03<00:06, 191990.86 examples/s]Generating train split:  35%|███▍      | 658000/1880853 [00:03<00:06, 190088.30 examples/s]Generating train split:  36%|███▌      | 680000/1880853 [00:03<00:06, 196275.73 examples/s]Generating train split:  37%|███▋      | 704000/1880853 [00:04<00:06, 179723.49 examples/s]Generating train split:  39%|███▉      | 729000/1880853 [00:04<00:06, 174265.74 examples/s]Generating train split:  40%|████      | 758000/1880853 [00:04<00:06, 179294.60 examples/s]Generating train split:  42%|████▏     | 787000/1880853 [00:04<00:05, 202597.22 examples/s]Generating train split:  44%|████▍     | 832000/1880853 [00:04<00:04, 261008.63 examples/s]Generating train split:  46%|████▋     | 873000/1880853 [00:04<00:03, 295127.19 examples/s]Generating train split:  48%|████▊     | 911000/1880853 [00:04<00:03, 276793.83 examples/s]Generating train split:  50%|█████     | 941427/1880853 [00:05<00:03, 246079.60 examples/s]Generating train split:  52%|█████▏    | 973427/1880853 [00:05<00:03, 232075.24 examples/s]Generating train split:  54%|█████▎    | 1009427/1880853 [00:05<00:03, 260518.55 examples/s]Generating train split:  55%|█████▌    | 1041427/1880853 [00:05<00:03, 239883.99 examples/s]Generating train split:  57%|█████▋    | 1080427/1880853 [00:05<00:02, 269884.19 examples/s]Generating train split:  60%|█████▉    | 1119427/1880853 [00:05<00:02, 263230.41 examples/s]Generating train split:  61%|██████▏   | 1155427/1880853 [00:05<00:03, 226533.70 examples/s]Generating train split:  63%|██████▎   | 1180427/1880853 [00:06<00:03, 205655.72 examples/s]Generating train split:  64%|██████▍   | 1202427/1880853 [00:06<00:03, 206231.91 examples/s]Generating train split:  66%|██████▌   | 1233427/1880853 [00:06<00:03, 201447.28 examples/s]Generating train split:  67%|██████▋   | 1260427/1880853 [00:06<00:03, 190682.67 examples/s]Generating train split:  68%|██████▊   | 1283427/1880853 [00:06<00:03, 177334.86 examples/s]Generating train split:  69%|██████▉   | 1303427/1880853 [00:06<00:03, 161587.83 examples/s]Generating train split:  71%|███████   | 1327427/1880853 [00:06<00:03, 176142.75 examples/s]Generating train split:  72%|███████▏  | 1349427/1880853 [00:07<00:02, 183482.19 examples/s]Generating train split:  73%|███████▎  | 1368427/1880853 [00:07<00:02, 182325.90 examples/s]Generating train split:  74%|███████▍  | 1394427/1880853 [00:07<00:02, 172259.17 examples/s]Generating train split:  75%|███████▌  | 1418427/1880853 [00:07<00:02, 166311.29 examples/s]Generating train split:  77%|███████▋  | 1450427/1880853 [00:07<00:02, 178432.56 examples/s]Generating train split:  79%|███████▊  | 1480427/1880853 [00:07<00:01, 204351.40 examples/s]Generating train split:  80%|████████  | 1509427/1880853 [00:07<00:01, 195315.20 examples/s]Generating train split:  81%|████████▏ | 1530427/1880853 [00:07<00:01, 195825.02 examples/s]Generating train split:  83%|████████▎ | 1561427/1880853 [00:08<00:01, 196801.17 examples/s]Generating train split:  84%|████████▍ | 1582427/1880853 [00:08<00:01, 193274.73 examples/s]Generating train split:  86%|████████▌ | 1611427/1880853 [00:08<00:01, 190267.30 examples/s]Generating train split:  87%|████████▋ | 1635427/1880853 [00:08<00:01, 179727.09 examples/s]Generating train split:  88%|████████▊ | 1662427/1880853 [00:08<00:01, 175153.08 examples/s]Generating train split:  89%|████████▉ | 1681427/1880853 [00:08<00:01, 174931.06 examples/s]Generating train split:  91%|█████████ | 1712427/1880853 [00:08<00:00, 181675.77 examples/s]Generating train split:  92%|█████████▏| 1735427/1880853 [00:09<00:00, 188946.91 examples/s]Generating train split:  93%|█████████▎| 1756427/1880853 [00:09<00:00, 188849.23 examples/s]Generating train split:  95%|█████████▍| 1783427/1880853 [00:09<00:00, 183837.90 examples/s]Generating train split:  96%|█████████▋| 1810427/1880853 [00:09<00:00, 203162.93 examples/s]Generating train split:  98%|█████████▊| 1835427/1880853 [00:09<00:00, 187627.32 examples/s]Generating train split:  99%|█████████▉| 1860427/1880853 [00:09<00:00, 175775.47 examples/s]Generating train split: 100%|██████████| 1880853/1880853 [00:09<00:00, 169745.56 examples/s]Generating train split: 100%|██████████| 1880853/1880853 [00:09<00:00, 189620.55 examples/s]
+Generating test split:   0%|          | 0/100529 [00:00<?, ? examples/s]Generating test split:  18%|█▊        | 18000/100529 [00:00<00:00, 168161.55 examples/s]Generating test split:  62%|██████▏   | 62000/100529 [00:00<00:00, 320014.63 examples/s]Generating test split: 100%|██████████| 100529/100529 [00:00<00:00, 244339.56 examples/s]Generating test split: 100%|██████████| 100529/100529 [00:00<00:00, 248052.86 examples/s]
+Generating validation split:   0%|          | 0/89154 [00:00<?, ? examples/s]Generating validation split:  16%|█▌        | 14000/89154 [00:00<00:00, 133575.35 examples/s]Generating validation split:  44%|████▎     | 39000/89154 [00:00<00:00, 191973.94 examples/s]Generating validation split:  67%|██████▋   | 60000/89154 [00:00<00:00, 193894.47 examples/s]Generating validation split:  99%|█████████▊| 88000/89154 [00:00<00:00, 183947.31 examples/s]Generating validation split: 100%|██████████| 89154/89154 [00:00<00:00, 184225.27 examples/s]
+  code-search-net/code_search_net: 100529 rows, columns ['repository_name', 'func_path_in_repository', 'func_name', 'whole_func_string', 'language', 'func_code_string', 'func_code_tokens', 'func_documentation_string', 'func_documentation_tokens', 'split_name', 'func_code_url']
+  code_language: 100529 texts, 0 exact duplicates removed
+OK code_language: 20000 points, 16 features, 6 groups (text (mpnet))
+Generating train split:   0%|          | 0/70000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 70000/70000 [00:00<00:00, 2687253.72 examples/s]
+Generating validation split:   0%|          | 0/10000 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 10000/10000 [00:00<00:00, 2802555.12 examples/s]
+Generating test split:   0%|          | 0/10000 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 10000/10000 [00:00<00:00, 2873401.38 examples/s]
+  papluca/language-identification: 10000 rows, columns ['labels', 'text']
+  language_id: 10000 texts, 667 exact duplicates removed
+OK language_id: 9333 points, 16 features, 20 groups (text (mpnet))
+Generating train split:   0%|          | 0/4686 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 4686/4686 [00:00<00:00, 1417971.90 examples/s]
+Generating test split:   0%|          | 0/828 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 828/828 [00:00<00:00, 206461.19 examples/s]
+  okite97/news-data: 5514 rows, columns ['Title', 'Excerpt', 'Category']
+  nigeria_news: 5514 texts, 197 exact duplicates removed
+OK nigeria_news: 5317 points, 16 features, 6 groups (text (mpnet))
+Generating train split:   0%|          | 0/5054 [00:00<?, ? examples/s]Generating train split:   0%|          | 0/5054 [00:00<?, ? examples/s]
+  garythung/trashnet revision None: DatasetGenerationError('An error occurred while generating the dataset')
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 1000 examples [00:02, 438.59 examples/s]Generating train split: 2000 examples [00:03, 527.27 examples/s]Generating train split: 3000 examples [00:04, 776.42 examples/s]Generating train split: 5054 examples [00:04, 1124.34 examples/s]
+  garythung/trashnet: 5054 rows, columns ['image', 'label'] (revision refs/convert/parquet)
+  trashnet: 5054 images, 6 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/huggingface_hub/file_download.py:807: UserWarning: Not enough free disk space to download the file. The expected file size is: 1710.52 MB. The target location /root/.cache/huggingface/hub/models--timm--vit_large_patch14_clip_224.openai/blobs only has 827.77 MB free disk space.
+  warnings.warn(
+/opt/conda/lib/python3.11/site-packages/huggingface_hub/file_download.py:807: UserWarning: Not enough free disk space to download the file. The expected file size is: 1710.64 MB. The target location /root/.cache/huggingface/hub/models--timm--vit_large_patch14_clip_224.openai/blobs only has 835.13 MB free disk space.
+  warnings.warn(
+Failed to download weights for tag 'openai': Failed to download file (open_clip_pytorch_model.bin) for timm/vit_large_patch14_clip_224.openai. Last error: Task error: File reconstruction error: IO Error: No space left on device (os error 28)
+FAILED trashnet: RuntimeError("Failed to download weights for tag 'openai': Failed to download file (open_clip_pytorch_model.bin) for timm/vit_large_patch14_clip_224.openai. Last error: Task error: File reconstruction error: IO Error: No space left on device (os error 28)")
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.11/site-packages/open_clip/pretrained.py", line 940, in download_pretrained_from_hf
+    cached_file = hf_hub_download(
+                  ^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/utils/_http.py", line 277, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1081, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 1324, in _hf_hub_download_to_cache_dir
+    _download_to_tmp_and_move(
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 2084, in _download_to_tmp_and_move
+    xet_get(
+  File "/opt/conda/lib/python3.11/site-packages/huggingface_hub/file_download.py", line 593, in xet_get
+    with session.new_file_download_group(
+RuntimeError: Task error: File reconstruction error: IO Error: No space left on device (os error 28)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.11/site-packages/open_clip/factory.py", line 492, in create_model
+    checkpoint_path = download_pretrained(pretrained_cfg_for_tag, cache_dir=cache_dir)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/open_clip/pretrained.py", line 981, in download_pretrained
+    target = download_pretrained_from_hf(model_id, cache_dir=cache_dir)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/open_clip/pretrained.py", line 948, in download_pretrained_from_hf
+    raise FileNotFoundError(f"Failed to download file ({filename}) for {model_id}. Last error: {e}")
+FileNotFoundError: Failed to download file (open_clip_pytorch_model.bin) for timm/vit_large_patch14_clip_224.openai. Last error: Task error: File reconstruction error: IO Error: No space left on device (os error 28)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/ltc/final8/prep8.py", line 71, in safe
+    return fn()
+           ^^^^
+  File "/root/ltc/final8/prep8.py", line 263, in trashnet
+    def trashnet(): return hf_images("trashnet", "garythung/trashnet")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final8/prep8.py", line 234, in hf_images
+    return embed_images(name, blobs, [labs[i] for i in ok])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final8/prep8.py", line 216, in embed_images
+    return finish(name, clip_embed(ims), np.array([labs[i] for i in idx]), "image (CLIP)")
+                        ^^^^^^^^^^^^^^^
+  File "/root/ltc/final8/prep8.py", line 90, in clip_embed
+    m, _, pre = open_clip.create_model_and_transforms("ViT-L-14", pretrained="openai")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/open_clip/factory.py", line 1357, in create_model_and_transforms
+    model = create_model(
+            ^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/open_clip/factory.py", line 497, in create_model
+    raise RuntimeError(f"Failed to download weights for tag '{pretrained}': {e}")
+RuntimeError: Failed to download weights for tag 'openai': Failed to download file (open_clip_pytorch_model.bin) for timm/vit_large_patch14_clip_224.openai. Last error: Task error: File reconstruction error: IO Error: No space left on device (os error 28)
+  -> trashnet failed: trying reserve rsscn7
+  jonathan-roberts1/RSSCN7 revision None: TypeError('process() takes no keyword arguments')
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 1000 examples [00:00, 4006.10 examples/s]Generating train split: 2800 examples [00:00, 8079.98 examples/s]
+  jonathan-roberts1/RSSCN7: 2800 rows, columns ['image', 'label'] (revision refs/convert/parquet)
+FAILED rsscn7: IndexError('list index out of range')
+Traceback (most recent call last):
+  File "/root/ltc/final8/prep8.py", line 71, in safe
+    return fn()
+           ^^^^
+  File "/root/ltc/final8/prep8.py", line 278, in rsscn7
+    def rsscn7(): return hf_images("rsscn7", "jonathan-roberts1/RSSCN7")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final8/prep8.py", line 225, in hf_images
+    icol = [c for c, f in d.features.items() if isinstance(f, HFImage)][0]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+  -> trashnet failed: trying reserve siri_whu
+  jonathan-roberts1/SIRI-WHU revision None: TypeError('process() takes no keyword arguments')
+/opt/conda/lib/python3.11/site-packages/huggingface_hub/file_download.py:807: UserWarning: Not enough free disk space to download the file. The expected file size is: 147.70 MB. The target location /root/.cache/huggingface/hub/datasets--jonathan-roberts1--SIRI-WHU/blobs only has 99.91 MB free disk space.
+  warnings.warn(
+  jonathan-roberts1/SIRI-WHU revision refs/convert/parquet: RuntimeError('Task error: File reconstruction error: IO Error: No space left on device (os error 28)')
+FAILED siri_whu: RuntimeError('jonathan-roberts1/SIRI-WHU: not loadable')
+Traceback (most recent call last):
+  File "/root/ltc/final8/prep8.py", line 71, in safe
+    return fn()
+           ^^^^
+  File "/root/ltc/final8/prep8.py", line 279, in siri_whu
+    def siri_whu(): return hf_images("siri_whu", "jonathan-roberts1/SIRI-WHU")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final8/prep8.py", line 224, in hf_images
+    d = hf_load(repo, config, split)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final8/prep8.py", line 130, in hf_load
+    raise RuntimeError(f"{repo}: not loadable")
+RuntimeError: jonathan-roberts1/SIRI-WHU: not loadable
+  -> trashnet failed: trying reserve pacs_art_cartoon
+/opt/conda/lib/python3.11/site-packages/huggingface_hub/file_download.py:807: UserWarning: Not enough free disk space to download the file. The expected file size is: 191.40 MB. The target location /root/.cache/huggingface/hub/datasets--flwrlabs--pacs/blobs only has 99.94 MB free disk space.
+  warnings.warn(
+  flwrlabs/pacs revision None: RuntimeError('Task error: File reconstruction error: IO Error: No space left on device (os error 28)')
+/opt/conda/lib/python3.11/site-packages/huggingface_hub/file_download.py:807: UserWarning: Not enough free disk space to download the file. The expected file size is: 191.40 MB. The target location /root/.cache/huggingface/hub/datasets--flwrlabs--pacs/blobs only has 100.00 MB free disk space.
+  warnings.warn(
+  flwrlabs/pacs revision refs/convert/parquet: RuntimeError('Task error: File reconstruction error: IO Error: No space left on device (os error 28)')
+FAILED pacs_art_cartoon: RuntimeError('flwrlabs/pacs: not loadable')
+Traceback (most recent call last):
+  File "/root/ltc/final8/prep8.py", line 71, in safe
+    return fn()
+           ^^^^
+  File "/root/ltc/final8/prep8.py", line 283, in pacs_art_cartoon
+    d = hf_load("flwrlabs/pacs")
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final8/prep8.py", line 130, in hf_load
+    raise RuntimeError(f"{repo}: not loadable")
+RuntimeError: flwrlabs/pacs: not loadable
+  -> trashnet failed: trying reserve afhq
+  huggan/AFHQ revision None: OSError('Not enough disk space. Needed: 1.25 GiB (download: 695.45 MiB, generated: 683.80 MiB')
+/opt/conda/lib/python3.11/site-packages/huggingface_hub/file_download.py:807: UserWarning: Not enough free disk space to download the file. The expected file size is: 358.32 MB. The target location /root/.cache/huggingface/hub/datasets--huggan--AFHQ/blobs only has 99.98 MB free disk space.
+  warnings.warn(
+== done
