@@ -102,7 +102,8 @@ class S1:
             N = torch.sigmoid(nl[j]).float().cpu().numpy()
             lab = decode(P, N > 0.5)
             k = len(set(lab[lab >= 0].tolist())) or 1
-            out.append((lab, k, [k, P[off].mean(), P[off].std(), (N > 0.5).mean()]))
+            q = np.clip(P[off], 1e-6, 1 - 1e-6)   # 4th item (hybrid v2): mean binary entropy of the pair answers
+            out.append((lab, k, [k, P[off].mean(), P[off].std(), (N > 0.5).mean()], float(-(q * np.log(q) + (1 - q) * np.log(1 - q)).mean())))
         return out
 
 
