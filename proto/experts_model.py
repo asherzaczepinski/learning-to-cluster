@@ -77,7 +77,7 @@ def gmm_fits(x):
 def gmm_pairs(Rs, bic, T):
     """BIC-weighted average over k of 'same bell' probabilities: P = sum_k w_k R_k R_k^T. -> [B, n, n]."""
     w = torch.softmax(-(bic - bic.min(1, keepdim=True).values) / (2 * T), 1)      # [B, K]
-    R = torch.cat([R * w[:, j, None, None].sqrt() for j, R in enumerate(Rs)], -1)
+    R = torch.cat([R * w[:, j, None, None].clamp_min(1e-12).sqrt() for j, R in enumerate(Rs)], -1)   # sqrt'(0) = inf -> NaN grads (Dec 20)
     return (R @ R.transpose(1, 2)).clamp(1e-4, 1 - 1e-4)
 
 

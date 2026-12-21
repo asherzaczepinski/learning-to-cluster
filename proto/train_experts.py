@@ -60,22 +60,35 @@ def main():
     ap.add_argument("--workers", type=int, default=20)
     ap.add_argument("--init", default="ckpt_vbig_control_q2.pt")
     ap.add_argument("--out", default="ckpt_experts.pt")
+    ap.add_argument("--full", action="store_true", help="five experts + attention gate (experts_full.py) on the balanced mix (mix_balanced.py)")
+    ap.add_argument("--balance", type=float, default=0.01, help="small penalty that keeps every expert in use early on")
     args = ap.parse_args()
     torch.manual_seed(0)
-    model = ExpertsClusterer(load_conv(os.path.join(HERE, args.init), dev).train()).to(dev)
+    if args.full:
+        import mix_balanced  # noqa: F401  (installs the balanced mix)
+        from experts_full import NAMES, FullExperts
+
+        model = FullExperts(load_conv(os.path.join(HERE, args.init), dev).train()).to(dev)
+    else:
+        model = ExpertsClusterer(load_conv(os.path.join(HERE, args.init), dev).train()).to(dev)
     old = [p for n, p in model.named_parameters() if n.startswith("base.")]
     new = [p for n, p in model.named_parameters() if not n.startswith("base.")]
     opt = torch.optim.AdamW([{"params": old, "lr": args.lr, "base_lr": args.lr}, {"params": new, "lr": args.lr_new, "base_lr": args.lr_new}], weight_decay=0.01)
     print(f"device {dev} | EXPERTS model | params {sum(p.numel() for p in model.parameters()):,} (new {sum(p.numel() for p in new):,}) | batch {args.bs}", flush=True)
     dl = DataLoader(tv.Stream(args.bs, 23), batch_size=None, num_workers=args.workers, persistent_workers=True, prefetch_factor=4)
     vr = np.random.default_rng(909)
-    val = [tv.puzzle_batch(16, vr) for _ in range(8)]
+    if args.full:
+        import mix_balanced as mb
+
+        val = [(fam,) + mb.family_batch(fam, 8, vr) for fam in range(len(mb.FAMILIES)) for _ in range(2)]
+    else:
+        val = [(0,) + tv.puzzle_batch(16, vr) for _ in range(8)]
     t0, step, ema, best = time.time(), 0, None, float("inf")
     budget = args.minutes * 60
     marks = {f"_q{k}": k * budget / 4 for k in (1, 2, 3)}
 
     def save(path):
-        torch.save({"model": model.state_dict(), "experts": True, "init": args.init, "step": step, "elapsed_min": (time.time() - t0) / 60}, path)
+        torch.save({"model": model.state_dict(), "experts": "full" if args.full else True, "init": args.init, "step": step, "elapsed_min": (time.time() - t0) / 60}, path)
 
     def run(xp, c):
         f = torch.full(xp.shape[:2], float(c), device=xp.device)
@@ -90,8 +103,14 @@ def main():
         xp, yp = xp.to(dev), yp.to(dev)
         model.train()
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=dev == "cuda"):
-            lg, nl = run(xp, int(c))
+            if args.full:
+                lg, nl, _, alpha = model(xp, torch.full(xp.shape[:2], float(int(c)), device=dev), parts=True)
+            else:
+                lg, nl = run(xp, int(c))
         loss, lp, _ = loss_fn(lg.float(), nl.float(), yp)
+        if args.full:   # Switch-Transformer-style balance term: 1 when the experts share evenly
+            share = alpha.mean((0, 2, 3))
+            loss = loss + args.balance * len(share) * (share ** 2).sum()
         opt.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -107,12 +126,27 @@ def main():
             model.eval()
             vls, gs = [], []
             with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16, enabled=dev == "cuda"):
-                for a, b, _, cc in val:
+                fam_share = {}
+                for fam, a, b, _, cc in val:
                     xa = torch.from_numpy(a).to(dev)
                     lgv, nlv, _, gv = model(xa, torch.full(xa.shape[:2], float(cc), device=dev), parts=True)
                     vls.append(loss_fn(lgv.float(), nlv.float(), torch.from_numpy(b).to(dev))[1])
-                    gs.append(gv.float().mean().item())
+                    if args.full:
+                        fam_share.setdefault(fam, []).append(gv.float().mean((0, 2, 3)).cpu().numpy())
+                    else:
+                        gs.append(gv.float().mean().item())
             vl = float(np.mean(vls))
+            if args.full:
+                print(f"step {step:6d}  {el / 60:5.1f} min  train {ema:.4f}  val {vl:.4f}", flush=True)
+                if step % 500 == 0:
+                    for fam, sh in fam_share.items():
+                        sh = np.mean(sh, 0)
+                        print(f"     {mb.FAMILIES[fam]:<7} trusts " + "  ".join(f"{NAMES[e]} {sh[e]:.2f}" for e in np.argsort(-sh)), flush=True)
+                save(os.path.join(HERE, args.out))
+                if vl < best:
+                    best = vl
+                    save(os.path.join(HERE, args.out.replace(".pt", "_best.pt")))
+                continue
             print(f"step {step:6d}  {el / 60:5.1f} min  train {ema:.4f}  val {vl:.4f}  mean gate (share given to shapes) {np.mean(gs):.2f}"
                   f"  weights {' '.join(f'{v:+.2f}' for v in model.w.tolist())}  T {model.logT.exp().item():.2f}", flush=True)
             save(os.path.join(HERE, args.out))
@@ -123,8 +157,31 @@ def main():
     print(f"done: {step} steps in {(time.time() - t0) / 60:.1f} min", flush=True)
 
 
+def smoke_full():
+    """Each fixed expert alone on each practice family (2 puzzles each), and how long the experts take."""
+    from sklearn.metrics import adjusted_rand_score
+
+    import mix_balanced as mb
+    from experts_full import NAMES, fixed_experts
+
+    r = np.random.default_rng(7)
+    for fam in range(len(mb.FAMILIES)):
+        xp, yp, _, c = mb.family_batch(fam, 2, r)
+        t0 = time.time()
+        Ps = fixed_experts(torch.from_numpy(xp).to(dev), torch.tensor(1.0, device=dev))
+        torch.cuda.synchronize()
+        dt = time.time() - t0
+        row = []
+        for e, P in enumerate(Ps):
+            a = [adjusted_rand_score(yp[j][yp[j] >= 0], decode(P[j].cpu().numpy(), np.zeros(xp.shape[1], bool))[yp[j] >= 0]) for j in range(2)]
+            row.append(f"{NAMES[e + 1]} {np.mean(a):.2f}")
+        print(f"{mb.FAMILIES[fam]:<8} n {xp.shape[1]} true k {len(set(yp[0][yp[0] >= 0].tolist()))} | " + "  ".join(row) + f" | experts {dt:.2f}s for 2", flush=True)
+
+
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["smoke"]:
+    if sys.argv[1:2] == ["smoke_full"]:
+        smoke_full()
+    elif sys.argv[1:2] == ["smoke"]:
         smoke()
     else:
         main()

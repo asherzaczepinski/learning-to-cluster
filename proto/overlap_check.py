@@ -31,9 +31,18 @@ class ExpertsRunner:
     """Same interface as blur_picker.S1 for the two-experts model; gmm_only -> its GMM block alone (BIC-weighted)."""
 
     def __init__(self, ck, gmm_only):
-        from experts_model import load_experts
+        import torch
 
-        self.m, self.gmm_only = load_experts(os.path.join(HERE, ck), bp.DEV), gmm_only
+        self.full = torch.load(os.path.join(HERE, ck), map_location="cpu").get("experts") == "full"
+        if self.full:
+            from experts_full import load_full
+
+            self.m = load_full(os.path.join(HERE, ck), bp.DEV)
+        else:
+            from experts_model import load_experts
+
+            self.m = load_experts(os.path.join(HERE, ck), bp.DEV)
+        self.gmm_only = gmm_only   # two-experts: True = GMM block; full: None = whole model, e = that expert alone
 
     def __call__(self, zs):
         import torch
@@ -48,8 +57,12 @@ class ExpertsRunner:
             t = torch.from_numpy(x).to(bp.DEV)
             with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
                 lg, nl, Pg, _ = self.m(t, torch.ones(t.shape[:2], device=bp.DEV), parts=True)
-            P = (Pg if self.gmm_only else torch.sigmoid(lg.float()))[0].float().cpu().numpy()
-            noise = np.zeros(len(z), bool) if self.gmm_only else torch.sigmoid(nl[0].float()).cpu().numpy() > 0.5
+            alone = (self.gmm_only is not None) if self.full else bool(self.gmm_only)
+            if self.full:
+                P = (Pg[:, self.gmm_only] if alone else torch.sigmoid(lg.float()))[0].float().cpu().numpy()
+            else:
+                P = (Pg if alone else torch.sigmoid(lg.float()))[0].float().cpu().numpy()
+            noise = np.zeros(len(z), bool) if alone else torch.sigmoid(nl[0].float()).cpu().numpy() > 0.5
             lab = decode(P, noise)
             out.append((lab, len(set(lab[lab >= 0].tolist())) or 1, None, None))
         return out
@@ -94,7 +107,15 @@ def main():
             continue
         import torch
 
-        if torch.load(os.path.join(HERE, ck), map_location="cpu").get("experts"):   # two-experts model
+        kind = torch.load(os.path.join(HERE, ck), map_location="cpu").get("experts")
+        if kind == "full":   # five experts + attention gate; each fixed expert alone once (they do not learn)
+            from experts_full import NAMES
+
+            runs = {ck: ExpertsRunner(ck, None)}
+            if not any(m.startswith("expert alone") for m in res):
+                for e in range(1, len(NAMES)):
+                    runs[f"expert alone: {NAMES[e]}"] = ExpertsRunner(ck, e)
+        elif kind:   # two-experts model
             runs = {ck: ExpertsRunner(ck, False)}
             if not any(m.startswith("GMM block") for m in res):
                 runs[f"GMM block alone ({ck})"] = ExpertsRunner(ck, True)
@@ -116,7 +137,7 @@ def main():
         ratio = float(np.median([v[2] / truek[n] for n, v in r.items() if v[0] == "real"]))
         summ[m] = s
         L.append(f"| {m} | {s['real']:.3f} | {s['shapes']:.3f} | {s['dev']:.3f} | {ratio:.2f} |")
-    news = [m for m in res if m not in ("GMM + BIC", "ckpt_vbig_control_q2.pt") and not m.startswith("GMM block")]
+    news = [m for m in res if m not in ("GMM + BIC", "ckpt_vbig_control_q2.pt") and not m.startswith(("GMM block", "expert alone"))]
     if news and "ckpt_vbig_control_q2.pt" in summ:
         best = max(news, key=lambda m: summ[m]["real"] + summ[m]["shapes"])
         ok = summ[best]["real"] >= summ["GMM + BIC"]["real"] - 0.03 and summ[best]["shapes"] >= summ["ckpt_vbig_control_q2.pt"]["shapes"] - 0.03
