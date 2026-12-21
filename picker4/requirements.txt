@@ -1,0 +1,5 @@
+# Picker v4 + test 9 (PLAN.md 7.5): the same versions for practice and test. torch stays the image's 2.5.1+cu124.
+scikit-learn==1.6.1
+umap-learn==0.5.7
+leidenalg==0.10.2
+igraph==0.11.8

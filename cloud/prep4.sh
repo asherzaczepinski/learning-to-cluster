@@ -1,17 +1,19 @@
 #!/bin/bash
-# Test 4 data preparation (Dec 20): R env for the Bioconductor datasets, then prep_r.R, then prep.py (CLIP + text
-# embeddings on the GPU). Produces final4/data/*.npz, manifest.json, failed.txt and final4/FROZEN_SHA256.txt.
-cd /root/ltc/final4
-LOG=/root/ltc/final4/prep_log.txt
+# Runs ON the rented GPU (picker4/PLAN.md 2): the practice half of the split, embedded 3 ways each.
+# Test 8's fixes kept: open_clip without deps (torch must not move), batch decoding, caches cleared between sets.
+cd /root/ltc/picker4
+ulimit -n 65536
+LOG=/root/ltc/picker4/prep_log.txt
 : > $LOG
-echo "== $(date -u +%H:%M) conda R env" >> $LOG
-conda create -y -q -n rbio -c conda-forge -c bioconda r-base bioconductor-hdcytodata bioconductor-duoclustering2018 \
-  bioconductor-scrnaseq r-data.table r-matrix >> $LOG 2>&1 || echo "conda R env FAILED" >> $LOG
-echo "== $(date -u +%H:%M) R export" >> $LOG
-conda run -n rbio Rscript prep_r.R >> $LOG 2>&1 || echo "R part exited with an error" >> $LOG
-echo "== $(date -u +%H:%M) python packages" >> $LOG
-pip install -q open_clip_torch sentence-transformers datasets pandas scipy scikit-learn >> $LOG 2>&1
-echo "== $(date -u +%H:%M) python build" >> $LOG
-python prep.py >> $LOG 2>&1
-echo "== $(date -u +%H:%M) done" >> $LOG
+TV=$(python -c "import torch; print(torch.__version__)")
+pip install -q --no-deps open_clip_torch timm ftfy >> $LOG 2>&1
+pip install -q regex wcwidth datasets pandas scipy scikit-learn certifi ucimlrepo sentence-transformers >> $LOG 2>&1
+python -c "import torch, open_clip, transformers, sentence_transformers; assert torch.__version__ == '$TV', torch.__version__; assert torch.cuda.is_available(); print('torch', torch.__version__, 'ok')" >> $LOG 2>&1 \
+  && python -X faulthandler prep4.py >> $LOG 2>&1
+echo "== done (exit $?)" >> $LOG
+# then the v4 smoke run (timing of all 11 options) on the same box, so the big run can be quoted before renting it
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1
+mkdir -p results; touch smoke_log.txt
+pip install -q -r requirements.txt > results/pip_log.txt 2>&1
+python -c "import torch; assert torch.__version__ == '$TV'" && python pick4.py smoke > smoke_log.txt 2>&1
 touch /root/DONE2
