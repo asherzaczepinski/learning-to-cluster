@@ -1,0 +1,57 @@
+# Asher's hard picker (Dec 21): look at the data, pick ONE method, use its answer as is
+
+No mixing, no blending (temperature 0): for each dataset the picker predicts how well each method will do and uses
+the answer of the one it predicts best. Written before any code runs; the gate below is fixed now.
+
+## Options (each run on the same 800-point sample)
+1. **GMM** = GMM + BIC exactly as the baseline (proto/hybrid.py gmm_fit, sklearn).
+2. **SPHERE** = the same GMM + BIC on the directions of the points from their centre (cosine geometry).
+3. **HDBSCAN** (min_cluster_size 10, as tests 4-7).
+4. **SHAPES** = the shape transformer alone (ckpt_vbig_control_q2.pt, as "OLD MODEL" in test 7).
+5. **GRAPH** = communities of the 15-nearest-neighbour graph (8-step random walks), decoded like the model.
+The real sklearn GMM is an option, not the model's broken copy (proto/results/bells_check.md).
+Test 7, perfect pick among these: real 0.342 vs GMM 0.256; shapes 0.916 vs GMM 0.651.
+
+## Practice problems (all spent or training data; none can be used by test 8)
+- The 59 real sets of tests 4-7: 3 samples of the WHOLE set when it has at most 20 groups (exactly the test setup),
+  plus 24 problems each made from a random 2-20 of its groups (up to 5,000 points, z-scored again).
+- The 71 dev sets: the whole set + 4 group subsets each.
+- The 618 training-pool OpenML tables: one problem each (a random 2-20 of the groups if more than 20).
+- 600 fresh synthetic shape problems (convention.sample, seeds 20000+).
+
+## Clues the picker sees (no labels, ever: the clue code never receives y)
+Per method: groups found, largest group's share, noise share, silhouette, and STABILITY (the method rerun on 500 of
+the 800 points: does it give the same answer on them?). Between methods: agreement (ARI) for all 10 pairs. Data:
+features, size, spread over the top 3 directions, GMM's fit signals, the shape model's pair statistics.
+
+## Picker
+One gradient-boosted regressor per method predicts (that method's ARI) minus (the average of all five); the pick is
+the largest prediction (argmax). Settings fixed now (300 trees, rate 0.05, min leaf 20), no tuning.
+
+## Gate (fixed now): honest estimate by leave-FAMILY-out cross-validation (5 folds)
+Families keep related data together (CIFAR-10 with CIFAR-100; ImageNet subsets; digit sets; single-cell; cytometry;
+news text; Stack sites; COIL; each pool table and synthetic problem is its own family).
+Scored on the held-out WHOLE real sets (the test-like problems), mean per set, paired bootstrap over sets (4,000,
+seed 0): **pass if picker minus GMM has its whole 95% interval above 0, and the picker is not below GMM on held-out
+synthetic shapes.** Only a pass justifies test 8 (fresh data, pre-registered as before).
+
+## Pre-mortem: what could go wrong, and what this plan does about it
+1. *Memorizing datasets.* Subsets of one dataset share points; held-out scores would be inflated. -> Folds split by
+   family, never by problem.
+2. *Big sources dominate.* 25 problems from CIFAR outweigh one table. -> The gate scores whole sets, one vote each.
+3. *Practice unlike the test.* Earlier pickers learned on synthetic puzzles and tables, then met embeddings (tests 4-5
+   lost to GMM). -> Most practice problems now come from real image / text / cell embeddings.
+4. *Group subsets look different from real sets.* PCA was fitted on the whole set, so a subset's groups use less of
+   the 16 directions. -> The whole-set problems are in the mix and are what the gate scores.
+5. *Labels leaking into clues.* -> The clue function takes only the sample and the methods' answers; the true number
+   of groups is never a clue.
+6. *Ties and noise targets.* On emotion / imdb every method scores ~0; a "who won" label is noise there. ->
+   Regression on each method's score relative to the others: ties cost nothing.
+7. *Tuning on the CV numbers until something passes* (the dev-data trap of test 7). -> Settings and gate fixed here;
+   any later change is logged in this file before rerunning.
+8. *Test 8 contamination.* -> Every source above is listed in practice_sources.json; test 8 may use none of them,
+   nor near relatives (same images, same corpus).
+9. *Ops.* GPU + worker processes: the worker pool starts before CUDA. Upload only the two checkpoints needed (not
+   6.5 GB). Data saved every batch and a time budget, so a cut-off run still leaves results. Smoke test of 6
+   problems with timing before the full run. Box deleted after a verified pull.
+10. *Cost.* Estimate before the run from the smoke timing; 2,941 problems (150 whole real, 1,218 real subsets, 71 + 284 dev, 618 pool, 600 synthetic; 1,326 families), ~30-40 min on 24 cores + one GPU.
