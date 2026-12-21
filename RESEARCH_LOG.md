@@ -602,3 +602,10 @@ H2 better than GMM on shapes: +0.235 [+0.147, +0.323] BETTER (0.855 vs 0.619); H
 Switch kept GMM on 9/11 real sets (ties); chose ours on rice (0.423 vs 0.309) and kumar2014 (0.143 vs 0.797: the one
 bad call that decides the average). Hybrid vs ours alone on real: 0.163 vs 0.077; vs TabClustPFN 0.149, HDBSCAN 0.117.
 All methods low on real (most sets have 43-102 groups). Paper: Section 8, title "Five Pre-Registered Evaluations".
+
+### Dec 20 ~19:35 SIXTH PRE-REGISTERED TEST: hybrid replication (final6/; list 894d3a4, plan 21faa95)
+12 real datasets with 2-20 groups (stoeckius and wos dropped before the run) + 40 fresh shapes. Primary = hybrid v1
+(dev 0.656 > v2 0.648). H1 not shown, H3 WORSE: -0.043 [-0.099, -0.004] on real (0.163 vs GMM 0.206); H2 better
++0.291 [+0.198, +0.380] on shapes (0.827 vs 0.536). v2: real 0.168, shapes 0.830. Costly switches to ours on
+forest_type (0.095 vs 0.391), sdss (0.000 vs 0.147), raisin, avila. Conclusion over tests 5-6: on real data always
+use GMM; our models for shape-like data. Paper: replication paragraph in Section 8; title "Six".
