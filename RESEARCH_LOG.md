@@ -593,3 +593,12 @@ points + NN, ARI on all points. OURS = blur + method picker on ckpt_vbig_control
 By field: cytometry TabClustPFN 0.677 best; scRNA GMM 0.698; images HDBSCAN 0.540 / ours 0.529 (TabClustPFN 0.203);
 text GMM 0.358. Main model alone 0.256 -> with picker 0.418. Biggest losses: BBC News 0.017 (GMM 0.574), EuroSAT
 0.028 (0.242). Paper: new Section 7, title "Four Pre-Registered Evaluations", conclusion rewritten.
+
+### Dec 20 ~18:45 FIFTH PRE-REGISTERED TEST: GMM-first hybrid (final5/; data list 2b4836c, plan 3f11f6f, data 2f2060b)
+Hybrid = GMM + BIC and the test-4 method on the same sample; a gradient-boosted switch (trained on the training pool +
+fresh synthetic, 240 problems) keeps ours only if it predicts ours is better. Dev: 0.656 vs ours 0.645 vs GMM 0.499.
+Test 5 (11 real + 40 fresh synthetic shapes): H1 not worse than GMM on real: -0.049 [-0.178, +0.031] NOT SHOWN;
+H2 better than GMM on shapes: +0.235 [+0.147, +0.323] BETTER (0.855 vs 0.619); H3 n.s. Claim (H1 and H2) not met.
+Switch kept GMM on 9/11 real sets (ties); chose ours on rice (0.423 vs 0.309) and kumar2014 (0.143 vs 0.797: the one
+bad call that decides the average). Hybrid vs ours alone on real: 0.163 vs 0.077; vs TabClustPFN 0.149, HDBSCAN 0.117.
+All methods low on real (most sets have 43-102 groups). Paper: Section 8, title "Five Pre-Registered Evaluations".

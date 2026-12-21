@@ -10,7 +10,7 @@
 \captionsetup{font=small}
 \emergencystretch=2em
 
-\title{Learning What a Cluster Is:\\Four Pre-Registered Evaluations of an Amortized Clusterer with a Definition Switch}
+\title{Learning What a Cluster Is:\\Five Pre-Registered Evaluations of an Amortized Clusterer with a Definition Switch}
 \author{Asher Zaczepinski\\\small{(affiliation)}}
 \date{December 2026}
 
@@ -21,7 +21,7 @@
 Amortized clusterers, networks trained on synthetic datasets that cluster new data in one forward pass, are usually
 evaluated on benchmarks their authors have already seen. We train transformers that predict same-cluster probabilities
 for every pair of points in 2 to 16 dimensions, add a one-bit definition switch (whether touching regions count as one
-cluster or several), and evaluate them in four pre-registered tests, each freezing the model, its decoding, untouched
+cluster or several), and evaluate them in five pre-registered tests, each freezing the model, its decoding, untouched
 test data and the hypotheses before any run. In the first (primary group: 47 real datasets), a 6.5M-parameter model
 beat HDBSCAN (adjusted Rand index 0.416 vs 0.331; difference $+0.084$, 95\% CI $[+0.010, +0.162]$) and Cluster-PFN,
 and tied TabClustPFN and a Gaussian mixture chosen by BIC. In the second (99 new datasets in 66 families), an ensemble
@@ -31,9 +31,10 @@ $[-0.005, +0.045]$). 72 of these 99 datasets are artificial shape benchmarks tha
 datasets the ensemble beats HDBSCAN but ties the Gaussian mixture and TabClustPFN. Given the true number of clusters
 it was the most accurate method in the second test, but not in the first, where $k$-means led on tabular data. Unlike
 the learned competitors our models can answer ``one cluster'' (92\% of fresh single-cluster datasets, against 48\% for
-HDBSCAN). On full datasets of up to a million points (third test), 400 sampled points with nearest-neighbour
-labelling tied HDBSCAN at a fraction of its time. On 19 real datasets from four new fields (fourth test), a
-per-dataset blur and method picker beat HDBSCAN and tied TabClustPFN but lost to the Gaussian mixture.
+HDBSCAN). At up to a million points (third test), 400 sampled points with nearest-neighbour labelling tied
+HDBSCAN, far faster. On 19 real datasets from four new fields (fourth test), a
+per-dataset blur and method picker beat HDBSCAN and tied TabClustPFN but lost to the Gaussian mixture; a fifth
+test found a mixture-first hybrid far better than the mixture on fresh shapes, but not shown to match it on real data.
 \end{abstract}
 
 \section{Introduction}
@@ -51,7 +52,7 @@ at? Clustering papers usually tune on the same public benchmarks they report, an
 design choices made after looking at results can decide the comparison.
 
 We address the first question with a \emph{definition switch}, one input bit that selects between two labelling
-conventions, and the second with four \emph{pre-registered} evaluations: each time, the model, its decoding, the test
+conventions, and the second with five \emph{pre-registered} evaluations: each time, the model, its decoding, the test
 datasets and the hypotheses were frozen and committed to a public repository before any model or baseline was run on
 the test data, and every competitor was run on identical subsamples. The second test, on 99 datasets gathered after
 the first, checks whether the first result holds up and whether the improvements we made in between are real. The third
@@ -62,14 +63,16 @@ on real data only, from four fields none of the methods had been evaluated on.
 \begin{enumerate}
 \item \textbf{A universal pairwise clusterer with a definition switch} for 2--16 features
 (Section~\ref{sec:method}), trained only on synthetic problems.
-\item \textbf{Four pre-registered evaluations} against HDBSCAN, a Gaussian mixture with BIC, given-$K$ methods and
+\item \textbf{Five pre-registered evaluations} against HDBSCAN, a Gaussian mixture with BIC, given-$K$ methods and
 published learned clusterers. In the first (193 datasets, Section~\ref{sec:prereg}) the model significantly beats
 HDBSCAN and Cluster-PFN and ties TabClustPFN; in the second (99 new datasets, Section~\ref{sec:prereg2}) an ensemble
 significantly beats HDBSCAN, the Gaussian mixture and TabClustPFN, but not the first model. We report where each
 loses, including that the second test is dominated by artificial shape benchmarks. In the third (31 full datasets
 of up to a million points, Section~\ref{sec:size}) no method is significantly better than HDBSCAN; ours are much
 faster. In the fourth (19 real datasets from cytometry, single-cell RNA-seq and image and text embeddings,
-Section~\ref{sec:prereg4}) our best method beats HDBSCAN, ties TabClustPFN and loses to the Gaussian mixture.
+Section~\ref{sec:prereg4}) our best method beats HDBSCAN, ties TabClustPFN and loses to the Gaussian mixture. In the
+fifth (Section~\ref{sec:prereg5}) a mixture-first hybrid beats the mixture on fresh shapes but is not shown to match it
+on new real data.
 \item \textbf{A capability the learned competitors lack}: answering ``there is only one cluster
 (Section~\ref{sec:onecluster}).
 \end{enumerate}
@@ -497,6 +500,44 @@ found our models better than HDBSCAN and, in the second, than GMM and TabClustPF
 advantage over HDBSCAN remains, but the Gaussian mixture is better. Learned clusterers trained on synthetic data
 inherit their prior: ours suits shapes, TabClustPFN suits cytometry, and neither is a safe default for embeddings.
 
+\section{Fifth pre-registered test: a Gaussian-mixture-first hybrid}\label{sec:prereg5}
+
+The fourth test suggested combining the two families: the Gaussian mixture where groups are blob-like, our method
+where they are shapes. The \emph{hybrid} runs GMM + BIC and the fourth test's method on the same sample, and a
+gradient-boosted switch keeps our answer only when it predicts it will be more accurate; its inputs need no labels
+(size, the mixture's fit and confidence, how non-Gaussian its components are, our method's own signals, and how much
+the two answers agree). The switch was trained on real datasets from the training pool and on fresh synthetic shapes,
+never on development or test data. On the development set the hybrid scored 0.656, against 0.645 for our method alone
+($+0.011$ $[+0.001, +0.025]$) and 0.499 for the mixture.
+
+\paragraph{Protocol.} New data, frozen before the hybrid existed: 11 real datasets not used before (CLIP embeddings of
+COIL-100, GTSRB, Caltech-101, Food-101 and Flowers-102; sentence embeddings of 20 Newsgroups and the first MTEB Reddit
+and StackExchange clustering sets; Kumar 2014 single-cell; ISOLET; Rice) and 40 synthetic shape datasets from seeds
+never used before. Samples, scoring and the bootstrap as in the fourth test, each dataset its own family.
+\textbf{H1}: on real data the hybrid is not worse than the mixture (the lower end of the 95\% interval of the
+difference above $-0.05$); \textbf{H2}: on fresh shapes it is better; \textbf{H3}: on real data it is better. The
+claim ``as good as the Gaussian mixture on real data and better on shapes'' required H1 and H2.
+
+\begin{table}[htbp]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrl}\toprule
+ & Question & Hybrid vs GMM & Difference [95\% CI] & Verdict \\\midrule
+H1 & not worse on real data (11) & 0.163 vs 0.212 & $-0.049$ $[-0.178, +0.031]$ & not shown \\
+H2 & better on fresh shapes (40) & 0.855 vs 0.619 & $+0.235$ $[+0.147, +0.323]$ & \textbf{better} \\
+H3 & better on real data (11) & 0.163 vs 0.212 & $-0.049$ $[-0.178, +0.031]$ & not significant \\\bottomrule
+\end{tabular}
+\caption{Fifth test. Secondary, mean ARI on real data / shapes: our method alone 0.077 / 0.865, TabClustPFN
+0.149 / 0.539, HDBSCAN 0.117 / 0.741.}\label{tab:hyp5}
+\end{table}
+
+\paragraph{Results.} The hybrid is far better than the mixture on fresh shapes (H2), but H1 is not shown, so the claim
+is not met (Table~\ref{tab:hyp5}). On nine of the eleven real datasets the switch kept the mixture's answer in all
+three samples, matching it exactly; it chose our method on Rice (0.423 against 0.309) and on Kumar 2014, a 246-cell
+dataset, where it was wrong (0.143 against 0.797); that single dataset decides the average. The switch did rescue our
+method on real data (0.077 alone, 0.163 in the hybrid), and the hybrid is the most accurate method on shapes and ahead
+of TabClustPFN and HDBSCAN on both groups. All methods score low on these real datasets, most of which have 43 to 102
+groups, more than the mixture (at most 10 components) or our models handle well.
+
 \section{Limitations}
 Synthetic priors encode a definition of ``cluster''; benchmarks disagree on whether overlapping Gaussians are one
 cluster or several, and our results depend on that choice (the switch makes it explicit but does not remove it). The
@@ -504,7 +545,8 @@ first test's win over HDBSCAN was modest ($+0.084$, interval from $+0.010$) and 
 features. The second test's wins are larger, but 72 of its 99 datasets are artificial shape benchmarks close to our
 prior, and it has only 10 real datasets; on real data, in both tests, our models tie the Gaussian mixture and
 TabClustPFN rather than beat them, and on real data from four new fields (fourth test) the Gaussian mixture is
-significantly better than our best method. The second test did not show that the ensemble is better than the first model
+significantly better than our best method; in the fifth test a hybrid that defers to the mixture was not shown
+to match it on real data, because its switch failed on one small dataset. The second test did not show that the ensemble is better than the first model
 (H4). The ensemble is costly: seven networks (60.6M parameters) run on 8 views each, 56 forward passes per dataset.
 The first two tests use subsamples of at most 400 points. On full datasets (Section~\ref{sec:size}) our best route
 to scale, a 400-point sample with nearest-neighbour labelling, only ties HDBSCAN and loses data with many small
@@ -521,7 +563,8 @@ four new fields (the fourth test), the Gaussian mixture was significantly better
 TabClustPFN was tied with it. A learned clusterer's strengths follow its prior: shapes for ours, Gaussian-like
 cytometry for TabClustPFN, and neither is a safe default for high-dimensional embeddings, where a well-specified
 Gaussian mixture remains hard to beat. Choosing the blur and the method per dataset helped most among the variants we
-tried, but did not close that gap. The models can also report that data contain a single cluster, which the learned
+tried, but did not close that gap, and deferring to the mixture when the data look Gaussian (the fifth test) kept a
+large advantage on shapes without yet being shown to match the mixture on real data. The models can also report that data contain a single cluster, which the learned
 competitors cannot. Pre-registration made each of these conclusions, including the unfavourable ones, possible to
 state with confidence.
 
