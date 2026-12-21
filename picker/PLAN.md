@@ -85,3 +85,8 @@ is for: real and dev problems 1, synthetic 0.5, pool tables 0.25 (all methods sc
 and switch only when another method is predicted better by more than 0.05. Same problems, folds and settings as v2;
 margins 0.02 / 0.1 reported for sensitivity only. Adoption rule: v3 ("both") replaces v2 for the next test only if it
 passes the gate and beats v2 on the held-out whole real sets. Test 8 stays on v2 (frozen in final8/).
+
+## v3 result (results/cv_v3.md): NOT adopted, v2 stays
+Whole real sets: v2 0.410 | weights only 0.405 | GMM default only 0.398 | both 0.405 (v3 - v2 -0.005 [-0.016, +0.005]).
+Neither idea helped; the worst loss (rt_iot, -0.39 vs GMM) is unchanged because the picker is confidently wrong there,
+so a 0.05 margin does not stop it. The fix has to make the picker less wrong, not more cautious.
