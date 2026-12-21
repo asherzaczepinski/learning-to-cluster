@@ -1,0 +1,738 @@
+[
+ {
+  "name": "asirra_cats_dogs",
+  "kind": "image",
+  "family": "asirra",
+  "route": "hf_image",
+  "repo": "microsoft/cats_vs_dogs",
+  "label": "labels"
+ },
+ {
+  "name": "alzheimer_mri",
+  "kind": "image",
+  "family": "alzheimer_mri_kaggle",
+  "route": "hf_image",
+  "repo": "Falah/Alzheimer_MRI",
+  "label": "label"
+ },
+ {
+  "name": "malaria_cells",
+  "kind": "image",
+  "family": "nih_malaria",
+  "route": "hf_image",
+  "repo": "dpdl-benchmark/malaria",
+  "label": "label"
+ },
+ {
+  "name": "patch_camelyon",
+  "kind": "image",
+  "family": "camelyon",
+  "route": "hf_image",
+  "repo": "dpdl-benchmark/patch_camelyon",
+  "label": "label",
+  "split": "validation"
+ },
+ {
+  "name": "smallnorb",
+  "kind": "image",
+  "family": "norb",
+  "route": "hf_image",
+  "repo": "dpdl-benchmark/smallnorb",
+  "label": "label_category",
+  "image": "image"
+ },
+ {
+  "name": "rvl_cdip",
+  "kind": "image",
+  "family": "iit_cdip",
+  "route": "hf_image",
+  "repo": "chainyo/rvl-cdip",
+  "label": "label",
+  "split": "test"
+ },
+ {
+  "name": "cnmc_leukemia",
+  "kind": "image",
+  "family": "cnmc_2019",
+  "route": "hf_image",
+  "repo": "dwb2023/cnmc-leukemia-2019",
+  "label": "class_label"
+ },
+ {
+  "name": "large_scale_fish",
+  "kind": "image",
+  "family": "izmir_fish",
+  "route": "hf_image",
+  "repo": "FriedParrot/a-large-scale-fish-dataset",
+  "label": "class_name"
+ },
+ {
+  "name": "kidney_ct",
+  "kind": "image",
+  "family": "kidney_ct_kaggle",
+  "route": "hf_image",
+  "repo": "mhmad240/kidney-ct-classification",
+  "label": "label"
+ },
+ {
+  "name": "human_action_images",
+  "kind": "image",
+  "family": "har_images_kaggle",
+  "route": "hf_image",
+  "repo": "Bingsu/Human_Action_Recognition",
+  "label": "labels",
+  "split": "train"
+ },
+ {
+  "name": "bdd100k_scene",
+  "kind": "image",
+  "family": "bdd100k",
+  "route": "hf_image",
+  "repo": "dronefreak/BDD100K-Scenario-Classification",
+  "label": "label",
+  "split": "train",
+  "min_count": 300,
+  "drop": [
+   "undefined"
+  ]
+ },
+ {
+  "name": "cretan_pollen",
+  "kind": "image",
+  "family": "cretan_pollen",
+  "route": "hf_image",
+  "repo": "dronefreak/Cretan-Pollen-CPD-1",
+  "label": "label",
+  "image": "image"
+ },
+ {
+  "name": "isiis_plankton",
+  "kind": "image",
+  "family": "isiis_plankton",
+  "route": "hf_image",
+  "repo": "dronefreak/ISIIS-Plankton-Luo2018",
+  "label": "group",
+  "min_count": 1000
+ },
+ {
+  "name": "manitoba_weeds",
+  "kind": "image",
+  "family": "manitoba_weeds",
+  "route": "hf_image",
+  "repo": "dronefreak/Manitoba-Weed-Seedlings",
+  "label": "label",
+  "split": "train"
+ },
+ {
+  "name": "plant_seedlings_aarhus",
+  "kind": "image",
+  "family": "aarhus_seedlings",
+  "route": "hf_image",
+  "repo": "Project-AgML/plant_seedlings_aarhus",
+  "label": "label"
+ },
+ {
+  "name": "sorghum_weeds",
+  "kind": "image",
+  "family": "agml_sorghum_weed",
+  "route": "hf_image",
+  "repo": "Project-AgML/sorghum_weed_classification",
+  "label": "label"
+ },
+ {
+  "name": "soybean_insects",
+  "kind": "image",
+  "family": "agml_soybean_insect",
+  "route": "hf_image",
+  "repo": "Project-AgML/soybean_insect_classification",
+  "label": "label"
+ },
+ {
+  "name": "vegetables_bd",
+  "kind": "image",
+  "family": "agml_vegetable_bd",
+  "route": "hf_image",
+  "repo": "Project-AgML/vegetable_classification_bangladesh",
+  "label": "label"
+ },
+ {
+  "name": "mh_weed16",
+  "kind": "image",
+  "family": "mh_weed16",
+  "route": "hf_image",
+  "repo": "Project-AgML/MH_Weed16_weed_variety_classification",
+  "label": "label"
+ },
+ {
+  "name": "rice_leaf_disease",
+  "kind": "image",
+  "family": "agml_rice_leaf",
+  "route": "hf_image",
+  "repo": "Project-AgML/rice_leaf_disease_classification",
+  "label": "label"
+ },
+ {
+  "name": "paddy_disease",
+  "kind": "image",
+  "family": "paddy_doctor",
+  "route": "hf_image",
+  "repo": "Project-AgML/paddy_disease_classification",
+  "label": "label"
+ },
+ {
+  "name": "ccmt_crop_pest",
+  "kind": "image",
+  "family": "ccmt_ghana",
+  "route": "hf_image",
+  "repo": "Project-AgML/crop_pest_disease_classification",
+  "label": "label",
+  "config": "raw"
+ },
+ {
+  "name": "fruitnet",
+  "kind": "image",
+  "family": "fruitnet",
+  "route": "hf_image",
+  "repo": "Project-AgML/FruitNet_quality_classification",
+  "label": "crop"
+ },
+ {
+  "name": "fresh_rotten_fruit",
+  "kind": "image",
+  "family": "agml_fresh_rotten",
+  "route": "hf_image",
+  "repo": "Project-AgML/fresh_rotten_fruit_classification",
+  "label": "fruit_type",
+  "config": "raw"
+ },
+ {
+  "name": "corn_leaf_disease",
+  "kind": "image",
+  "family": "plantvillage",
+  "route": "hf_image",
+  "repo": "Project-AgML/corn_maize_leaf_disease",
+  "label": "label"
+ },
+ {
+  "name": "canadian_cropland",
+  "kind": "image",
+  "family": "canadian_cropland",
+  "route": "hf_image",
+  "repo": "jonathan-roberts1/Canadian_Cropland",
+  "label": "label"
+ },
+ {
+  "name": "ustc_smoke_rs",
+  "kind": "image",
+  "family": "ustc_smokers",
+  "route": "hf_image",
+  "repo": "jonathan-roberts1/USTC_SmokeRS",
+  "label": "label"
+ },
+ {
+  "name": "sat6",
+  "kind": "image",
+  "family": "deepsat",
+  "route": "hf_image",
+  "repo": "jonathan-roberts1/SAT-6",
+  "label": "label"
+ },
+ {
+  "name": "nasc_tg2",
+  "kind": "image",
+  "family": "nasc_tg2",
+  "route": "hf_image",
+  "repo": "jonathan-roberts1/NaSC-TG2",
+  "label": "label"
+ },
+ {
+  "name": "rs_c11",
+  "kind": "image",
+  "family": "rs_c11",
+  "route": "hf_image",
+  "repo": "jonathan-roberts1/RS_C11",
+  "label": "label"
+ },
+ {
+  "name": "cerrado_scenes",
+  "kind": "image",
+  "family": "brazil_ufmg_scenes",
+  "route": "hf_image",
+  "repo": "jonathan-roberts1/Brazilian_Cerrado-Savanna_Scenes",
+  "label": "label"
+ },
+ {
+  "name": "rsi_cb256",
+  "kind": "image",
+  "family": "csu_rsi_cb",
+  "route": "hf_image",
+  "repo": "jonathan-roberts1/RSI-CB256",
+  "label": "label_1"
+ },
+ {
+  "name": "airbus_wind_turbines",
+  "kind": "image",
+  "family": "airbus_turbines",
+  "route": "hf_image",
+  "repo": "jonathan-roberts1/Airbus-Wind-Turbines-Patches",
+  "label": "label"
+ },
+ {
+  "name": "ships_in_satellite",
+  "kind": "image",
+  "family": "planet_ships",
+  "route": "hf_image",
+  "repo": "jonathan-roberts1/Ships-In-Satellite-Imagery",
+  "label": "label"
+ },
+ {
+  "name": "hurricane_damage",
+  "kind": "image",
+  "family": "hurricane_harvey",
+  "route": "hf_image",
+  "repo": "jonathan-roberts1/Satellite-Images-of-Hurricane-Damage",
+  "label": "label"
+ },
+ {
+  "name": "twitter_financial_topic",
+  "kind": "text",
+  "family": "twitter_fin_topic",
+  "route": "hf_text",
+  "repo": "zeroshot/twitter-financial-news-topic",
+  "text": "text",
+  "label": "label"
+ },
+ {
+  "name": "student_question_subject",
+  "kind": "text",
+  "family": "student_questions",
+  "route": "hf_text",
+  "repo": "SetFit/student-question-categories",
+  "text": "text",
+  "label": "label_text",
+  "split": "train"
+ },
+ {
+  "name": "clothing_review_department",
+  "kind": "text",
+  "family": "womens_clothing",
+  "route": "hf_text",
+  "repo": "saattrupdan/womens-clothing-ecommerce-reviews",
+  "text": "review_text",
+  "label": "department_name",
+  "split": "train",
+  "drop": [
+   "Trend"
+  ]
+ },
+ {
+  "name": "cfpb_complaint_product",
+  "kind": "text",
+  "family": "cfpb",
+  "route": "hf_text",
+  "repo": "milesbutler/consumer_complaints",
+  "text": "Consumer Complaint",
+  "label": "Product",
+  "min_count": 5000,
+  "merge_prefix": [
+   "Credit reporting",
+   "Credit card"
+  ]
+ },
+ {
+  "name": "mmlu_pro_category",
+  "kind": "text",
+  "family": "mmlu",
+  "route": "hf_text",
+  "repo": "TIGER-Lab/MMLU-Pro",
+  "text": "question",
+  "label": "category",
+  "split": "test"
+ },
+ {
+  "name": "competition_math_type",
+  "kind": "text",
+  "family": "hendrycks_math",
+  "route": "hf_text",
+  "repo": "qwedsacf/competition_math",
+  "text": "problem",
+  "label": "type"
+ },
+ {
+  "name": "medmcqa_subject",
+  "kind": "text",
+  "family": "medmcqa",
+  "route": "hf_text",
+  "repo": "openlifescienceai/medmcqa",
+  "text": "question",
+  "label": "subject_name",
+  "split": "train",
+  "drop": [
+   "Unknown"
+  ]
+ },
+ {
+  "name": "rosetta_code_language",
+  "kind": "text",
+  "family": "rosetta_code",
+  "route": "hf_text",
+  "repo": "christopher/rosetta-code",
+  "text": "code",
+  "label": "language_name",
+  "keep": [
+   "Python",
+   "Java",
+   "C",
+   "Go",
+   "Haskell",
+   "Kotlin",
+   "Perl",
+   "Julia",
+   "Raku",
+   "Ruby"
+  ]
+ },
+ {
+  "name": "drug_review_condition",
+  "kind": "text",
+  "family": "drugs_com",
+  "route": "hf_text",
+  "repo": "lewtun/drug-reviews",
+  "text": "review",
+  "label": "condition",
+  "split": "train",
+  "keep": [
+   "Birth Control",
+   "Depression",
+   "Anxiety",
+   "Acne",
+   "Bipolar Disorde",
+   "Insomnia",
+   "Obesity",
+   "ADHD",
+   "Diabetes, Type 2",
+   "High Blood Pressure"
+  ]
+ },
+ {
+  "name": "humaid_category",
+  "kind": "text",
+  "family": "humaid",
+  "route": "hf_text",
+  "repo": "QCRI/HumAID-all",
+  "text": "tweet_text",
+  "label": "class_label",
+  "split": "train",
+  "min_count": 1000
+ },
+ {
+  "name": "atis_intent",
+  "kind": "text",
+  "family": "atis",
+  "route": "hf_text",
+  "repo": "tuetschek/atis",
+  "text": "text",
+  "label": "intent",
+  "min_count": 100
+ },
+ {
+  "name": "biorxiv_subject",
+  "kind": "text",
+  "family": "openrxiv",
+  "route": "hf_text",
+  "repo": "mteb/biorxiv-clustering-p2p",
+  "text": "sentences",
+  "label": "labels",
+  "min_count": 1000
+ },
+ {
+  "name": "medrxiv_subject",
+  "kind": "text",
+  "family": "openrxiv",
+  "route": "hf_text",
+  "repo": "mteb/medrxiv-clustering-p2p",
+  "text": "sentences",
+  "label": "labels",
+  "min_count": 400
+ },
+ {
+  "name": "medquad_question_type",
+  "kind": "text",
+  "family": "medquad",
+  "route": "hf_text",
+  "repo": "lavita/MedQuAD",
+  "text": "question",
+  "label": "question_type",
+  "min_count": 1200
+ },
+ {
+  "name": "wine_variety",
+  "kind": "text",
+  "family": "wine_enthusiast",
+  "route": "hf_text",
+  "repo": "spawn99/wine-reviews",
+  "text": "description",
+  "label": "variety",
+  "split": "train",
+  "top_k": 10
+ },
+ {
+  "name": "play_store_genre",
+  "kind": "text",
+  "family": "gp_apps",
+  "route": "hf_text",
+  "repo": "Jl-wei/gp-app-description",
+  "text": "description",
+  "label": "genreId",
+  "min_count": 20000
+ },
+ {
+  "name": "scienceqa_topic",
+  "kind": "text",
+  "family": "scienceqa",
+  "route": "hf_text",
+  "repo": "derek-thomas/ScienceQA",
+  "text": "question",
+  "label": "topic",
+  "split": "train",
+  "min_count": 400
+ },
+ {
+  "name": "qanta_category",
+  "kind": "text",
+  "family": "qanta",
+  "route": "hf_text",
+  "repo": "community-datasets/qanta",
+  "text": "text",
+  "label": "category",
+  "config": "mode=full,char_skip=25",
+  "split": "guesstrain",
+  "min_count": 2000
+ },
+ {
+  "name": "mathqa_category",
+  "kind": "text",
+  "family": "mathqa",
+  "route": "hf_text",
+  "repo": "regisss/math_qa",
+  "text": "Problem",
+  "label": "category",
+  "split": "train"
+ },
+ {
+  "name": "headqa_category",
+  "kind": "text",
+  "family": "headqa",
+  "route": "hf_text",
+  "repo": "EleutherAI/headqa",
+  "text": "qtext",
+  "label": "category",
+  "config": "en"
+ },
+ {
+  "name": "guardian_section",
+  "kind": "text",
+  "family": "guardian",
+  "route": "hf_text",
+  "repo": "jeferal/the_guardian_news",
+  "text": "body",
+  "label": "section"
+ },
+ {
+  "name": "cnn_news_category",
+  "kind": "text",
+  "family": "cnn",
+  "route": "hf_text",
+  "repo": "AyoubChLin/CNN_News_Articles_2011-2022",
+  "text": "text",
+  "label": "label",
+  "split": "train"
+ },
+ {
+  "name": "hm_product_group",
+  "kind": "text",
+  "family": "hm_products",
+  "route": "hf_text",
+  "repo": "Qdrant/hm_ecommerce_products",
+  "text": "detail_desc",
+  "label": "product_group_name",
+  "min_count": 1000
+ },
+ {
+  "name": "djinni_job_category",
+  "kind": "text",
+  "family": "djinni",
+  "route": "hf_text",
+  "repo": "lang-uk/recruitment-dataset-job-descriptions-english",
+  "text": "Long Description",
+  "label": "Primary Keyword",
+  "min_count": 4000,
+  "drop": [
+   "Other"
+  ]
+ },
+ {
+  "name": "news_aggregator_uci",
+  "kind": "text",
+  "family": "uci_news_aggregator",
+  "route": "uci_news",
+  "url": "https://archive.ics.uci.edu/static/public/359/news+aggregator.zip"
+ },
+ {
+  "name": "nsf_directorate",
+  "kind": "text",
+  "family": "nsf_awards",
+  "route": "hf_text",
+  "repo": "davidheineman/nsf-awards",
+  "text": "awd_abstract_narration",
+  "label": "dir_abbr",
+  "keep": [
+   "MPS",
+   "GEO",
+   "BIO",
+   "ENG",
+   "CSE",
+   "EDU",
+   "SBE",
+   "TIP"
+  ]
+ },
+ {
+  "name": "gas_home_activity",
+  "kind": "table",
+  "family": "ucsd_gas_sensors",
+  "route": "table"
+ },
+ {
+  "name": "mhealth_activity",
+  "kind": "table",
+  "family": "mhealth",
+  "route": "table"
+ },
+ {
+  "name": "pamap2_activity",
+  "kind": "table",
+  "family": "pamap2",
+  "route": "table"
+ },
+ {
+  "name": "arem_activity",
+  "kind": "table",
+  "family": "arem",
+  "route": "table"
+ },
+ {
+  "name": "elderly_rfid_activity",
+  "kind": "table",
+  "family": "adelaide_rfid",
+  "route": "table"
+ },
+ {
+  "name": "person_localization",
+  "kind": "table",
+  "family": "jsi_localization",
+  "route": "table"
+ },
+ {
+  "name": "mocap_hand_postures",
+  "kind": "table",
+  "family": "mocap_hand",
+  "route": "table"
+ },
+ {
+  "name": "crowdsourced_landcover",
+  "kind": "table",
+  "family": "crowdsourced_mapping",
+  "route": "table"
+ },
+ {
+  "name": "fan_accelerometer",
+  "kind": "table",
+  "family": "fan_accel",
+  "route": "table"
+ },
+ {
+  "name": "uji_indoor_building",
+  "kind": "table",
+  "family": "ujiindoorloc",
+  "route": "table"
+ },
+ {
+  "name": "htru2_pulsars",
+  "kind": "table",
+  "family": "htru2",
+  "route": "table"
+ },
+ {
+  "name": "emg_gestures",
+  "kind": "table",
+  "family": "emg_lobov",
+  "route": "table"
+ },
+ {
+  "name": "hhar_activity",
+  "kind": "table",
+  "family": "hhar",
+  "route": "table"
+ },
+ {
+  "name": "nbaiot_traffic",
+  "kind": "table",
+  "family": "nbaiot",
+  "route": "table"
+ },
+ {
+  "name": "ucr_electric_devices",
+  "kind": "table",
+  "family": "uk_household_power",
+  "route": "table"
+ },
+ {
+  "name": "ucr_starlight",
+  "kind": "table",
+  "family": "starlight",
+  "route": "table"
+ },
+ {
+  "name": "ucr_ecg5000",
+  "kind": "table",
+  "family": "bidmc_ecg",
+  "route": "table"
+ },
+ {
+  "name": "ucr_insect_wingbeat",
+  "kind": "table",
+  "family": "ucr_keogh_lab",
+  "route": "table"
+ },
+ {
+  "name": "ucr_mixed_shapes",
+  "kind": "table",
+  "family": "ucr_keogh_lab",
+  "route": "table"
+ },
+ {
+  "name": "ucr_swedish_leaf",
+  "kind": "table",
+  "family": "swedish_leaf",
+  "route": "table"
+ },
+ {
+  "name": "ucr_symbols",
+  "kind": "table",
+  "family": "ucr_keogh_lab",
+  "route": "table"
+ },
+ {
+  "name": "ucr_uwave_gestures",
+  "kind": "table",
+  "family": "uwave",
+  "route": "table"
+ },
+ {
+  "name": "ucr_medical_images",
+  "kind": "table",
+  "family": "ucr_medical_images",
+  "route": "table"
+ }
+]

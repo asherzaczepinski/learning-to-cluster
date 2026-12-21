@@ -102,7 +102,77 @@ def _write(emb, X, y, kind):
     return m | {"emb": emb, "family": CUR["family"]}
 
 
-def embed_images(name, blobs, labs):
+def labels_kept(labs, c):
+    """candidates.json filters, fixed before the split (PLAN.md candidate decisions): merge_prefix, drop, keep,
+    min_count, top_k. -> (indices kept, labels)"""
+    from collections import Counter
+
+    labs = list(labs)
+    for pre in c.get("merge_prefix", []):
+        labs = [pre if str(l).startswith(pre) else l for l in labs]
+    ok = [i for i, l in enumerate(labs) if l not in ("None", "nan", "") and l not in c.get("drop", [])]
+    if c.get("keep"):
+        ok = [i for i in ok if labs[i] in c["keep"]]
+    cnt = Counter(labs[i] for i in ok)
+    if c.get("min_count"):
+        ok = [i for i in ok if cnt[labs[i]] >= c["min_count"]]
+    if c.get("top_k"):
+        top = {l for l, _ in cnt.most_common(c["top_k"])}
+        ok = [i for i in ok if labs[i] in top]
+    log(f"  labels kept: {len(ok)} of {len(labs)} rows, {len({labs[i] for i in ok})} groups "
+        f"{sorted(Counter(labs[i] for i in ok).items(), key=lambda t: -t[1])[:20]}")
+    return ok, labs
+
+
+def hf_texts_c(c, embs):
+    d = P.hf_load(c["repo"], c.get("config"), c.get("split"))
+    nm = P.label_names(d, c["label"])
+    texts = d[c["text"]]
+    ok, labs = labels_kept([str(nm(v)) if v is not None else "None" for v in d[c["label"]]], c)
+    ok = [i for i in ok if texts[i] is not None and str(texts[i]).strip()]   # empty texts dropped (decision 3)
+    return texts_out(c["name"], [str(texts[i]) for i in ok], [labs[i] for i in ok], embs)
+
+
+def texts_out(name, texts, labs, embs):
+    keep = P.dedup_keys([t.strip() for t in texts])
+    log(f"  {name}: {len(texts)} texts, {len(texts) - len(keep)} exact duplicates removed")
+    texts, labs = [texts[i] for i in keep], [labs[i] for i in keep]
+    idx = P.subset_idx(len(texts))
+    y = np.array([labs[i] for i in idx])
+    return [_write(e, text_feats(e, [texts[i] for i in idx]), y, f"text ({e})") for e in embs]
+
+
+def uci_news(c, embs):
+    """UCI 359 newsCorpora.csv: tab-separated, no header; ID, TITLE, URL, PUBLISHER, CATEGORY (b/t/e/m), ..."""
+    import io
+    import zipfile
+
+    import pandas as pd
+
+    z = zipfile.ZipFile(P.fetch(c["url"], "uci359.zip"))
+    df = pd.read_csv(io.BytesIO(z.read(next(n for n in z.namelist() if n.endswith("newsCorpora.csv")))), sep="\t",
+                     header=None, quoting=3, usecols=[1, 4], names=["title", "cat"])
+    ok, labs = labels_kept(df["cat"].astype(str).tolist(), c)
+    return texts_out(c["name"], [str(df["title"].iloc[i]) for i in ok], [labs[i] for i in ok], embs)
+
+
+def hf_images_c(c, embs):
+    """test 8's hf_images with: a named image column, the label filters, and the 30,000-row memory rule (decision 4)."""
+    from datasets import Image as HFImage
+
+    d = P.hf_load(c["repo"], c.get("config"), c.get("split"))
+    icol = c.get("image") or [k for k, f in d.features.items() if isinstance(f, HFImage)][0]
+    nm = P.label_names(d, c["label"])
+    ok, labs = labels_kept([str(nm(v)) if v is not None else "None" for v in d[c["label"]]], c)
+    if len(ok) > 30000:
+        ok = sorted(np.random.default_rng(6).permutation(ok)[:30000].tolist())
+    d = d.select(ok).cast_column(icol, HFImage(decode=False))
+    col = d[icol]
+    blobs = [r["bytes"] if r["bytes"] is not None else open(r["path"], "rb").read() for r in col]
+    return images_out(c["name"], blobs, [labs[i] for i in ok], embs)
+
+
+def images_out(name, blobs, labs, embs):
     import hashlib
 
     keep = P.dedup_keys([hashlib.sha1(b if isinstance(b, (bytes, bytearray)) else b.tobytes()).hexdigest() for b in blobs])
@@ -110,23 +180,7 @@ def embed_images(name, blobs, labs):
     blobs, labs = [blobs[i] for i in keep], [labs[i] for i in keep]
     idx = P.subset_idx(len(blobs))
     y = np.array([labs[i] for i in idx])
-    return [_write(e, image_feats(e, blobs, idx), y, f"image ({e})") for e in IMG]
-
-
-def hf_texts(name, repo, textcol="text", labcol="label", config=None, split=None, text_of=None):
-    d = P.hf_load(repo, config, split)
-    labcol = P.col_of(d, labcol, P.LABELS)
-    if not text_of:
-        textcol = P.col_of(d, textcol, P.TEXTS)
-    nm = P.label_names(d, labcol)
-    texts = [text_of(r) for r in d] if text_of else [str(t) for t in d[textcol]]
-    labs = [str(nm(v)) for v in d[labcol]]
-    keep = P.dedup_keys([t.strip() for t in texts])
-    log(f"  {name}: {len(texts)} texts, {len(texts) - len(keep)} exact duplicates removed")
-    texts, labs = [texts[i] for i in keep], [labs[i] for i in keep]
-    idx = P.subset_idx(len(texts))
-    y = np.array([labs[i] for i in idx])
-    return [_write(e, text_feats(e, [texts[i] for i in idx]), y, f"text ({e})") for e in TXT]
+    return [_write(e, image_feats(e, blobs, idx), y, f"image ({e})") for e in embs]
 
 
 def table_check(name, X):
@@ -139,8 +193,6 @@ def table_check(name, X):
         raise RuntimeError(f"{name}: copy of a pool table")
 
 
-P.embed_images = embed_images
-P.hf_texts = hf_texts
 P.leak_check = table_check
 
 
@@ -167,13 +219,12 @@ def main():
         if name in done:
             continue
         c = cands[name]
+        if c["kind"] == "table":   # decision 5: practice tables are not built
+            continue
         CUR.update(name=name, family=c["family"])
         log(f"== {name} ({c['kind']}, family {c['family']})")
         try:
-            got = build(c)
-            if isinstance(got, dict):   # tables: one embedding
-                got = [got | {"emb": "table", "family": c["family"]}]
-            man += got
+            man += build(c)
             json.dump(man, open(MAN, "w"), indent=1)
         except Exception as e:  # noqa: BLE001
             log(f"FAILED {name}: {e!r}")
@@ -182,21 +233,14 @@ def main():
     log(f"DONE: {len({m['name'] for m in man})} practice sets, {len(man)} embeddings")
 
 
-def build(c):
-    """A candidate's route (candidates.json): hf_image / hf_text / a table loader in prep4_tables.py."""
+def build(c, embs=None):
+    """A candidate's route (candidates.json). embs: the embeddings to write (default: all three of its kind)."""
     if c["route"] == "hf_image":
-        return P.hf_images(c["name"], c["repo"], label=c.get("label", "label"), config=c.get("config"), split=c.get("split"),
-                           min_count=c.get("min_count", 0))
+        return hf_images_c(c, embs or IMG)
     if c["route"] == "hf_text":
-        return hf_texts(c["name"], c["repo"], c.get("text", "text"), c.get("label", "label"), config=c.get("config"),
-                        split=c.get("split"))
-    if c["route"] == "folder_image":
-        return P.folder_images(c["name"], c["url"])
-    if c["route"] == "table":
-        import prep4_tables
-
-        P.OUT = out_dir("table")
-        return getattr(prep4_tables, c["name"])(P)
+        return hf_texts_c(c, embs or TXT)
+    if c["route"] == "uci_news":
+        return uci_news(c, embs or TXT)
     raise ValueError(c["route"])
 
 

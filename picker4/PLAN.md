@@ -99,3 +99,19 @@ exploratory if it installs.
 1. CANDIDATES.md (research) -> split.py -> SPLIT.md, committed + pushed. 2. prep4.py (practice-half embeddings, 3 per
 set) on a GPU box. 3. pick4.py: 11 options, smoke, full run, train (A/B/C, gate, adoption). 4. Test 9:
 PREREGISTRATION.md, prep, run, analyze, site + email.
+
+## Candidate decisions (Dec 21, before split.py runs; CANDIDATES.md has 94 rows, candidates.json is the machine copy)
+Fixed by rule, not case by case:
+1. **Every [DOUBT] row is dropped** (8): domainnet_domain, office_home_domain (domain is close to "style"),
+   rice_grain_variety, nordic_langid, south_african_langid (non-English text, English embedders), hydraulic_cooler,
+   ucr_strawberry, cardiotocography.
+2. **Sequence tables needing a per-sequence recipe are dropped:** spoken_arabic_digit (frame-level), character_trajectories
+   (variable length). Time-step tables (activity sensors, N-BaIoT) are used as rows, one row per sample, as the files are.
+3. **CFPB:** the two renamed pairs are merged (every product name starting "Credit reporting" -> one group, "Credit card"
+   -> one group), so 7 groups. Text rows with an empty text are dropped in every text set.
+4. **Image memory rule:** a set with more than 30,000 rows is first cut to 30,000 at random (seed 6), then test 8's rules
+   (exact duplicates, 20,000 cap). patch_camelyon uses its `validation` split (32,768), rvl_cdip its `test` split.
+5. **Practice tables are not built** (the 618 pool tables already cover tables; each needs its own loader). Table
+   families dealt to practice stay reserved (never test data later).
+Result: 84 candidates (35 image in 35 families, 26 text in 25, 23 tables in 21). split.py deals families as written in
+section 1 (test 9: 14 image, 12 text, 6 table; reserves 4 / 3 / 4); practice gets 17 image + 10 text families.
