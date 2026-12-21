@@ -166,6 +166,38 @@
   </header>
 
 
+  <section id="test8" class="away">
+    <h2>Dec 21: your picker beats GMM on fresh data (test 8)</h2>
+    <p class="lede"><b>Your idea:</b> don't blend clustering methods. For each dataset, run five methods, look at the data and at each method's answer, and use the <em>one</em> answer predicted to be best (temperature 0, no mixing). Options: GMM + BIC, the same on directions (&ldquo;sphere&rdquo;), HDBSCAN, our shapes transformer, and nearest-neighbour graph communities. Plan, data list and checksums were committed and pushed before anything was downloaded (<code>final8/</code>).</p>
+    <div class="tbl-scroll"><table>
+      <thead><tr><th>29 fresh real datasets (14 image, 10 text, 5 table) + 40 fresh shapes</th><th>Picker</th><th>Other</th><th>Difference [95% CI]</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>vs GMM + BIC, real data (H1)</td><td><b>0.418</b></td><td>0.376</td><td>+0.042 [+0.0003, +0.088]</td><td><span class="tag win">Better (just)</span></td></tr>
+        <tr><td>vs GMM + BIC, shapes (H2)</td><td><b>0.865</b></td><td>0.595</td><td>+0.270 [+0.178, +0.371]</td><td><span class="tag win">Better</span></td></tr>
+        <tr><td>vs ClustRecNet (2025 published picker, its own recipe) (H3)</td><td><b>0.418</b></td><td>0.214</td><td>+0.203 [+0.144, +0.263]</td><td><span class="tag win">Better</span></td></tr>
+        <tr><td>vs TabClustPFN (2026 pretrained clustering model), secondary</td><td><b>0.418</b></td><td>0.263</td><td>+0.155</td><td><span class="tag win">Higher</span></td></tr>
+        <tr><td>Each option alone (sphere / graph / HDBSCAN / shapes model)</td><td><b>0.418</b></td><td>0.365 / 0.313 / 0.238 / 0.145</td><td></td><td><span class="tag win">Higher</span></td></tr>
+        <tr><td>A perfect picker (uses the answers; a ceiling, not a method)</td><td>0.418</td><td>0.457</td><td>&minus;0.039</td><td><span class="tag maybe">Room left</span></td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="h3" style="margin-top:22px">Why it matters</h3>
+    <ol class="lessons">
+      <li><b>First win over GMM on fresh real data in eight pre-registered tests.</b> Tests 4&ndash;7 all lost to or tied the plain Gaussian mixture on real data; the GMM-first switch (tests 5&ndash;6) and the five-experts mixing model (test 7: 0.256 vs 0.256) could not beat it.</li>
+      <li><b>Picking beats mixing.</b> Your call to stop blending and pick one answer is what worked: the mixing model averaged good and bad answers into a third, worse one, and its own Gaussian expert was broken by a learned rescaling (bells check: 0.315 &rarr; 0.150).</li>
+      <li><b>It beats the newest published picker by a lot.</b> ClustRecNet (2025) scores 0.214 on the same samples. Its handicap (DBSCAN with default settings) hit only 7 of 87 samples; without those it is still 0.239 vs 0.435.</li>
+      <li><b>Even across kinds of data:</b> images 0.416 vs GMM 0.387, text 0.421 vs 0.358, tables 0.416 vs 0.380. Big wins: language ID 0.84 vs 0.46, aerial scenes 0.79 vs 0.43, voice-assistant requests 0.66 vs 0.43. Biggest loss: fashion photos 0.36 vs 0.47.</li>
+      <li><b>What its clues are:</b> per method, how many groups, how even, how well separated, whether a point's 10 nearest neighbours share its group, and above all <em>stability</em>: rerun on part of the data, does the method give the same answer? Plus how much the methods agree with each other.</li>
+    </ol>
+    <h3 class="h3" style="margin-top:22px">Honest caveats</h3>
+    <ol class="lessons">
+      <li><b>The GMM win is borderline:</b> the lower end of the interval is +0.0003. It meets the rule fixed in advance, but a slightly different set of datasets could have missed. Say &ldquo;a small, real edge over GMM,&rdquo; not &ldquo;much better.&rdquo; It wins 15 of 29 sets, loses 11, ties 3.</li>
+      <li><b>The idea is not new.</b> Choosing a clustering algorithm per dataset by learning from past datasets goes back to De Souto et al. (2008), then Ferrari &amp; de Castro, ML2DAC (2023), AutoML4Clust and ClustRecNet (2025). What is new here is the evidence: a fresh-data, pre-registered win over GMM, ClustRecNet and TabClustPFN on image, text and table embeddings.</li>
+      <li><b>Fewer tables than planned:</b> the leak check (too strict, since fixed) dropped 6 tables, and 2 medical image sets could not be downloaded (Zenodo blocks downloads). All recorded in <code>final8/DEVIATIONS.md</code> before any model ran.</li>
+      <li><b>Two of your follow-up ideas did not help</b> (dev data): weighting practice problems by how real they look (&minus;0.005) and defaulting to GMM unless confident (&minus;0.012). Its worst miss (rt_iot) is a confident wrong pick, so caution can't fix it; more varied practice data might.</li>
+    </ol>
+    <p class="lede" style="margin-top:14px"><b>Next: v4</b> (plan on the Desktop, <em>Picker v4 plan.md</em>): about 300 real families of practice data (incl. the same data through several embedding models), about 11 methods, possibly a neural picker; then test 9 on fresh data against ClustRecNet, TabClustPFN and ML2DAC. About $3&ndash;4 of compute. Details: <code>final8/RESULTS.md</code>, <code>picker/PLAN.md</code>, <code>RESEARCH_LOG.md</code>.</p>
+  </section>
+
   <section id="away" class="away">
     <h2>Where the project stands</h2>
     <p class="lede"><a href="/paper.pdf" style="font-weight:750">Read the paper (PDF)</a>: <em>Learning What a Cluster Is: Three Pre-Registered Evaluations of an Amortized Clusterer with a Definition Switch</em>.</p>
@@ -189,7 +221,7 @@
   </section>
 
   <section id="lab">
-    <h2>Idea lab: every idea tested (Dec 19&ndash;20)</h2>
+    <h2>Idea lab: every idea tested (Dec 19&ndash;21)</h2>
     <p class="lede">Your ideas from the night, each built and tested on rented GPUs. Scores are ARI on the development datasets (1 = perfect); the untouched test sets are saved for the next pre-registered test. Ideas in bold are yours.</p>
     <div class="tbl-scroll"><table class="lab">
       <thead><tr><th>Idea</th><th>What we built</th><th>Result</th><th>Verdict</th></tr></thead>
@@ -214,6 +246,12 @@
         <tr><td><b>TEST 5 (pre-registered): GMM-first hybrid</b> (run GMM and ours, a learned switch keeps one)</td><td>11 new real datasets + 40 fresh shape sets; plan public before running.</td><td>Shapes: <b>0.855 vs GMM 0.619 (better)</b>. Real: 0.163 vs 0.212, not shown to be as good: the switch kept GMM on 9 of 11 sets but picked ours on Kumar (0.143 vs 0.797). It rescued our method on real data (0.077 &rarr; 0.163).</td><td><span class="tag maybe">Half met</span></td></tr>
         <tr><td><b>TEST 6 (pre-registered): replication on 12 new real datasets with 2-20 groups</b></td><td>Same hybrid; a v2 with entropy features scored lower on dev and is secondary.</td><td>Shapes: <b>0.827 vs GMM 0.536 (better, +0.29)</b>. Real: 0.163 vs 0.206, <b>significantly worse</b>: the switch sent some real tables to our model, which scored ~0 there. Two tests agree: on real data, always use GMM.</td><td><span class="tag no">Real data: GMM wins</span></td></tr>
         <tr><td>Vote split by step-by-step search (no answer key)</td><td>Start at 50/50, step toward the split whose groups stay the same across two samples (stability).</td><td>All dev data: 0.627 vs 0.606 fixed: <b>+0.021, statistically clear</b>.</td><td><span class="tag win">Significant</span></td></tr>
+        <tr><td><b>Five experts + attention gate</b> (shapes, GMM, sphere, neighbours, graph; per-expert rescaling)</td><td>Gate mixes the five experts' answers for every pair of points; trained 1 h.</td><td>Dev (spent sets): 0.448 vs GMM 0.404. <b>Test 7 (fresh, pre-registered): 0.256 vs GMM 0.256, a tie</b>; better on shapes (+0.22) and better than its own best expert (+0.098).</td><td><span class="tag maybe">Tie on real data</span></td></tr>
+        <tr><td>Bells check: why the mixing model couldn't beat GMM</td><td>The model's GMM expert alone, before and after its learned rescaling, vs the real GMM.</td><td>Real GMM 0.368; the model's copy 0.315 raw, <b>0.150 after rescaling</b> (collapsed to one group on 22 of 50 sets). The gate never had a working GMM to choose.</td><td><span class="tag no">Found the bug</span></td></tr>
+        <tr><td><b>Hard picker</b>: pick ONE method per dataset, no mixing (temperature 0)</td><td>5 real methods; 57 label-free clues (stability, agreement, fit); gradient-boosted predictors; 2,908 practice problems, leave-family-out CV.</td><td>Held-out whole real sets: <b>0.401 vs GMM 0.357, +0.045 [+0.011, +0.078]</b>.</td><td><span class="tag win">Gate passed</span></td></tr>
+        <tr><td><b>Picker v2</b>: look closer at each method's output</td><td>+ neighbour agreement, stability on 3 resamples, cluster-quality scores, every clue relative to the best method's (162 clues).</td><td>CV 0.410 vs v1 0.398: +0.012 [+0.002, +0.023]. Adopted for test 8.</td><td><span class="tag win">Better than v1</span></td></tr>
+        <tr><td><b>Picker v3</b>: weight practice problems by realism; default to GMM unless sure</td><td>Weights real 1 / synthetic 0.5 / OpenML tables 0.25; switch from GMM only above a 0.05 predicted gain.</td><td>Weights &minus;0.005, GMM default &minus;0.012, both &minus;0.005 vs v2. The worst miss is a confident wrong pick, so caution doesn't help.</td><td><span class="tag no">No gain</span></td></tr>
+        <tr><td><b>TEST 8 (pre-registered): the hard picker on 29 fresh real sets + 40 shapes</b></td><td>vs GMM + BIC, ClustRecNet (published picker) and TabClustPFN; plan, data list and checksums public before download.</td><td>Real: <b>0.418 vs GMM 0.376 (+0.042 [+0.0003, +0.088], better, borderline)</b> &middot; vs ClustRecNet 0.214 (<b>better</b>) &middot; TabClustPFN 0.263 &middot; shapes <b>0.865 vs 0.595</b>.</td><td><span class="tag win">Claim met</span></td></tr>
       </tbody>
     </table></div>
     <h3 class="h3" style="margin-top:26px">What the night taught us</h3>
