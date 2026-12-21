@@ -1,0 +1,166 @@
+baselines/TabClustPFN/checkpoints/step-10000.ckpt: OK
+data/arxiv11.npz: OK
+data/beans.npz: OK
+data/emotion.npz: OK
+data/forest_fires_dz.npz: OK
+data/horses_humans.npz: OK
+data/imdb.npz: OK
+data/kmnist.npz: OK
+data/land_mines.npz: OK
+data/pubmed_rct.npz: OK
+data/rock_paper_scissors.npz: OK
+data/room_occupancy.npz: OK
+data/rt_iot.npz: OK
+data/synth7000.npz: OK
+data/synth7001.npz: OK
+data/synth7002.npz: OK
+data/synth7003.npz: OK
+data/synth7004.npz: OK
+data/synth7005.npz: OK
+data/synth7006.npz: OK
+data/synth7007.npz: OK
+data/synth7008.npz: OK
+data/synth7009.npz: OK
+data/synth7010.npz: OK
+data/synth7011.npz: OK
+data/synth7012.npz: OK
+data/synth7013.npz: OK
+data/synth7014.npz: OK
+data/synth7015.npz: OK
+data/synth7016.npz: OK
+data/synth7017.npz: OK
+data/synth7018.npz: OK
+data/synth7019.npz: OK
+data/synth7020.npz: OK
+data/synth7021.npz: OK
+data/synth7022.npz: OK
+data/synth7023.npz: OK
+data/synth7024.npz: OK
+data/synth7025.npz: OK
+data/synth7026.npz: OK
+data/synth7027.npz: OK
+data/synth7028.npz: OK
+data/synth7029.npz: OK
+data/synth7030.npz: OK
+data/synth7031.npz: OK
+data/synth7032.npz: OK
+data/synth7033.npz: OK
+data/synth7034.npz: OK
+data/synth7035.npz: OK
+data/synth7036.npz: OK
+data/synth7037.npz: OK
+data/synth7038.npz: OK
+data/synth7039.npz: OK
+data/tf_flowers.npz: OK
+data/tweet_topic.npz: OK
+../proto/ckpt_full_q1.pt: OK
+../proto/ckpt_vbig_control_q2.pt: OK
+Loading checkpoint from: /root/ltc/final4/../baselines/TabClustPFN/checkpoints/step-10000.ckpt
+Model (TabClusterIMAB) loaded successfully.
+TabClustPFN done: 6 samples
+ 
+     8s fcps/hepta (3-D)     dev       FULL: 1.000  GRAPH: 1.000  GMM + BIC: 1.000  OLD MODEL: 1.000  expert alone: bells: 0.986  expert alone: sphere: 0.792  expert alone: neighbours: 0.000  HDBSCAN: 1.000  TabClustPFN: 1.000
+    15s uci/wine (13-D)      dev       FULL: 0.699  GRAPH: 0.819  GMM + BIC: 0.436  OLD MODEL: 0.749  expert alone: bells: 0.444  expert alone: sphere: 0.265  expert alone: neighbours: 0.000  HDBSCAN: 0.469  TabClustPFN: 0.808
+Loading checkpoint from: /root/ltc/final4/../baselines/TabClustPFN/checkpoints/step-10000.ckpt
+Model (TabClusterIMAB) loaded successfully.
+TabClustPFN done: 162 samples
+ 
+    10s kmnist               real      FULL: 0.037  GRAPH: 0.022  GMM + BIC: 0.051  OLD MODEL: 0.015  expert alone: bells: 0.005  expert alone: sphere: 0.040  expert alone: neighbours: 0.009  HDBSCAN: 0.000  TabClustPFN: 0.064
+    18s tf_flowers           real      FULL: 0.614  GRAPH: 0.633  GMM + BIC: 0.627  OLD MODEL: 0.032  expert alone: bells: 0.000  expert alone: sphere: 0.448  expert alone: neighbours: 0.010  HDBSCAN: 0.699  TabClustPFN: 0.634
+    26s rock_paper_scissors  real      FULL: 0.116  GRAPH: 0.107  GMM + BIC: 0.198  OLD MODEL: 0.042  expert alone: bells: 0.000  expert alone: sphere: 0.210  expert alone: neighbours: 0.006  HDBSCAN: 0.154  TabClustPFN: 0.177
+    33s horses_humans        real      FULL: 0.155  GRAPH: 0.072  GMM + BIC: 0.250  OLD MODEL: 0.555  expert alone: bells: 0.000  expert alone: sphere: 0.236  expert alone: neighbours: 0.002  HDBSCAN: 0.225  TabClustPFN: 0.278
+    41s beans                real      FULL: 0.422  GRAPH: 0.282  GMM + BIC: 0.419  OLD MODEL: 0.287  expert alone: bells: 0.000  expert alone: sphere: 0.477  expert alone: neighbours: 0.003  HDBSCAN: 0.128  TabClustPFN: 0.312
+    51s emotion              real      FULL: 0.000  GRAPH: -0.001  GMM + BIC: 0.001  OLD MODEL: -0.000  expert alone: bells: 0.000  expert alone: sphere: 0.001  expert alone: neighbours: 0.002  HDBSCAN: 0.002  TabClustPFN: 0.032
+    60s imdb                 real      FULL: 0.001  GRAPH: 0.000  GMM + BIC: 0.012  OLD MODEL: 0.001  expert alone: bells: 0.000  expert alone: sphere: 0.000  expert alone: neighbours: 0.001  HDBSCAN: 0.000  TabClustPFN: 0.041
+    70s pubmed_rct           real      FULL: 0.027  GRAPH: 0.022  GMM + BIC: 0.007  OLD MODEL: -0.003  expert alone: bells: 0.000  expert alone: sphere: 0.015  expert alone: neighbours: 0.001  HDBSCAN: 0.000  TabClustPFN: 0.019
+    78s arxiv11              real      FULL: 0.461  GRAPH: 0.473  GMM + BIC: 0.313  OLD MODEL: 0.022  expert alone: bells: 0.165  expert alone: sphere: 0.241  expert alone: neighbours: 0.023  HDBSCAN: 0.261  TabClustPFN: 0.075
+    86s tweet_topic          real      FULL: 0.191  GRAPH: 0.123  GMM + BIC: 0.348  OLD MODEL: 0.118  expert alone: bells: 0.217  expert alone: sphere: 0.363  expert alone: neighbours: 0.005  HDBSCAN: -0.006  TabClustPFN: 0.067
+    94s land_mines           real      FULL: 0.108  GRAPH: 0.079  GMM + BIC: 0.066  OLD MODEL: 0.071  expert alone: bells: 0.002  expert alone: sphere: 0.090  expert alone: neighbours: 0.000  HDBSCAN: 0.021  TabClustPFN: 0.002
+   103s room_occupancy       real      FULL: 0.708  GRAPH: 0.019  GMM + BIC: 0.303  OLD MODEL: 0.759  expert alone: bells: 0.000  expert alone: sphere: 0.216  expert alone: neighbours: 0.002  HDBSCAN: 0.771  TabClustPFN: 0.875
+   111s forest_fires_dz      real      FULL: 0.443  GRAPH: 0.280  GMM + BIC: 0.383  OLD MODEL: 0.000  expert alone: bells: 0.000  expert alone: sphere: 0.458  expert alone: neighbours: 0.000  HDBSCAN: 0.000  TabClustPFN: 0.276
+   122s rt_iot               real      FULL: 0.305  GRAPH: 0.105  GMM + BIC: 0.603  OLD MODEL: 0.210  expert alone: bells: 0.000  expert alone: sphere: 0.241  expert alone: neighbours: 0.002  HDBSCAN: 0.003  TabClustPFN: 0.267
+   131s synth7000            synthetic FULL: 0.962  GRAPH: 0.112  GMM + BIC: 0.331  OLD MODEL: 0.955  expert alone: bells: 0.000  expert alone: sphere: 0.117  expert alone: neighbours: 0.002  HDBSCAN: 0.867  TabClustPFN: 0.202
+   141s synth7001            synthetic FULL: 0.609  GRAPH: 0.545  GMM + BIC: 0.615  OLD MODEL: 0.548  expert alone: bells: 0.503  expert alone: sphere: 0.606  expert alone: neighbours: 0.006  HDBSCAN: 0.287  TabClustPFN: 0.510
+   149s synth7002            synthetic FULL: 0.995  GRAPH: 0.319  GMM + BIC: 0.729  OLD MODEL: 0.997  expert alone: bells: 0.826  expert alone: sphere: 0.693  expert alone: neighbours: 0.008  HDBSCAN: 0.805  TabClustPFN: 0.760
+   158s synth7003            synthetic FULL: 0.336  GRAPH: 0.060  GMM + BIC: 0.176  OLD MODEL: 0.750  expert alone: bells: 0.000  expert alone: sphere: 0.085  expert alone: neighbours: 0.002  HDBSCAN: 0.079  TabClustPFN: 0.142
+   167s synth7004            synthetic FULL: 1.000  GRAPH: 0.000  GMM + BIC: 1.000  OLD MODEL: 1.000  expert alone: bells: 1.000  expert alone: sphere: 0.000  expert alone: neighbours: 0.000  HDBSCAN: 0.000  TabClustPFN: 0.000
+   176s synth7005            synthetic FULL: 0.885  GRAPH: 0.156  GMM + BIC: 0.903  OLD MODEL: 0.889  expert alone: bells: 0.896  expert alone: sphere: 0.318  expert alone: neighbours: 0.003  HDBSCAN: 0.806  TabClustPFN: 0.794
+   184s synth7006            synthetic FULL: 0.998  GRAPH: 0.361  GMM + BIC: 0.865  OLD MODEL: 0.998  expert alone: bells: 0.983  expert alone: sphere: 0.825  expert alone: neighbours: 0.009  HDBSCAN: 0.991  TabClustPFN: 0.977
+   193s synth7007            synthetic FULL: 0.996  GRAPH: 0.481  GMM + BIC: 0.996  OLD MODEL: 0.996  expert alone: bells: 0.996  expert alone: sphere: 0.302  expert alone: neighbours: 0.004  HDBSCAN: 0.995  TabClustPFN: 0.916
+   202s synth7008            synthetic FULL: 0.525  GRAPH: 0.496  GMM + BIC: 0.000  OLD MODEL: 0.527  expert alone: bells: 0.035  expert alone: sphere: 0.360  expert alone: neighbours: 0.028  HDBSCAN: 0.279  TabClustPFN: 0.362
+   210s synth7009            synthetic FULL: 0.986  GRAPH: 0.644  GMM + BIC: 0.840  OLD MODEL: 0.978  expert alone: bells: 0.949  expert alone: sphere: 0.692  expert alone: neighbours: 0.026  HDBSCAN: 0.984  TabClustPFN: 0.615
+   219s synth7010            synthetic FULL: 0.710  GRAPH: 0.110  GMM + BIC: 0.641  OLD MODEL: 0.848  expert alone: bells: 0.000  expert alone: sphere: 0.460  expert alone: neighbours: 0.002  HDBSCAN: 0.687  TabClustPFN: 0.487
+   228s synth7011            synthetic FULL: 0.935  GRAPH: 0.823  GMM + BIC: 0.491  OLD MODEL: 0.957  expert alone: bells: 0.368  expert alone: sphere: 0.549  expert alone: neighbours: 0.040  HDBSCAN: 0.822  TabClustPFN: 0.484
+   237s synth7012            synthetic FULL: 0.869  GRAPH: 0.326  GMM + BIC: 0.922  OLD MODEL: 0.860  expert alone: bells: 0.000  expert alone: sphere: 0.356  expert alone: neighbours: 0.003  HDBSCAN: 0.841  TabClustPFN: 0.890
+   246s synth7013            synthetic FULL: 0.667  GRAPH: 0.055  GMM + BIC: 0.235  OLD MODEL: 1.000  expert alone: bells: 0.000  expert alone: sphere: 0.191  expert alone: neighbours: 0.002  HDBSCAN: 1.000  TabClustPFN: 0.288
+   256s synth7014            synthetic FULL: 0.846  GRAPH: 0.408  GMM + BIC: 0.800  OLD MODEL: 0.815  expert alone: bells: 0.844  expert alone: sphere: 0.519  expert alone: neighbours: 0.010  HDBSCAN: 0.694  TabClustPFN: 0.614
+   266s synth7015            synthetic FULL: 0.690  GRAPH: 0.396  GMM + BIC: 0.525  OLD MODEL: 0.800  expert alone: bells: 0.524  expert alone: sphere: 0.409  expert alone: neighbours: 0.007  HDBSCAN: 0.076  TabClustPFN: 0.581
+   275s synth7016            synthetic FULL: 0.662  GRAPH: 0.176  GMM + BIC: 0.840  OLD MODEL: 0.691  expert alone: bells: 0.000  expert alone: sphere: 0.272  expert alone: neighbours: 0.004  HDBSCAN: 0.223  TabClustPFN: 0.530
+   284s synth7017            synthetic FULL: 0.888  GRAPH: 0.135  GMM + BIC: 0.731  OLD MODEL: 0.818  expert alone: bells: 0.000  expert alone: sphere: 0.393  expert alone: neighbours: 0.004  HDBSCAN: 0.623  TabClustPFN: 0.576
+   293s synth7018            synthetic FULL: 1.000  GRAPH: 0.457  GMM + BIC: 0.320  OLD MODEL: 0.999  expert alone: bells: 0.176  expert alone: sphere: 0.417  expert alone: neighbours: 0.016  HDBSCAN: 0.934  TabClustPFN: 0.518
+   301s synth7019            synthetic FULL: 0.978  GRAPH: 0.656  GMM + BIC: 0.879  OLD MODEL: 0.991  expert alone: bells: 0.982  expert alone: sphere: 0.636  expert alone: neighbours: 0.022  HDBSCAN: 0.977  TabClustPFN: 0.637
+   311s synth7020            synthetic FULL: 0.994  GRAPH: 0.977  GMM + BIC: 0.257  OLD MODEL: 0.991  expert alone: bells: 0.000  expert alone: sphere: 0.392  expert alone: neighbours: 0.096  HDBSCAN: 0.954  TabClustPFN: 0.196
+   320s synth7021            synthetic FULL: 0.952  GRAPH: 0.190  GMM + BIC: 0.939  OLD MODEL: 0.972  expert alone: bells: 0.939  expert alone: sphere: 0.490  expert alone: neighbours: 0.005  HDBSCAN: 0.754  TabClustPFN: 0.962
+   329s synth7022            synthetic FULL: 0.877  GRAPH: 0.123  GMM + BIC: 0.571  OLD MODEL: 0.913  expert alone: bells: 0.000  expert alone: sphere: 0.237  expert alone: neighbours: 0.004  HDBSCAN: 0.713  TabClustPFN: 0.626
+   338s synth7023            synthetic FULL: 0.993  GRAPH: 0.362  GMM + BIC: 0.990  OLD MODEL: 0.997  expert alone: bells: 0.000  expert alone: sphere: 0.513  expert alone: neighbours: 0.002  HDBSCAN: 0.990  TabClustPFN: 0.874
+   348s synth7024            synthetic FULL: 0.997  GRAPH: 0.848  GMM + BIC: 0.997  OLD MODEL: 0.997  expert alone: bells: 0.000  expert alone: sphere: 0.997  expert alone: neighbours: 0.004  HDBSCAN: 0.529  TabClustPFN: 0.997
+   356s synth7025            synthetic FULL: 0.951  GRAPH: 0.865  GMM + BIC: 0.527  OLD MODEL: 0.956  expert alone: bells: 0.691  expert alone: sphere: 0.637  expert alone: neighbours: 0.049  HDBSCAN: 0.897  TabClustPFN: 0.441
+   366s synth7026            synthetic FULL: 1.000  GRAPH: 0.234  GMM + BIC: 0.566  OLD MODEL: 1.000  expert alone: bells: 0.000  expert alone: sphere: 0.179  expert alone: neighbours: 0.002  HDBSCAN: 1.000  TabClustPFN: 1.000
+   375s synth7027            synthetic FULL: 0.922  GRAPH: 0.144  GMM + BIC: 0.469  OLD MODEL: 0.951  expert alone: bells: 0.000  expert alone: sphere: 0.277  expert alone: neighbours: 0.004  HDBSCAN: 1.000  TabClustPFN: 1.000
+   384s synth7028            synthetic FULL: 0.799  GRAPH: 0.107  GMM + BIC: 0.404  OLD MODEL: 0.688  expert alone: bells: 0.000  expert alone: sphere: 0.229  expert alone: neighbours: 0.004  HDBSCAN: 0.513  TabClustPFN: 0.193
+   394s synth7029            synthetic FULL: 0.843  GRAPH: 0.081  GMM + BIC: 0.270  OLD MODEL: 0.842  expert alone: bells: 0.000  expert alone: sphere: 0.106  expert alone: neighbours: 0.003  HDBSCAN: 0.846  TabClustPFN: 0.241
+   403s synth7030            synthetic FULL: 0.998  GRAPH: 0.079  GMM + BIC: 0.998  OLD MODEL: 0.998  expert alone: bells: 0.000  expert alone: sphere: 0.146  expert alone: neighbours: 0.002  HDBSCAN: 0.396  TabClustPFN: 0.769
+   412s synth7031            synthetic FULL: 1.000  GRAPH: 0.000  GMM + BIC: 0.000  OLD MODEL: 1.000  expert alone: bells: 1.000  expert alone: sphere: 0.000  expert alone: neighbours: 0.000  HDBSCAN: 0.000  TabClustPFN: 0.000
+   421s synth7032            synthetic FULL: 1.000  GRAPH: 0.127  GMM + BIC: 0.328  OLD MODEL: 1.000  expert alone: bells: 0.597  expert alone: sphere: 0.551  expert alone: neighbours: 0.004  HDBSCAN: 1.000  TabClustPFN: 0.824
+   430s synth7033            synthetic FULL: 0.999  GRAPH: 0.503  GMM + BIC: 0.999  OLD MODEL: 0.999  expert alone: bells: 0.666  expert alone: sphere: 0.711  expert alone: neighbours: 0.003  HDBSCAN: 0.680  TabClustPFN: 0.870
+   439s synth7034            synthetic FULL: 0.977  GRAPH: 0.261  GMM + BIC: 0.975  OLD MODEL: 0.969  expert alone: bells: 0.800  expert alone: sphere: 0.854  expert alone: neighbours: 0.004  HDBSCAN: 0.888  TabClustPFN: 0.910
+   448s synth7035            synthetic FULL: 1.000  GRAPH: 0.000  GMM + BIC: 1.000  OLD MODEL: 1.000  expert alone: bells: 1.000  expert alone: sphere: 0.000  expert alone: neighbours: 0.000  HDBSCAN: 0.333  TabClustPFN: 0.000
+   457s synth7036            synthetic FULL: 0.993  GRAPH: 0.076  GMM + BIC: 0.996  OLD MODEL: 0.993  expert alone: bells: 0.664  expert alone: sphere: 0.115  expert alone: neighbours: 0.001  HDBSCAN: 0.985  TabClustPFN: 0.989
+   466s synth7037            synthetic FULL: 0.669  GRAPH: 0.190  GMM + BIC: 0.669  OLD MODEL: 0.637  expert alone: bells: 0.272  expert alone: sphere: 0.278  expert alone: neighbours: 0.006  HDBSCAN: 0.201  TabClustPFN: 0.632
+   476s synth7038            synthetic FULL: 0.997  GRAPH: 0.430  GMM + BIC: 0.998  OLD MODEL: 0.997  expert alone: bells: 0.998  expert alone: sphere: 0.998  expert alone: neighbours: 0.002  HDBSCAN: 0.599  TabClustPFN: 0.998
+   485s synth7039            synthetic FULL: 0.326  GRAPH: 0.047  GMM + BIC: 0.232  OLD MODEL: 0.728  expert alone: bells: 0.000  expert alone: sphere: 0.152  expert alone: neighbours: 0.003  HDBSCAN: 0.945  TabClustPFN: 0.207
+# Test 7 results (plan in PREREGISTRATION.md, committed and pushed before the run)
+
+14 real datasets, 40 fresh synthetic shape datasets; ARI on all points, mean of 3 samples of 800.
+
+| | Question | Five experts | Other | Difference [95% CI] | Verdict |
+|---|---|---:|---:|---:|---|
+| H1 | better than GMM on real data | 0.256 | 0.256 | +0.000 [-0.075, +0.082] | not significant |
+| H2 | better than GMM on fresh shapes | 0.871 | 0.651 | +0.220 [+0.137, +0.304] | **better** |
+| H3 | better than its graph expert alone on real data | 0.256 | 0.158 | +0.098 [+0.026, +0.200] | **better** |
+| H4 | not worse than GMM on real data (margin 0.05) | | | +0.000 [-0.075, +0.082] | not shown |
+
+**Claim not met. The gate adds more than its best expert.**
+
+## Every method (secondary)
+
+| Method | Real | Shapes |
+|---|---:|---:|
+| FULL | 0.256 | 0.871 |
+| GRAPH | 0.158 | 0.309 |
+| GMM + BIC | 0.256 | 0.651 |
+| OLD MODEL | 0.151 | 0.901 |
+| expert alone: bells | 0.028 | 0.418 |
+| expert alone: sphere | 0.217 | 0.402 |
+| expert alone: neighbours | 0.005 | 0.010 |
+| HDBSCAN | 0.161 | 0.680 |
+| TabClustPFN | 0.223 | 0.590 |
+
+## Real datasets (ARI; groups found in brackets)
+
+| Dataset | n | true groups | FULL | GRAPH | GMM + BIC | OLD MODEL | expert alone: bells | expert alone: sphere | expert alone: neighbours | HDBSCAN | TabClustPFN |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| kmnist | 10,000 | 10 | 0.037 (4) | 0.022 (5) | 0.051 (3) | 0.015 (4) | 0.005 (1) | 0.040 (3) | 0.009 (800) | 0.000 (1) | 0.064 (10) |
+| tf_flowers | 3,670 | 5 | 0.614 (21) | 0.633 (21) | 0.627 (5) | 0.032 (3) | 0.000 (1) | 0.448 (5) | 0.010 (798) | 0.699 (5) | 0.634 (10) |
+| rock_paper_scissors | 2,892 | 3 | 0.116 (41) | 0.107 (48) | 0.198 (10) | 0.042 (3) | 0.000 (1) | 0.210 (10) | 0.006 (800) | 0.154 (16) | 0.177 (7) |
+| horses_humans | 1,283 | 2 | 0.155 (29) | 0.072 (43) | 0.250 (10) | 0.555 (3) | 0.000 (1) | 0.236 (9) | 0.002 (796) | 0.225 (22) | 0.278 (7) |
+| beans | 1,295 | 3 | 0.422 (13) | 0.282 (12) | 0.419 (3) | 0.287 (2) | 0.000 (1) | 0.477 (3) | 0.003 (800) | 0.128 (2) | 0.312 (10) |
+| emotion | 20,000 | 6 | 0.000 (2) | -0.001 (1) | 0.001 (1) | -0.000 (2) | 0.000 (1) | 0.001 (1) | 0.002 (800) | 0.002 (1) | 0.032 (10) |
+| imdb | 20,000 | 2 | 0.001 (2) | 0.000 (2) | 0.012 (2) | 0.001 (2) | 0.000 (1) | 0.000 (1) | 0.001 (800) | 0.000 (1) | 0.041 (2) |
+| pubmed_rct | 20,000 | 5 | 0.027 (13) | 0.022 (8) | 0.007 (2) | -0.003 (2) | 0.000 (1) | 0.015 (2) | 0.001 (799) | 0.000 (1) | 0.019 (10) |
+| arxiv11 | 2,500 | 11 | 0.461 (52) | 0.473 (32) | 0.313 (5) | 0.022 (2) | 0.165 (3) | 0.241 (4) | 0.023 (746) | 0.261 (5) | 0.075 (2) |
+| tweet_topic | 6,908 | 6 | 0.191 (15) | 0.123 (8) | 0.348 (3) | 0.118 (2) | 0.217 (2) | 0.363 (3) | 0.005 (796) | -0.006 (2) | 0.067 (5) |
+| land_mines | 338 | 5 | 0.108 (4) | 0.079 (9) | 0.066 (10) | 0.071 (3) | 0.002 (2) | 0.090 (14) | 0.000 (338) | 0.021 (2) | 0.002 (2) |
+| room_occupancy | 10,129 | 4 | 0.708 (3) | 0.019 (21) | 0.303 (8) | 0.759 (3) | 0.000 (1) | 0.216 (5) | 0.002 (800) | 0.771 (3) | 0.875 (2) |
+| forest_fires_dz | 243 | 2 | 0.443 (3) | 0.280 (5) | 0.383 (6) | 0.000 (1) | 0.000 (1) | 0.458 (3) | 0.000 (243) | 0.000 (1) | 0.276 (7) |
+| rt_iot | 20,000 | 12 | 0.305 (2) | 0.105 (12) | 0.603 (8) | 0.210 (5) | 0.000 (1) | 0.241 (5) | 0.002 (800) | 0.003 (26) | 0.267 (2) |

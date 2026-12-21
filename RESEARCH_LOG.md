@@ -629,3 +629,20 @@ with at most 20 groups, 20 spent test-6 shapes, the dev sets; one 800-point samp
   graph expert alone as a control (H3).
 - Ops: neither box's stop timer fired (both billed idle for hours, about $4); neither box had proto/results/ (the
   check would have crashed on save; made by hand). Vast's /api/v0/instances/ list is deprecated (use v1).
+
+### Dec 21 ~09:30 SEVENTH PRE-REGISTERED TEST: Asher's five-experts model (final7/; plan c0d8d2c, data cd2a15e)
+14 fresh real datasets (5 image CLIP, 5 text mpnet, 4 tables; turkish_music dropped by the leak check, tweet_topic
+deduplicated) + 40 fresh shapes. FULL = ckpt_full_q1.pt alone. 3 x 800 points + NN, paired bootstrap.
+- H1 better than GMM + BIC on real: **+0.000 [-0.075, +0.082], not significant** (0.256 vs 0.256). H4 (not worse,
+  margin 0.05) not shown.
+- H2 better than GMM on fresh shapes: **+0.220 [+0.137, +0.304] BETTER** (0.871 vs 0.651).
+- H3 better than its own graph expert alone on real: **+0.098 [+0.026, +0.200] BETTER** (0.256 vs 0.158): the gate
+  adds real value over its best part (the dev check's near-tie with the graph expert did not hold on new data).
+- Claim rule: main claim NOT met; "the gate adds more than its best expert" MET.
+Secondary: TabClustPFN 0.223 / 0.590, HDBSCAN 0.161 / 0.680, old model 0.151 / 0.901 (best on shapes), sphere expert
+0.217. The dev win over GMM (0.448 vs 0.404) did not replicate: it shrank to a tie, as expected when the checkpoint is
+picked on the same data. Three text sets (emotion, imdb, pubmed_rct) are near 0 for every method (sentiment / sentence
+role is not cluster structure in mpnet space). Ours wins arxiv11 (0.46 vs 0.31), room_occupancy (0.71 vs 0.30),
+forest_fires_dz, land_mines; GMM wins rt_iot (0.60 vs 0.31), tweet_topic (0.35 vs 0.19), horses_humans,
+rock_paper_scissors. First pre-registered test where a learned model is level with GMM on real data (tests 5-6:
+-0.049, -0.043) while far better on shapes.
