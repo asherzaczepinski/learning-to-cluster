@@ -212,8 +212,22 @@ def embed_images(name, blobs, labs):
     log(f"  {name}: {len(blobs)} images, {len(blobs) - len(keep)} exact duplicates removed")
     blobs, labs = [blobs[i] for i in keep], [labs[i] for i in keep]
     idx = subset_idx(len(blobs))
-    ims = [Image.open(io.BytesIO(blobs[i])) if isinstance(blobs[i], (bytes, bytearray)) else blobs[i] for i in idx]
-    return finish(name, clip_embed(ims), np.array([labs[i] for i in idx]), "image (CLIP)")
+    # Dec 21: decode one batch at a time and let it go (keeping every decoded full-size photo ran out of memory)
+    import torch
+
+    clip_embed([Image.new("RGB", (8, 8))])   # load the model
+    m, pre = _CLIP
+    feats = []
+    with torch.no_grad():
+        for k in range(0, len(idx), 128):
+            batch = []
+            for i in idx[k:k + 128]:
+                im = Image.open(io.BytesIO(blobs[i])) if isinstance(blobs[i], (bytes, bytearray)) else blobs[i]
+                batch.append(pre(im.convert("RGB")))
+                im.close() if hasattr(im, "close") and isinstance(blobs[i], (bytes, bytearray)) else None
+            f = m.encode_image(torch.stack(batch).cuda().half()).float()
+            feats.append((f / f.norm(dim=-1, keepdim=True)).cpu().numpy())
+    return finish(name, np.concatenate(feats), np.array([labs[i] for i in idx]), "image (CLIP)")
 
 
 def hf_images(name, repo, label="label", config=None, split=None, keep_label=None, min_count=0):
@@ -222,8 +236,13 @@ def hf_images(name, repo, label="label", config=None, split=None, keep_label=Non
     from datasets import Image as HFImage
 
     d = hf_load(repo, config, split)
-    icol = [c for c, f in d.features.items() if isinstance(f, HFImage)][0]
-    d = d.cast_column(icol, HFImage(decode=False))
+    icols = [c for c, f in d.features.items() if isinstance(f, HFImage)]
+    if not icols:   # images stored as a plain {bytes, path} struct (Dec 21: rsscn7)
+        icols = [c for c in d.column_names if c.lower() in ("image", "img", "images")]
+        log(f"  {name}: no Image-typed column; using {icols[:1]} (features: {d.features})")
+    icol = icols[0]
+    if isinstance(d.features[icol], HFImage):
+        d = d.cast_column(icol, HFImage(decode=False))
     label = col_of(d, label, LABELS)
     nm = label_names(d, label)
     labs = [str(nm(v)) for v in d[label]]
@@ -434,7 +453,8 @@ def urban_land_cover():
     import pandas as pd
 
     z = uci_zip(295, "urban+land+cover")
-    parts = [pd.read_csv(io.BytesIO(z.read(n))) for n in z.namelist() if n.lower().endswith(".csv")]
+    parts = [pd.read_csv(io.BytesIO(z.read(n))) for n in z.namelist()
+             if n.lower().endswith(".csv") and "__MACOSX" not in n and not os.path.basename(n).startswith("._")]   # Dec 21 fix
     return table("urban_land_cover", pd.concat(parts, ignore_index=True), "class")
 
 
@@ -505,5 +525,53 @@ def main():
     log(f"\n{len(manifest)} real datasets built; {len(FAILED)} failures; replacements: {swaps}")
 
 
+def clear_caches():
+    import shutil
+
+    for p in (os.path.expanduser("~/.cache/huggingface/datasets"), os.path.expanduser("~/.cache/huggingface/hub"), DL):
+        if os.path.isdir(p):
+            for q in os.listdir(p):
+                if "open_clip" in q or "CLIP" in q or "mpnet" in q:   # keep the embedding models
+                    continue
+                shutil.rmtree(os.path.join(p, q), ignore_errors=True) if os.path.isdir(os.path.join(p, q)) else os.remove(os.path.join(p, q))
+
+
+def kind_only(kind):
+    """Dec 21: rerun one kind from the start of its list with its reserves (the first image pass failed because the
+    box disk was full); caches cleared after every dataset -> manifest_<kind>.json, failed_<kind>.txt"""
+    manifest, swaps = [], []
+    res = list(RESERVES[kind])
+    for fn in MAIN[kind]:
+        m = safe(fn.__name__, fn)
+        clear_caches()
+        while m is None and res:
+            r = res.pop(0)
+            if r is pathmnist and fn is not kather2016:
+                continue
+            log(f"  -> {fn.__name__} failed: trying reserve {r.__name__}")
+            m = safe(r.__name__, r)
+            clear_caches()
+            if m:
+                swaps.append(f"{fn.__name__} -> {r.__name__}")
+        if m:
+            manifest.append(m)
+    json.dump(manifest, open(os.path.join(OUT, f"manifest_{kind}.json"), "w"), indent=1)
+    open(os.path.join(OUT, f"failed_{kind}.txt"), "w").write("\n".join(FAILED) + "\n\nreplacements:\n" + "\n".join(swaps) + "\n")
+    log(f"\n{len(manifest)} {kind} datasets built; replacements: {swaps}")
+
+
+def only(names):
+    """Rebuild named datasets after a code fix (no reserves; leak check still applies) -> manifest_extra.json"""
+    fns = {f.__name__: f for k in MAIN for f in MAIN[k] + RESERVES[k]}
+    man = [m for m in (safe(n, fns[n]) for n in names) if m]
+    json.dump(man, open(os.path.join(OUT, "manifest_extra.json"), "w"), indent=1)
+    open(os.path.join(OUT, "failed_extra.txt"), "w").write("\n".join(FAILED) + "\n")
+
+
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:2] == ["only"]:
+        only(sys.argv[2:])
+    elif sys.argv[1:2] == ["kind"]:
+        kind_only(sys.argv[2])
+    else:
+        main()

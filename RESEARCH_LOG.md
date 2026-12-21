@@ -686,3 +686,12 @@ Ops: two bad boxes (67171688: 50 KB/s upload; 67173934: direct SSH port blocked,
 IPs avoided (~$0.25 lost). Launcher fixes: SSH falls back to Vast's proxy, else gives up and deletes; PULL globs no
 longer expand on the Mac (set -f). Box 67176872 deleted, verified. Credit $13.07.
 Test 8 data list frozen before any download: final8/DATASETS.md (8aed393), 32 fresh real sets + reserves.
+
+## Dec 21 ~14:00 Leak check fixed (for test 9 on; tests 7-8 keep the old frozen rule)
+realpool/leak_check.py check_table(): the old column test, run with a big NEW table on one side (tests 7-8), let a
+dense continuous column (e.g. 58,509 rows) "contain" almost any small pool column by chance. Fix: ignore columns
+holding > 2% of all 4-decimal values in their range; need >= 2 matching columns (or one with >= 100 values); identical
+rows only for >= 3 columns. Validation: known copies (realpool/cache_banned) caught 8 of 26 by both old and new rule,
+none lost (the other 18 were banned by name, not detectable numerically). Random tables shaped like the ones tests 7-8
+dropped: old rule 36 false hits (58,509 x 48 vs 200 pool tables), new rule 0 of 618. Test 8 lost dry_bean,
+sensorless_drive, codon_usage, anuran_species, crop_mapping, daily_sports to the old rule (likely all false).
