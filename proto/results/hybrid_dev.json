@@ -1,0 +1,499 @@
+{
+ "fcps/engytime (2-D)": {
+  "GMM + BIC": 0.8618728095679057,
+  "ours": 0.8424891917840736,
+  "HYBRID": 0.8530076508943272,
+  "perfect switch": 0.8618728095679057,
+  "uses ours": 0.3333333333333333
+ },
+ "fcps/hepta (3-D)": {
+  "GMM + BIC": 1.0,
+  "ours": 1.0,
+  "HYBRID": 1.0,
+  "perfect switch": 1.0,
+  "uses ours": 0.0
+ },
+ "fcps/lsun (2-D)": {
+  "GMM + BIC": 0.7334716694239317,
+  "ours": 0.6605655831459901,
+  "HYBRID": 0.6605655831459901,
+  "perfect switch": 0.7334716694239317,
+  "uses ours": 1.0
+ },
+ "fcps/target (2-D)": {
+  "GMM + BIC": 0.4558070151056381,
+  "ours": 0.9702086783899794,
+  "HYBRID": 0.9702086783899794,
+  "perfect switch": 0.9702086783899794,
+  "uses ours": 1.0
+ },
+ "fcps/twodiamonds (2-D)": {
+  "GMM + BIC": 0.3365803851102007,
+  "ours": 1.0,
+  "HYBRID": 1.0,
+  "perfect switch": 1.0,
+  "uses ours": 1.0
+ },
+ "fcps/wingnut (2-D)": {
+  "GMM + BIC": 0.30770088817930125,
+  "ours": 0.5784525341125675,
+  "HYBRID": 0.5784525341125675,
+  "perfect switch": 0.5784525341125675,
+  "uses ours": 1.0
+ },
+ "graves/dense (2-D)": {
+  "GMM + BIC": 1.0,
+  "ours": 0.8272388856819494,
+  "HYBRID": 0.9424129618939832,
+  "perfect switch": 1.0,
+  "uses ours": 0.3333333333333333
+ },
+ "graves/fuzzyx (2-D)": {
+  "GMM + BIC": 0.7291004926407768,
+  "ours": 0.8428986101269881,
+  "HYBRID": 0.7291004926407768,
+  "perfect switch": 0.8428986101269881,
+  "uses ours": 0.0
+ },
+ "graves/line (2-D)": {
+  "GMM + BIC": 1.0,
+  "ours": 1.0,
+  "HYBRID": 1.0,
+  "perfect switch": 1.0,
+  "uses ours": 1.0
+ },
+ "graves/parabolic (2-D)": {
+  "GMM + BIC": 0.23519850688033808,
+  "ours": 0.6441868372463179,
+  "HYBRID": 0.6441868372463179,
+  "perfect switch": 0.7264422656860153,
+  "uses ours": 1.0
+ },
+ "graves/ring (2-D)": {
+  "GMM + BIC": 0.26230987402488604,
+  "ours": 0.7037385108647127,
+  "HYBRID": 0.7037385108647127,
+  "perfect switch": 0.7037385108647127,
+  "uses ours": 1.0
+ },
+ "graves/ring_noisy (2-D)": {
+  "GMM + BIC": 0.23968412868191502,
+  "ours": 1.0,
+  "HYBRID": 1.0,
+  "perfect switch": 1.0,
+  "uses ours": 1.0
+ },
+ "graves/ring_outliers (2-D)": {
+  "GMM + BIC": 0.2431130985372257,
+  "ours": 0.9865222076493328,
+  "HYBRID": 0.9865222076493328,
+  "perfect switch": 0.9865222076493328,
+  "uses ours": 1.0
+ },
+ "graves/zigzag (2-D)": {
+  "GMM + BIC": 0.4790120314049144,
+  "ours": 0.6563598389604866,
+  "HYBRID": 0.6563598389604866,
+  "perfect switch": 0.6563598389604866,
+  "uses ours": 1.0
+ },
+ "graves/zigzag_noisy (2-D)": {
+  "GMM + BIC": 0.4537995923729164,
+  "ours": 1.0,
+  "HYBRID": 1.0,
+  "perfect switch": 1.0,
+  "uses ours": 1.0
+ },
+ "graves/zigzag_outliers (2-D)": {
+  "GMM + BIC": 0.4790120314049144,
+  "ours": 0.4801220399493286,
+  "HYBRID": 0.4801220399493286,
+  "perfect switch": 0.4801220399493286,
+  "uses ours": 1.0
+ },
+ "fcps/atom (3-D)": {
+  "GMM + BIC": 0.5605858921704746,
+  "ours": 1.0,
+  "HYBRID": 1.0,
+  "perfect switch": 1.0,
+  "uses ours": 1.0
+ },
+ "fcps/chainlink (3-D)": {
+  "GMM + BIC": 0.20283105997721995,
+  "ours": 0.944810842708152,
+  "HYBRID": 0.944810842708152,
+  "perfect switch": 0.944810842708152,
+  "uses ours": 1.0
+ },
+ "fcps/tetra (3-D)": {
+  "GMM + BIC": 1.0,
+  "ours": 1.0,
+  "HYBRID": 1.0,
+  "perfect switch": 1.0,
+  "uses ours": 1.0
+ },
+ "uci/ecoli (7-D)": {
+  "GMM + BIC": 0.5863145709648991,
+  "ours": 0.73543133448167,
+  "HYBRID": 0.73543133448167,
+  "perfect switch": 0.73543133448167,
+  "uses ours": 1.0
+ },
+ "uci/glass (9-D)": {
+  "GMM + BIC": 0.16242907280471983,
+  "ours": 0.14272971675334475,
+  "HYBRID": 0.14272971675334475,
+  "perfect switch": 0.17225197072679274,
+  "uses ours": 1.0
+ },
+ "uci/ionosphere (16-D)": {
+  "GMM + BIC": 0.3540835421874466,
+  "ours": 0.17229042439953593,
+  "HYBRID": 0.3540835421874466,
+  "perfect switch": 0.3540835421874466,
+  "uses ours": 0.0
+ },
+ "uci/sonar (16-D)": {
+  "GMM + BIC": 0.0049127078358756895,
+  "ours": 0.01191159690330835,
+  "HYBRID": 0.01191159690330835,
+  "perfect switch": 0.012577903038428151,
+  "uses ours": 1.0
+ },
+ "uci/statlog (16-D)": {
+  "GMM + BIC": 0.4789218305423905,
+  "ours": 0.3312664315593108,
+  "HYBRID": 0.4012690052974374,
+  "perfect switch": 0.4911373256049101,
+  "uses ours": 0.3333333333333333
+ },
+ "uci/wdbc (16-D)": {
+  "GMM + BIC": 0.36112644679150224,
+  "ours": 0.36112644679150224,
+  "HYBRID": 0.36112644679150224,
+  "perfect switch": 0.36112644679150224,
+  "uses ours": 1.0
+ },
+ "uci/wine (13-D)": {
+  "GMM + BIC": 0.43597274461630614,
+  "ours": 0.7547180095547127,
+  "HYBRID": 0.7547180095547127,
+  "perfect switch": 0.7547180095547127,
+  "uses ours": 1.0
+ },
+ "uci/yeast (8-D)": {
+  "GMM + BIC": 0.04736868513106652,
+  "ours": 0.01954818565335065,
+  "HYBRID": 0.04736868513106652,
+  "perfect switch": 0.04736868513106652,
+  "uses ours": 0.0
+ },
+ "other/chameleon_t4_8k (2-D)": {
+  "GMM + BIC": 0.5071491566159815,
+  "ours": 0.2241039324096414,
+  "HYBRID": 0.2241039324096414,
+  "perfect switch": 0.5762137784343001,
+  "uses ours": 1.0
+ },
+ "other/chameleon_t5_8k (2-D)": {
+  "GMM + BIC": 0.8846883038268217,
+  "ours": 0.9999458344287184,
+  "HYBRID": 0.9811051496277517,
+  "perfect switch": 0.9999458344287184,
+  "uses ours": 0.6666666666666666
+ },
+ "other/chameleon_t7_10k (2-D)": {
+  "GMM + BIC": 0.3920732732974152,
+  "ours": 0.07124428981599897,
+  "HYBRID": 0.07124428981599897,
+  "perfect switch": 0.3920732732974152,
+  "uses ours": 1.0
+ },
+ "other/chameleon_t8_8k (2-D)": {
+  "GMM + BIC": 0.4438220064723028,
+  "ours": 0.0,
+  "HYBRID": 0.0,
+  "perfect switch": 0.4438220064723028,
+  "uses ours": 1.0
+ },
+ "other/hdbscan (2-D)": {
+  "GMM + BIC": 0.8324712422487052,
+  "ours": 0.7040867564130905,
+  "HYBRID": 0.7629388589082344,
+  "perfect switch": 0.842967080787525,
+  "uses ours": 0.3333333333333333
+ },
+ "other/square (2-D)": {
+  "GMM + BIC": 0.2851316002835336,
+  "ours": 0.8078674924726266,
+  "HYBRID": 0.8078674924726266,
+  "perfect switch": 0.8078674924726266,
+  "uses ours": 1.0
+ },
+ "sipu/a1 (2-D)": {
+  "GMM + BIC": 0.5740799286065351,
+  "ours": 0.8634875577715987,
+  "HYBRID": 0.8634875577715987,
+  "perfect switch": 0.8634875577715987,
+  "uses ours": 1.0
+ },
+ "sipu/a2 (2-D)": {
+  "GMM + BIC": 0.33669860338244534,
+  "ours": 0.9358712885650954,
+  "HYBRID": 0.9358712885650954,
+  "perfect switch": 0.9358712885650954,
+  "uses ours": 1.0
+ },
+ "sipu/a3 (2-D)": {
+  "GMM + BIC": 0.2441349185994329,
+  "ours": 0.7712327629680779,
+  "HYBRID": 0.7712327629680779,
+  "perfect switch": 0.7712327629680779,
+  "uses ours": 1.0
+ },
+ "sipu/aggregation (2-D)": {
+  "GMM + BIC": 0.7891151852043756,
+  "ours": 0.7897878268888728,
+  "HYBRID": 0.7891151852043756,
+  "perfect switch": 0.8432319208923834,
+  "uses ours": 0.0
+ },
+ "sipu/compound (2-D)": {
+  "GMM + BIC": 0.5447087295142974,
+  "ours": 0.8972191944484932,
+  "HYBRID": 0.8972191944484932,
+  "perfect switch": 0.8972191944484932,
+  "uses ours": 1.0
+ },
+ "sipu/d31 (2-D)": {
+  "GMM + BIC": 0.3915102132785193,
+  "ours": 0.9147264510863469,
+  "HYBRID": 0.9147264510863469,
+  "perfect switch": 0.9147264510863469,
+  "uses ours": 1.0
+ },
+ "sipu/flame (2-D)": {
+  "GMM + BIC": 0.5859335789195361,
+  "ours": 0.6343403974345043,
+  "HYBRID": 0.6343403974345043,
+  "perfect switch": 0.6343403974345043,
+  "uses ours": 1.0
+ },
+ "sipu/jain (2-D)": {
+  "GMM + BIC": 0.23729782798994994,
+  "ours": 1.0,
+  "HYBRID": 1.0,
+  "perfect switch": 1.0,
+  "uses ours": 1.0
+ },
+ "sipu/pathbased (2-D)": {
+  "GMM + BIC": 0.6702055373796973,
+  "ours": 0.8061808965266247,
+  "HYBRID": 0.8061808965266247,
+  "perfect switch": 0.8061808965266247,
+  "uses ours": 1.0
+ },
+ "sipu/r15 (2-D)": {
+  "GMM + BIC": 0.5920965149260426,
+  "ours": 0.9927781994136303,
+  "HYBRID": 0.9927781994136303,
+  "perfect switch": 0.9927781994136303,
+  "uses ours": 1.0
+ },
+ "sipu/s1 (2-D)": {
+  "GMM + BIC": 0.7153055357973589,
+  "ours": 0.9795292745655667,
+  "HYBRID": 0.9795292745655667,
+  "perfect switch": 0.9795292745655667,
+  "uses ours": 1.0
+ },
+ "sipu/s2 (2-D)": {
+  "GMM + BIC": 0.6616943943603257,
+  "ours": 0.9228509545214271,
+  "HYBRID": 0.9228509545214271,
+  "perfect switch": 0.9228509545214271,
+  "uses ours": 1.0
+ },
+ "sipu/s3 (2-D)": {
+  "GMM + BIC": 0.4858224434326062,
+  "ours": 0.7038260922316594,
+  "HYBRID": 0.7038260922316594,
+  "perfect switch": 0.7038260922316594,
+  "uses ours": 1.0
+ },
+ "sipu/s4 (2-D)": {
+  "GMM + BIC": 0.36254097577584604,
+  "ours": 0.6088391297587874,
+  "HYBRID": 0.6088391297587874,
+  "perfect switch": 0.6088391297587874,
+  "uses ours": 1.0
+ },
+ "sipu/spiral (2-D)": {
+  "GMM + BIC": 0.11663098642082659,
+  "ours": -0.003090365544615906,
+  "HYBRID": -0.003090365544615906,
+  "perfect switch": 0.11663098642082659,
+  "uses ours": 1.0
+ },
+ "sipu/unbalance (2-D)": {
+  "GMM + BIC": 0.9983602320283388,
+  "ours": 0.9976602697436155,
+  "HYBRID": 0.9976602697436155,
+  "perfect switch": 0.9984371588425116,
+  "uses ours": 1.0
+ },
+ "wut/circles (2-D)": {
+  "GMM + BIC": 0.38776164426540255,
+  "ours": 1.0,
+  "HYBRID": 1.0,
+  "perfect switch": 1.0,
+  "uses ours": 1.0
+ },
+ "wut/cross (2-D)": {
+  "GMM + BIC": 0.43881248571705117,
+  "ours": 0.0,
+  "HYBRID": 0.0,
+  "perfect switch": 0.43881248571705117,
+  "uses ours": 1.0
+ },
+ "wut/graph (2-D)": {
+  "GMM + BIC": 0.852635539746531,
+  "ours": 0.4011958241355169,
+  "HYBRID": 0.4011958241355169,
+  "perfect switch": 0.852635539746531,
+  "uses ours": 1.0
+ },
+ "wut/isolation (2-D)": {
+  "GMM + BIC": 0.07546393902516062,
+  "ours": 0.9932472272780833,
+  "HYBRID": 0.9932472272780833,
+  "perfect switch": 0.9932472272780833,
+  "uses ours": 1.0
+ },
+ "wut/labirynth (2-D)": {
+  "GMM + BIC": 0.4698032018127434,
+  "ours": 0.33684401041478934,
+  "HYBRID": 0.33684401041478934,
+  "perfect switch": 0.4748117376999992,
+  "uses ours": 1.0
+ },
+ "wut/mk1 (2-D)": {
+  "GMM + BIC": 0.9899831669528852,
+  "ours": 0.9899831669528852,
+  "HYBRID": 0.9899831669528852,
+  "perfect switch": 0.9899831669528852,
+  "uses ours": 0.0
+ },
+ "wut/mk2 (2-D)": {
+  "GMM + BIC": 0.0051838876280252836,
+  "ours": 0.001207713944860347,
+  "HYBRID": 0.001207713944860347,
+  "perfect switch": 0.005325523486876548,
+  "uses ours": 1.0
+ },
+ "wut/mk3 (3-D)": {
+  "GMM + BIC": 0.8817640475991751,
+  "ours": 0.865843634080708,
+  "HYBRID": 0.865843634080708,
+  "perfect switch": 0.8817640475991751,
+  "uses ours": 1.0
+ },
+ "wut/mk4 (3-D)": {
+  "GMM + BIC": 0.8510522575660392,
+  "ours": 0.9213186116471763,
+  "HYBRID": 0.9213186116471763,
+  "perfect switch": 0.9654242868418234,
+  "uses ours": 1.0
+ },
+ "wut/olympic (2-D)": {
+  "GMM + BIC": 0.13931891680934402,
+  "ours": 0.0,
+  "HYBRID": 0.0,
+  "perfect switch": 0.13931891680934402,
+  "uses ours": 1.0
+ },
+ "wut/smile (2-D)": {
+  "GMM + BIC": 0.41254560688189196,
+  "ours": 0.9274035317200785,
+  "HYBRID": 0.9274035317200785,
+  "perfect switch": 0.9274035317200785,
+  "uses ours": 1.0
+ },
+ "wut/stripes (2-D)": {
+  "GMM + BIC": 0.16201236639600658,
+  "ours": 0.0,
+  "HYBRID": 0.0,
+  "perfect switch": 0.16201236639600658,
+  "uses ours": 1.0
+ },
+ "wut/trajectories (2-D)": {
+  "GMM + BIC": 0.5696798603540872,
+  "ours": 0.8868470007285959,
+  "HYBRID": 0.8868470007285959,
+  "perfect switch": 0.8868470007285959,
+  "uses ours": 1.0
+ },
+ "wut/trapped_lovers (3-D)": {
+  "GMM + BIC": 0.3195018033058368,
+  "ours": 0.7325280408108958,
+  "HYBRID": 0.7756580472448684,
+  "perfect switch": 0.7756580472448684,
+  "uses ours": 0.6666666666666666
+ },
+ "wut/twosplashes (2-D)": {
+  "GMM + BIC": 0.2795590060449161,
+  "ours": 0.0,
+  "HYBRID": 0.0,
+  "perfect switch": 0.2795590060449161,
+  "uses ours": 1.0
+ },
+ "wut/windows (2-D)": {
+  "GMM + BIC": 0.27944327270971375,
+  "ours": 0.06102257887668421,
+  "HYBRID": 0.06102257887668421,
+  "perfect switch": 0.27944327270971375,
+  "uses ours": 1.0
+ },
+ "wut/x1 (2-D)": {
+  "GMM + BIC": 1.0,
+  "ours": 1.0,
+  "HYBRID": 1.0,
+  "perfect switch": 1.0,
+  "uses ours": 0.0
+ },
+ "wut/x2 (2-D)": {
+  "GMM + BIC": 0.6882872342370341,
+  "ours": 0.5971570031937244,
+  "HYBRID": 0.5971570031937244,
+  "perfect switch": 0.6882872342370341,
+  "uses ours": 1.0
+ },
+ "wut/x3 (2-D)": {
+  "GMM + BIC": 0.8993240526420676,
+  "ours": 0.8572095568119642,
+  "HYBRID": 0.8572095568119642,
+  "perfect switch": 0.8993240526420676,
+  "uses ours": 1.0
+ },
+ "wut/z1 (2-D)": {
+  "GMM + BIC": 0.0499859044633913,
+  "ours": 0.7980513003200937,
+  "HYBRID": 0.7980513003200937,
+  "perfect switch": 0.7980513003200937,
+  "uses ours": 1.0
+ },
+ "wut/z2 (2-D)": {
+  "GMM + BIC": 1.0,
+  "ours": 0.974698766263193,
+  "HYBRID": 0.974698766263193,
+  "perfect switch": 1.0,
+  "uses ours": 1.0
+ },
+ "wut/z3 (2-D)": {
+  "GMM + BIC": 0.703406060353588,
+  "ours": 0.9963595367924517,
+  "HYBRID": 0.9963595367924517,
+  "perfect switch": 0.9963595367924517,
+  "uses ours": 1.0
+ }
+}

@@ -1,0 +1,53 @@
+8 problems | ours 0.498 GMM 0.460 perfect switch 0.539 | ours wins 12%
+16 problems | ours 0.484 GMM 0.377 perfect switch 0.506 | ours wins 31%
+skip batch ValueError('could not broadcast input array from shape (327,16) into shape (800,16)')
+skip batch ValueError('could not broadcast input array from shape (800,3) into shape (748,3)')
+skip batch ValueError('could not broadcast input array from shape (500,16) into shape (800,16)')
+skip batch ValueError('could not broadcast input array from shape (527,16) into shape (800,16)')
+24 problems | ours 0.473 GMM 0.305 perfect switch 0.501 | ours wins 38%
+skip batch ValueError('could not broadcast input array from shape (779,9) into shape (800,9)')
+skip batch ValueError('could not broadcast input array from shape (403,16) into shape (800,16)')
+32 problems | ours 0.468 GMM 0.284 perfect switch 0.489 | ours wins 44%
+40 problems | ours 0.465 GMM 0.309 perfect switch 0.486 | ours wins 40%
+skip batch ValueError('could not broadcast input array from shape (571,16) into shape (800,16)')
+48 problems | ours 0.455 GMM 0.294 perfect switch 0.478 | ours wins 44%
+skip batch ValueError('could not broadcast input array from shape (800,8) into shape (383,8)')
+skip batch ValueError('could not broadcast input array from shape (468,2) into shape (800,2)')
+skip batch ValueError('could not broadcast input array from shape (745,16) into shape (800,16)')
+skip batch ValueError('could not broadcast input array from shape (800,3) into shape (540,3)')
+56 problems | ours 0.463 GMM 0.300 perfect switch 0.483 | ours wins 46%
+64 problems | ours 0.454 GMM 0.299 perfect switch 0.480 | ours wins 45%
+72 problems | ours 0.447 GMM 0.298 perfect switch 0.473 | ours wins 46%
+80 problems | ours 0.452 GMM 0.312 perfect switch 0.476 | ours wins 44%
+skip batch ValueError('could not broadcast input array from shape (625,4) into shape (800,4)')
+skip batch ValueError('could not broadcast input array from shape (800,2) into shape (540,2)')
+skip batch ValueError('could not broadcast input array from shape (800,2) into shape (458,2)')
+88 problems | ours 0.448 GMM 0.319 perfect switch 0.472 | ours wins 43%
+skip batch ValueError('could not broadcast input array from shape (571,16) into shape (800,16)')
+96 problems | ours 0.462 GMM 0.318 perfect switch 0.485 | ours wins 47%
+104 problems | ours 0.468 GMM 0.321 perfect switch 0.492 | ours wins 48%
+112 problems | ours 0.470 GMM 0.318 perfect switch 0.491 | ours wins 49%
+120 problems | ours 0.468 GMM 0.316 perfect switch 0.489 | ours wins 49%
+skip batch ValueError('could not broadcast input array from shape (800,3) into shape (500,3)')
+128 problems | ours 0.456 GMM 0.314 perfect switch 0.478 | ours wins 47%
+skip batch ValueError('could not broadcast input array from shape (400,7) into shape (800,7)')
+136 problems | ours 0.455 GMM 0.315 perfect switch 0.477 | ours wins 48%
+skip batch ValueError('could not broadcast input array from shape (800,4) into shape (476,4)')
+skip batch ValueError('could not broadcast input array from shape (800,8) into shape (748,8)')
+144 problems | ours 0.457 GMM 0.310 perfect switch 0.477 | ours wins 49%
+152 problems | ours 0.456 GMM 0.304 perfect switch 0.476 | ours wins 49%
+skip batch ValueError('could not broadcast input array from shape (500,16) into shape (800,16)')
+160 problems | ours 0.457 GMM 0.307 perfect switch 0.476 | ours wins 49%
+168 problems | ours 0.459 GMM 0.304 perfect switch 0.478 | ours wins 50%
+skip batch ValueError('could not broadcast input array from shape (400,7) into shape (800,7)')
+176 problems | ours 0.460 GMM 0.311 perfect switch 0.478 | ours wins 49%
+184 problems | ours 0.461 GMM 0.319 perfect switch 0.480 | ours wins 49%
+skip batch ValueError('could not broadcast input array from shape (662,3) into shape (800,3)')
+192 problems | ours 0.461 GMM 0.319 perfect switch 0.481 | ours wins 49%
+200 problems | ours 0.459 GMM 0.320 perfect switch 0.479 | ours wins 48%
+208 problems | ours 0.459 GMM 0.325 perfect switch 0.479 | ours wins 47%
+skip batch ValueError('could not broadcast input array from shape (800,8) into shape (500,8)')
+216 problems | ours 0.463 GMM 0.321 perfect switch 0.484 | ours wins 47%
+224 problems | ours 0.461 GMM 0.320 perfect switch 0.483 | ours wins 47%
+232 problems | ours 0.459 GMM 0.318 perfect switch 0.481 | ours wins 47%
+240 problems | ours 0.459 GMM 0.323 perfect switch 0.483 | ours wins 47%
