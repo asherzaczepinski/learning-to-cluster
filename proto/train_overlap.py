@@ -61,7 +61,7 @@ def real_puzzle(n, r, pool, D):
     if len(idx) < n:
         idx = np.concatenate([idx, r.choice(np.where(np.isin(y, cls))[0], n - len(idx), replace=True)])
     idx = r.permutation(idx)[:n]
-    xs = X[idx].astype(np.float64)
+    xs = np.nan_to_num(X[idx].astype(np.float64), nan=0.0, posinf=0.0, neginf=0.0)
     xs = xs - xs.mean(0)
     D = int(min(D, xs.shape[1]))
     u, s, _ = np.linalg.svd(xs, full_matrices=False)
@@ -88,7 +88,12 @@ def puzzle_batch(bs, r):
             from puzzles import load_pool
 
             _POOL = load_pool("train")
-        got = [real_puzzle(n, r, _POOL, D) for _ in range(bs)]
+        got = []
+        while len(got) < bs:   # a few pool tables have bad values (SVD fails): skip that draw
+            try:
+                got.append(real_puzzle(n, r, _POOL, D))
+            except np.linalg.LinAlgError:
+                pass
     m = min(len(x) for x, _ in got)
     xp = np.stack([x[:m] for x, _ in got])
     yp = np.stack([y[:m] for _, y in got])
