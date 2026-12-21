@@ -658,3 +658,21 @@ bells fixed (experts_full.gmm_best: k 1..10, 2 starts, reg 1e-4, best k only) 0.
   per-dataset rescaling on it, and a whole-dataset "hand it to GMM" option.
 Ops: run_on_vast.sh uploads all of proto/ (6.5 GB: old checkpoints + evolve cache) at ~2 MB/s; took the box over by
 hand and uploaded only the two checkpoints the check needs (3 min). Cost ~$0.27; box 67165267 deleted, verified.
+
+## Dec 21 ~12:15 Asher's HARD PICKER (pick one method per dataset, argmax, no mixing): CV gate PASS
+picker/PLAN.md (plan + pre-mortem + gate committed 59f2c40 before the run), picker/pick.py, results/cv.md.
+Options: real sklearn GMM + BIC, the same on directions (SPHERE), HDBSCAN, the shape transformer (ckpt_vbig_control_q2),
+kNN-graph communities. Clues (no labels): per method groups / largest share / noise / silhouette / stability on a
+500-point resample; agreement between all pairs; data shape. One gradient-boosted regressor per method predicts its
+ARI relative to the mean; argmax. 2,908 practice problems (spent real sets of tests 4-7 whole + group subsets, dev
+sets, 617 pool tables, 569 synthetic); leave-FAMILY-out 5-fold CV.
+- **Whole real sets (50, one vote each): picker 0.401 vs GMM 0.357, +0.045 [+0.011, +0.078] -> gate PASS.** Perfect
+  pick 0.455. Synthetic 0.914 vs GMM 0.610 (shapes model alone 0.917).
+- Big wins: cifar10 0.817 vs 0.527 (graph), rice 0.673 vs 0.309 (shapes), room_occupancy 0.747 vs 0.303, dbpedia
+  0.434 vs 0.262, kumar2014 0.962 vs 0.797. Big misses: rt_iot 0.210 vs 0.603 (picked shapes), forest_fires_dz 0.175 vs
+  0.383 (picked graph), sdss / horses_humans / coil20 (left 0.3+ on the table).
+- Run took 2 min (sklearn GMM on 800 points is fast); total box cost ~$0.06. Box 67169832 deleted, verified.
+- Deviation: 31 synthetic problems skipped (clusterability/prior2.py not uploaded).
+- Not new as an idea (clustering algorithm selection by meta-learning: De Souto 2008, Ferrari & de Castro, ML2DAC,
+  AutoML4Clust, ClustRecNet 2025). Possible contribution: a fresh-data pre-registered win over GMM on embeddings.
+Next: test 8, pre-registered, fresh real sets not in picker/results/practice_sources.json nor their relatives.

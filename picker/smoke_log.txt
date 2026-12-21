@@ -1,0 +1,8 @@
+     1s     6/6 problems (batch  0.9s, GPU  0.5s) | mean ARI GMM 0.431 SPHERE 0.369 HDBSCAN 0.449 SHAPES 0.376 GRAPH 0.350 | perfect pick 0.599
+SMOKE OK: 6 problems in 1s (one batch of 6)
+real-whole koh2016 57 clues | ARI 0.96 0.76 0.79 0.83 0.86
+real-subset reddit 57 clues | ARI 0.27 0.30 0.00 0.01 0.11
+real-subset imagenette 57 clues | ARI 0.77 0.77 0.94 0.43 0.90
+pool 44397.npz 57 clues | ARI 0.11 0.11 0.00 0.00 0.04
+dev-whole wut/twosplashes (2-D) 57 clues | ARI 0.30 0.27 0.25 0.00 0.07
+synthetic syn20007 57 clues | ARI 0.18 0.00 0.71 0.99 0.12

@@ -1,0 +1,93 @@
+     3s    48/2941 problems (batch  2.7s, GPU  1.4s) | mean ARI GMM 0.381 SPHERE 0.295 HDBSCAN 0.412 SHAPES 0.430 GRAPH 0.344 | perfect pick 0.566
+     5s    96/2941 problems (batch  2.1s, GPU  1.0s) | mean ARI GMM 0.400 SPHERE 0.313 HDBSCAN 0.400 SHAPES 0.411 GRAPH 0.367 | perfect pick 0.565
+     8s   144/2941 problems (batch  2.1s, GPU  0.9s) | mean ARI GMM 0.400 SPHERE 0.321 HDBSCAN 0.381 SHAPES 0.398 GRAPH 0.354 | perfect pick 0.550
+    10s   192/2941 problems (batch  1.8s, GPU  0.8s) | mean ARI GMM 0.407 SPHERE 0.323 HDBSCAN 0.371 SHAPES 0.383 GRAPH 0.350 | perfect pick 0.548
+skip syn20403 ModuleNotFoundError("No module named 'prior2'")
+skip syn20567 ModuleNotFoundError("No module named 'prior2'")
+    13s   238/2941 problems (batch  1.7s, GPU  0.8s) | mean ARI GMM 0.400 SPHERE 0.328 HDBSCAN 0.364 SHAPES 0.382 GRAPH 0.332 | perfect pick 0.544
+skip syn20129 ModuleNotFoundError("No module named 'prior2'")
+    14s   285/2941 problems (batch  1.5s, GPU  0.8s) | mean ARI GMM 0.405 SPHERE 0.329 HDBSCAN 0.375 SHAPES 0.405 GRAPH 0.326 | perfect pick 0.558
+    16s   333/2941 problems (batch  1.8s, GPU  1.1s) | mean ARI GMM 0.403 SPHERE 0.329 HDBSCAN 0.376 SHAPES 0.402 GRAPH 0.323 | perfect pick 0.554
+skip syn20490 ModuleNotFoundError("No module named 'prior2'")
+    18s   379/2941 problems (batch  1.7s, GPU  0.9s) | mean ARI GMM 0.398 SPHERE 0.317 HDBSCAN 0.376 SHAPES 0.397 GRAPH 0.318 | perfect pick 0.549
+    20s   427/2941 problems (batch  1.6s, GPU  1.0s) | mean ARI GMM 0.412 SPHERE 0.327 HDBSCAN 0.395 SHAPES 0.427 GRAPH 0.325 | perfect pick 0.571
+    22s   475/2941 problems (batch  1.7s, GPU  1.0s) | mean ARI GMM 0.414 SPHERE 0.332 HDBSCAN 0.402 SHAPES 0.429 GRAPH 0.328 | perfect pick 0.574
+    25s   523/2941 problems (batch  1.8s, GPU  1.1s) | mean ARI GMM 0.415 SPHERE 0.333 HDBSCAN 0.398 SHAPES 0.425 GRAPH 0.324 | perfect pick 0.569
+skip syn20186 ModuleNotFoundError("No module named 'prior2'")
+    27s   570/2941 problems (batch  1.9s, GPU  1.0s) | mean ARI GMM 0.415 SPHERE 0.334 HDBSCAN 0.399 SHAPES 0.424 GRAPH 0.322 | perfect pick 0.568
+skip syn20479 ModuleNotFoundError("No module named 'prior2'")
+    29s   617/2941 problems (batch  1.9s, GPU  1.1s) | mean ARI GMM 0.417 SPHERE 0.338 HDBSCAN 0.397 SHAPES 0.422 GRAPH 0.322 | perfect pick 0.567
+skip syn20130 ModuleNotFoundError("No module named 'prior2'")
+    31s   664/2941 problems (batch  1.8s, GPU  1.0s) | mean ARI GMM 0.415 SPHERE 0.335 HDBSCAN 0.398 SHAPES 0.425 GRAPH 0.322 | perfect pick 0.566
+skip syn20586 ModuleNotFoundError("No module named 'prior2'")
+    33s   711/2941 problems (batch  1.9s, GPU  1.1s) | mean ARI GMM 0.420 SPHERE 0.338 HDBSCAN 0.402 SHAPES 0.423 GRAPH 0.326 | perfect pick 0.569
+    35s   759/2941 problems (batch  1.7s, GPU  0.8s) | mean ARI GMM 0.415 SPHERE 0.335 HDBSCAN 0.400 SHAPES 0.419 GRAPH 0.324 | perfect pick 0.564
+    37s   807/2941 problems (batch  1.8s, GPU  1.0s) | mean ARI GMM 0.414 SPHERE 0.333 HDBSCAN 0.402 SHAPES 0.422 GRAPH 0.323 | perfect pick 0.564
+skip syn20484 ModuleNotFoundError("No module named 'prior2'")
+    39s   854/2941 problems (batch  1.9s, GPU  0.9s) | mean ARI GMM 0.410 SPHERE 0.330 HDBSCAN 0.396 SHAPES 0.415 GRAPH 0.321 | perfect pick 0.557
+skip syn20503 ModuleNotFoundError("No module named 'prior2'")
+    42s   901/2941 problems (batch  2.0s, GPU  0.8s) | mean ARI GMM 0.407 SPHERE 0.331 HDBSCAN 0.389 SHAPES 0.410 GRAPH 0.320 | perfect pick 0.554
+skip syn20520 ModuleNotFoundError("No module named 'prior2'")
+skip syn20239 ModuleNotFoundError("No module named 'prior2'")
+    43s   947/2941 problems (batch  1.7s, GPU  0.8s) | mean ARI GMM 0.405 SPHERE 0.331 HDBSCAN 0.386 SHAPES 0.411 GRAPH 0.320 | perfect pick 0.553
+    46s   995/2941 problems (batch  1.9s, GPU  0.8s) | mean ARI GMM 0.404 SPHERE 0.327 HDBSCAN 0.386 SHAPES 0.414 GRAPH 0.317 | perfect pick 0.553
+    48s  1043/2941 problems (batch  1.6s, GPU  0.8s) | mean ARI GMM 0.404 SPHERE 0.328 HDBSCAN 0.387 SHAPES 0.416 GRAPH 0.320 | perfect pick 0.555
+    50s  1091/2941 problems (batch  2.0s, GPU  1.2s) | mean ARI GMM 0.405 SPHERE 0.329 HDBSCAN 0.392 SHAPES 0.419 GRAPH 0.321 | perfect pick 0.558
+    52s  1139/2941 problems (batch  1.6s, GPU  0.9s) | mean ARI GMM 0.403 SPHERE 0.327 HDBSCAN 0.390 SHAPES 0.418 GRAPH 0.317 | perfect pick 0.557
+skip syn20422 ModuleNotFoundError("No module named 'prior2'")
+    55s  1186/2941 problems (batch  1.9s, GPU  0.8s) | mean ARI GMM 0.403 SPHERE 0.327 HDBSCAN 0.391 SHAPES 0.416 GRAPH 0.316 | perfect pick 0.557
+    57s  1234/2941 problems (batch  1.7s, GPU  0.9s) | mean ARI GMM 0.404 SPHERE 0.327 HDBSCAN 0.393 SHAPES 0.416 GRAPH 0.317 | perfect pick 0.559
+skip syn20570 ModuleNotFoundError("No module named 'prior2'")
+    59s  1280/2941 problems (batch  1.5s, GPU  0.8s) | mean ARI GMM 0.407 SPHERE 0.330 HDBSCAN 0.395 SHAPES 0.419 GRAPH 0.320 | perfect pick 0.562
+    61s  1328/2941 problems (batch  1.8s, GPU  0.9s) | mean ARI GMM 0.407 SPHERE 0.332 HDBSCAN 0.395 SHAPES 0.417 GRAPH 0.321 | perfect pick 0.561
+skip syn20440 ModuleNotFoundError("No module named 'prior2'")
+skip syn20205 ModuleNotFoundError("No module named 'prior2'")
+skip syn20156 ModuleNotFoundError("No module named 'prior2'")
+    63s  1373/2941 problems (batch  1.6s, GPU  1.1s) | mean ARI GMM 0.408 SPHERE 0.332 HDBSCAN 0.397 SHAPES 0.418 GRAPH 0.321 | perfect pick 0.562
+    66s  1421/2941 problems (batch  2.1s, GPU  0.9s) | mean ARI GMM 0.409 SPHERE 0.335 HDBSCAN 0.398 SHAPES 0.417 GRAPH 0.323 | perfect pick 0.563
+    68s  1469/2941 problems (batch  1.8s, GPU  1.1s) | mean ARI GMM 0.408 SPHERE 0.335 HDBSCAN 0.395 SHAPES 0.414 GRAPH 0.322 | perfect pick 0.562
+    70s  1517/2941 problems (batch  1.9s, GPU  0.8s) | mean ARI GMM 0.405 SPHERE 0.333 HDBSCAN 0.392 SHAPES 0.412 GRAPH 0.319 | perfect pick 0.558
+skip syn20483 ModuleNotFoundError("No module named 'prior2'")
+    72s  1564/2941 problems (batch  1.8s, GPU  0.9s) | mean ARI GMM 0.404 SPHERE 0.333 HDBSCAN 0.392 SHAPES 0.411 GRAPH 0.319 | perfect pick 0.557
+skip syn20250 ModuleNotFoundError("No module named 'prior2'")
+    75s  1611/2941 problems (batch  1.7s, GPU  0.8s) | mean ARI GMM 0.405 SPHERE 0.332 HDBSCAN 0.394 SHAPES 0.412 GRAPH 0.318 | perfect pick 0.557
+    77s  1659/2941 problems (batch  1.8s, GPU  1.0s) | mean ARI GMM 0.405 SPHERE 0.333 HDBSCAN 0.393 SHAPES 0.411 GRAPH 0.320 | perfect pick 0.557
+    79s  1707/2941 problems (batch  1.5s, GPU  1.0s) | mean ARI GMM 0.407 SPHERE 0.335 HDBSCAN 0.396 SHAPES 0.414 GRAPH 0.323 | perfect pick 0.560
+skip syn20374 ModuleNotFoundError("No module named 'prior2'")
+skip syn20152 ModuleNotFoundError("No module named 'prior2'")
+    81s  1753/2941 problems (batch  1.8s, GPU  0.8s) | mean ARI GMM 0.408 SPHERE 0.335 HDBSCAN 0.397 SHAPES 0.414 GRAPH 0.323 | perfect pick 0.560
+    83s  1801/2941 problems (batch  1.8s, GPU  0.9s) | mean ARI GMM 0.409 SPHERE 0.336 HDBSCAN 0.399 SHAPES 0.415 GRAPH 0.324 | perfect pick 0.562
+skip syn20404 ModuleNotFoundError("No module named 'prior2'")
+    86s  1848/2941 problems (batch  2.0s, GPU  0.8s) | mean ARI GMM 0.409 SPHERE 0.336 HDBSCAN 0.397 SHAPES 0.414 GRAPH 0.324 | perfect pick 0.562
+    88s  1896/2941 problems (batch  1.6s, GPU  1.1s) | mean ARI GMM 0.409 SPHERE 0.335 HDBSCAN 0.397 SHAPES 0.412 GRAPH 0.324 | perfect pick 0.561
+    90s  1944/2941 problems (batch  1.8s, GPU  1.0s) | mean ARI GMM 0.412 SPHERE 0.338 HDBSCAN 0.399 SHAPES 0.415 GRAPH 0.326 | perfect pick 0.564
+    92s  1992/2941 problems (batch  1.9s, GPU  0.9s) | mean ARI GMM 0.411 SPHERE 0.337 HDBSCAN 0.397 SHAPES 0.413 GRAPH 0.326 | perfect pick 0.562
+    94s  2040/2941 problems (batch  1.6s, GPU  0.8s) | mean ARI GMM 0.414 SPHERE 0.340 HDBSCAN 0.399 SHAPES 0.416 GRAPH 0.329 | perfect pick 0.565
+    96s  2088/2941 problems (batch  1.7s, GPU  0.8s) | mean ARI GMM 0.415 SPHERE 0.341 HDBSCAN 0.399 SHAPES 0.416 GRAPH 0.329 | perfect pick 0.566
+    98s  2136/2941 problems (batch  1.7s, GPU  0.8s) | mean ARI GMM 0.414 SPHERE 0.340 HDBSCAN 0.398 SHAPES 0.415 GRAPH 0.328 | perfect pick 0.564
+   100s  2184/2941 problems (batch  1.6s, GPU  0.9s) | mean ARI GMM 0.415 SPHERE 0.341 HDBSCAN 0.398 SHAPES 0.416 GRAPH 0.329 | perfect pick 0.566
+   102s  2232/2941 problems (batch  1.7s, GPU  1.1s) | mean ARI GMM 0.416 SPHERE 0.341 HDBSCAN 0.398 SHAPES 0.415 GRAPH 0.330 | perfect pick 0.566
+   104s  2280/2941 problems (batch  1.9s, GPU  0.9s) | mean ARI GMM 0.416 SPHERE 0.341 HDBSCAN 0.399 SHAPES 0.415 GRAPH 0.330 | perfect pick 0.566
+   106s  2328/2941 problems (batch  1.8s, GPU  0.9s) | mean ARI GMM 0.414 SPHERE 0.340 HDBSCAN 0.397 SHAPES 0.413 GRAPH 0.330 | perfect pick 0.564
+   108s  2376/2941 problems (batch  1.9s, GPU  0.8s) | mean ARI GMM 0.414 SPHERE 0.341 HDBSCAN 0.397 SHAPES 0.411 GRAPH 0.330 | perfect pick 0.564
+skip syn20568 ModuleNotFoundError("No module named 'prior2'")
+skip syn20099 ModuleNotFoundError("No module named 'prior2'")
+   110s  2422/2941 problems (batch  1.8s, GPU  0.8s) | mean ARI GMM 0.414 SPHERE 0.341 HDBSCAN 0.398 SHAPES 0.413 GRAPH 0.329 | perfect pick 0.564
+   113s  2470/2941 problems (batch  1.9s, GPU  0.9s) | mean ARI GMM 0.415 SPHERE 0.342 HDBSCAN 0.397 SHAPES 0.413 GRAPH 0.331 | perfect pick 0.564
+   114s  2518/2941 problems (batch  1.8s, GPU  0.8s) | mean ARI GMM 0.414 SPHERE 0.342 HDBSCAN 0.396 SHAPES 0.412 GRAPH 0.331 | perfect pick 0.564
+skip syn20079 ModuleNotFoundError("No module named 'prior2'")
+   116s  2565/2941 problems (batch  1.6s, GPU  0.8s) | mean ARI GMM 0.414 SPHERE 0.342 HDBSCAN 0.397 SHAPES 0.413 GRAPH 0.332 | perfect pick 0.564
+skip syn20196 ModuleNotFoundError("No module named 'prior2'")
+   118s  2612/2941 problems (batch  1.7s, GPU  1.0s) | mean ARI GMM 0.412 SPHERE 0.340 HDBSCAN 0.395 SHAPES 0.410 GRAPH 0.331 | perfect pick 0.561
+skip syn20149 ModuleNotFoundError("No module named 'prior2'")
+   120s  2659/2941 problems (batch  1.8s, GPU  0.8s) | mean ARI GMM 0.412 SPHERE 0.340 HDBSCAN 0.394 SHAPES 0.409 GRAPH 0.331 | perfect pick 0.561
+skip syn20115 ModuleNotFoundError("No module named 'prior2'")
+   122s  2706/2941 problems (batch  1.5s, GPU  0.8s) | mean ARI GMM 0.413 SPHERE 0.341 HDBSCAN 0.395 SHAPES 0.410 GRAPH 0.333 | perfect pick 0.562
+skip syn20561 ModuleNotFoundError("No module named 'prior2'")
+skip syn20242 ModuleNotFoundError("No module named 'prior2'")
+   124s  2752/2941 problems (batch  1.8s, GPU  0.8s) | mean ARI GMM 0.412 SPHERE 0.340 HDBSCAN 0.394 SHAPES 0.409 GRAPH 0.332 | perfect pick 0.561
+   127s  2800/2941 problems (batch  2.3s, GPU  0.9s) | mean ARI GMM 0.411 SPHERE 0.339 HDBSCAN 0.393 SHAPES 0.408 GRAPH 0.332 | perfect pick 0.560
+skip syn20137 ModuleNotFoundError("No module named 'prior2'")
+   129s  2847/2941 problems (batch  1.5s, GPU  0.9s) | mean ARI GMM 0.411 SPHERE 0.338 HDBSCAN 0.394 SHAPES 0.409 GRAPH 0.332 | perfect pick 0.560
+   132s  2895/2941 problems (batch  1.7s, GPU  1.0s) | mean ARI GMM 0.411 SPHERE 0.338 HDBSCAN 0.393 SHAPES 0.410 GRAPH 0.331 | perfect pick 0.560
+   133s  2908/2941 problems (batch  1.4s, GPU  0.2s) | mean ARI GMM 0.411 SPHERE 0.338 HDBSCAN 0.394 SHAPES 0.410 GRAPH 0.331 | perfect pick 0.561

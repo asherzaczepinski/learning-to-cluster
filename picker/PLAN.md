@@ -55,3 +55,12 @@ synthetic shapes.** Only a pass justifies test 8 (fresh data, pre-registered as 
    6.5 GB). Data saved every batch and a time budget, so a cut-off run still leaves results. Smoke test of 6
    problems with timing before the full run. Box deleted after a verified pull.
 10. *Cost.* Estimate before the run from the smoke timing; 2,941 problems (150 whole real, 1,218 real subsets, 71 + 284 dev, 618 pool, 600 synthetic; 1,326 families), ~30-40 min on 24 cores + one GPU.
+
+## Deviations (logged after the run, Dec 21 12:15)
+1. 31 of the 600 synthetic problems were skipped: convention.sample needs clusterability/prior2.py for its higher-D
+   "gap" shapes, and I left clusterability/ out of the upload. 2,908 of 2,941 problems ran. Nothing else changed.
+
+## Result (results/cv.md): GATE PASS
+Whole real sets, held out by family (50): picker 0.401 vs GMM 0.357, +0.045 [+0.011, +0.078]; perfect pick 0.455.
+Synthetic: picker 0.914 vs GMM 0.610. This is development evidence (these sets were seen before, and the option list
+was chosen after looking at test 7). The claim needs test 8 on fresh data.
