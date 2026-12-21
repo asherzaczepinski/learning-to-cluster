@@ -175,17 +175,22 @@ def _refit(xs, k):
         return np.zeros(len(xs), int)
 
 
+def resamples(n):
+    """3 resamples of the 800-point sample for stability: its first NSUB points (v1) and 2 random NSUB-point subsets"""
+    nsub = min(NSUB, n * 5 // 8)
+    return [np.arange(nsub)] + [np.sort(np.random.default_rng(r).choice(n, nsub, replace=False)) for r in (1, 2)]
+
+
 def cpu_methods(xs):
-    """GMM, SPHERE, HDBSCAN on the sample, and again on its first NSUB points (stability)."""
-    nsub = min(NSUB, len(xs) * 5 // 8)
+    """GMM, SPHERE, HDBSCAN on the sample, and again on each resample (stability)."""
     dirs = xs - xs.mean(0)
     dirs = dirs / (np.linalg.norm(dirs, axis=1, keepdims=True) + 1e-9)
     lg, fg = _gmm(xs)
     ls, fs = _gmm(dirs)
     lh = hdbscan(xs)
     full = {"GMM": np.asarray(lg), "SPHERE": np.asarray(ls), "HDBSCAN": np.asarray(lh)}
-    sub = {"GMM": _refit(xs[:nsub], len(set(lg.tolist()))), "SPHERE": _refit(dirs[:nsub], len(set(ls.tolist()))),
-           "HDBSCAN": hdbscan(xs[:nsub])}
+    sub = [{"GMM": _refit(xs[i], len(set(lg.tolist()))), "SPHERE": _refit(dirs[i], len(set(ls.tolist()))),
+            "HDBSCAN": hdbscan(xs[i])} for i in resamples(len(xs))]
     return full, sub, list(fg), list(fs)
 
 
@@ -235,13 +240,13 @@ class GPU:
         return P, np.zeros(len(xs), bool)
 
     def run(self, xs):
-        """-> 4 (P, noise) jobs [SHAPES, SHAPES sub, GRAPH, GRAPH sub] and the shape model's pair statistics"""
-        nsub = min(NSUB, len(xs) * 5 // 8)
+        """-> 8 (P, noise) jobs [SHAPES, SHAPES on 3 resamples, GRAPH, GRAPH on 3 resamples] + shape model pair statistics"""
+        rs = resamples(len(xs))
         P, N = self.shapes(xs)
         off = ~np.eye(len(xs), dtype=bool)
         q = np.clip(P[off], 1e-6, 1 - 1e-6)
         st = [P[off].mean(), P[off].std(), N.mean(), float(-(q * np.log(q) + (1 - q) * np.log(1 - q)).mean())]
-        return [(P, N), self.shapes(xs[:nsub]), self.graph(xs), self.graph(xs[:nsub])], st
+        return [(P, N)] + [self.shapes(xs[i]) for i in rs] + [self.graph(xs)] + [self.graph(xs[i]) for i in rs], st
 
 
 def decode_job(a):
@@ -252,8 +257,9 @@ def decode_job(a):
 
 # ---------------------------------------------------------------- clues (no labels) and scores (labels)
 
-def clues(xs, full, sub, extra, n_all):
-    """Label-free clues. Never receives y."""
+def clues(xs, full, subs, extra, n_all):
+    """Label-free clues. Never receives y. The first 57 are v1's exactly (so v1 can be rerun on the same problems);
+    v2 adds a closer look at each method's answer and every per-method clue relative to the best method's."""
     from sklearn.metrics import adjusted_rand_score as AR
     from sklearn.metrics import silhouette_score
 
@@ -269,12 +275,50 @@ def clues(xs, full, sub, extra, n_all):
             sil = float(silhouette_score(xs[keep], lab[keep])) if 2 <= len(ks) < keep.sum() else 0.0
         except Exception:  # noqa: BLE001
             sil = 0.0
-        nsub = len(sub[m])
-        f += [np.log(max(len(ks), 1)), cnt.max() / len(lab), 1 - keep.mean(), sil, AR(lab[:nsub], sub[m])]
+        nsub = len(subs[0][m])
+        f += [np.log(max(len(ks), 1)), cnt.max() / len(lab), 1 - keep.mean(), sil, AR(lab[:nsub], subs[0][m])]
     for i in range(len(METHODS)):
         for j in range(i + 1, len(METHODS)):
             f.append(AR(full[METHODS[i]], full[METHODS[j]]))
-    return f + list(extra)
+    f += list(extra)
+    return f + clues_v2(xs, full, subs, f)
+
+
+def clues_v2(xs, full, subs, f1):
+    """Per method: neighbour agreement (do a point's 10 nearest neighbours share its group?), stability on 3 resamples
+    (mean, min), Calinski-Harabasz, Davies-Bouldin, evenness of group sizes, agreement with the other four. Then all 13
+    per-method clues (v1's 5 + these 8) minus the best method's value, so the picker compares methods directly."""
+    from sklearn.metrics import adjusted_rand_score as AR
+    from sklearn.metrics import calinski_harabasz_score, davies_bouldin_score
+    from sklearn.neighbors import NearestNeighbors
+
+    nb = NearestNeighbors(n_neighbors=min(11, len(xs))).fit(xs).kneighbors(xs, return_distance=False)[:, 1:]
+    rs = resamples(len(xs))
+    pairs = {}
+    for i in range(len(METHODS)):
+        for j in range(i + 1, len(METHODS)):
+            pairs[i, j] = pairs[j, i] = AR(full[METHODS[i]], full[METHODS[j]])
+    C = []
+    for mi, m in enumerate(METHODS):
+        lab = full[m]
+        keep = lab >= 0
+        ks, cnt = np.unique(lab[keep], return_counts=True)
+        same = ((lab[nb] == lab[:, None]) & keep[:, None]).mean(1)
+        st = [AR(lab[i], s[m]) for i, s in zip(rs, subs)]
+        ch = db = 0.0
+        if 2 <= len(ks) < keep.sum():
+            try:
+                ch = float(np.log1p(calinski_harabasz_score(xs[keep], lab[keep])))
+                db = float(davies_bouldin_score(xs[keep], lab[keep]))
+            except Exception:  # noqa: BLE001
+                pass
+        p = cnt / cnt.sum() if len(cnt) else np.array([1.0])
+        even = float(-(p * np.log(p)).sum() / np.log(len(p))) if len(p) > 1 else 0.0
+        v1 = f1[6 + 5 * mi:11 + 5 * mi]
+        C.append(list(v1) + [same[keep].mean() if keep.any() else 0.0, np.mean(st), np.min(st), np.std(st), ch, db, even,
+                             np.mean([pairs[mi, j] for j in range(len(METHODS)) if j != mi])])
+    C = np.array(C, float)
+    return list(C[:, 5:].ravel()) + list((C - C.max(0)).ravel())
 
 
 def clues_and_scores(a):
@@ -305,10 +349,12 @@ def gen(smoke=False):
         for s in sp[b:b + B]:
             try:
                 got = materialize(s)
+            except ModuleNotFoundError:   # one-group synthetic shapes need clusterability/prior2.py; out of scope anyway
+                continue
             except Exception as e:  # noqa: BLE001
                 print("skip", s["src"], repr(e)[:120], flush=True)
                 continue
-            if got is None or len(got[0]) < 40:
+            if got is None or len(got[0]) < 40 or len(np.unique(got[1][got[1] >= 0])) < 2:   # scope: 2-20 groups
                 continue
             x, y = got
             pm = np.random.default_rng([s["seed"], len(x)]).permutation(len(x))
@@ -323,9 +369,10 @@ def gen(smoke=False):
         c = cpu.get()
         args = []
         for i, ((s, x, y, xs), (_, st), (cf, cs, fg, fs)) in enumerate(zip(batch, g, c)):
-            ls, ls_sub, lgr, lgr_sub = dec[4 * i:4 * i + 4]
-            gf, gs = {"SHAPES": ls, "GRAPH": lgr}, {"SHAPES": ls_sub, "GRAPH": lgr_sub}
-            args.append((x, y, xs, {**cf, **gf}, {**cs, **gs}, fg + fs + st))
+            d8 = dec[8 * i:8 * i + 8]
+            gf = {"SHAPES": d8[0], "GRAPH": d8[4]}
+            subs = [{**c_r, "SHAPES": d8[1 + r], "GRAPH": d8[5 + r]} for r, c_r in enumerate(cs)]
+            args.append((x, y, xs, {**cf, **gf}, subs, fg + fs + st))
         for (s, *_), (f, sc) in zip(batch, pool.map(clues_and_scores, args, chunksize=1)):
             F.append(f), S.append(sc), META.append({k: s[k] for k in ("kind", "src", "fam", "seed")} | {"sub": s.get("sub", s.get("i", -1))})
         el = time.time() - t0
@@ -363,9 +410,19 @@ def boot(d, seed=0):
     return float(d.mean()), float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))
 
 
-def train():
-    import joblib
+def cv(F, S, fam):
     from sklearn.model_selection import GroupKFold
+
+    pred = np.zeros_like(S)
+    for tr, te in GroupKFold(5).split(F, S, fam):
+        pred[te] = fit_predict(F[tr], S[tr], F[te])
+    pick = pred.argmax(1)
+    return pick, S[np.arange(len(S)), pick]
+
+
+def train():
+    """Leave-family-out CV of v1 (first 57 clues) and v2 (all clues) on the same problems and folds; gate; adoption."""
+    import joblib
 
     d = np.load(os.path.join(RES, "practice.npz"))
     F, S = d["F"], d["S"]
@@ -373,43 +430,45 @@ def train():
     kind = np.array([m["kind"] for m in META])
     fam = np.array([m["fam"] for m in META])
     src = np.array([m["src"] for m in META])
-    pred = np.zeros_like(S)
-    for tr, te in GroupKFold(5).split(F, S, fam):
-        pred[te] = fit_predict(F[tr], S[tr], F[te])
-    pick = pred.argmax(1)
-    got = S[np.arange(len(S)), pick]
     gi = METHODS.index("GMM")
-    L = ["# Hard picker: leave-family-out cross-validation (plan and gate: picker/PLAN.md)", "",
-         f"{len(S)} practice problems. Each row: mean ARI on held-out problems (the picker never saw that family).", "",
-         "| Problems | n | PICKER | " + " | ".join(METHODS) + " | perfect pick |", "|---|---:|---:|" + "---:|" * (len(METHODS) + 1)]
-    for k in ("real-whole", "real-subset", "dev-whole", "dev-subset", "pool", "synthetic"):
-        w = kind == k
-        if w.any():
-            L.append(f"| {k} | {w.sum()} | **{got[w].mean():.3f}** | " + " | ".join(f"{S[w, j].mean():.3f}" for j in range(len(METHODS)))
-                     + f" | {S[w].max(1).mean():.3f} |")
+    runs = {"v1": cv(F[:, :57], S, fam), "v2": cv(F, S, fam)}
     w = kind == "real-whole"
     names = sorted(set(src[w]))
-    per = {n: (got[w & (src == n)].mean(), S[w & (src == n), gi].mean(), [S[w & (src == n), j].mean() for j in range(len(METHODS))],
-               [METHODS[p] for p in pick[w & (src == n)]]) for n in names}
-    diff = np.array([per[n][0] - per[n][1] for n in names])
-    m, lo, hi = boot(diff)
     syn = kind == "synthetic"
-    syn_ok = got[syn].mean() >= S[syn, gi].mean()
-    ok = lo > 0 and syn_ok
-    L += ["", f"**Whole real sets ({len(names)}, one vote each): picker {np.mean([per[n][0] for n in names]):.3f} vs GMM "
-          f"{np.mean([per[n][1] for n in names]):.3f}; difference {m:+.3f} [{lo:+.3f}, {hi:+.3f}].**",
-          f"Synthetic shapes: picker {got[syn].mean():.3f} vs GMM {S[syn, gi].mean():.3f}.", "",
-          f"**Gate (whole interval above 0 on real, not below GMM on shapes): {'PASS' if ok else 'FAIL'}**", "",
-          "Picks on held-out problems: " + ", ".join(f"{mm} {np.mean(pick == j):.0%}" for j, mm in enumerate(METHODS)), "",
-          "## Whole real sets (held out)", "", "| Set | PICKER | GMM | best single | picks |", "|---|---:|---:|---:|---|"]
-    for n in names:
-        p, g, ms, pk = per[n]
-        L.append(f"| {n} | {p:.3f} | {g:.3f} | {max(ms):.3f} ({METHODS[int(np.argmax(ms))]}) | {' '.join(pk)} |")
-    open(os.path.join(RES, "cv.md"), "w").write("\n".join(L) + "\n")
-    json.dump({"diff": m, "lo": lo, "hi": hi, "gate": bool(ok), "per_set": {n: [float(per[n][0]), float(per[n][1])] for n in names}},
-              open(os.path.join(RES, "cv.json"), "w"), indent=1)
+    L = ["# Hard picker v1 vs v2: leave-family-out cross-validation (plan, gate, adoption rule: picker/PLAN.md)", "",
+         f"{len(S)} practice problems; v1 = {57} clues, v2 = {F.shape[1]} clues. Mean ARI on held-out problems.", "",
+         "| Problems | n | v1 | v2 | " + " | ".join(METHODS) + " | perfect pick |", "|---|---:|---:|---:|" + "---:|" * (len(METHODS) + 1)]
+    for k in ("real-whole", "real-subset", "dev-whole", "dev-subset", "pool", "synthetic"):
+        kk = kind == k
+        if kk.any():
+            L.append(f"| {k} | {kk.sum()} | {runs['v1'][1][kk].mean():.3f} | **{runs['v2'][1][kk].mean():.3f}** | "
+                     + " | ".join(f"{S[kk, j].mean():.3f}" for j in range(len(METHODS))) + f" | {S[kk].max(1).mean():.3f} |")
+    res = {}
+    for v, (pick, got) in runs.items():
+        per = np.array([got[w & (src == n)].mean() for n in names])
+        gmm = np.array([S[w & (src == n), gi].mean() for n in names])
+        m, lo, hi = boot(per - gmm)
+        ok = lo > 0 and got[syn].mean() >= S[syn, gi].mean()
+        res[v] = {"real": float(per.mean()), "gmm": float(gmm.mean()), "diff": m, "lo": lo, "hi": hi, "gate": bool(ok),
+                  "syn": float(got[syn].mean()), "per": per}
+        L += ["", f"**{v}: whole real sets ({len(names)}) {per.mean():.3f} vs GMM {gmm.mean():.3f}, {m:+.3f} [{lo:+.3f}, {hi:+.3f}]; "
+              f"shapes {got[syn].mean():.3f} vs GMM {S[syn, gi].mean():.3f}. Gate: {'PASS' if ok else 'FAIL'}.** Picks: "
+              + ", ".join(f"{mm} {np.mean(pick == j):.0%}" for j, mm in enumerate(METHODS))]
+    dm, dlo, dhi = boot(res["v2"]["per"] - res["v1"]["per"])
+    use = "v2" if res["v2"]["gate"] and res["v2"]["real"] > res["v1"]["real"] else "v1"
+    L += ["", f"v2 minus v1 on whole real sets: {dm:+.3f} [{dlo:+.3f}, {dhi:+.3f}].", "",
+          f"**Adoption rule (v2 only if it passes the gate and beats v1 on whole real sets): use {use} for test 8.**", "",
+          "## Whole real sets (held out)", "", "| Set | v1 | v2 | GMM | best single | v2 picks |", "|---|---:|---:|---:|---:|---|"]
+    for i, n in enumerate(names):
+        ms = [S[w & (src == n), j].mean() for j in range(len(METHODS))]
+        L.append(f"| {n} | {res['v1']['per'][i]:.3f} | {res['v2']['per'][i]:.3f} | {ms[gi]:.3f} | {max(ms):.3f} ({METHODS[int(np.argmax(ms))]}) | "
+                 + " ".join(METHODS[p] for p in runs["v2"][0][w & (src == n)]) + " |")
+    open(os.path.join(RES, "cv_v2.md"), "w").write("\n".join(L) + "\n")
+    json.dump({v: {k: x for k, x in r.items() if k != "per"} for v, r in res.items()} | {"v2_minus_v1": [dm, dlo, dhi], "use": use},
+              open(os.path.join(RES, "cv_v2.json"), "w"), indent=1)
     rel = S - S.mean(1, keepdims=True)
-    joblib.dump([_model().fit(F, rel[:, j]) for j in range(len(METHODS))], os.path.join(RES, "picker.joblib"))
+    for v, FF in (("v1", F[:, :57]), ("v2", F)):
+        joblib.dump([_model().fit(FF, rel[:, j]) for j in range(len(METHODS))], os.path.join(RES, f"picker_{v}.joblib"))
     print("\n".join(L), flush=True)
 
 

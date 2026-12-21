@@ -64,3 +64,12 @@ synthetic shapes.** Only a pass justifies test 8 (fresh data, pre-registered as 
 Whole real sets, held out by family (50): picker 0.401 vs GMM 0.357, +0.045 [+0.011, +0.078]; perfect pick 0.455.
 Synthetic: picker 0.914 vs GMM 0.610. This is development evidence (these sets were seen before, and the option list
 was chosen after looking at test 7). The claim needs test 8 on fresh data.
+
+## v2 (Dec 21 ~12:45, written before running it): a closer look at each method's answer
+Asher: decide from each method's input AND output, more accurately. v2 keeps v1's 57 clues and adds, per method:
+neighbour agreement (do a point's 10 nearest neighbours share its group?), stability on 3 resamples (mean, min,
+spread), Calinski-Harabasz, Davies-Bouldin, evenness of group sizes, agreement with the other four; then every
+per-method clue minus the best method's value (162 clues). Same practice problems, same folds, same settings.
+Problems with fewer than 2 groups are skipped by rule (scope 2-20; they were the 31 "skipped" synthetic ones).
+**Adoption rule (fixed now): test 8 uses v2 only if v2 passes the same gate AND beats v1 on the held-out whole real
+sets; otherwise v1.** Choosing v2 this way is still development; only test 8 counts.
