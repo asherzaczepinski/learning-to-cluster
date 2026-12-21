@@ -67,7 +67,20 @@ print(d.get('actual_status') or '?', d.get('public_ipaddr') or d.get('ssh_host')
 [ "$ST" = "running" ] || { el "box never came up ($ST)"; exit 1; }
 h=$(echo "$h" | tr -d ' ')
 SSH(){ ssh -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 -o StrictHostKeyChecking=accept-new -i "$HOME/.ssh/id_ed25519" -p "$p" "root@$h" "$@"; }
-for i in $(seq 1 30); do SSH true 2>/dev/null && break; sleep 10; done
+# Dec 21: some hosts block their direct port (box 67173934) -> after ~3 min try Vast's SSH proxy; neither -> give up
+# (the cleanup trap deletes the box) instead of billing a box nothing can reach.
+SSH_OK=0
+for i in $(seq 1 9); do SSH true 2>/dev/null && { SSH_OK=1; break; }; sleep 10; done
+if [ $SSH_OK = 0 ]; then
+  read -r h2 p2 < <(vast "https://console.vast.ai/api/v0/instances/$IID/" | python3 -c "
+import json,sys
+d=json.load(sys.stdin); d=d.get('instances',d)
+print(d.get('ssh_host') or '?', d.get('ssh_port') or '?')")
+  el "direct ssh ($h:$p) not answering; trying the proxy $h2:$p2"
+  h=$h2; p=$p2
+  for i in $(seq 1 9); do SSH true 2>/dev/null && { SSH_OK=1; break; }; sleep 10; done
+fi
+[ $SSH_OK = 1 ] || { el "!! box unreachable (direct and proxy); deleting it"; exit 1; }
 el "ssh ok ($h:$p)"
 # self-delete after the time limit, even if this Mac disconnects
 if [ "$DETACH" = 1 ]; then
@@ -114,6 +127,7 @@ while [ "$(date +%s)" -lt $DEADLINE ]; do
 done
 # Pull every file with retries and VERIFY it (sha256 must match the box) before anything gets deleted.
 ALL_OK=1
+set -f   # Dec 21: without this, a PULL glob like picker/results/* expanded to the MAC's files (old cv.json) and the pull "failed"
 for pat in $PULL; do
   mkdir -p "$HERE/$(dirname "$pat")"
   ok=0
@@ -126,6 +140,7 @@ for pat in $PULL; do
   done
   [ $ok = 1 ] && el "pulled + verified $pat" || { el "!! FAILED to pull/verify $pat"; ALL_OK=0; }
 done
+set +f
 if [ $ALL_OK != 1 ]; then
   el "!! not deleting the box so the files can be recovered (it self-deletes at the time limit)"
   IID=""   # disarm the cleanup trap

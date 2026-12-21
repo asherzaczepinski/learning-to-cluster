@@ -676,3 +676,13 @@ sets, 617 pool tables, 569 synthetic); leave-FAMILY-out 5-fold CV.
 - Not new as an idea (clustering algorithm selection by meta-learning: De Souto 2008, Ferrari & de Castro, ML2DAC,
   AutoML4Clust, ClustRecNet 2025). Possible contribution: a fresh-data pre-registered win over GMM on embeddings.
 Next: test 8, pre-registered, fresh real sets not in picker/results/practice_sources.json nor their relatives.
+
+## Dec 21 ~13:05 Picker v2 (closer look at each method's output): adopted
+picker/results/cv_v2.md. Same problems and folds as v1. Whole real sets: **v2 0.410 vs GMM 0.357, +0.053 [+0.020,
++0.086]**; v1 0.398; v2 - v1 +0.012 [+0.002, +0.023] -> v2 adopted by the pre-written rule. Biggest v2 fixes:
+forest_fires_dz 0.175 -> 0.380, raisin 0.134 -> 0.235, pendigits, stl10, imagenette. Still wrong: rt_iot (picks
+shapes, 0.21 vs GMM 0.60), horses_humans, coil20 (graph 0.87 available, gets 0.59).
+Ops: two bad boxes (67171688: 50 KB/s upload; 67173934: direct SSH port blocked, proxy then timed out), both deleted,
+IPs avoided (~$0.25 lost). Launcher fixes: SSH falls back to Vast's proxy, else gives up and deletes; PULL globs no
+longer expand on the Mac (set -f). Box 67176872 deleted, verified. Credit $13.07.
+Test 8 data list frozen before any download: final8/DATASETS.md (8aed393), 32 fresh real sets + reserves.

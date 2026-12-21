@@ -73,3 +73,8 @@ per-method clue minus the best method's value (162 clues). Same practice problem
 Problems with fewer than 2 groups are skipped by rule (scope 2-20; they were the 31 "skipped" synthetic ones).
 **Adoption rule (fixed now): test 8 uses v2 only if v2 passes the same gate AND beats v1 on the held-out whole real
 sets; otherwise v1.** Choosing v2 this way is still development; only test 8 counts.
+
+## v2 result (results/cv_v2.md): GATE PASS, adopted for test 8
+Whole real sets (50, held out by family): v2 0.410 vs GMM 0.357, +0.053 [+0.020, +0.086]; v1 on the same problems
+0.398 (+0.042 [+0.009, +0.074]); v2 minus v1 +0.012 [+0.002, +0.023]. Shapes 0.917 vs GMM 0.610. 2,900 problems
+(one-group problems skipped by rule). **Test 8 uses picker v2 (results/picker_v2.joblib).**
