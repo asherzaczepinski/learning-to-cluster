@@ -97,6 +97,10 @@ CUR = {}   # the candidate being built: name, family
 
 
 def _write(emb, X, y, kind):
+    if emb in ("clipL", "mpnet"):   # raw sample (before PCA) for test 9's near-copy check (PLAN.md 6)
+        os.makedirs(os.path.join(PR, emb, "raw"), exist_ok=True)
+        i = np.random.default_rng(0).permutation(len(X))[:2000]
+        np.save(os.path.join(PR, emb, "raw", CUR["name"] + ".npy"), np.asarray(X)[i].astype(np.float16))
     P.OUT = out_dir(emb)
     m = P.finish(CUR["name"], X, y, kind)
     return m | {"emb": emb, "family": CUR["family"]}
