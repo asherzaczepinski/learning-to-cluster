@@ -27,6 +27,34 @@ import blur_picker as bp  # noqa: E402
 from hybrid import ari, gmm_fit, spread  # noqa: E402
 
 
+class ExpertsRunner:
+    """Same interface as blur_picker.S1 for the two-experts model; gmm_only -> its GMM block alone (BIC-weighted)."""
+
+    def __init__(self, ck, gmm_only):
+        from experts_model import load_experts
+
+        self.m, self.gmm_only = load_experts(os.path.join(HERE, ck), bp.DEV), gmm_only
+
+    def __call__(self, zs):
+        import torch
+
+        from hd import DMAX
+        from model import decode
+
+        out = []
+        for z in zs:
+            x = np.zeros((1, len(z), DMAX), np.float32)
+            x[0, :, :z.shape[1]] = (z - z.mean(0)) / (z.std() + 1e-9)
+            t = torch.from_numpy(x).to(bp.DEV)
+            with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
+                lg, nl, Pg, _ = self.m(t, torch.ones(t.shape[:2], device=bp.DEV), parts=True)
+            P = (Pg if self.gmm_only else torch.sigmoid(lg.float()))[0].float().cpu().numpy()
+            noise = np.zeros(len(z), bool) if self.gmm_only else torch.sigmoid(nl[0].float()).cpu().numpy() > 0.5
+            lab = decode(P, noise)
+            out.append((lab, len(set(lab[lab >= 0].tolist())) or 1, None, None))
+        return out
+
+
 def sets():
     out = []
     for f in ("final4", "final5", "final6"):
@@ -64,13 +92,21 @@ def main():
     for ck in os.environ["MODELS"].split():
         if not os.path.exists(os.path.join(HERE, ck)):
             continue
-        bp.CKPT = ck
-        s1 = bp.S1()
-        res[ck] = {}
-        for (g, name, x, y), xs in zip(data, samples):
-            lab, k, _, _ = s1([xs])[0]
-            res[ck][name] = (g, ari(y, spread(x, xs, lab)), k)
-        del s1
+        import torch
+
+        if torch.load(os.path.join(HERE, ck), map_location="cpu").get("experts"):   # two-experts model
+            runs = {ck: ExpertsRunner(ck, False)}
+            if not any(m.startswith("GMM block") for m in res):
+                runs[f"GMM block alone ({ck})"] = ExpertsRunner(ck, True)
+        else:
+            bp.CKPT = ck
+            runs = {ck: bp.S1()}
+        for label, s1 in runs.items():
+            res[label] = {}
+            for (g, name, x, y), xs in zip(data, samples):
+                lab, k, _, _ = s1([xs])[0]
+                res[label][name] = (g, ari(y, spread(x, xs, lab)), k)
+        del runs
     L = ["# Overlap fine-tune check (model alone; one sample of 800; ARI on all points)", "",
          "| Model | real (spent tests 4-6, <=20 groups) | shapes (spent test 6) | dev | median groups found / true, real |", "|---|---:|---:|---:|---:|"]
     truek = {name: len(set(y[y >= 0].tolist())) for g, name, x, y in data}
@@ -80,7 +116,7 @@ def main():
         ratio = float(np.median([v[2] / truek[n] for n, v in r.items() if v[0] == "real"]))
         summ[m] = s
         L.append(f"| {m} | {s['real']:.3f} | {s['shapes']:.3f} | {s['dev']:.3f} | {ratio:.2f} |")
-    news = [m for m in res if m not in ("GMM + BIC", "ckpt_vbig_control_q2.pt")]
+    news = [m for m in res if m not in ("GMM + BIC", "ckpt_vbig_control_q2.pt") and not m.startswith("GMM block")]
     if news and "ckpt_vbig_control_q2.pt" in summ:
         best = max(news, key=lambda m: summ[m]["real"] + summ[m]["shapes"])
         ok = summ[best]["real"] >= summ["GMM + BIC"]["real"] - 0.03 and summ[best]["shapes"] >= summ["ckpt_vbig_control_q2.pt"]["shapes"] - 0.03
