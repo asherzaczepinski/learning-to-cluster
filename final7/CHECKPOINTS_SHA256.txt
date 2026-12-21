@@ -1,0 +1,2 @@
+a2cb6147b4c25a3be5afde8e591a7901d340f805c18798e5a1f00827c52052bc  ../proto/ckpt_full_q1.pt
+0f058a526b1a7bbde576b07be7d8174e4e606363d2196eb6e602a99c2330ed9f  ../proto/ckpt_vbig_control_q2.pt

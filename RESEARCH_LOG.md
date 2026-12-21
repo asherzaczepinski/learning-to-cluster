@@ -609,3 +609,23 @@ All methods low on real (most sets have 43-102 groups). Paper: Section 8, title 
 +0.291 [+0.198, +0.380] on shapes (0.827 vs 0.536). v2: real 0.168, shapes 0.830. Costly switches to ours on
 forest_type (0.095 vs 0.391), sdss (0.000 vs 0.147), raisin, avila. Conclusion over tests 5-6: on real data always
 use GMM; our models for shape-like data. Paper: replication paragraph in Section 8; title "Six".
+
+### Dec 21 ~08:30 Overlap fine-tune and Asher's five-experts model (boxes 67051276, 67064178; pulled + verified, deleted)
+Dev check only (proto/overlap_check.py, gate written in that file before the runs): 36 spent real sets of tests 4-6
+with at most 20 groups, 20 spent test-6 shapes, the dev sets; one 800-point sample; model alone, no blur or picker.
+- **Overlap fine-tune** (train_overlap.py, 4 h on overlapping many-group blobs + shapes + pool tables): real 0.183 ->
+  best 0.364 (q1 0.354), shapes 0.785 -> 0.789-0.818, groups found / true 0.32 -> about 1 (the collapse is fixed).
+  Gate **FAIL**: real stays below GMM + BIC (0.404).
+- **Five experts (Asher)**: shape transformer + GPU Gaussian mixture + sphere mixture + shared neighbours + graph
+  communities, each rescaled by a learned stretch and shift (restart after the first 30 min showed the gate could not
+  read the graph expert's raw numbers; run1_uncalibrated/ kept), mixed per pair by an attention gate, 4 h on a balanced
+  six-family mix. Best checkpoint by the gate rule, ckpt_full_q1.pt: **real 0.448 vs GMM 0.404, shapes 0.800 vs old
+  model 0.785 -> gate PASS.** Other checkpoints real 0.349-0.422. Experts alone (real / shapes): graph 0.419 / 0.315,
+  sphere 0.314 / 0.362, bells 0.198 / 0.143, neighbours 0.019 / 0.017 (finds hundreds of groups; only useful as a
+  signal). Biggest wins over GMM: cifar10 0.80 vs 0.37, dbpedia 0.62 vs 0.30, optdigits 0.73 vs 0.50, koh2016, reddit.
+  Still bad: kumar2014, rice, raisin, sdss, mice_protein.
+- Not a claim: the checkpoint was chosen on these same (spent) sets, one sample, no interval; and the graph expert
+  alone is nearly as good on real data. -> **Test 7** (final7/): fresh data, plan committed before any data, with the
+  graph expert alone as a control (H3).
+- Ops: neither box's stop timer fired (both billed idle for hours, about $4); neither box had proto/results/ (the
+  check would have crashed on save; made by hand). Vast's /api/v0/instances/ list is deprecated (use v1).

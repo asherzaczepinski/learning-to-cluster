@@ -50,7 +50,7 @@ el "expected run (75 min estimate) => about \$$(python3 -c "print(round($PRICE*1
 
 IID=""
 cleanup(){ [ -n "$IID" ] || return; for i in 1 2 3 4 5 6; do vast -X DELETE "https://console.vast.ai/api/v0/instances/$IID/" >/dev/null; sleep 5
-  left=$(vast "https://console.vast.ai/api/v0/instances/" | python3 -c "import json,sys
+  left=$(vast "https://console.vast.ai/api/v1/instances/" | python3 -c "import json,sys
 try: print(sum(1 for x in json.load(sys.stdin).get('instances',[]) if str(x.get('id'))=='$IID'))
 except Exception: print('?')"); [ "$left" = "0" ] && { el "instance $IID deleted (verified gone)"; IID=""; return; }; done
   el "!! instance $IID may still be running - delete it at https://cloud.vast.ai/instances/"; }
@@ -77,7 +77,12 @@ if [ "$DETACH" = 1 ]; then
 start=\$(date +%s)
 while [ ! -f /root/DONE2 ] && [ \$(( \$(date +%s) - start )) -lt $((MAX_HOURS*3600)) ]; do sleep 30; done
 sleep ${STOP_GRACE:-120}
-curl -s -X PUT -H "Authorization: Bearer $K" -H 'Content-Type: application/json' https://console.vast.ai/api/v0/instances/$IID/ -d '{"state":"stopped"}' > /root/stop_result.txt 2>&1
+# keep asking until the box is really stopped (Dec 21: two boxes billed idle for hours after a single request)
+for t in \$(seq 1 30); do
+  echo "\$(date) try \$t" >> /root/stop_result.txt
+  curl -s -X PUT -H "Authorization: Bearer $K" -H 'Content-Type: application/json' https://console.vast.ai/api/v0/instances/$IID/ -d '{"state":"stopped"}' >> /root/stop_result.txt 2>&1
+  sleep 120
+done
 FS
   scp -q -o StrictHostKeyChecking=accept-new -P "$p" -i "$HOME/.ssh/id_ed25519" "$HERE/cloud/.finish_stop.tmp" "root@$h:/root/finish_stop.sh"; rm -f "$HERE/cloud/.finish_stop.tmp"
   SSH "setsid nohup bash /root/finish_stop.sh > /dev/null 2>&1 < /dev/null &" || true
