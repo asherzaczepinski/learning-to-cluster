@@ -1,0 +1,104 @@
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+torchaudio 2.5.1+cu124 requires torch==2.5.1, but you have torch 2.16.0 which is incompatible.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+  downloading http://codh.rois.ac.jp/kmnist/dataset/kmnist/kmnist-test-imgs.npz
+  downloading http://codh.rois.ac.jp/kmnist/dataset/kmnist/kmnist-test-labels.npz
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK kmnist: 10000 points, 16 features, 10 groups (image (CLIP))
+  downloading https://storage.googleapis.com/download.tensorflow.org/example_images/flower_photos.tgz
+OK tf_flowers: 3670 points, 16 features, 5 groups (image (CLIP))
+  downloading https://storage.googleapis.com/download.tensorflow.org/data/rps.zip
+  downloading https://storage.googleapis.com/download.tensorflow.org/data/rps-test-set.zip
+OK rock_paper_scissors: 2892 points, 16 features, 3 groups (image (CLIP))
+  downloading https://storage.googleapis.com/download.tensorflow.org/data/horse-or-human.zip
+  downloading https://storage.googleapis.com/download.tensorflow.org/data/validation-horse-or-human.zip
+OK horses_humans: 1283 points, 16 features, 2 groups (image (CLIP))
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating train split:   0%|          | 0/1034 [00:00<?, ? examples/s]Generating train split:  77%|███████▋  | 800/1034 [00:00<00:00, 6689.16 examples/s]Generating train split: 100%|██████████| 1034/1034 [00:00<00:00, 7558.25 examples/s]
+Generating validation split:   0%|          | 0/133 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 133/133 [00:00<00:00, 6086.13 examples/s]
+Generating test split:   0%|          | 0/128 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 128/128 [00:00<00:00, 6643.13 examples/s]
+  AI-Lab-Makerere/beans: 1295 rows, columns ['image_file_path', 'image', 'labels']
+OK beans: 1295 points, 16 features, 3 groups (image (CLIP))
+Generating train split:   0%|          | 0/16000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 16000/16000 [00:00<00:00, 1196641.71 examples/s]
+Generating validation split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 2000/2000 [00:00<00:00, 772076.21 examples/s]
+Generating test split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 2000/2000 [00:00<00:00, 682722.23 examples/s]
+  dair-ai/emotion: 20000 rows, columns ['text', 'label']
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10273.96it/s]
+OK emotion: 20000 points, 16 features, 6 groups (text (mpnet))
+Generating train split:   0%|          | 0/25000 [00:00<?, ? examples/s]Generating train split:  56%|█████▌    | 14000/25000 [00:00<00:00, 135451.50 examples/s]Generating train split: 100%|██████████| 25000/25000 [00:00<00:00, 157708.82 examples/s]
+Generating test split:   0%|          | 0/25000 [00:00<?, ? examples/s]Generating test split:  52%|█████▏    | 13000/25000 [00:00<00:00, 127843.04 examples/s]Generating test split: 100%|██████████| 25000/25000 [00:00<00:00, 140641.04 examples/s]
+Generating unsupervised split:   0%|          | 0/50000 [00:00<?, ? examples/s]Generating unsupervised split:  20%|██        | 10000/50000 [00:00<00:00, 86873.31 examples/s]Generating unsupervised split:  48%|████▊     | 24000/50000 [00:00<00:00, 114834.55 examples/s]Generating unsupervised split:  80%|████████  | 40000/50000 [00:00<00:00, 132666.60 examples/s]Generating unsupervised split: 100%|██████████| 50000/50000 [00:00<00:00, 134494.12 examples/s]
+  stanfordnlp/imdb: 25000 rows, columns ['text', 'label']
+  stanfordnlp/imdb: 25000 rows, columns ['text', 'label']
+OK imdb: 20000 points, 16 features, 2 groups (text (mpnet))
+Repo card metadata block was not found. Setting CardData to empty.
+Generating train split:   0%|          | 0/176642 [00:00<?, ? examples/s]Generating train split:  77%|███████▋  | 136409/176642 [00:00<00:00, 932788.60 examples/s]Generating train split: 100%|██████████| 176642/176642 [00:00<00:00, 947797.22 examples/s]
+Generating validation split:   0%|          | 0/29672 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 29672/29672 [00:00<00:00, 958971.38 examples/s]
+Generating test split:   0%|          | 0/29578 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 29578/29578 [00:00<00:00, 673359.73 examples/s]
+  armanc/pubmed-rct20k: 29578 rows, columns ['abstract_id', 'label', 'text', 'sentence_id']
+OK pubmed_rct: 20000 points, 16 features, 5 groups (text (mpnet))
+Generating train split:   0%|          | 0/28388 [00:00<?, ? examples/s]Generating train split:   4%|▎         | 1000/28388 [00:00<00:08, 3238.11 examples/s]Generating train split:  11%|█         | 3000/28388 [00:00<00:03, 6503.99 examples/s]Generating train split:  14%|█▍        | 4000/28388 [00:00<00:03, 7175.34 examples/s]Generating train split:  18%|█▊        | 5000/28388 [00:00<00:03, 7776.59 examples/s]Generating train split:  21%|██        | 6000/28388 [00:00<00:02, 8088.73 examples/s]Generating train split:  29%|██▊       | 8097/28388 [00:01<00:02, 8021.78 examples/s]Generating train split:  32%|███▏      | 9097/28388 [00:01<00:02, 8260.88 examples/s]Generating train split:  39%|███▉      | 11097/28388 [00:01<00:02, 8598.96 examples/s]Generating train split:  46%|████▌     | 13097/28388 [00:01<00:01, 8826.03 examples/s]Generating train split:  54%|█████▎    | 15194/28388 [00:01<00:01, 8548.39 examples/s]Generating train split:  61%|██████    | 17194/28388 [00:02<00:01, 9119.30 examples/s]Generating train split:  64%|██████▍   | 18194/28388 [00:02<00:01, 8557.95 examples/s]Generating train split:  68%|██████▊   | 19194/28388 [00:02<00:01, 8224.24 examples/s]Generating train split:  79%|███████▊  | 22291/28388 [00:02<00:00, 8405.72 examples/s]Generating train split:  86%|████████▌ | 24291/28388 [00:02<00:00, 9023.77 examples/s]Generating train split:  93%|█████████▎| 26291/28388 [00:03<00:00, 9497.30 examples/s]Generating train split:  96%|█████████▌| 27291/28388 [00:03<00:00, 9050.03 examples/s]Generating train split: 100%|██████████| 28388/28388 [00:03<00:00, 8645.67 examples/s]
+Generating validation split:   0%|          | 0/2500 [00:00<?, ? examples/s]Generating validation split:  40%|████      | 1000/2500 [00:00<00:00, 4186.88 examples/s]Generating validation split: 100%|██████████| 2500/2500 [00:00<00:00, 8307.09 examples/s]
+Generating test split:   0%|          | 0/2500 [00:00<?, ? examples/s]Generating test split:  40%|████      | 1000/2500 [00:00<00:00, 4094.27 examples/s]Generating test split: 100%|██████████| 2500/2500 [00:00<00:00, 8122.07 examples/s]
+  ccdv/arxiv-classification: 2500 rows, columns ['text', 'label']
+OK arxiv11: 2500 points, 16 features, 11 groups (text (mpnet))
+  cardiffnlp/tweet_topic_single revision None: RuntimeError('Dataset scripts are no longer supported, but found tweet_topic_single.py')
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 18774 examples [00:00, 547136.35 examples/s]
+Generating validation split: 0 examples [00:00, ? examples/s]Generating validation split: 895 examples [00:00, 220157.30 examples/s]
+Generating test split: 0 examples [00:00, ? examples/s]Generating test split: 8867 examples [00:00, 722770.79 examples/s]
+  cardiffnlp/tweet_topic_single: 28536 rows, columns ['text', 'date', 'label', 'label_name', 'id'] (revision refs/convert/parquet)
+OK tweet_topic: 20000 points, 16 features, 6 groups (text (mpnet))
+  land_mines: (338, 3), label column 'M', groups ['1', '2', '3', '4', '5']
+  leak check land_mines: 0 hits
+OK land_mines: 338 points, 3 features, 5 groups (table)
+  room_occupancy: (10129, 16), label column 'Room_Occupancy_Count', groups ['0', '1', '2', '3']
+  leak check room_occupancy: 0 hits
+OK room_occupancy: 10129 points, 16 features, 4 groups (table)
+  downloading https://archive.ics.uci.edu/static/public/862/turkish+music+emotion.zip
+  turkish_music: (400, 50), label column 'Class', groups ['angry', 'happy', 'relax', 'sad']
+  leak check turkish_music: 1 hits
+    734.npz (ailerons): 15/16 matching columns
+FAILED turkish_music: RuntimeError("leak check: turkish_music matches the training pool: ['734.npz (ailerons): 15/16 matching columns']")
+Traceback (most recent call last):
+  File "/root/ltc/final7/prep7.py", line 76, in safe
+    return fn()
+           ^^^^
+  File "/root/ltc/final7/prep7.py", line 312, in turkish_music
+    return uci_table("turkish_music", 862, label="Class", df=df)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final7/prep7.py", line 292, in uci_table
+    leak_check(name, X)
+  File "/root/ltc/final7/prep7.py", line 271, in leak_check
+    raise RuntimeError(f"leak check: {name} matches the training pool: {hits}")
+RuntimeError: leak check: turkish_music matches the training pool: ['734.npz (ailerons): 15/16 matching columns']
+  forest_fires_dz: (243, 10), label column 'Classes', groups ['fire', 'not fire']
+  leak check forest_fires_dz: 0 hits
+OK forest_fires_dz: 243 points, 10 features, 2 groups (table)
+  rt_iot: (123117, 81), label column 'Attack_type', groups ['ARP_poisioning', 'DDOS_Slowloris', 'DOS_SYN_Hping', 'MQTT_Publish', 'Metasploit_Brute_Force_SSH', 'NMAP_FIN_SCAN', 'NMAP_OS_DETECTION', 'NMAP_TCP_scan', 'NMAP_UDP_SCAN', 'NMAP_XMAS_TREE_SCAN', 'Thing_Speak', 'Wipro_bulb']
+  leak check rt_iot: 0 hits
+OK rt_iot: 20000 points, 16 features, 12 groups (table)
+OK synth7000: 2000 points, 4 features, 2 groups (synthetic shapes)
+FAILED synthetic: ModuleNotFoundError("No module named 'multiscale'")
+Traceback (most recent call last):
+  File "/root/ltc/final7/prep7.py", line 76, in safe
+    return fn()
+           ^^^^
+  File "/root/ltc/final7/prep7.py", line 331, in synthetic
+    x, y = sample(2000, r, D, 1)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final7/../proto/convention.py", line 164, in sample
+    x, y, _, _ = uni_sample(n, r, D)
+                 ^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final7/../proto/universal.py", line 167, in sample
+    x, y = TWO_D[kind](n, r)
+           ^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final7/../proto/universal.py", line 38, in _multiscale
+    from multiscale import multiscale  # zoom/multiscale.py
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'multiscale'
+
+14 datasets built, 2 failed:
+turkish_music: RuntimeError("leak check: turkish_music matches the training pool: ['734.npz (ailerons): 15/16 matching columns']")
+synthetic: ModuleNotFoundError("No module named 'multiscale'")
+== done
