@@ -1,0 +1,11 @@
+dataset        true K | main K largest  noise  meanP    ARI | picked               K    ARI | GMM K    ARI
+yahoo              10 |      2     56%     0%   0.59  0.030 | blur 0.0 s1          2  0.026 |     2  0.047
+cifar100_20        20 |      2     52%     0%   0.49  0.013 | blur 0.35 s1          4  0.045 |     3  0.153
+imagewoof          10 |      2     80%     0%   0.55  0.009 | blur 0.35 mean shift   2  0.000 |     6  0.507
+trec                6 |      1    100%     0%   0.58  0.000 | blur 0.05 k-means     1  0.000 |     2  0.118
+svhn               10 |      3     42%     0%   0.45  0.019 | blur 0.05 s1          3  0.015 |     3  0.014
+newsgroups20       20 |      2     97%     0%   0.69  0.001 | blur 0.05 spectral    2  0.001 |     4  0.097
+reddit             12 |      2     96%     0%   0.58  0.001 | blur 0.05 k-means     2  0.054 |     3  0.196
+agnews              4 |      1    100%     0%   0.61  0.000 | blur 0.0 k-means     1  0.000 |     3  0.532
+bbcnews             5 |      2     93%     0%   0.78  0.003 | blur 0.2 s1          2 -0.001 |     6  0.748
+cifar10            10 |      2     80%     0%   0.56  0.043 | blur 0.35 HDBSCAN    10  0.232 |     4  0.390
