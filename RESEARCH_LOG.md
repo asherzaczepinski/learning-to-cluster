@@ -646,3 +646,15 @@ role is not cluster structure in mpnet space). Ours wins arxiv11 (0.46 vs 0.31),
 forest_fires_dz, land_mines; GMM wins rt_iot (0.60 vs 0.31), tweet_topic (0.35 vs 0.19), horses_humans,
 rock_paper_scissors. First pre-registered test where a learned model is level with GMM on real data (tests 5-6:
 -0.049, -0.043) while far better on shapes.
+
+## Dec 21 ~12:00 Bells check (why the GMM expert is weak alone; dev only, spent sets of tests 4-7)
+proto/bells_check.py, one 800-point sample per set, real sets of tests 4-7 (<= 20 groups). Real ARI:
+GMM + BIC (sklearn) 0.368 | bells as used in ckpt_full_q1.pt 0.150 | bells raw (before the learned rescaling) 0.315 |
+bells fixed (experts_full.gmm_best: k 1..10, 2 starts, reg 1e-4, best k only) 0.314 | FULL 0.388.
+- The learned rescaling broke the expert: 22 of 50 real sets collapse to one group after it (0.315 -> 0.150).
+- The GPU mixture itself is still below sklearn's (0.315 vs 0.368); copying the recipe (gmm_best) did not close it,
+  so the gap is in the fit (k-means++ seeds + 30 EM steps vs sklearn's full k-means start + up to 100 EM steps).
+- So the gate never had a GMM as good as the baseline to choose. Next: a GPU mixture that matches sklearn, no
+  per-dataset rescaling on it, and a whole-dataset "hand it to GMM" option.
+Ops: run_on_vast.sh uploads all of proto/ (6.5 GB: old checkpoints + evolve cache) at ~2 MB/s; took the box over by
+hand and uploaded only the two checkpoints the check needs (3 min). Cost ~$0.27; box 67165267 deleted, verified.

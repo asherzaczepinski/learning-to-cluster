@@ -22,10 +22,32 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from experts_model import gmm_fits, gmm_pairs
+from experts_model import _fit, gmm_fits, gmm_pairs
 
 NAMES = ["shapes", "bells", "sphere", "neighbours", "graph"]
 KNN = 15
+
+
+@torch.no_grad()
+def gmm_best(x, ks=range(1, 11), n_init=2, reg=1e-4):
+    """The GMM + BIC baseline (proto/hybrid.py gmm_fit) on the GPU: k = 1..10, the better of 2 starts per k, the single
+    k with the lowest BIC (no blending over k) -> 'same bell' pair matrix R R^T [B, n, n]. Dec 21: the bells expert
+    alone scored 0.03 on test 7's real data where the baseline scored 0.26 (proto/bells_check.py asks why)."""
+    B, n, D = x.shape
+    best = torch.full((B,), float("inf"), device=x.device)
+    P = torch.ones(B, n, n, device=x.device)
+    for k in ks:
+        if k > n // 4:
+            break
+        p = k * D + k * D * (D + 1) / 2 + (k - 1)
+        for _ in range(1 if k == 1 else n_init):
+            R, ll = _fit(x, k, reg=reg)
+            bic = -2 * ll + p * math.log(n)
+            win = bic < best
+            if win.any():
+                P[win] = R[win] @ R[win].transpose(1, 2)
+                best = torch.where(win, bic, best)
+    return P.clamp(1e-4, 1 - 1e-4)
 
 
 @torch.no_grad()

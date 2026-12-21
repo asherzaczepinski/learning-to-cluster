@@ -22,7 +22,7 @@ REG = 1e-3
 
 
 @torch.no_grad()
-def _fit(x, k, iters=ITERS):
+def _fit(x, k, iters=ITERS, reg=REG):
     """x [B, n, D] float32 -> responsibilities [B, n, k], log-likelihood [B]. k-means++ start, then EM."""
     B, n, D = x.shape
     if k == 1:
@@ -41,7 +41,7 @@ def _fit(x, k, iters=ITERS):
         Nk = R.sum(1) + 1e-6                                              # [B, k]
         mu = torch.einsum("bnk,bnd->bkd", R, x) / Nk[..., None]
         diff = x[:, None] - mu[:, :, None]                               # [B, k, n, D]
-        cov = torch.einsum("bkn,bknd,bkne->bkde", R.transpose(1, 2), diff, diff) / Nk[..., None, None] + REG * eye
+        cov = torch.einsum("bkn,bknd,bkne->bkde", R.transpose(1, 2), diff, diff) / Nk[..., None, None] + reg * eye
         L, info = torch.linalg.cholesky_ex(cov)
         if (info > 0).any():   # a nearly empty component: widen it
             L = torch.linalg.cholesky(cov + 0.1 * eye)

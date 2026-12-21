@@ -1,0 +1,134 @@
+    3s levine32_H1            GMM + BIC: 0.663 (4)  bells as used: 0.000 (1)  bells raw: 0.681 (5)  bells fixed: 0.616 (4)  FULL: 0.506 (5)
+    5s zhengmix4eq            GMM + BIC: 0.696 (3)  bells as used: 0.644 (3)  bells raw: 0.678 (3)  bells fixed: 0.663 (4)  FULL: 0.921 (4)
+    6s koh2016                GMM + BIC: 0.634 (5)  bells as used: 0.000 (1)  bells raw: 0.388 (3)  bells fixed: 0.526 (6)  FULL: 0.955 (13)
+    8s kolodziejczyk          GMM + BIC: 0.586 (4)  bells as used: 0.000 (1)  bells raw: 0.588 (5)  bells fixed: 0.706 (3)  FULL: 0.617 (4)
+    9s cellbench3             GMM + BIC: 0.336 (5)  bells as used: 0.000 (1)  bells raw: 0.265 (4)  bells fixed: 0.492 (9)  FULL: 0.459 (11)
+   11s cellbench5             GMM + BIC: 0.873 (4)  bells as used: 0.909 (6)  bells raw: 0.933 (5)  bells fixed: 0.917 (6)  FULL: 0.747 (18)
+   13s cifar10                GMM + BIC: 0.371 (4)  bells as used: 0.449 (5)  bells raw: 0.499 (6)  bells fixed: 0.484 (5)  FULL: 0.823 (28)
+   15s stl10                  GMM + BIC: 0.880 (9)  bells as used: 0.860 (9)  bells raw: 0.486 (6)  bells fixed: 0.472 (5)  FULL: 0.866 (22)
+   16s imagenette             GMM + BIC: 0.974 (10)  bells as used: 0.402 (4)  bells raw: 0.552 (6)  bells fixed: 0.549 (5)  FULL: 0.827 (27)
+   18s coil20                 GMM + BIC: 0.400 (8)  bells as used: 0.000 (1)  bells raw: 0.554 (13)  bells fixed: 0.415 (10)  FULL: 0.438 (14)
+   20s agnews                 GMM + BIC: 0.453 (3)  bells as used: 0.000 (1)  bells raw: 0.359 (4)  bells fixed: 0.395 (4)  FULL: 0.241 (22)
+   21s bbcnews                GMM + BIC: 0.725 (6)  bells as used: 0.336 (5)  bells raw: 0.640 (5)  bells fixed: 0.626 (6)  FULL: 0.352 (34)
+   23s dbpedia                GMM + BIC: 0.304 (5)  bells as used: 0.000 (1)  bells raw: 0.305 (5)  bells fixed: 0.302 (5)  FULL: 0.610 (26)
+   25s pendigits              GMM + BIC: 0.500 (10)  bells as used: 0.438 (8)  bells raw: 0.462 (8)  bells fixed: 0.497 (8)  FULL: 0.531 (41)
+   27s optdigits              GMM + BIC: 0.504 (6)  bells as used: 0.385 (4)  bells raw: 0.473 (8)  bells fixed: 0.359 (4)  FULL: 0.743 (49)
+   28s usps                   GMM + BIC: 0.454 (5)  bells as used: 0.520 (6)  bells raw: 0.464 (8)  bells fixed: 0.425 (5)  FULL: 0.636 (22)
+   30s eurosat                GMM + BIC: 0.276 (4)  bells as used: 0.184 (5)  bells raw: 0.295 (6)  bells fixed: 0.227 (4)  FULL: 0.243 (4)
+   32s stackoverflow          GMM + BIC: 0.198 (5)  bells as used: 0.110 (3)  bells raw: 0.164 (7)  bells fixed: 0.151 (5)  FULL: 0.414 (30)
+   34s searchsnippets         GMM + BIC: 0.344 (4)  bells as used: 0.184 (3)  bells raw: 0.185 (6)  bells fixed: 0.237 (5)  FULL: 0.341 (45)
+   36s newsgroups20           GMM + BIC: 0.094 (4)  bells as used: 0.029 (2)  bells raw: 0.104 (4)  bells fixed: 0.118 (7)  FULL: 0.215 (16)
+   38s reddit                 GMM + BIC: 0.177 (3)  bells as used: 0.180 (3)  bells raw: 0.158 (3)  bells fixed: 0.184 (4)  FULL: 0.397 (13)
+   40s stackexchange          GMM + BIC: 0.094 (3)  bells as used: 0.044 (2)  bells raw: 0.077 (3)  bells fixed: 0.065 (2)  FULL: 0.186 (13)
+   41s rice                   GMM + BIC: 0.302 (6)  bells as used: 0.542 (3)  bells raw: 0.419 (10)  bells fixed: 0.252 (21)  FULL: 0.402 (5)
+   43s kumar2014              GMM + BIC: 0.909 (4)  bells as used: 0.000 (1)  bells raw: 0.508 (2)  bells fixed: 0.498 (2)  FULL: 0.508 (2)
+   45s svhn                   GMM + BIC: 0.016 (3)  bells as used: 0.018 (3)  bells raw: 0.028 (3)  bells fixed: 0.025 (3)  FULL: 0.031 (7)
+   46s cifar100_20            GMM + BIC: 0.131 (3)  bells as used: 0.074 (2)  bells raw: 0.159 (6)  bells fixed: 0.115 (3)  FULL: 0.266 (19)
+   48s imagewoof              GMM + BIC: 0.454 (6)  bells as used: 0.281 (3)  bells raw: 0.257 (3)  bells fixed: 0.255 (6)  FULL: 0.569 (41)
+   50s yahoo                  GMM + BIC: 0.043 (2)  bells as used: 0.000 (1)  bells raw: 0.068 (2)  bells fixed: 0.051 (2)  FULL: 0.155 (6)
+   52s raisin                 GMM + BIC: 0.163 (7)  bells as used: 0.141 (3)  bells raw: 0.170 (21)  bells fixed: 0.119 (16)  FULL: 0.144 (3)
+   54s avila                  GMM + BIC: 0.061 (5)  bells as used: 0.000 (1)  bells raw: 0.059 (7)  bells fixed: 0.094 (8)  FULL: 0.047 (4)
+   56s mice_protein           GMM + BIC: 0.438 (10)  bells as used: 0.000 (1)  bells raw: 0.263 (10)  bells fixed: 0.289 (7)  FULL: 0.347 (26)
+   57s forest_type            GMM + BIC: 0.523 (3)  bells as used: 0.000 (1)  bells raw: 0.232 (2)  bells fixed: 0.466 (3)  FULL: 0.232 (3)
+   59s har                    GMM + BIC: 0.501 (3)  bells as used: 0.000 (1)  bells raw: 0.357 (5)  bells fixed: 0.304 (3)  FULL: 0.500 (3)
+   61s sdss                   GMM + BIC: 0.156 (8)  bells as used: 0.000 (1)  bells raw: 0.167 (16)  bells fixed: 0.175 (27)  FULL: 0.000 (1)
+   62s synth6000              GMM + BIC: 0.143 (6)  bells as used: 0.000 (1)  bells raw: 0.191 (10)  bells fixed: 0.170 (13)  FULL: 0.972 (3)
+   64s synth6001              GMM + BIC: 0.075 (2)  bells as used: 0.000 (1)  bells raw: 0.181 (5)  bells fixed: 0.073 (2)  FULL: 0.487 (59)
+   66s synth6002              GMM + BIC: 0.163 (6)  bells as used: 0.000 (1)  bells raw: 0.189 (20)  bells fixed: 0.155 (15)  FULL: 0.625 (74)
+   67s synth6003              GMM + BIC: 0.944 (3)  bells as used: 0.000 (1)  bells raw: 0.942 (3)  bells fixed: 0.944 (3)  FULL: 0.917 (5)
+   69s synth6004              GMM + BIC: 0.000 (1)  bells as used: 0.000 (1)  bells raw: 0.000 (1)  bells fixed: 0.000 (1)  FULL: 0.383 (3)
+   70s synth6005              GMM + BIC: 0.581 (5)  bells as used: 0.000 (1)  bells raw: 0.802 (4)  bells fixed: 0.549 (20)  FULL: 0.931 (6)
+   72s synth6006              GMM + BIC: 0.998 (4)  bells as used: 0.998 (4)  bells raw: 0.998 (4)  bells fixed: 0.919 (5)  FULL: 0.998 (4)
+   74s synth6007              GMM + BIC: 0.489 (10)  bells as used: 0.000 (1)  bells raw: 0.430 (170)  bells fixed: 0.487 (28)  FULL: 0.947 (10)
+   75s synth6008              GMM + BIC: 0.380 (6)  bells as used: 0.000 (1)  bells raw: 0.253 (54)  bells fixed: 0.297 (30)  FULL: 0.992 (3)
+   77s synth6009              GMM + BIC: 0.943 (5)  bells as used: 0.847 (3)  bells raw: 0.944 (9)  bells fixed: 0.936 (9)  FULL: 0.932 (6)
+   78s synth6010              GMM + BIC: 0.222 (2)  bells as used: 0.232 (2)  bells raw: 0.216 (2)  bells fixed: 0.216 (2)  FULL: 0.457 (3)
+   80s synth6011              GMM + BIC: 0.401 (9)  bells as used: 0.603 (5)  bells raw: 0.427 (12)  bells fixed: 0.586 (11)  FULL: 0.911 (10)
+   82s synth6012              GMM + BIC: 0.227 (4)  bells as used: 0.125 (3)  bells raw: 0.136 (47)  bells fixed: 0.128 (29)  FULL: 0.202 (83)
+   83s synth6013              GMM + BIC: 0.226 (3)  bells as used: 0.104 (2)  bells raw: 0.226 (11)  bells fixed: 0.223 (11)  FULL: 0.373 (17)
+   85s synth6014              GMM + BIC: 0.342 (7)  bells as used: 0.000 (1)  bells raw: 0.270 (11)  bells fixed: 0.331 (10)  FULL: 0.903 (8)
+   86s synth6015              GMM + BIC: 0.193 (10)  bells as used: 0.000 (1)  bells raw: 0.150 (24)  bells fixed: 0.179 (16)  FULL: 1.000 (3)
+   88s synth6016              GMM + BIC: 0.332 (8)  bells as used: 0.328 (10)  bells raw: 0.461 (16)  bells fixed: 0.402 (14)  FULL: 0.960 (33)
+   90s synth6017              GMM + BIC: 0.651 (6)  bells as used: 0.000 (1)  bells raw: 0.406 (178)  bells fixed: 0.610 (55)  FULL: 1.000 (5)
+   91s synth6018              GMM + BIC: 0.191 (10)  bells as used: 0.000 (1)  bells raw: 0.141 (17)  bells fixed: 0.191 (12)  FULL: 1.000 (2)
+   93s synth6019              GMM + BIC: 1.000 (2)  bells as used: 0.000 (1)  bells raw: 1.000 (2)  bells fixed: 1.000 (2)  FULL: 1.000 (2)
+   94s esc50                  GMM + BIC: 0.205 (8)  bells as used: 0.207 (8)  bells raw: 0.154 (8)  bells fixed: 0.210 (6)  FULL: 0.165 (66)
+   96s trec                   GMM + BIC: 0.113 (2)  bells as used: 0.000 (1)  bells raw: 0.111 (2)  bells fixed: 0.131 (4)  FULL: 0.119 (21)
+   98s kmnist                 GMM + BIC: 0.052 (3)  bells as used: 0.017 (2)  bells raw: 0.065 (16)  bells fixed: 0.057 (7)  FULL: 0.045 (3)
+  100s tf_flowers             GMM + BIC: 0.712 (5)  bells as used: 0.000 (1)  bells raw: 0.335 (4)  bells fixed: 0.543 (4)  FULL: 0.677 (17)
+  101s rock_paper_scissors    GMM + BIC: 0.243 (9)  bells as used: 0.000 (1)  bells raw: 0.127 (13)  bells fixed: 0.202 (10)  FULL: 0.112 (32)
+  103s horses_humans          GMM + BIC: 0.225 (9)  bells as used: 0.000 (1)  bells raw: 0.323 (13)  bells fixed: 0.372 (7)  FULL: 0.186 (23)
+  105s beans                  GMM + BIC: 0.415 (3)  bells as used: 0.000 (1)  bells raw: 0.481 (3)  bells fixed: 0.420 (3)  FULL: 0.411 (13)
+  106s emotion                GMM + BIC: 0.003 (2)  bells as used: 0.000 (1)  bells raw: 0.008 (2)  bells fixed: 0.000 (1)  FULL: 0.000 (3)
+  108s imdb                   GMM + BIC: 0.000 (1)  bells as used: 0.000 (1)  bells raw: 0.000 (1)  bells fixed: 0.000 (1)  FULL: 0.001 (2)
+  110s pubmed_rct             GMM + BIC: -0.001 (2)  bells as used: 0.000 (1)  bells raw: -0.006 (2)  bells fixed: 0.002 (2)  FULL: 0.023 (10)
+  112s arxiv11                GMM + BIC: 0.326 (5)  bells as used: 0.231 (4)  bells raw: 0.253 (5)  bells fixed: 0.284 (5)  FULL: 0.482 (57)
+  114s tweet_topic            GMM + BIC: 0.327 (2)  bells as used: 0.329 (3)  bells raw: 0.238 (2)  bells fixed: 0.326 (2)  FULL: 0.201 (14)
+  115s land_mines             GMM + BIC: 0.077 (10)  bells as used: -0.004 (3)  bells raw: 0.030 (16)  bells fixed: 0.101 (10)  FULL: 0.106 (5)
+  117s room_occupancy         GMM + BIC: 0.409 (7)  bells as used: 0.000 (1)  bells raw: 0.603 (5)  bells fixed: 0.392 (6)  FULL: 0.804 (2)
+  119s forest_fires_dz        GMM + BIC: 0.458 (5)  bells as used: 0.000 (1)  bells raw: 0.577 (3)  bells fixed: 0.358 (6)  FULL: 0.387 (4)
+  120s rt_iot                 GMM + BIC: 0.606 (7)  bells as used: 0.000 (1)  bells raw: 0.442 (6)  bells fixed: 0.253 (9)  FULL: 0.415 (2)
+# Bells check (dev only, spent sets; one sample of 800; ARI on all points)
+
+| Variant | real (tests 4-7) | shapes (test 6) | median groups found / true, real |
+|---|---:|---:|---:|
+| GMM + BIC | 0.368 | 0.425 | 0.59 |
+| bells as used | 0.150 | 0.162 | 0.33 |
+| bells raw | 0.315 | 0.418 | 0.66 |
+| bells fixed | 0.314 | 0.420 | 0.67 |
+| FULL | 0.388 | 0.800 | 1.68 |
+
+## Real sets
+
+| Dataset | true groups | GMM + BIC | bells as used | bells raw | bells fixed | FULL |
+|---|---:|---:|---:|---:|---:|---:|
+| levine32_H1 | 14 | 0.663 (4) | 0.000 (1) | 0.681 (5) | 0.616 (4) | 0.506 (5) |
+| zhengmix4eq | 4 | 0.696 (3) | 0.644 (3) | 0.678 (3) | 0.663 (4) | 0.921 (4) |
+| koh2016 | 9 | 0.634 (5) | 0.000 (1) | 0.388 (3) | 0.526 (6) | 0.955 (13) |
+| kolodziejczyk | 3 | 0.586 (4) | 0.000 (1) | 0.588 (5) | 0.706 (3) | 0.617 (4) |
+| cellbench3 | 3 | 0.336 (5) | 0.000 (1) | 0.265 (4) | 0.492 (9) | 0.459 (11) |
+| cellbench5 | 5 | 0.873 (4) | 0.909 (6) | 0.933 (5) | 0.917 (6) | 0.747 (18) |
+| cifar10 | 10 | 0.371 (4) | 0.449 (5) | 0.499 (6) | 0.484 (5) | 0.823 (28) |
+| stl10 | 10 | 0.880 (9) | 0.860 (9) | 0.486 (6) | 0.472 (5) | 0.866 (22) |
+| imagenette | 10 | 0.974 (10) | 0.402 (4) | 0.552 (6) | 0.549 (5) | 0.827 (27) |
+| coil20 | 20 | 0.400 (8) | 0.000 (1) | 0.554 (13) | 0.415 (10) | 0.438 (14) |
+| agnews | 4 | 0.453 (3) | 0.000 (1) | 0.359 (4) | 0.395 (4) | 0.241 (22) |
+| bbcnews | 5 | 0.725 (6) | 0.336 (5) | 0.640 (5) | 0.626 (6) | 0.352 (34) |
+| dbpedia | 14 | 0.304 (5) | 0.000 (1) | 0.305 (5) | 0.302 (5) | 0.610 (26) |
+| pendigits | 10 | 0.500 (10) | 0.438 (8) | 0.462 (8) | 0.497 (8) | 0.531 (41) |
+| optdigits | 10 | 0.504 (6) | 0.385 (4) | 0.473 (8) | 0.359 (4) | 0.743 (49) |
+| usps | 10 | 0.454 (5) | 0.520 (6) | 0.464 (8) | 0.425 (5) | 0.636 (22) |
+| eurosat | 10 | 0.276 (4) | 0.184 (5) | 0.295 (6) | 0.227 (4) | 0.243 (4) |
+| stackoverflow | 20 | 0.198 (5) | 0.110 (3) | 0.164 (7) | 0.151 (5) | 0.414 (30) |
+| searchsnippets | 8 | 0.344 (4) | 0.184 (3) | 0.185 (6) | 0.237 (5) | 0.341 (45) |
+| newsgroups20 | 20 | 0.094 (4) | 0.029 (2) | 0.104 (4) | 0.118 (7) | 0.215 (16) |
+| reddit | 12 | 0.177 (3) | 0.180 (3) | 0.158 (3) | 0.184 (4) | 0.397 (13) |
+| stackexchange | 20 | 0.094 (3) | 0.044 (2) | 0.077 (3) | 0.065 (2) | 0.186 (13) |
+| rice | 2 | 0.302 (6) | 0.542 (3) | 0.419 (10) | 0.252 (21) | 0.402 (5) |
+| kumar2014 | 3 | 0.909 (4) | 0.000 (1) | 0.508 (2) | 0.498 (2) | 0.508 (2) |
+| svhn | 10 | 0.016 (3) | 0.018 (3) | 0.028 (3) | 0.025 (3) | 0.031 (7) |
+| cifar100_20 | 20 | 0.131 (3) | 0.074 (2) | 0.159 (6) | 0.115 (3) | 0.266 (19) |
+| imagewoof | 10 | 0.454 (6) | 0.281 (3) | 0.257 (3) | 0.255 (6) | 0.569 (41) |
+| yahoo | 10 | 0.043 (2) | 0.000 (1) | 0.068 (2) | 0.051 (2) | 0.155 (6) |
+| raisin | 2 | 0.163 (7) | 0.141 (3) | 0.170 (21) | 0.119 (16) | 0.144 (3) |
+| avila | 12 | 0.061 (5) | 0.000 (1) | 0.059 (7) | 0.094 (8) | 0.047 (4) |
+| mice_protein | 8 | 0.438 (10) | 0.000 (1) | 0.263 (10) | 0.289 (7) | 0.347 (26) |
+| forest_type | 4 | 0.523 (3) | 0.000 (1) | 0.232 (2) | 0.466 (3) | 0.232 (3) |
+| har | 6 | 0.501 (3) | 0.000 (1) | 0.357 (5) | 0.304 (3) | 0.500 (3) |
+| sdss | 3 | 0.156 (8) | 0.000 (1) | 0.167 (16) | 0.175 (27) | 0.000 (1) |
+| esc50 | 5 | 0.205 (8) | 0.207 (8) | 0.154 (8) | 0.210 (6) | 0.165 (66) |
+| trec | 6 | 0.113 (2) | 0.000 (1) | 0.111 (2) | 0.131 (4) | 0.119 (21) |
+| kmnist | 10 | 0.052 (3) | 0.017 (2) | 0.065 (16) | 0.057 (7) | 0.045 (3) |
+| tf_flowers | 5 | 0.712 (5) | 0.000 (1) | 0.335 (4) | 0.543 (4) | 0.677 (17) |
+| rock_paper_scissors | 3 | 0.243 (9) | 0.000 (1) | 0.127 (13) | 0.202 (10) | 0.112 (32) |
+| horses_humans | 2 | 0.225 (9) | 0.000 (1) | 0.323 (13) | 0.372 (7) | 0.186 (23) |
+| beans | 3 | 0.415 (3) | 0.000 (1) | 0.481 (3) | 0.420 (3) | 0.411 (13) |
+| emotion | 6 | 0.003 (2) | 0.000 (1) | 0.008 (2) | 0.000 (1) | 0.000 (3) |
+| imdb | 2 | 0.000 (1) | 0.000 (1) | 0.000 (1) | 0.000 (1) | 0.001 (2) |
+| pubmed_rct | 5 | -0.001 (2) | 0.000 (1) | -0.006 (2) | 0.002 (2) | 0.023 (10) |
+| arxiv11 | 11 | 0.326 (5) | 0.231 (4) | 0.253 (5) | 0.284 (5) | 0.482 (57) |
+| tweet_topic | 6 | 0.327 (2) | 0.329 (3) | 0.238 (2) | 0.326 (2) | 0.201 (14) |
+| land_mines | 5 | 0.077 (10) | -0.004 (3) | 0.030 (16) | 0.101 (10) | 0.106 (5) |
+| room_occupancy | 4 | 0.409 (7) | 0.000 (1) | 0.603 (5) | 0.392 (6) | 0.804 (2) |
+| forest_fires_dz | 2 | 0.458 (5) | 0.000 (1) | 0.577 (3) | 0.358 (6) | 0.387 (4) |
+| rt_iot | 12 | 0.606 (7) | 0.000 (1) | 0.442 (6) | 0.253 (9) | 0.415 (2) |
