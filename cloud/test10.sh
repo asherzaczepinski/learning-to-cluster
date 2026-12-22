@@ -33,6 +33,8 @@ cd final10
 python run10.py smoke > /root/smoke.log 2>&1 || fail "smoke test (dev data)"
 python run10.py run > /root/t10.log 2>&1 || fail "run"
 python run10.py analyze > /root/analyze.log 2>&1 || fail "analyze"
-cat /root/pip.log /root/crn.log /root/ckpt_sha.log /root/sha.log /root/smoke.log /root/t10.log /root/analyze.log > test10_log.txt
-tar czf results10.tgz RESULTS.md results_tests.json raw10.json raw10_smoke.json test10_log.txt prep_log.txt
+# paper extras on DEVELOPMENT data (never test data; a failure here does not touch the test results)
+(cd ../picker5 && timeout 3600 python extras5.py > /root/extras5.log 2>&1); cp ../picker5/results/extras5.md ../picker5/results/extras5.json . 2>/dev/null
+cat /root/pip.log /root/crn.log /root/ckpt_sha.log /root/sha.log /root/smoke.log /root/t10.log /root/analyze.log /root/extras5.log > test10_log.txt
+tar czf results10.tgz RESULTS.md results_tests.json raw10.json raw10_smoke.json test10_log.txt prep_log.txt $(ls extras5.md extras5.json 2>/dev/null)
 touch /root/DONE2
