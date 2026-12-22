@@ -75,6 +75,12 @@ def main():
         r = boot(base - ps)
         out[k] = {"real": float(ps.mean()), "v5_minus": r, "syn": float(got[syn].mean())}
         L.append(f"| {k} | {ps.mean():.3f} | {r[0]:+.3f} [{r[1]:+.3f}, {r[2]:+.3f}] | {got[syn].mean():.3f} |")
+    def save():   # Dec 22: written after every section, so a time limit never loses finished parts (test 10 box)
+        open(os.path.join(HERE, "results", "extras5.md"), "w").write("\n".join(L) + "\n")
+        json.dump(out, open(os.path.join(HERE, "results", "extras5.json"), "w"), indent=1)
+
+    print("\n".join(L), flush=True)
+    save()
     L += ["", "## Which clues matter: v5 retrained without one group (set to a constant)", "",
           "| Clues removed | whole real | change [95% CI] | shapes | change |", "|---|---:|---:|---:|---:|"]
     for g, (blk, cols) in GROUPS.items():
@@ -92,6 +98,7 @@ def main():
         L.append(f"| {g} | {ps.mean():.3f} | {r[0]:+.3f} [{r[1]:+.3f}, {r[2]:+.3f}] | {got[syn].mean():.3f} | "
                  f"{got[syn].mean() - full[syn].mean():+.3f} |")
         print(L[-1], flush=True)
+        save()
     open(os.path.join(HERE, "results", "extras5.md"), "w").write("\n".join(L) + "\n")
     json.dump(out, open(os.path.join(HERE, "results", "extras5.json"), "w"), indent=1)
     print("\n".join(L), "\nEXTRAS5 DONE", flush=True)
