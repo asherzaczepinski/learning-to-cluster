@@ -24,3 +24,7 @@ testsets2/**/*.gz
 testsets2/**/*.csv
 testsets2/**/*.arff
 site/_deploy/
+picker4/practice/*/
+picker4/practice.tgz
+picker4/results4.tgz
+picker4/results/*.npz

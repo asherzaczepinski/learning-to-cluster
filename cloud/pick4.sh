@@ -12,4 +12,5 @@ python -c "import torch; assert torch.__version__ == '$TV'" \
   && MINUTES=150 python pick4.py gen > gen_log.txt 2>&1 \
   && python pick4.py train > train_log.txt 2>&1
 echo "exit $?" >> train_log.txt
+tar czf results4.tgz results smoke_log.txt gen_log.txt train_log.txt   # one file to pull, whatever the outcome
 touch /root/DONE2

@@ -1,0 +1,731 @@
+[
+ {
+  "name": "rsi_cb256",
+  "kind": "image (clipL)",
+  "n": 20000,
+  "d": 16,
+  "K": 7,
+  "emb": "clipL",
+  "family": "csu_rsi_cb"
+ },
+ {
+  "name": "rsi_cb256",
+  "kind": "image (clipB)",
+  "n": 20000,
+  "d": 16,
+  "K": 7,
+  "emb": "clipB",
+  "family": "csu_rsi_cb"
+ },
+ {
+  "name": "rsi_cb256",
+  "kind": "image (dino)",
+  "n": 20000,
+  "d": 16,
+  "K": 7,
+  "emb": "dino",
+  "family": "csu_rsi_cb"
+ },
+ {
+  "name": "ships_in_satellite",
+  "kind": "image (clipL)",
+  "n": 4000,
+  "d": 16,
+  "K": 2,
+  "emb": "clipL",
+  "family": "planet_ships"
+ },
+ {
+  "name": "ships_in_satellite",
+  "kind": "image (clipB)",
+  "n": 4000,
+  "d": 16,
+  "K": 2,
+  "emb": "clipB",
+  "family": "planet_ships"
+ },
+ {
+  "name": "ships_in_satellite",
+  "kind": "image (dino)",
+  "n": 4000,
+  "d": 16,
+  "K": 2,
+  "emb": "dino",
+  "family": "planet_ships"
+ },
+ {
+  "name": "isiis_plankton",
+  "kind": "image (clipL)",
+  "n": 20000,
+  "d": 16,
+  "K": 10,
+  "emb": "clipL",
+  "family": "isiis_plankton"
+ },
+ {
+  "name": "isiis_plankton",
+  "kind": "image (clipB)",
+  "n": 20000,
+  "d": 16,
+  "K": 10,
+  "emb": "clipB",
+  "family": "isiis_plankton"
+ },
+ {
+  "name": "isiis_plankton",
+  "kind": "image (dino)",
+  "n": 20000,
+  "d": 16,
+  "K": 10,
+  "emb": "dino",
+  "family": "isiis_plankton"
+ },
+ {
+  "name": "manitoba_weeds",
+  "kind": "image (clipL)",
+  "n": 20000,
+  "d": 16,
+  "K": 8,
+  "emb": "clipL",
+  "family": "manitoba_weeds"
+ },
+ {
+  "name": "manitoba_weeds",
+  "kind": "image (clipB)",
+  "n": 20000,
+  "d": 16,
+  "K": 8,
+  "emb": "clipB",
+  "family": "manitoba_weeds"
+ },
+ {
+  "name": "manitoba_weeds",
+  "kind": "image (dino)",
+  "n": 20000,
+  "d": 16,
+  "K": 8,
+  "emb": "dino",
+  "family": "manitoba_weeds"
+ },
+ {
+  "name": "cerrado_scenes",
+  "kind": "image (clipL)",
+  "n": 1311,
+  "d": 16,
+  "K": 4,
+  "emb": "clipL",
+  "family": "brazil_ufmg_scenes"
+ },
+ {
+  "name": "cerrado_scenes",
+  "kind": "image (clipB)",
+  "n": 1311,
+  "d": 16,
+  "K": 4,
+  "emb": "clipB",
+  "family": "brazil_ufmg_scenes"
+ },
+ {
+  "name": "cerrado_scenes",
+  "kind": "image (dino)",
+  "n": 1311,
+  "d": 16,
+  "K": 4,
+  "emb": "dino",
+  "family": "brazil_ufmg_scenes"
+ },
+ {
+  "name": "asirra_cats_dogs",
+  "kind": "image (clipL)",
+  "n": 20000,
+  "d": 16,
+  "K": 2,
+  "emb": "clipL",
+  "family": "asirra"
+ },
+ {
+  "name": "asirra_cats_dogs",
+  "kind": "image (clipB)",
+  "n": 20000,
+  "d": 16,
+  "K": 2,
+  "emb": "clipB",
+  "family": "asirra"
+ },
+ {
+  "name": "asirra_cats_dogs",
+  "kind": "image (dino)",
+  "n": 20000,
+  "d": 16,
+  "K": 2,
+  "emb": "dino",
+  "family": "asirra"
+ },
+ {
+  "name": "plant_seedlings_aarhus",
+  "kind": "image (clipL)",
+  "n": 5538,
+  "d": 16,
+  "K": 12,
+  "emb": "clipL",
+  "family": "aarhus_seedlings"
+ },
+ {
+  "name": "plant_seedlings_aarhus",
+  "kind": "image (clipB)",
+  "n": 5538,
+  "d": 16,
+  "K": 12,
+  "emb": "clipB",
+  "family": "aarhus_seedlings"
+ },
+ {
+  "name": "plant_seedlings_aarhus",
+  "kind": "image (dino)",
+  "n": 5538,
+  "d": 16,
+  "K": 12,
+  "emb": "dino",
+  "family": "aarhus_seedlings"
+ },
+ {
+  "name": "canadian_cropland",
+  "kind": "image (clipL)",
+  "n": 13982,
+  "d": 16,
+  "K": 10,
+  "emb": "clipL",
+  "family": "canadian_cropland"
+ },
+ {
+  "name": "canadian_cropland",
+  "kind": "image (clipB)",
+  "n": 13982,
+  "d": 16,
+  "K": 10,
+  "emb": "clipB",
+  "family": "canadian_cropland"
+ },
+ {
+  "name": "canadian_cropland",
+  "kind": "image (dino)",
+  "n": 13982,
+  "d": 16,
+  "K": 10,
+  "emb": "dino",
+  "family": "canadian_cropland"
+ },
+ {
+  "name": "vegetables_bd",
+  "kind": "image (clipL)",
+  "n": 4210,
+  "d": 16,
+  "K": 12,
+  "emb": "clipL",
+  "family": "agml_vegetable_bd"
+ },
+ {
+  "name": "vegetables_bd",
+  "kind": "image (clipB)",
+  "n": 4210,
+  "d": 16,
+  "K": 12,
+  "emb": "clipB",
+  "family": "agml_vegetable_bd"
+ },
+ {
+  "name": "vegetables_bd",
+  "kind": "image (dino)",
+  "n": 4210,
+  "d": 16,
+  "K": 12,
+  "emb": "dino",
+  "family": "agml_vegetable_bd"
+ },
+ {
+  "name": "fresh_rotten_fruit",
+  "kind": "image (clipL)",
+  "n": 3193,
+  "d": 16,
+  "K": 8,
+  "emb": "clipL",
+  "family": "agml_fresh_rotten"
+ },
+ {
+  "name": "fresh_rotten_fruit",
+  "kind": "image (clipB)",
+  "n": 3193,
+  "d": 16,
+  "K": 8,
+  "emb": "clipB",
+  "family": "agml_fresh_rotten"
+ },
+ {
+  "name": "fresh_rotten_fruit",
+  "kind": "image (dino)",
+  "n": 3193,
+  "d": 16,
+  "K": 8,
+  "emb": "dino",
+  "family": "agml_fresh_rotten"
+ },
+ {
+  "name": "kidney_ct",
+  "kind": "image (clipL)",
+  "n": 11929,
+  "d": 16,
+  "K": 4,
+  "emb": "clipL",
+  "family": "kidney_ct_kaggle"
+ },
+ {
+  "name": "kidney_ct",
+  "kind": "image (clipB)",
+  "n": 11929,
+  "d": 16,
+  "K": 4,
+  "emb": "clipB",
+  "family": "kidney_ct_kaggle"
+ },
+ {
+  "name": "kidney_ct",
+  "kind": "image (dino)",
+  "n": 11929,
+  "d": 16,
+  "K": 4,
+  "emb": "dino",
+  "family": "kidney_ct_kaggle"
+ },
+ {
+  "name": "patch_camelyon",
+  "kind": "image (clipL)",
+  "n": 20000,
+  "d": 16,
+  "K": 2,
+  "emb": "clipL",
+  "family": "camelyon"
+ },
+ {
+  "name": "patch_camelyon",
+  "kind": "image (clipB)",
+  "n": 20000,
+  "d": 16,
+  "K": 2,
+  "emb": "clipB",
+  "family": "camelyon"
+ },
+ {
+  "name": "patch_camelyon",
+  "kind": "image (dino)",
+  "n": 20000,
+  "d": 16,
+  "K": 2,
+  "emb": "dino",
+  "family": "camelyon"
+ },
+ {
+  "name": "ustc_smoke_rs",
+  "kind": "image (clipL)",
+  "n": 6225,
+  "d": 16,
+  "K": 6,
+  "emb": "clipL",
+  "family": "ustc_smokers"
+ },
+ {
+  "name": "ustc_smoke_rs",
+  "kind": "image (clipB)",
+  "n": 6225,
+  "d": 16,
+  "K": 6,
+  "emb": "clipB",
+  "family": "ustc_smokers"
+ },
+ {
+  "name": "ustc_smoke_rs",
+  "kind": "image (dino)",
+  "n": 6225,
+  "d": 16,
+  "K": 6,
+  "emb": "dino",
+  "family": "ustc_smokers"
+ },
+ {
+  "name": "soybean_insects",
+  "kind": "image (clipL)",
+  "n": 6340,
+  "d": 16,
+  "K": 3,
+  "emb": "clipL",
+  "family": "agml_soybean_insect"
+ },
+ {
+  "name": "soybean_insects",
+  "kind": "image (clipB)",
+  "n": 6340,
+  "d": 16,
+  "K": 3,
+  "emb": "clipB",
+  "family": "agml_soybean_insect"
+ },
+ {
+  "name": "soybean_insects",
+  "kind": "image (dino)",
+  "n": 6340,
+  "d": 16,
+  "K": 3,
+  "emb": "dino",
+  "family": "agml_soybean_insect"
+ },
+ {
+  "name": "corn_leaf_disease",
+  "kind": "image (clipL)",
+  "n": 4186,
+  "d": 16,
+  "K": 4,
+  "emb": "clipL",
+  "family": "plantvillage"
+ },
+ {
+  "name": "corn_leaf_disease",
+  "kind": "image (clipB)",
+  "n": 4186,
+  "d": 16,
+  "K": 4,
+  "emb": "clipB",
+  "family": "plantvillage"
+ },
+ {
+  "name": "corn_leaf_disease",
+  "kind": "image (dino)",
+  "n": 4186,
+  "d": 16,
+  "K": 4,
+  "emb": "dino",
+  "family": "plantvillage"
+ },
+ {
+  "name": "paddy_disease",
+  "kind": "image (clipL)",
+  "n": 10333,
+  "d": 16,
+  "K": 10,
+  "emb": "clipL",
+  "family": "paddy_doctor"
+ },
+ {
+  "name": "paddy_disease",
+  "kind": "image (clipB)",
+  "n": 10333,
+  "d": 16,
+  "K": 10,
+  "emb": "clipB",
+  "family": "paddy_doctor"
+ },
+ {
+  "name": "paddy_disease",
+  "kind": "image (dino)",
+  "n": 10333,
+  "d": 16,
+  "K": 10,
+  "emb": "dino",
+  "family": "paddy_doctor"
+ },
+ {
+  "name": "rs_c11",
+  "kind": "image (clipL)",
+  "n": 1232,
+  "d": 16,
+  "K": 11,
+  "emb": "clipL",
+  "family": "rs_c11"
+ },
+ {
+  "name": "rs_c11",
+  "kind": "image (clipB)",
+  "n": 1232,
+  "d": 16,
+  "K": 11,
+  "emb": "clipB",
+  "family": "rs_c11"
+ },
+ {
+  "name": "rs_c11",
+  "kind": "image (dino)",
+  "n": 1232,
+  "d": 16,
+  "K": 11,
+  "emb": "dino",
+  "family": "rs_c11"
+ },
+ {
+  "name": "drug_review_condition",
+  "kind": "text (mpnet)",
+  "n": 20000,
+  "d": 16,
+  "K": 10,
+  "emb": "mpnet",
+  "family": "drugs_com"
+ },
+ {
+  "name": "drug_review_condition",
+  "kind": "text (minilm)",
+  "n": 20000,
+  "d": 16,
+  "K": 10,
+  "emb": "minilm",
+  "family": "drugs_com"
+ },
+ {
+  "name": "drug_review_condition",
+  "kind": "text (e5)",
+  "n": 20000,
+  "d": 16,
+  "K": 10,
+  "emb": "e5",
+  "family": "drugs_com"
+ },
+ {
+  "name": "hm_product_group",
+  "kind": "text (mpnet)",
+  "n": 20000,
+  "d": 16,
+  "K": 9,
+  "emb": "mpnet",
+  "family": "hm_products"
+ },
+ {
+  "name": "hm_product_group",
+  "kind": "text (minilm)",
+  "n": 20000,
+  "d": 16,
+  "K": 9,
+  "emb": "minilm",
+  "family": "hm_products"
+ },
+ {
+  "name": "hm_product_group",
+  "kind": "text (e5)",
+  "n": 20000,
+  "d": 16,
+  "K": 9,
+  "emb": "e5",
+  "family": "hm_products"
+ },
+ {
+  "name": "twitter_financial_topic",
+  "kind": "text (mpnet)",
+  "n": 20000,
+  "d": 16,
+  "K": 20,
+  "emb": "mpnet",
+  "family": "twitter_fin_topic"
+ },
+ {
+  "name": "twitter_financial_topic",
+  "kind": "text (minilm)",
+  "n": 20000,
+  "d": 16,
+  "K": 20,
+  "emb": "minilm",
+  "family": "twitter_fin_topic"
+ },
+ {
+  "name": "twitter_financial_topic",
+  "kind": "text (e5)",
+  "n": 20000,
+  "d": 16,
+  "K": 20,
+  "emb": "e5",
+  "family": "twitter_fin_topic"
+ },
+ {
+  "name": "scienceqa_topic",
+  "kind": "text (mpnet)",
+  "n": 5245,
+  "d": 16,
+  "K": 11,
+  "emb": "mpnet",
+  "family": "scienceqa"
+ },
+ {
+  "name": "scienceqa_topic",
+  "kind": "text (minilm)",
+  "n": 5245,
+  "d": 16,
+  "K": 11,
+  "emb": "minilm",
+  "family": "scienceqa"
+ },
+ {
+  "name": "scienceqa_topic",
+  "kind": "text (e5)",
+  "n": 5245,
+  "d": 16,
+  "K": 11,
+  "emb": "e5",
+  "family": "scienceqa"
+ },
+ {
+  "name": "medmcqa_subject",
+  "kind": "text (mpnet)",
+  "n": 20000,
+  "d": 16,
+  "K": 20,
+  "emb": "mpnet",
+  "family": "medmcqa"
+ },
+ {
+  "name": "medmcqa_subject",
+  "kind": "text (minilm)",
+  "n": 20000,
+  "d": 16,
+  "K": 20,
+  "emb": "minilm",
+  "family": "medmcqa"
+ },
+ {
+  "name": "medmcqa_subject",
+  "kind": "text (e5)",
+  "n": 20000,
+  "d": 16,
+  "K": 20,
+  "emb": "e5",
+  "family": "medmcqa"
+ },
+ {
+  "name": "mmlu_pro_category",
+  "kind": "text (mpnet)",
+  "n": 11641,
+  "d": 16,
+  "K": 14,
+  "emb": "mpnet",
+  "family": "mmlu"
+ },
+ {
+  "name": "mmlu_pro_category",
+  "kind": "text (minilm)",
+  "n": 11641,
+  "d": 16,
+  "K": 14,
+  "emb": "minilm",
+  "family": "mmlu"
+ },
+ {
+  "name": "mmlu_pro_category",
+  "kind": "text (e5)",
+  "n": 11641,
+  "d": 16,
+  "K": 14,
+  "emb": "e5",
+  "family": "mmlu"
+ },
+ {
+  "name": "cfpb_complaint_product",
+  "kind": "text (mpnet)",
+  "n": 20000,
+  "d": 16,
+  "K": 8,
+  "emb": "mpnet",
+  "family": "cfpb"
+ },
+ {
+  "name": "cfpb_complaint_product",
+  "kind": "text (minilm)",
+  "n": 20000,
+  "d": 16,
+  "K": 8,
+  "emb": "minilm",
+  "family": "cfpb"
+ },
+ {
+  "name": "cfpb_complaint_product",
+  "kind": "text (e5)",
+  "n": 20000,
+  "d": 16,
+  "K": 8,
+  "emb": "e5",
+  "family": "cfpb"
+ },
+ {
+  "name": "cnn_news_category",
+  "kind": "text (mpnet)",
+  "n": 20000,
+  "d": 16,
+  "K": 6,
+  "emb": "mpnet",
+  "family": "cnn"
+ },
+ {
+  "name": "cnn_news_category",
+  "kind": "text (minilm)",
+  "n": 20000,
+  "d": 16,
+  "K": 6,
+  "emb": "minilm",
+  "family": "cnn"
+ },
+ {
+  "name": "cnn_news_category",
+  "kind": "text (e5)",
+  "n": 20000,
+  "d": 16,
+  "K": 6,
+  "emb": "e5",
+  "family": "cnn"
+ },
+ {
+  "name": "qanta_category",
+  "kind": "text (mpnet)",
+  "n": 20000,
+  "d": 16,
+  "K": 10,
+  "emb": "mpnet",
+  "family": "qanta"
+ },
+ {
+  "name": "qanta_category",
+  "kind": "text (minilm)",
+  "n": 20000,
+  "d": 16,
+  "K": 10,
+  "emb": "minilm",
+  "family": "qanta"
+ },
+ {
+  "name": "qanta_category",
+  "kind": "text (e5)",
+  "n": 20000,
+  "d": 16,
+  "K": 10,
+  "emb": "e5",
+  "family": "qanta"
+ },
+ {
+  "name": "headqa_category",
+  "kind": "text (mpnet)",
+  "n": 6698,
+  "d": 16,
+  "K": 6,
+  "emb": "mpnet",
+  "family": "headqa"
+ },
+ {
+  "name": "headqa_category",
+  "kind": "text (minilm)",
+  "n": 6698,
+  "d": 16,
+  "K": 6,
+  "emb": "minilm",
+  "family": "headqa"
+ },
+ {
+  "name": "headqa_category",
+  "kind": "text (e5)",
+  "n": 6698,
+  "d": 16,
+  "K": 6,
+  "emb": "e5",
+  "family": "headqa"
+ }
+]

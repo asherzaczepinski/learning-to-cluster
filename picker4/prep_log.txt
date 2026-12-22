@@ -1,0 +1,363 @@
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+open-clip-torch 4.3.0 requires tiktoken, which is not installed.
+open-clip-torch 4.3.0 requires torch>=2.6, but you have torch 2.5.1+cu124 which is incompatible.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[transformers] Disabling PyTorch because PyTorch >= 2.6 is required but found 2.5.1+cu124
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/opt/conda/lib/python3.11/site-packages/sentence_transformers/__init__.py", line 15, in <module>
+    from sentence_transformers.base.sampler import DefaultBatchSampler, MultiDatasetDefaultBatchSampler
+  File "/opt/conda/lib/python3.11/site-packages/sentence_transformers/base/__init__.py", line 4, in <module>
+    from .model import BaseModel
+  File "/opt/conda/lib/python3.11/site-packages/sentence_transformers/base/model.py", line 47, in <module>
+    from sentence_transformers.base.peft_mixin import PeftAdapterMixin
+  File "/opt/conda/lib/python3.11/site-packages/sentence_transformers/base/peft_mixin.py", line 5, in <module>
+    from transformers.integrations.peft import PeftAdapterMixin as PeftAdapterMixinTransformers
+  File "/opt/conda/lib/python3.11/site-packages/transformers/integrations/peft.py", line 23, in <module>
+    from ..conversion_mapping import get_model_conversion_mapping
+  File "/opt/conda/lib/python3.11/site-packages/transformers/conversion_mapping.py", line 21, in <module>
+    from .core_model_loading import (
+  File "/opt/conda/lib/python3.11/site-packages/transformers/core_model_loading.py", line 37, in <module>
+    from .utils.loading_report import LoadStateDictInfo
+  File "/opt/conda/lib/python3.11/site-packages/transformers/utils/loading_report.py", line 22, in <module>
+    from ..distributed.pipeline_parallel import PipelineStage
+  File "/opt/conda/lib/python3.11/site-packages/transformers/distributed/pipeline_parallel.py", line 41, in <module>
+    class PipelineIdentityLayer(nn.Identity):
+                                ^^
+NameError: name 'nn' is not defined
+== done (exit 1)
+tar: practice: Cannot stat: No such file or directory
+tar: Exiting with failure status due to previous errors
+== restart Tue Dec 22 00:00:33 UTC 2026
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+open-clip-torch 4.3.0 requires tiktoken, which is not installed.
+open-clip-torch 4.3.0 requires torch>=2.6, but you have torch 2.5.1+cu124 which is incompatible.
+kernels 0.19.3 requires huggingface-hub>=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+torch 2.5.1+cu124 ok
+== rsi_cb256 (image, family csu_rsi_cb)
+Generating train split:   0%|          | 0/24747 [00:00<?, ? examples/s]Generating train split:   4%|▍         | 1000/24747 [00:00<00:17, 1347.38 examples/s]Generating train split:   8%|▊         | 2000/24747 [00:00<00:09, 2448.75 examples/s]Generating train split:  14%|█▍        | 3475/24747 [00:01<00:10, 1999.27 examples/s]Generating train split:  18%|█▊        | 4475/24747 [00:01<00:07, 2705.32 examples/s]Generating train split:  24%|██▍       | 5950/24747 [00:02<00:08, 2343.86 examples/s]Generating train split:  28%|██▊       | 6950/24747 [00:02<00:06, 2850.77 examples/s]Generating train split:  34%|███▍      | 8425/24747 [00:03<00:06, 2631.90 examples/s]Generating train split:  38%|███▊      | 9425/24747 [00:03<00:04, 3176.77 examples/s]Generating train split:  44%|████▍     | 10900/24747 [00:04<00:05, 2556.98 examples/s]Generating train split:  48%|████▊     | 11900/24747 [00:04<00:04, 2993.45 examples/s]Generating train split:  54%|█████▍    | 13375/24747 [00:05<00:04, 2294.96 examples/s]Generating train split:  58%|█████▊    | 14375/24747 [00:05<00:03, 2693.77 examples/s]Generating train split:  64%|██████▍   | 15850/24747 [00:06<00:03, 2247.78 examples/s]Generating train split:  68%|██████▊   | 16850/24747 [00:06<00:02, 2635.06 examples/s]Generating train split:  74%|███████▍  | 18325/24747 [00:07<00:02, 2315.10 examples/s]Generating train split:  78%|███████▊  | 19325/24747 [00:07<00:02, 2667.45 examples/s]Generating train split:  84%|████████▍ | 20799/24747 [00:08<00:01, 2245.65 examples/s]Generating train split:  88%|████████▊ | 21799/24747 [00:08<00:01, 2739.63 examples/s]Generating train split:  94%|█████████▍| 23273/24747 [00:09<00:00, 2503.53 examples/s]Generating train split:  98%|█████████▊| 24273/24747 [00:09<00:00, 2865.96 examples/s]Generating train split: 100%|██████████| 24747/24747 [00:09<00:00, 2597.29 examples/s]
+  jonathan-roberts1/RSI-CB256: 24747 rows, columns ['label_1', 'label_2', 'image']
+  labels kept: 24747 of 24747 rows, 7 groups [('woodland', 6258), ('water area', 4104), ('construction land', 3791), ('other land', 3593), ('transportation', 3300), ('cultivated land', 2817), ('other objects', 884)]
+  rsi_cb256: 24747 images, 139 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK rsi_cb256: 20000 points, 16 features, 7 groups (image (clipL))
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK rsi_cb256: 20000 points, 16 features, 7 groups (image (clipB))
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+OK rsi_cb256: 20000 points, 16 features, 7 groups (image (dino))
+== ships_in_satellite (image, family planet_ships)
+Generating train split:   0%|          | 0/4000 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 4000/4000 [00:00<00:00, 36908.37 examples/s]Generating train split: 100%|██████████| 4000/4000 [00:00<00:00, 36715.09 examples/s]
+  jonathan-roberts1/Ships-In-Satellite-Imagery: 4000 rows, columns ['image', 'label']
+  labels kept: 4000 of 4000 rows, 2 groups [('no ship or part of a ship', 3000), ('an entire ship', 1000)]
+  ships_in_satellite: 4000 images, 0 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK ships_in_satellite: 4000 points, 16 features, 2 groups (image (clipL))
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK ships_in_satellite: 4000 points, 16 features, 2 groups (image (clipB))
+OK ships_in_satellite: 4000 points, 16 features, 2 groups (image (dino))
+== isiis_plankton (image, family isiis_plankton)
+Generating train split:   0%|          | 0/42564 [00:00<?, ? examples/s]Generating train split:  52%|█████▏    | 22000/42564 [00:00<00:00, 204014.84 examples/s]Generating train split: 100%|██████████| 42564/42564 [00:00<00:00, 178719.81 examples/s]Generating train split: 100%|██████████| 42564/42564 [00:00<00:00, 181870.96 examples/s]
+  dronefreak/ISIIS-Plankton-Luo2018: 42564 rows, columns ['image', 'label', 'group', 'file', 'width', 'height']
+  labels kept: 32536 of 42564 rows, 10 groups [('fish', 9057), ('detritus', 4453), ('copepod_oithona', 4261), ('appendicularian', 3236), ('shrimp_lucifer', 2687), ('diatom_chain', 2251), ('copepod_calanoid', 2146), ('shrimp_sergestidae', 1893), ('siph_calycophoran', 1333), ('hydro_narcomedusae', 1219)]
+  isiis_plankton: 30000 images, 115 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+== restart Tue Dec 22 00:13:59 UTC 2026
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+torch 2.5.1+cu124 ok
+== isiis_plankton (image, family isiis_plankton)
+  dronefreak/ISIIS-Plankton-Luo2018: 42564 rows, columns ['image', 'label', 'group', 'file', 'width', 'height']
+  labels kept: 32536 of 42564 rows, 10 groups [('fish', 9057), ('detritus', 4453), ('copepod_oithona', 4261), ('appendicularian', 3236), ('shrimp_lucifer', 2687), ('diatom_chain', 2251), ('copepod_calanoid', 2146), ('shrimp_sergestidae', 1893), ('siph_calycophoran', 1333), ('hydro_narcomedusae', 1219)]
+  isiis_plankton: 30000 images, 115 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK isiis_plankton: 20000 points, 16 features, 10 groups (image (clipL))
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK isiis_plankton: 20000 points, 16 features, 10 groups (image (clipB))
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.48, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+OK isiis_plankton: 20000 points, 16 features, 10 groups (image (dino))
+== manitoba_weeds (image, family manitoba_weeds)
+Generating train split:   0%|          | 0/34666 [00:00<?, ? examples/s]Generating train split:   1%|          | 200/34666 [00:00<00:22, 1543.01 examples/s]Generating train split:   2%|▏         | 800/34666 [00:00<00:10, 3078.77 examples/s]Generating train split:   5%|▍         | 1600/34666 [00:00<00:07, 4416.28 examples/s]Generating train split:   6%|▋         | 2200/34666 [00:00<00:08, 3947.04 examples/s]Generating train split:   9%|▊         | 3000/34666 [00:00<00:08, 3873.18 examples/s]Generating train split:  10%|█         | 3600/34666 [00:00<00:07, 4278.45 examples/s]Generating train split:  12%|█▏        | 4200/34666 [00:01<00:08, 3807.87 examples/s]Generating train split:  14%|█▍        | 4800/34666 [00:01<00:07, 3797.39 examples/s]Generating train split:  15%|█▌        | 5200/34666 [00:01<00:08, 3609.88 examples/s]Generating train split:  17%|█▋        | 5800/34666 [00:01<00:07, 3961.16 examples/s]Generating train split:  19%|█▉        | 6600/34666 [00:01<00:07, 3743.80 examples/s]Generating train split:  21%|██▏       | 7400/34666 [00:01<00:06, 4271.80 examples/s]Generating train split:  24%|██▎       | 8200/34666 [00:02<00:05, 4429.58 examples/s]Generating train split:  25%|██▌       | 8800/34666 [00:02<00:06, 3751.28 examples/s]Generating train split:  27%|██▋       | 9200/34666 [00:02<00:06, 3643.31 examples/s]Generating train split:  28%|██▊       | 9800/34666 [00:02<00:06, 3879.34 examples/s]Generating train split:  31%|███       | 10600/34666 [00:02<00:06, 3996.98 examples/s]Generating train split:  32%|███▏      | 11200/34666 [00:02<00:06, 3850.31 examples/s]Generating train split:  33%|███▎      | 11600/34666 [00:03<00:06, 3627.49 examples/s]Generating train split:  35%|███▌      | 12200/34666 [00:03<00:06, 3548.94 examples/s]Generating train split:  38%|███▊      | 13000/34666 [00:03<00:05, 3836.02 examples/s]Generating train split:  39%|███▉      | 13600/34666 [00:03<00:05, 3861.93 examples/s]Generating train split:  41%|████      | 14200/34666 [00:03<00:05, 3955.82 examples/s]Generating train split:  42%|████▏     | 14600/34666 [00:03<00:05, 3834.51 examples/s]Generating train split:  44%|████▍     | 15200/34666 [00:03<00:04, 3902.23 examples/s]Generating train split:  47%|████▋     | 16200/34666 [00:04<00:04, 3936.25 examples/s]Generating train split:  48%|████▊     | 16600/34666 [00:04<00:05, 3570.61 examples/s]Generating train split:  50%|█████     | 17400/34666 [00:04<00:04, 3968.68 examples/s]Generating train split:  51%|█████▏    | 17800/34666 [00:04<00:04, 3734.78 examples/s]Generating train split:  53%|█████▎    | 18400/34666 [00:04<00:04, 3807.03 examples/s]Generating train split:  55%|█████▍    | 19000/34666 [00:04<00:03, 3972.65 examples/s]Generating train split:  56%|█████▌    | 19400/34666 [00:05<00:03, 3854.98 examples/s]Generating train split:  58%|█████▊    | 20200/34666 [00:05<00:03, 4333.04 examples/s]Generating train split:  60%|██████    | 20800/34666 [00:05<00:03, 4228.34 examples/s]Generating train split:  62%|██████▏   | 21600/34666 [00:05<00:03, 4155.44 examples/s]Generating train split:  65%|██████▍   | 22400/34666 [00:05<00:03, 3959.16 examples/s]Generating train split:  68%|██████▊   | 23400/34666 [00:05<00:02, 4752.54 examples/s]Generating train split:  70%|██████▉   | 24200/34666 [00:06<00:02, 4199.49 examples/s]Generating train split:  72%|███████▏  | 24800/34666 [00:06<00:02, 3648.53 examples/s]Generating train split:  73%|███████▎  | 25400/34666 [00:06<00:02, 3795.41 examples/s]Generating train split:  76%|███████▌  | 26200/34666 [00:06<00:02, 4145.60 examples/s]Generating train split:  77%|███████▋  | 26800/34666 [00:06<00:01, 4297.11 examples/s]Generating train split:  80%|███████▉  | 27600/34666 [00:07<00:01, 4029.14 examples/s]Generating train split:  81%|████████▏ | 28200/34666 [00:07<00:01, 4157.16 examples/s]Generating train split:  84%|████████▍ | 29200/34666 [00:07<00:01, 3711.82 examples/s]Generating train split:  85%|████████▌ | 29600/34666 [00:07<00:01, 3755.03 examples/s]Generating train split:  88%|████████▊ | 30600/34666 [00:07<00:00, 4492.10 examples/s]Generating train split:  91%|█████████ | 31400/34666 [00:07<00:00, 4803.43 examples/s]Generating train split:  93%|█████████▎| 32200/34666 [00:08<00:00, 4729.78 examples/s]Generating train split:  96%|█████████▌| 33200/34666 [00:08<00:00, 4660.12 examples/s]Generating train split:  98%|█████████▊| 34000/34666 [00:08<00:00, 4905.08 examples/s]Generating train split: 100%|██████████| 34666/34666 [00:08<00:00, 4085.79 examples/s]
+Generating test_same_angles split:   0%|          | 0/3494 [00:00<?, ? examples/s]Generating test_same_angles split:  17%|█▋        | 600/3494 [00:00<00:00, 3202.02 examples/s]Generating test_same_angles split:  29%|██▊       | 1000/3494 [00:00<00:00, 3295.06 examples/s]Generating test_same_angles split:  52%|█████▏    | 1800/3494 [00:00<00:00, 4053.00 examples/s]Generating test_same_angles split:  69%|██████▊   | 2400/3494 [00:00<00:00, 4075.13 examples/s]Generating test_same_angles split:  97%|█████████▋| 3400/3494 [00:00<00:00, 5315.80 examples/s]Generating test_same_angles split: 100%|██████████| 3494/3494 [00:00<00:00, 4683.95 examples/s]
+Generating test_random_angles split:   0%|          | 0/520 [00:00<?, ? examples/s]Generating test_random_angles split:  38%|███▊      | 200/520 [00:00<00:00, 784.23 examples/s]Generating test_random_angles split: 100%|██████████| 520/520 [00:00<00:00, 1791.02 examples/s]
+Generating test_smartphone split:   0%|          | 0/56 [00:00<?, ? examples/s]Generating test_smartphone split: 100%|██████████| 56/56 [00:00<00:00, 1534.53 examples/s]
+  dronefreak/Manitoba-Weed-Seedlings: 34666 rows, columns ['image', 'label', 'scientific_name', 'common_name', 'grass', 'capture_code', 'file', 'width', 'height', 'sha256', 'duplicate_of']
+  labels kept: 34666 of 34666 rows, 8 groups [('BarnyardGrass', 8621), ('Canola', 6723), ('Dandelion', 4797), ('CanadaThistle', 4706), ('WildBuckwheat', 4165), ('YellowFoxtail', 3566), ('WildOat', 1218), ('Smartweed', 870)]
+  manitoba_weeds: 30000 images, 0 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK manitoba_weeds: 20000 points, 16 features, 8 groups (image (clipL))
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK manitoba_weeds: 20000 points, 16 features, 8 groups (image (clipB))
+OK manitoba_weeds: 20000 points, 16 features, 8 groups (image (dino))
+== cerrado_scenes (image, family brazil_ufmg_scenes)
+Generating train split:   0%|          | 0/1311 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 1311/1311 [00:00<00:00, 15290.52 examples/s]
+  jonathan-roberts1/Brazilian_Cerrado-Savanna_Scenes: 1311 rows, columns ['image', 'label']
+  labels kept: 1311 of 1311 rows, 4 groups [('arboreal vegetation', 962), ('herbaceous vegetation', 191), ('shrubby vegetation', 111), ('agriculture', 47)]
+  cerrado_scenes: 1311 images, 0 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK cerrado_scenes: 1311 points, 16 features, 4 groups (image (clipL))
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK cerrado_scenes: 1311 points, 16 features, 4 groups (image (clipB))
+OK cerrado_scenes: 1311 points, 16 features, 4 groups (image (dino))
+== asirra_cats_dogs (image, family asirra)
+Generating train split:   0%|          | 0/23410 [00:00<?, ? examples/s]Generating train split:   8%|▊         | 1900/23410 [00:00<00:01, 17678.64 examples/s]Generating train split:  19%|█▉        | 4500/23410 [00:00<00:00, 22090.02 examples/s]Generating train split:  32%|███▏      | 7400/23410 [00:00<00:00, 24329.08 examples/s]Generating train split:  44%|████▍     | 10300/23410 [00:00<00:00, 25527.30 examples/s]Generating train split:  55%|█████▌    | 12905/23410 [00:00<00:00, 24472.53 examples/s]Generating train split:  71%|███████   | 16505/23410 [00:00<00:00, 23434.88 examples/s]Generating train split:  81%|████████  | 18905/23410 [00:00<00:00, 23439.15 examples/s]Generating train split:  91%|█████████ | 21305/23410 [00:00<00:00, 23235.49 examples/s]Generating train split: 100%|██████████| 23410/23410 [00:01<00:00, 23387.79 examples/s]
+  microsoft/cats_vs_dogs: 23410 rows, columns ['image', 'labels']
+  labels kept: 23410 of 23410 rows, 2 groups [('cat', 11741), ('dog', 11669)]
+  asirra_cats_dogs: 23410 images, 24 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK asirra_cats_dogs: 20000 points, 16 features, 2 groups (image (clipL))
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK asirra_cats_dogs: 20000 points, 16 features, 2 groups (image (clipB))
+OK asirra_cats_dogs: 20000 points, 16 features, 2 groups (image (dino))
+== plant_seedlings_aarhus (image, family aarhus_seedlings)
+Generating train split:   0%|          | 0/5539 [00:00<?, ? examples/s]Generating train split:   9%|▉         | 511/5539 [00:00<00:02, 1914.89 examples/s]Generating train split:  18%|█▊        | 1022/5539 [00:00<00:01, 2993.88 examples/s]Generating train split:  43%|████▎     | 2358/5539 [00:00<00:01, 2435.47 examples/s]Generating train split:  52%|█████▏    | 2869/5539 [00:01<00:01, 2664.86 examples/s]Generating train split:  76%|███████▌  | 4204/5539 [00:01<00:00, 2619.11 examples/s]Generating train split:  85%|████████▌ | 4715/5539 [00:01<00:00, 2787.18 examples/s]Generating train split:  94%|█████████▍| 5226/5539 [00:01<00:00, 2870.07 examples/s]Generating train split: 100%|██████████| 5539/5539 [00:01<00:00, 2824.18 examples/s]
+  Project-AgML/plant_seedlings_aarhus: 5539 rows, columns ['image', 'label']
+  labels kept: 5539 of 5539 rows, 12 groups [('loose_silkybent', 762), ('common_chickweed', 713), ('scentless_mayweed', 607), ('smallflowered_cranesbill', 576), ('fat_hen', 538), ('sugar_beet', 463), ('charlock', 452), ('cleavers', 335), ('black_grass', 309), ('shepherds_purse', 274), ('maize', 257), ('common_wheat', 253)]
+  plant_seedlings_aarhus: 5539 images, 1 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK plant_seedlings_aarhus: 5538 points, 16 features, 12 groups (image (clipL))
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK plant_seedlings_aarhus: 5538 points, 16 features, 12 groups (image (clipB))
+OK plant_seedlings_aarhus: 5538 points, 16 features, 12 groups (image (dino))
+== canadian_cropland (image, family canadian_cropland)
+Generating train split:   0%|          | 0/14111 [00:00<?, ? examples/s]Generating train split:  92%|█████████▏| 13000/14111 [00:00<00:00, 121959.62 examples/s]Generating train split: 100%|██████████| 14111/14111 [00:00<00:00, 128973.53 examples/s]
+  jonathan-roberts1/Canadian_Cropland: 14111 rows, columns ['image', 'label']
+  labels kept: 14111 of 14111 rows, 10 groups [('SOYBEAN', 2190), ('PASTURE', 2045), ('SPRING_WHEAT', 1845), ('CANOLA', 1720), ('ORCHARD', 1583), ('CORN', 1464), ('MIXEDWOOD', 978), ('BARLEY', 866), ('POTATO', 842), ('OAT', 578)]
+  canadian_cropland: 14111 images, 129 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK canadian_cropland: 13982 points, 16 features, 10 groups (image (clipL))
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK canadian_cropland: 13982 points, 16 features, 10 groups (image (clipB))
+OK canadian_cropland: 13982 points, 16 features, 10 groups (image (dino))
+== vegetables_bd (image, family agml_vegetable_bd)
+Generating train split:   0%|          | 0/4319 [00:00<?, ? examples/s]Generating train split:   5%|▍         | 203/4319 [00:00<00:06, 604.85 examples/s]Generating train split:   9%|▉         | 406/4319 [00:00<00:04, 965.46 examples/s]Generating train split:  14%|█▍        | 609/4319 [00:00<00:03, 1218.39 examples/s]Generating train split:  25%|██▍       | 1067/4319 [00:00<00:02, 1333.23 examples/s]Generating train split:  29%|██▉       | 1270/4319 [00:01<00:02, 1349.57 examples/s]Generating train split:  34%|███▍      | 1473/4319 [00:01<00:02, 1321.26 examples/s]Generating train split:  45%|████▍     | 1931/4319 [00:01<00:01, 1310.40 examples/s]Generating train split:  49%|████▉     | 2134/4319 [00:01<00:01, 1271.24 examples/s]Generating train split:  54%|█████▍    | 2337/4319 [00:01<00:01, 1276.86 examples/s]Generating train split:  65%|██████▍   | 2795/4319 [00:02<00:01, 1274.16 examples/s]Generating train split:  69%|██████▉   | 2998/4319 [00:02<00:01, 1281.61 examples/s]Generating train split:  74%|███████▍  | 3201/4319 [00:02<00:00, 1307.55 examples/s]Generating train split:  85%|████████▍ | 3659/4319 [00:02<00:00, 1378.39 examples/s]Generating train split:  89%|████████▉ | 3862/4319 [00:02<00:00, 1450.72 examples/s]Generating train split:  94%|█████████▍| 4065/4319 [00:03<00:00, 1543.19 examples/s]Generating train split: 100%|██████████| 4319/4319 [00:03<00:00, 1388.27 examples/s]
+  Project-AgML/vegetable_classification_bangladesh: 4319 rows, columns ['image', 'label']
+  labels kept: 4319 of 4319 rows, 12 groups [('Green Chili', 497), ('Bean', 454), ('Brinjal', 373), ('Potato', 365), ('Onion', 357), ('Garlic', 349), ('Cucumber', 342), ('Pointed gourd', 329), ('Tomato', 329), ('Radish', 310), ('Ladies finger', 308), ('Bitter melon', 306)]
+  vegetables_bd: 4319 images, 109 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK vegetables_bd: 4210 points, 16 features, 12 groups (image (clipL))
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK vegetables_bd: 4210 points, 16 features, 12 groups (image (clipB))
+OK vegetables_bd: 4210 points, 16 features, 12 groups (image (dino))
+== fresh_rotten_fruit (image, family agml_fresh_rotten)
+Generating train split:   0%|          | 0/3200 [00:00<?, ? examples/s]Generating train split:   6%|▌         | 182/3200 [00:00<00:07, 422.64 examples/s]Generating train split:  31%|███       | 982/3200 [00:01<00:02, 963.05 examples/s]Generating train split:  36%|███▋      | 1164/3200 [00:01<00:02, 855.31 examples/s]Generating train split:  42%|████▏     | 1346/3200 [00:01<00:02, 895.39 examples/s]Generating train split:  56%|█████▌    | 1782/3200 [00:02<00:01, 829.01 examples/s]Generating train split:  67%|██████▋   | 2146/3200 [00:02<00:00, 1100.21 examples/s]Generating train split:  73%|███████▎  | 2328/3200 [00:02<00:00, 1158.76 examples/s]Generating train split:  81%|████████  | 2582/3200 [00:02<00:00, 923.92 examples/s] Generating train split:  86%|████████▋ | 2764/3200 [00:03<00:00, 849.08 examples/s]Generating train split:  92%|█████████▏| 2946/3200 [00:03<00:00, 727.70 examples/s]Generating train split:  98%|█████████▊| 3128/3200 [00:03<00:00, 842.24 examples/s]Generating train split: 100%|██████████| 3200/3200 [00:03<00:00, 893.83 examples/s]
+  Project-AgML/fresh_rotten_fruit_classification: 3200 rows, columns ['image', 'label', 'fruit_type']
+  labels kept: 3200 of 3200 rows, 8 groups [('apple', 400), ('banana', 400), ('grape', 400), ('guava', 400), ('jujube', 400), ('orange', 400), ('pomegranate', 400), ('strawberry', 400)]
+  fresh_rotten_fruit: 3200 images, 7 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK fresh_rotten_fruit: 3193 points, 16 features, 8 groups (image (clipL))
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK fresh_rotten_fruit: 3193 points, 16 features, 8 groups (image (clipB))
+OK fresh_rotten_fruit: 3193 points, 16 features, 8 groups (image (dino))
+== kidney_ct (image, family kidney_ct_kaggle)
+Generating train split:   0%|          | 0/8712 [00:00<?, ? examples/s]Generating train split:   7%|▋         | 600/8712 [00:00<00:01, 5221.75 examples/s]Generating train split:  16%|█▌        | 1400/8712 [00:00<00:01, 6531.10 examples/s]Generating train split:  25%|██▌       | 2200/8712 [00:00<00:00, 7009.55 examples/s]Generating train split:  36%|███▌      | 3104/8712 [00:00<00:00, 7283.70 examples/s]Generating train split:  45%|████▍     | 3904/8712 [00:00<00:00, 7385.93 examples/s]Generating train split:  55%|█████▌    | 4804/8712 [00:00<00:00, 7618.44 examples/s]Generating train split:  68%|██████▊   | 5908/8712 [00:00<00:00, 7661.66 examples/s]Generating train split:  77%|███████▋  | 6708/8712 [00:00<00:00, 7569.50 examples/s]Generating train split:  87%|████████▋ | 7608/8712 [00:01<00:00, 7663.77 examples/s]Generating train split:  99%|█████████▉| 8608/8712 [00:01<00:00, 6960.62 examples/s]Generating train split: 100%|██████████| 8712/8712 [00:01<00:00, 7240.71 examples/s]
+Generating validation split:   0%|          | 0/1867 [00:00<?, ? examples/s]Generating validation split:  37%|███▋      | 700/1867 [00:00<00:00, 6279.23 examples/s]Generating validation split:  86%|████████▌ | 1600/1867 [00:00<00:00, 6739.03 examples/s]Generating validation split: 100%|██████████| 1867/1867 [00:00<00:00, 7170.64 examples/s]
+Generating test split:   0%|          | 0/1867 [00:00<?, ? examples/s]Generating test split:  32%|███▏      | 600/1867 [00:00<00:00, 5123.07 examples/s]Generating test split:  75%|███████▍  | 1400/1867 [00:00<00:00, 6423.59 examples/s]Generating test split: 100%|██████████| 1867/1867 [00:00<00:00, 6734.12 examples/s]
+  mhmad240/kidney-ct-classification: 12446 rows, columns ['image', 'label']
+  labels kept: 12446 of 12446 rows, 4 groups [('Normal', 5077), ('Cyst', 3709), ('Tumor', 2283), ('Stone', 1377)]
+  kidney_ct: 12446 images, 517 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK kidney_ct: 11929 points, 16 features, 4 groups (image (clipL))
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK kidney_ct: 11929 points, 16 features, 4 groups (image (clipB))
+OK kidney_ct: 11929 points, 16 features, 4 groups (image (dino))
+== patch_camelyon (image, family camelyon)
+Generating test split:   0%|          | 0/32768 [00:00<?, ? examples/s]Generating test split:   5%|▍         | 1500/32768 [00:00<00:02, 13915.76 examples/s]Generating test split:  15%|█▍        | 4900/32768 [00:00<00:01, 25118.47 examples/s]Generating test split:  26%|██▌       | 8500/32768 [00:00<00:00, 29742.27 examples/s]Generating test split:  38%|███▊      | 12600/32768 [00:00<00:00, 32992.07 examples/s]Generating test split:  50%|█████     | 16484/32768 [00:00<00:00, 34405.80 examples/s]Generating test split:  63%|██████▎   | 20584/32768 [00:00<00:00, 35327.19 examples/s]Generating test split:  75%|███████▌  | 24584/32768 [00:00<00:00, 36618.88 examples/s]Generating test split:  87%|████████▋ | 28484/32768 [00:00<00:00, 37165.78 examples/s]Generating test split: 100%|█████████▉| 32684/32768 [00:00<00:00, 38254.20 examples/s]Generating test split: 100%|██████████| 32768/32768 [00:00<00:00, 34696.63 examples/s]
+Generating train split:   0%|          | 0/262144 [00:00<?, ? examples/s]Generating train split:   1%|          | 2900/262144 [00:00<00:09, 27711.35 examples/s]Generating train split:   2%|▏         | 6400/262144 [00:00<00:08, 30668.45 examples/s]Generating train split:   4%|▍         | 11200/262144 [00:00<00:06, 37092.03 examples/s]Generating train split:   6%|▌         | 15900/262144 [00:00<00:06, 40706.27 examples/s]Generating train split:   8%|▊         | 20365/262144 [00:00<00:06, 40290.99 examples/s]Generating train split:  10%|▉         | 24965/262144 [00:00<00:05, 41843.01 examples/s]Generating train split:  11%|█▏        | 29965/262144 [00:00<00:05, 43551.72 examples/s]Generating train split:  13%|█▎        | 34765/262144 [00:00<00:05, 44828.52 examples/s]Generating train split:  15%|█▌        | 39765/262144 [00:00<00:04, 45997.05 examples/s]Generating train split:  17%|█▋        | 44430/262144 [00:01<00:04, 45793.10 examples/s]Generating train split:  19%|█▉        | 50230/262144 [00:01<00:04, 42829.37 examples/s]Generating train split:  21%|██        | 55430/262144 [00:01<00:04, 44392.13 examples/s]Generating train split:  23%|██▎       | 60030/262144 [00:01<00:04, 44671.39 examples/s]Generating train split:  25%|██▍       | 64695/262144 [00:01<00:04, 44224.00 examples/s]Generating train split:  27%|██▋       | 69495/262144 [00:01<00:04, 44928.32 examples/s]Generating train split:  28%|██▊       | 74295/262144 [00:01<00:04, 45558.47 examples/s]Generating train split:  31%|███       | 80760/262144 [00:01<00:04, 44269.31 examples/s]Generating train split:  33%|███▎      | 85360/262144 [00:01<00:03, 44431.61 examples/s]Generating train split:  34%|███▍      | 89860/262144 [00:02<00:03, 43551.10 examples/s]Generating train split:  36%|███▌      | 94760/262144 [00:02<00:04, 39221.14 examples/s]Generating train split:  38%|███▊      | 98860/262144 [00:02<00:04, 39333.01 examples/s]Generating train split:  39%|███▉      | 103025/262144 [00:02<00:04, 38464.97 examples/s]Generating train split:  41%|████      | 107125/262144 [00:02<00:04, 38074.10 examples/s]Generating train split:  42%|████▏     | 111325/262144 [00:02<00:03, 38385.35 examples/s]Generating train split:  44%|████▍     | 115425/262144 [00:02<00:03, 38124.75 examples/s]Generating train split:  46%|████▌     | 119325/262144 [00:02<00:03, 37984.56 examples/s]Generating train split:  47%|████▋     | 123290/262144 [00:02<00:03, 38013.73 examples/s]Generating train split:  49%|████▊     | 127290/262144 [00:03<00:03, 38076.54 examples/s]Generating train split:  51%|█████     | 133490/262144 [00:03<00:03, 39079.54 examples/s]Generating train split:  52%|█████▏    | 137490/262144 [00:03<00:03, 39160.90 examples/s]Generating train split:  55%|█████▍    | 143255/262144 [00:03<00:03, 38457.70 examples/s]Generating train split:  56%|█████▋    | 147655/262144 [00:03<00:02, 38999.86 examples/s]Generating train split:  59%|█████▊    | 153555/262144 [00:03<00:02, 38574.36 examples/s]Generating train split:  60%|██████    | 157455/262144 [00:03<00:02, 38407.57 examples/s]Generating train split:  62%|██████▏   | 161420/262144 [00:03<00:02, 37345.91 examples/s]Generating train split:  63%|██████▎   | 165520/262144 [00:04<00:02, 37681.76 examples/s]Generating train split:  65%|██████▍   | 170220/262144 [00:04<00:02, 34080.41 examples/s]Generating train split:  66%|██████▋   | 173920/262144 [00:04<00:02, 34273.77 examples/s]Generating train split:  68%|██████▊   | 178820/262144 [00:04<00:02, 37919.01 examples/s]Generating train split:  70%|███████   | 184085/262144 [00:04<00:01, 40387.15 examples/s]Generating train split:  72%|███████▏  | 188785/262144 [00:04<00:01, 41861.24 examples/s]Generating train split:  74%|███████▎  | 193085/262144 [00:04<00:01, 41879.53 examples/s]Generating train split:  76%|███████▌  | 199185/262144 [00:04<00:01, 41196.71 examples/s]Generating train split:  78%|███████▊  | 205350/262144 [00:05<00:01, 40695.50 examples/s]Generating train split:  80%|███████▉  | 209650/262144 [00:05<00:01, 36480.13 examples/s]Generating train split:  82%|████████▏ | 215350/262144 [00:05<00:01, 36480.60 examples/s]Generating train split:  84%|████████▎ | 219450/262144 [00:05<00:01, 37114.52 examples/s]Generating train split:  85%|████████▌ | 223215/262144 [00:05<00:01, 36290.10 examples/s]Generating train split:  87%|████████▋ | 227215/262144 [00:05<00:00, 37178.08 examples/s]Generating train split:  88%|████████▊ | 231315/262144 [00:05<00:00, 38007.39 examples/s]Generating train split:  90%|████████▉ | 235215/262144 [00:05<00:00, 38060.08 examples/s]Generating train split:  91%|█████████▏| 239315/262144 [00:06<00:00, 38250.52 examples/s]Generating train split:  93%|█████████▎| 243380/262144 [00:06<00:00, 38059.96 examples/s]Generating train split:  94%|█████████▍| 247580/262144 [00:06<00:00, 33203.30 examples/s]Generating train split:  96%|█████████▌| 251780/262144 [00:06<00:00, 34948.08 examples/s]Generating train split:  98%|█████████▊| 255880/262144 [00:06<00:00, 36439.40 examples/s]Generating train split:  99%|█████████▉| 259980/262144 [00:06<00:00, 37362.53 examples/s]Generating train split: 100%|██████████| 262144/262144 [00:06<00:00, 39302.89 examples/s]
+Generating validation split:   0%|          | 0/32768 [00:00<?, ? examples/s]Generating validation split:  11%|█         | 3500/32768 [00:00<00:00, 34226.76 examples/s]Generating validation split:  23%|██▎       | 7600/32768 [00:00<00:00, 36107.41 examples/s]Generating validation split:  35%|███▌      | 11600/32768 [00:00<00:00, 37476.11 examples/s]Generating validation split:  48%|████▊     | 15700/32768 [00:00<00:00, 38508.01 examples/s]Generating validation split:  63%|██████▎   | 20584/32768 [00:00<00:00, 33748.75 examples/s]Generating validation split:  74%|███████▍  | 24284/32768 [00:00<00:00, 34530.70 examples/s]Generating validation split:  86%|████████▌ | 28084/32768 [00:00<00:00, 35043.45 examples/s]Generating validation split:  97%|█████████▋| 31884/32768 [00:00<00:00, 35427.86 examples/s]Generating validation split: 100%|██████████| 32768/32768 [00:00<00:00, 35715.89 examples/s]
+  dpdl-benchmark/patch_camelyon: 32768 rows, columns ['image', 'label']
+  labels kept: 32768 of 32768 rows, 2 groups [('0', 16399), ('1', 16369)]
+  patch_camelyon: 30000 images, 4094 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK patch_camelyon: 20000 points, 16 features, 2 groups (image (clipL))
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK patch_camelyon: 20000 points, 16 features, 2 groups (image (clipB))
+OK patch_camelyon: 20000 points, 16 features, 2 groups (image (dino))
+== ustc_smoke_rs (image, family ustc_smokers)
+Generating train split:   0%|          | 0/6225 [00:00<?, ? examples/s]Generating train split:  16%|█▌        | 1000/6225 [00:00<00:05, 1025.34 examples/s]Generating train split:  49%|████▉     | 3075/6225 [00:01<00:01, 1879.35 examples/s]Generating train split:  83%|████████▎ | 5150/6225 [00:02<00:00, 2063.93 examples/s]Generating train split: 100%|██████████| 6225/6225 [00:02<00:00, 2284.30 examples/s]
+  jonathan-roberts1/USTC_SmokeRS: 6225 rows, columns ['image', 'label']
+  labels kept: 6225 of 6225 rows, 6 groups [('cloud', 1164), ('land', 1027), ('smoke', 1016), ('dust', 1009), ('seaside', 1007), ('haze', 1002)]
+  ustc_smoke_rs: 6225 images, 0 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK ustc_smoke_rs: 6225 points, 16 features, 6 groups (image (clipL))
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK ustc_smoke_rs: 6225 points, 16 features, 6 groups (image (clipB))
+OK ustc_smoke_rs: 6225 points, 16 features, 6 groups (image (dino))
+== soybean_insects (image, family agml_soybean_insect)
+Generating train split:   0%|          | 0/6410 [00:00<?, ? examples/s]Generating train split:  12%|█▏        | 776/6410 [00:00<00:02, 2738.26 examples/s]Generating train split:  36%|███▋      | 2328/6410 [00:00<00:00, 5264.91 examples/s]Generating train split:  62%|██████▏   | 3981/6410 [00:00<00:00, 5249.07 examples/s]Generating train split:  86%|████████▋ | 5533/6410 [00:01<00:00, 5978.27 examples/s]Generating train split: 100%|██████████| 6410/6410 [00:01<00:00, 6169.83 examples/s]
+  Project-AgML/soybean_insect_classification: 6410 rows, columns ['image', 'label']
+  labels kept: 6410 of 6410 rows, 3 groups [('Caterpillar', 3309), ('Diabrotica_speciosa', 2205), ('Healthy', 896)]
+  soybean_insects: 6410 images, 70 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK soybean_insects: 6340 points, 16 features, 3 groups (image (clipL))
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK soybean_insects: 6340 points, 16 features, 3 groups (image (clipB))
+OK soybean_insects: 6340 points, 16 features, 3 groups (image (dino))
+== corn_leaf_disease (image, family plantvillage)
+Generating train split:   0%|          | 0/4188 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 4188/4188 [00:00<00:00, 14145.36 examples/s]Generating train split: 100%|██████████| 4188/4188 [00:00<00:00, 14102.60 examples/s]
+  Project-AgML/corn_maize_leaf_disease: 4188 rows, columns ['image', 'label']
+  labels kept: 4188 of 4188 rows, 4 groups [('Common_Rust', 1306), ('Healthy', 1162), ('Blight', 1146), ('Gray_Leaf_Spot', 574)]
+  corn_leaf_disease: 4188 images, 2 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK corn_leaf_disease: 4186 points, 16 features, 4 groups (image (clipL))
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK corn_leaf_disease: 4186 points, 16 features, 4 groups (image (clipB))
+OK corn_leaf_disease: 4186 points, 16 features, 4 groups (image (dino))
+== paddy_disease (image, family paddy_doctor)
+Generating train split:   0%|          | 0/10407 [00:00<?, ? examples/s]Generating train split:  12%|█▏        | 1288/10407 [00:00<00:02, 4302.66 examples/s]Generating train split:  37%|███▋      | 3864/10407 [00:00<00:00, 8745.44 examples/s]Generating train split:  62%|██████▏   | 6492/10407 [00:00<00:00, 8803.04 examples/s]Generating train split:  75%|███████▍  | 7780/10407 [00:00<00:00, 9403.07 examples/s]Generating train split:  87%|████████▋ | 9068/10407 [00:01<00:00, 9911.79 examples/s]Generating train split: 100%|██████████| 10407/10407 [00:01<00:00, 10046.92 examples/s]
+  Project-AgML/paddy_disease_classification: 10407 rows, columns ['image', 'label']
+  labels kept: 10407 of 10407 rows, 10 groups [('normal', 1764), ('blast', 1738), ('hispa', 1594), ('dead_heart', 1442), ('tungro', 1088), ('brown_spot', 965), ('downy_mildew', 620), ('bacterial_leaf_blight', 479), ('bacterial_leaf_streak', 380), ('bacterial_panicle_blight', 337)]
+  paddy_disease: 10407 images, 74 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK paddy_disease: 10333 points, 16 features, 10 groups (image (clipL))
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK paddy_disease: 10333 points, 16 features, 10 groups (image (clipB))
+OK paddy_disease: 10333 points, 16 features, 10 groups (image (dino))
+== rs_c11 (image, family rs_c11)
+Generating train split:   0%|          | 0/1232 [00:00<?, ? examples/s]Generating train split:  50%|█████     | 616/1232 [00:01<00:01, 607.49 examples/s]Generating train split: 100%|██████████| 1232/1232 [00:01<00:00, 668.79 examples/s]Generating train split: 100%|██████████| 1232/1232 [00:01<00:00, 658.52 examples/s]
+  jonathan-roberts1/RS_C11: 1232 rows, columns ['image', 'label']
+  labels kept: 1232 of 1232 rows, 11 groups [('roads', 142), ('residential area', 140), ('dense forest', 138), ('sparse forest', 112), ('low buildings', 110), ('high buildings', 108), ('overpass', 106), ('storage tanks', 106), ('grassland', 102), ('harbor', 88), ('railway', 80)]
+  rs_c11: 1232 images, 0 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK rs_c11: 1232 points, 16 features, 11 groups (image (clipL))
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+OK rs_c11: 1232 points, 16 features, 11 groups (image (clipB))
+OK rs_c11: 1232 points, 16 features, 11 groups (image (dino))
+== drug_review_condition (text, family drugs_com)
+Generating train split:   0%|          | 0/161297 [00:00<?, ? examples/s]Generating train split:  32%|███▏      | 51989/161297 [00:00<00:00, 256454.86 examples/s]Generating train split:  54%|█████▎    | 86644/161297 [00:00<00:00, 252428.83 examples/s]Generating train split:  75%|███████▌  | 121323/161297 [00:00<00:00, 243227.41 examples/s]Generating train split:  97%|█████████▋| 155821/161297 [00:00<00:00, 249967.66 examples/s]Generating train split: 100%|██████████| 161297/161297 [00:00<00:00, 249697.77 examples/s]
+Generating test split:   0%|          | 0/53766 [00:00<?, ? examples/s]Generating test split:  64%|██████▍   | 34661/53766 [00:00<00:00, 296661.10 examples/s]Generating test split: 100%|██████████| 53766/53766 [00:00<00:00, 295382.88 examples/s]
+  lewtun/drug-reviews: 161297 rows, columns ['Unnamed: 0', 'drugName', 'condition', 'review', 'rating', 'date', 'usefulCount']
+  labels kept: 69072 of 161297 rows, 10 groups [('Birth Control', 28788), ('Depression', 9069), ('Anxiety', 5904), ('Acne', 5588), ('Bipolar Disorde', 4224), ('Insomnia', 3673), ('Obesity', 3568), ('ADHD', 3383), ('Diabetes, Type 2', 2554), ('High Blood Pressure', 2321)]
+  drug_review_condition: 69072 texts, 22507 exact duplicates removed
+OK drug_review_condition: 20000 points, 16 features, 10 groups (text (mpnet))
+OK drug_review_condition: 20000 points, 16 features, 10 groups (text (minilm))
+OK drug_review_condition: 20000 points, 16 features, 10 groups (text (e5))
+== hm_product_group (text, family hm_products)
+Generating train split:   0%|          | 0/105126 [00:00<?, ? examples/s]Generating train split:   4%|▍         | 4628/105126 [00:00<00:02, 33598.98 examples/s]Generating train split:  11%|█         | 11570/105126 [00:00<00:02, 44980.18 examples/s]Generating train split:  15%|█▌        | 16198/105126 [00:00<00:02, 42718.08 examples/s]Generating train split:  20%|█▉        | 20823/105126 [00:00<00:01, 42763.75 examples/s]Generating train split:  25%|██▌       | 26603/105126 [00:00<00:01, 43215.29 examples/s]Generating train split:  30%|██▉       | 31227/105126 [00:00<00:01, 42047.83 examples/s]Generating train split:  35%|███▌      | 37007/105126 [00:00<00:01, 42923.86 examples/s]Generating train split:  40%|███▉      | 41631/105126 [00:00<00:01, 41297.60 examples/s]Generating train split:  44%|████▍     | 46255/105126 [00:01<00:01, 40502.16 examples/s]Generating train split:  48%|████▊     | 50879/105126 [00:01<00:01, 40218.31 examples/s]Generating train split:  54%|█████▍    | 56659/105126 [00:01<00:01, 41322.50 examples/s]Generating train split:  59%|█████▉    | 62439/105126 [00:01<00:01, 42293.19 examples/s]Generating train split:  64%|██████▍   | 67063/105126 [00:01<00:00, 42073.43 examples/s]Generating train split:  68%|██████▊   | 71687/105126 [00:01<00:00, 42046.32 examples/s]Generating train split:  73%|███████▎  | 76311/105126 [00:01<00:00, 42340.64 examples/s]Generating train split:  78%|███████▊  | 82091/105126 [00:01<00:00, 43071.84 examples/s]Generating train split:  82%|████████▏ | 86715/105126 [00:02<00:00, 40893.82 examples/s]Generating train split:  87%|████████▋ | 91335/105126 [00:02<00:00, 40164.62 examples/s]Generating train split:  91%|█████████▏| 95955/105126 [00:02<00:00, 41161.12 examples/s]Generating train split:  96%|█████████▌| 100571/105126 [00:02<00:00, 40383.16 examples/s]Generating train split: 100%|██████████| 105126/105126 [00:02<00:00, 41879.22 examples/s]
+  Qdrant/hm_ecommerce_products: 105126 rows, columns ['article_id', 'product_code', 'prod_name', 'product_type_no', 'product_type_name', 'product_group_name', 'graphical_appearance_no', 'graphical_appearance_name', 'colour_group_code', 'colour_group_name', 'perceived_colour_value_id', 'perceived_colour_value_name', 'perceived_colour_master_id', 'perceived_colour_master_name', 'department_no', 'department_name', 'index_code', 'index_name', 'index_group_no', 'index_group_name', 'section_no', 'section_name', 'garment_group_no', 'garment_group_name', 'detail_desc', 'text_to_embed', 'image_url', 'dense_embedding', 'sparse_indices', 'sparse_values']
+  labels kept: 104828 of 105126 rows, 9 groups [('Garment Upper body', 42593), ('Garment Lower body', 19763), ('Garment Full body', 13245), ('Accessories', 11141), ('Underwear', 5449), ('Shoes', 5196), ('Swimwear', 3104), ('Socks & Tights', 2438), ('Nightwear', 1899)]
+  hm_product_group: 104828 texts, 61535 exact duplicates removed
+OK hm_product_group: 20000 points, 16 features, 9 groups (text (mpnet))
+OK hm_product_group: 20000 points, 16 features, 9 groups (text (minilm))
+OK hm_product_group: 20000 points, 16 features, 9 groups (text (e5))
+== twitter_financial_topic (text, family twitter_fin_topic)
+Generating train split:   0%|          | 0/16990 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 16990/16990 [00:00<00:00, 858838.01 examples/s]
+Generating validation split:   0%|          | 0/4117 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 4117/4117 [00:00<00:00, 722931.82 examples/s]
+  zeroshot/twitter-financial-news-topic: 21107 rows, columns ['text', 'label']
+  labels kept: 21107 of 21107 rows, 20 groups [('2', 4397), ('18', 2646), ('14', 2237), ('9', 1893), ('16', 1234), ('5', 1229), ('1', 1051), ('19', 1020), ('7', 784), ('6', 670), ('15', 626), ('17', 607), ('12', 606), ('13', 587), ('4', 456), ('3', 398), ('0', 328), ('8', 198), ('10', 82), ('11', 58)]
+  twitter_financial_topic: 21107 texts, 0 exact duplicates removed
+OK twitter_financial_topic: 20000 points, 16 features, 20 groups (text (mpnet))
+OK twitter_financial_topic: 20000 points, 16 features, 20 groups (text (minilm))
+OK twitter_financial_topic: 20000 points, 16 features, 20 groups (text (e5))
+== scienceqa_topic (text, family scienceqa)
+Generating train split:   0%|          | 0/12726 [00:00<?, ? examples/s]Generating train split:  24%|██▎       | 3000/12726 [00:00<00:00, 22098.97 examples/s]Generating train split:  55%|█████▌    | 7000/12726 [00:00<00:00, 28532.32 examples/s]Generating train split:  86%|████████▋ | 11000/12726 [00:00<00:00, 32168.73 examples/s]Generating train split: 100%|██████████| 12726/12726 [00:00<00:00, 32940.43 examples/s]
+Generating validation split:   0%|          | 0/4241 [00:00<?, ? examples/s]Generating validation split:  94%|█████████▍| 4000/4241 [00:00<00:00, 33654.25 examples/s]Generating validation split: 100%|██████████| 4241/4241 [00:00<00:00, 34520.05 examples/s]
+Generating test split:   0%|          | 0/4241 [00:00<?, ? examples/s]Generating test split:  94%|█████████▍| 4000/4241 [00:00<00:00, 32081.94 examples/s]Generating test split: 100%|██████████| 4241/4241 [00:00<00:00, 33066.23 examples/s]
+  derek-thomas/ScienceQA: 12726 rows, columns ['image', 'question', 'choices', 'answer', 'hint', 'task', 'grade', 'subject', 'topic', 'category', 'skill', 'lecture', 'solution']
+  labels kept: 11162 of 12726 rows, 11 groups [('biology', 2464), ('physics', 1923), ('geography', 1756), ('writing-strategies', 974), ('figurative-language', 739), ('chemistry', 735), ('earth-science', 682), ('science-and-engineering-practices', 564), ('units-and-measurement', 484), ('reference-skills', 441), ('economics', 400)]
+  scienceqa_topic: 11162 texts, 5917 exact duplicates removed
+OK scienceqa_topic: 5245 points, 16 features, 11 groups (text (mpnet))
+OK scienceqa_topic: 5245 points, 16 features, 11 groups (text (minilm))
+OK scienceqa_topic: 5245 points, 16 features, 11 groups (text (e5))
+== medmcqa_subject (text, family medmcqa)
+Generating train split:   0%|          | 0/182822 [00:00<?, ? examples/s]Generating train split:   9%|▉         | 16000/182822 [00:00<00:01, 145281.81 examples/s]Generating train split:  25%|██▌       | 46000/182822 [00:00<00:00, 225616.69 examples/s]Generating train split:  40%|████      | 74000/182822 [00:00<00:00, 243035.01 examples/s]Generating train split:  58%|█████▊    | 106000/182822 [00:00<00:00, 267448.16 examples/s]Generating train split:  74%|███████▍  | 136000/182822 [00:00<00:00, 278132.58 examples/s]Generating train split:  91%|█████████ | 166000/182822 [00:00<00:00, 281843.78 examples/s]Generating train split: 100%|██████████| 182822/182822 [00:00<00:00, 267279.99 examples/s]
+Generating test split:   0%|          | 0/6150 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 6150/6150 [00:00<00:00, 440668.47 examples/s]
+Generating validation split:   0%|          | 0/4183 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 4183/4183 [00:00<00:00, 266889.37 examples/s]
+  openlifescienceai/medmcqa: 182822 rows, columns ['id', 'question', 'opa', 'opb', 'opc', 'opd', 'cop', 'choice_type', 'exp', 'subject_name', 'topic_name']
+  labels kept: 179777 of 182822 rows, 20 groups [('Medicine', 17887), ('Surgery', 16862), ('Pathology', 14884), ('Anatomy', 14560), ('Pharmacology', 13758), ('Social & Preventive Medicine', 11882), ('Microbiology', 11314), ('Gynaecology & Obstetrics', 10013), ('Dental', 8938), ('Physiology', 8830), ('Biochemistry', 8282), ('Pediatrics', 8037), ('Ophthalmology', 6932), ('Forensic Medicine', 5900), ('ENT', 4919), ('Psychiatry', 4442), ('Radiology', 4395), ('Anaesthesia', 3172), ('Orthopaedics', 2999), ('Skin', 1771)]
+  medmcqa_subject: 179777 texts, 0 exact duplicates removed
+OK medmcqa_subject: 20000 points, 16 features, 20 groups (text (mpnet))
+OK medmcqa_subject: 20000 points, 16 features, 20 groups (text (minilm))
+OK medmcqa_subject: 20000 points, 16 features, 20 groups (text (e5))
+== mmlu_pro_category (text, family mmlu)
+Generating test split:   0%|          | 0/12032 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 12032/12032 [00:00<00:00, 197887.51 examples/s]
+Generating validation split:   0%|          | 0/70 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 70/70 [00:00<00:00, 13482.79 examples/s]
+  TIGER-Lab/MMLU-Pro: 12032 rows, columns ['question_id', 'question', 'options', 'answer', 'answer_index', 'cot_content', 'category', 'src']
+  labels kept: 12032 of 12032 rows, 14 groups [('math', 1351), ('physics', 1299), ('chemistry', 1132), ('law', 1101), ('engineering', 969), ('other', 924), ('economics', 844), ('health', 818), ('psychology', 798), ('business', 789), ('biology', 717), ('philosophy', 499), ('computer science', 410), ('history', 381)]
+  mmlu_pro_category: 12032 texts, 391 exact duplicates removed
+OK mmlu_pro_category: 11641 points, 16 features, 14 groups (text (mpnet))
+OK mmlu_pro_category: 11641 points, 16 features, 14 groups (text (minilm))
+OK mmlu_pro_category: 11641 points, 16 features, 14 groups (text (e5))
+== cfpb_complaint_product (text, family cfpb)
+Generating train split:   0%|          | 0/208398 [00:00<?, ? examples/s]Generating train split:   5%|▍         | 10000/208398 [00:00<00:02, 73449.11 examples/s]Generating train split:  14%|█▍        | 30000/208398 [00:00<00:01, 136553.86 examples/s]Generating train split:  24%|██▍       | 50000/208398 [00:00<00:01, 155619.19 examples/s]Generating train split:  38%|███▊      | 80000/208398 [00:00<00:00, 178334.27 examples/s]Generating train split:  48%|████▊     | 100000/208398 [00:00<00:00, 177527.54 examples/s]Generating train split:  58%|█████▊    | 120000/208398 [00:00<00:00, 183303.54 examples/s]Generating train split:  72%|███████▏  | 150000/208398 [00:00<00:00, 188547.70 examples/s]Generating train split:  86%|████████▋ | 180000/208398 [00:01<00:00, 186268.56 examples/s]Generating train split: 100%|██████████| 208398/208398 [00:01<00:00, 184828.71 examples/s]
+Generating test split:   0%|          | 0/69416 [00:00<?, ? examples/s]Generating test split:  14%|█▍        | 10000/69416 [00:00<00:00, 81579.98 examples/s]Generating test split:  43%|████▎     | 30000/69416 [00:00<00:00, 143179.30 examples/s]Generating test split:  72%|███████▏  | 50000/69416 [00:00<00:00, 166388.55 examples/s]Generating test split: 100%|██████████| 69416/69416 [00:00<00:00, 179382.84 examples/s]
+  milesbutler/consumer_complaints: 277814 rows, columns ['Date received', 'Product', 'Sub-product', 'Issue', 'Sub-issue', 'Consumer Complaint', 'Company Public Response', 'Company', 'State', 'ZIP code', 'Tags', 'Consumer consent provided?', 'Submitted via', 'Date Sent to Company', 'Company Response to Consumer', 'Timely response?', 'Consumer disputed?', 'Complaint ID', 'Unnamed: 18']
+  labels kept: 264744 of 277814 rows, 8 groups [('Credit reporting', 80599), ('Debt collection', 63268), ('Mortgage', 43837), ('Credit card', 29501), ('Student loan', 16689), ('Bank account or service', 14887), ('Consumer Loan', 9474), ('Checking or savings account', 6489)]
+  cfpb_complaint_product: 264744 texts, 9384 exact duplicates removed
+OK cfpb_complaint_product: 20000 points, 16 features, 8 groups (text (mpnet))
+OK cfpb_complaint_product: 20000 points, 16 features, 8 groups (text (minilm))
+OK cfpb_complaint_product: 20000 points, 16 features, 8 groups (text (e5))
+== cnn_news_category (text, family cnn)
+Generating train split:   0%|          | 0/32218 [00:00<?, ? examples/s]Generating train split:  31%|███       | 10000/32218 [00:00<00:00, 78558.55 examples/s]Generating train split:  93%|█████████▎| 30000/32218 [00:00<00:00, 92851.50 examples/s]Generating train split: 100%|██████████| 32218/32218 [00:00<00:00, 91342.43 examples/s]
+Generating test split:   0%|          | 0/5686 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 5686/5686 [00:00<00:00, 118613.04 examples/s]
+  AyoubChLin/CNN_News_Articles_2011-2022: 32218 rows, columns ['text', 'label']
+  labels kept: 32218 of 32218 rows, 6 groups [('news', 15322), ('sport', 13240), ('politics', 2117), ('business', 732), ('health', 462), ('entertainment', 345)]
+  cnn_news_category: 32196 texts, 7 exact duplicates removed
+OK cnn_news_category: 20000 points, 16 features, 6 groups (text (mpnet))
+OK cnn_news_category: 20000 points, 16 features, 6 groups (text (minilm))
+OK cnn_news_category: 20000 points, 16 features, 6 groups (text (e5))
+== qanta_category (text, family qanta)
+Generating guesstrain split:   0%|          | 0/96221 [00:00<?, ? examples/s]Generating guesstrain split:  15%|█▍        | 14000/96221 [00:00<00:00, 134625.45 examples/s]Generating guesstrain split:  33%|███▎      | 32000/96221 [00:00<00:00, 154544.79 examples/s]Generating guesstrain split:  55%|█████▌    | 53000/96221 [00:00<00:00, 175240.33 examples/s]Generating guesstrain split:  77%|███████▋  | 74000/96221 [00:00<00:00, 184253.56 examples/s]Generating guesstrain split:  97%|█████████▋| 93000/96221 [00:00<00:00, 183750.53 examples/s]Generating guesstrain split: 100%|██████████| 96221/96221 [00:00<00:00, 176939.53 examples/s]
+Generating buzztrain split:   0%|          | 0/16706 [00:00<?, ? examples/s]Generating buzztrain split: 100%|██████████| 16706/16706 [00:00<00:00, 174134.22 examples/s]
+Generating guessdev split:   0%|          | 0/1055 [00:00<?, ? examples/s]Generating guessdev split: 100%|██████████| 1055/1055 [00:00<00:00, 85715.77 examples/s]
+Generating buzzdev split:   0%|          | 0/1161 [00:00<?, ? examples/s]Generating buzzdev split: 100%|██████████| 1161/1161 [00:00<00:00, 101891.26 examples/s]
+Generating guesstest split:   0%|          | 0/2151 [00:00<?, ? examples/s]Generating guesstest split: 100%|██████████| 2151/2151 [00:00<00:00, 126833.88 examples/s]
+Generating buzztest split:   0%|          | 0/1953 [00:00<?, ? examples/s]Generating buzztest split: 100%|██████████| 1953/1953 [00:00<00:00, 106629.30 examples/s]
+Generating adversarial split:   0%|          | 0/1145 [00:00<?, ? examples/s]Generating adversarial split: 100%|██████████| 1145/1145 [00:00<00:00, 110909.17 examples/s]
+  community-datasets/qanta: 96221 rows, columns ['id', 'qanta_id', 'proto_id', 'qdb_id', 'dataset', 'text', 'full_question', 'first_sentence', 'char_idx', 'sentence_idx', 'tokenizations', 'answer', 'page', 'raw_answer', 'fold', 'gameplay', 'category', 'subcategory', 'tournament', 'difficulty', 'year']
+  labels kept: 95879 of 96221 rows, 10 groups [('Literature', 22577), ('History', 22401), ('Science', 18951), ('Fine Arts', 11445), ('Social Science', 4864), ('Mythology', 3846), ('Trash', 3254), ('Geography', 3043), ('Philosophy', 2868), ('Religion', 2630)]
+  qanta_category: 95879 texts, 3161 exact duplicates removed
+OK qanta_category: 20000 points, 16 features, 10 groups (text (mpnet))
+OK qanta_category: 20000 points, 16 features, 10 groups (text (minilm))
+OK qanta_category: 20000 points, 16 features, 10 groups (text (e5))
+== headqa_category (text, family headqa)
+Generating train split:   0%|          | 0/2657 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 2657/2657 [00:00<00:00, 75577.91 examples/s]
+Generating test split:   0%|          | 0/2742 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 2742/2742 [00:00<00:00, 277174.02 examples/s]
+Generating validation split:   0%|          | 0/1366 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 1366/1366 [00:00<00:00, 222605.46 examples/s]
+  EleutherAI/headqa: 6765 rows, columns ['name', 'year', 'category', 'qid', 'qtext', 'ra', 'answers']
+  labels kept: 6765 of 6765 rows, 6 groups [('medicine', 1149), ('chemistry', 1142), ('pharmacology', 1139), ('psychology', 1134), ('biology', 1132), ('nursery', 1069)]
+  headqa_category: 6765 texts, 67 exact duplicates removed
+OK headqa_category: 6698 points, 16 features, 6 groups (text (mpnet))
+OK headqa_category: 6698 points, 16 features, 6 groups (text (minilm))
+OK headqa_category: 6698 points, 16 features, 6 groups (text (e5))
+DONE: 27 practice sets, 81 embeddings
+== done (exit 0)

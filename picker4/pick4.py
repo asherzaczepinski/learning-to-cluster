@@ -284,6 +284,17 @@ def materialize(s):
     return pick.materialize(s)
 
 
+def ncpu():
+    """CPUs this container may really use (box 1 showed 128 cores but had a 16-core quota)."""
+    try:
+        q, per = open("/sys/fs/cgroup/cpu.max").read().split()
+        if q != "max":
+            return max(2, int(int(q) / int(per)))
+    except Exception:  # noqa: BLE001
+        pass
+    return os.cpu_count() or 4
+
+
 def versions():
     import importlib.metadata as md
 
@@ -310,7 +321,8 @@ def gen(smoke=False):
     else:
         json.dump(sorted({s["src"] for s in sp}), open(os.path.join(RES, "practice4_sources.json"), "w"), indent=0)
     budget = float(os.environ.get("MINUTES", "120")) * 60
-    workers = max(2, (os.cpu_count() or 4) - 2)
+    workers = max(2, ncpu() - 2)
+    print(f"workers {workers} (cpu quota {ncpu()}, nominal {os.cpu_count()})", flush=True)
     pool = Pool(workers, initializer=warm)   # workers start before CUDA (v2 pre-mortem 9)
     gpu = pick.GPU()
     D, B, PA, S, META, SEC = [], [], [], [], [], []
@@ -367,7 +379,7 @@ def gen(smoke=False):
         n_full = len(specs())
         cpu_s = np.mean([sum(v for k, v in sec.items() if k != "fails" and k != "UMAP-GMM") for sec in SEC]) * 1.25  # + clues, decode
         print(f"full run: {n_full} problems x ~{cpu_s:.0f} CPU-s each / {workers} workers = about "
-              f"{n_full * cpu_s / workers / 3600:.1f} h on this box ({os.cpu_count()} cores)", flush=True)
+              f"{n_full * cpu_s / workers / 3600:.1f} h on this box ({ncpu()} usable cores)", flush=True)
 
 
 # ---------------------------------------------------------------- versions A / B / C, CV, gate, adoption (PLAN.md 5)
