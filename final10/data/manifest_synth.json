@@ -1,0 +1,282 @@
+[
+ {
+  "name": "synth10000",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 2,
+  "K": 6
+ },
+ {
+  "name": "synth10001",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 2,
+  "K": 24
+ },
+ {
+  "name": "synth10002",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 8,
+  "K": 3
+ },
+ {
+  "name": "synth10004",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 2,
+  "K": 46
+ },
+ {
+  "name": "synth10006",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 2,
+  "K": 3
+ },
+ {
+  "name": "synth10007",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 2,
+  "K": 4
+ },
+ {
+  "name": "synth10008",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 2,
+  "K": 4
+ },
+ {
+  "name": "synth10009",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 4,
+  "K": 6
+ },
+ {
+  "name": "synth10010",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 3,
+  "K": 2
+ },
+ {
+  "name": "synth10011",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 4,
+  "K": 4
+ },
+ {
+  "name": "synth10012",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 3,
+  "K": 2
+ },
+ {
+  "name": "synth10013",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 2,
+  "K": 3
+ },
+ {
+  "name": "synth10014",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 2,
+  "K": 10
+ },
+ {
+  "name": "synth10015",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 8,
+  "K": 3
+ },
+ {
+  "name": "synth10016",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 4,
+  "K": 2
+ },
+ {
+  "name": "synth10017",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 8,
+  "K": 3
+ },
+ {
+  "name": "synth10018",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 4,
+  "K": 3
+ },
+ {
+  "name": "synth10019",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 3,
+  "K": 6
+ },
+ {
+  "name": "synth10020",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 2,
+  "K": 10
+ },
+ {
+  "name": "synth10021",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 2,
+  "K": 25
+ },
+ {
+  "name": "synth10022",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 4,
+  "K": 4
+ },
+ {
+  "name": "synth10023",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 2,
+  "K": 4
+ },
+ {
+  "name": "synth10024",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 2,
+  "K": 3
+ },
+ {
+  "name": "synth10025",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 3,
+  "K": 5
+ },
+ {
+  "name": "synth10026",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 3,
+  "K": 4
+ },
+ {
+  "name": "synth10027",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 2,
+  "K": 2
+ },
+ {
+  "name": "synth10028",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 2,
+  "K": 2
+ },
+ {
+  "name": "synth10029",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 2,
+  "K": 3
+ },
+ {
+  "name": "synth10030",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 2,
+  "K": 28
+ },
+ {
+  "name": "synth10031",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 2,
+  "K": 2
+ },
+ {
+  "name": "synth10032",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 4,
+  "K": 3
+ },
+ {
+  "name": "synth10033",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 4,
+  "K": 8
+ },
+ {
+  "name": "synth10034",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 4,
+  "K": 4
+ },
+ {
+  "name": "synth10035",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 2,
+  "K": 3
+ },
+ {
+  "name": "synth10036",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 3,
+  "K": 22
+ },
+ {
+  "name": "synth10037",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 2,
+  "K": 3
+ },
+ {
+  "name": "synth10038",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 3,
+  "K": 5
+ },
+ {
+  "name": "synth10039",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 2,
+  "K": 2
+ },
+ {
+  "name": "synth10040",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 2,
+  "K": 4
+ },
+ {
+  "name": "synth10041",
+  "kind": "synthetic shapes",
+  "n": 2000,
+  "d": 3,
+  "K": 3
+ }
+]
