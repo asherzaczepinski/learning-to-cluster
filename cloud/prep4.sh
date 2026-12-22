@@ -4,10 +4,11 @@
 cd /root/ltc/picker4
 ulimit -n 65536
 LOG=/root/ltc/picker4/prep_log.txt
-: > $LOG
+echo "== restart $(date)" >> $LOG
 TV=$(python -c "import torch; print(torch.__version__)")
 pip install -q --no-deps open_clip_torch timm ftfy >> $LOG 2>&1
-pip install -q regex wcwidth datasets pandas scipy scikit-learn certifi ucimlrepo sentence-transformers >> $LOG 2>&1
+# Dec 21: the newest transformers needs a newer torch ("PyTorch was not found", then NameError) -> pinned below 5
+pip install -q regex wcwidth datasets pandas scipy scikit-learn certifi ucimlrepo "transformers>=4.44,<4.50" "sentence-transformers>=3.0,<4" >> $LOG 2>&1
 python -c "import torch, open_clip, transformers, sentence_transformers; assert torch.__version__ == '$TV', torch.__version__; assert torch.cuda.is_available(); print('torch', torch.__version__, 'ok')" >> $LOG 2>&1 \
   && python -X faulthandler prep4.py >> $LOG 2>&1
 echo "== done (exit $?)" >> $LOG
