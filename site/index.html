@@ -32,6 +32,31 @@
   .verdict p { font-size: 15.5px; color: var(--ink2); margin: 0; }
   .yes { color: var(--mint); } .no { color: var(--rose); } .maybe { color: var(--amber); }
 
+  .top-now { margin-top: 26px; }
+  .top-lede { font-size: clamp(18px, 1.9vw, 21px); line-height: 1.55; color: var(--ink2); max-width: 880px; }
+  .top-lede b { color: var(--ink); }
+  .top-vis { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; margin-top: 18px; }
+  .tv-card { border: 1px solid var(--rule); border-radius: 18px; padding: 16px 18px; background: #fff; }
+  .tv-h { font-family: var(--display); font-size: 20px; letter-spacing: -0.02em; }
+  .tv-s { font-size: 13.5px; color: var(--ink3); margin: 2px 0 10px; }
+  #roadChart { display: block; width: 100%; height: auto; }
+  #roadChart text { font-family: "Figtree", sans-serif; }
+  .mb { display: grid; grid-template-columns: 150px minmax(0, 1fr) 46px; gap: 8px; align-items: center; margin: 5px 0; font-size: 14px; }
+  .mb .n { text-align: right; color: var(--ink2); font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mb.me .n { color: var(--blue); font-weight: 800; }
+  .mb .t { height: 18px; background: var(--wash); border-radius: 6px; overflow: hidden; }
+  .mb .t i { display: block; height: 100%; width: 0; border-radius: 6px; transition: width 1s cubic-bezier(.2,.8,.2,1); }
+  .mb .v { font-weight: 750; font-variant-numeric: tabular-nums; }
+  .todo { margin-top: 16px; border: 1px solid var(--rule); border-radius: 18px; padding: 16px 18px; background: var(--wash); }
+  .todo ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .todo li { font-size: 15.5px; color: var(--ink2); padding-left: 86px; position: relative; }
+  .todo li b { color: var(--ink); }
+  .st { position: absolute; left: 0; top: 2px; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 1px 9px; }
+  .st.run { background: var(--blue); color: #fff; }
+  .st.next { background: #fff; color: var(--blue); border: 1.5px solid var(--blue); }
+  .st.later { background: #fff; color: var(--ink3); border: 1.5px solid var(--rule); }
+  @media (max-width: 860px) { .top-vis { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .mb { grid-template-columns: 104px minmax(0, 1fr) 42px; font-size: 13px; } .todo li { padding-left: 0; padding-top: 22px; } }
   .paper-card { display: block; margin: 26px 0 4px; padding: 18px 22px; border-radius: 18px; text-decoration: none; color: var(--ink);
     background: linear-gradient(135deg, #f3f6fb, #eef0ff); border: 1px solid var(--rule); max-width: 860px; transition: transform .15s, box-shadow .15s; }
   .paper-card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(47,111,235,.14); }
@@ -162,6 +187,31 @@
 <div class="wrap">
   <header class="hero">
     <h1>Learning to Cluster</h1>
+    <div class="top-now">
+      <p class="top-lede"><b>What has improved.</b> The project started as a transformer that learns what a cluster is from made-up examples. It beat HDBSCAN, but on real data it kept losing to the plain Gaussian mixture (GMM): significantly worse in test 4, still behind in tests 5 and 6, level in test 7. Your idea in test 8 changed that. Instead of blending methods, the picker runs five methods, reads clues from the data and from each method's answer, and keeps <em>one</em> answer. On 29 fresh real datasets it scored <b>0.418 against GMM's 0.376</b>: the first win over GMM in eight pre-registered tests, though a narrow one. It also roughly doubled ClustRecNet (0.214), the newest published picker.</p>
+      <div class="top-vis">
+        <div class="tv-card">
+          <div class="tv-h">The road to beating GMM on real data</div>
+          <div class="tv-s">Your best method minus GMM, with 95% interval; right of the line = better</div>
+          <svg id="roadChart" viewBox="0 0 520 230" role="img" aria-label="Difference from GMM on real data, tests 4 to 8"></svg>
+        </div>
+        <div class="tv-card">
+          <div class="tv-h">Test 8: everyone on the same 29 fresh datasets</div>
+          <div class="tv-s">Mean agreement with the true groups (ARI) &middot; <a href="/compare.html">every dataset &rarr;</a></div>
+          <div id="miniBoard"></div>
+        </div>
+      </div>
+      <div class="todo">
+        <div class="tv-h" style="margin-bottom:8px">Work to do</div>
+        <ul>
+          <li><span class="st run">running</span><b>Picker v4 practice run.</b> 11 methods on about 7,000 practice problems on a rented GPU (box 2); then versions A / B / C under the pass rule fixed in advance.</li>
+          <li><span class="st next">next</span><b>Test 9.</b> 32 fresh datasets split off at random before anything was downloaded: v4 against GMM, ClustRecNet, TabClustPFN and v2. Pre-registered before the data are downloaded.</li>
+          <li><span class="st next">next</span><b>Close the gap to the perfect pick.</b> The picker reached 0.418 of a possible 0.457; its worst misses are confident wrong picks (fashion photos). More varied practice data is v4's answer.</li>
+          <li><span class="st later">later</span><b>Compare with ML2DAC</b> (AutoML for clustering), clearly labelled as exploratory.</li>
+          <li><span class="st later">later</span><b>Paper:</b> add v4 and test 9, then post to arXiv. The idea of picking a method per dataset is old (2008 on); the contribution is the fresh-data evidence.</li>
+        </ul>
+      </div>
+    </div>
     <p class="sub">Can a transformer learn what a cluster <em>is</em>, just by seeing millions of made-up examples? A look at the idea from your ChatGPT chat: what's been done, how it works, and a model trained on this Mac that you can poke below.</p>
     <a class="paper-card" href="/paper.pdf">
       <span class="pc-tag">The paper &middot; updated Dec 21 &middot; 25 pages (PDF)</span>
@@ -763,6 +813,38 @@
   <footer>Everything lives in <code>~/Desktop/Learning to Cluster</code>. The write-ups are <code>README.md</code>, <code>HOW_IT_WORKS.md</code> and <code>PRIOR_WORK.md</code>; the code is in <code>proto/</code>. Restart this page with <code>.venv/bin/python site/server.py</code>.</footer>
 </div>
 
+<script src="/compare_data.js"></script>
+<script>
+(() => {
+  // tests 4-8: best method of each test minus GMM + BIC on real data (results_tests.json of each test)
+  const R = [["Test 4", "transformer", -0.086, -0.180, -0.005], ["Test 5", "GMM-first hybrid", -0.049, -0.178, 0.031],
+             ["Test 6", "hybrid, replication", -0.043, -0.099, -0.004], ["Test 7", "5 experts blended", 0.000, -0.075, 0.082],
+             ["Test 8", "your hard picker", 0.042, 0.0003, 0.088]];
+  const svg = document.getElementById("roadChart"), NS = "http://www.w3.org/2000/svg";
+  const el = (t, a, p = svg) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  const x = (v) => 190 + ((v + 0.2) / 0.32) * 255;
+  el("rect", { x: x(0), y: 4, width: x(0.12) - x(0), height: 196, fill: "#10a374", opacity: 0.06 });
+  for (const v of [-0.2, -0.1, 0, 0.1]) {
+    el("line", { x1: x(v), x2: x(v), y1: 4, y2: 200, stroke: v === 0 ? "#19213a" : "#dde3ee", "stroke-width": v === 0 ? 1.4 : 1, "stroke-dasharray": v === 0 ? "" : "3 4" });
+    el("text", { x: x(v), y: 218, "text-anchor": "middle", "font-size": 12, fill: "#8a93ad" }).textContent = (v > 0 ? "+" : "") + v.toFixed(1);
+  }
+  el("text", { x: x(0) + 6, y: 16, "font-size": 11.5, "font-weight": 700, fill: "#10a374" }).textContent = "better than GMM →";
+  R.forEach(([t, what, d, lo, hi], i) => {
+    const y = 34 + i * 39, win = lo > 0, lose = hi < 0, c = win ? "#10a374" : lose ? "#e5407a" : "#8a93ad";
+    el("text", { x: 0, y: y - 2, "font-size": 14, "font-weight": 750, fill: "#19213a" }).textContent = t;
+    el("text", { x: 0, y: y + 14, "font-size": 12, fill: "#8a93ad" }).textContent = what;
+    el("line", { x1: x(lo), x2: x(hi), y1: y, y2: y, stroke: c, "stroke-width": 5, "stroke-linecap": "round", opacity: 0.4 });
+    el("circle", { cx: x(d), cy: y, r: i === 4 ? 8 : 6, fill: c, stroke: "#fff", "stroke-width": 1.5 });
+    el("text", { x: 510, y: y + 4, "text-anchor": "end", "font-size": 12.5, "font-weight": 750, fill: c }).textContent = (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(3);
+  });
+  const D = window.T8; if (!D) return;
+  const rows = D.board.filter((b) => ["perfect", "picker", "gmm", "tab", "crn"].includes(b.key));
+  const col = { perfect: "repeating-linear-gradient(135deg,#cfd8e8 0 6px,#e6ecf5 6px 12px)", picker: "linear-gradient(90deg,#2f6feb,#7b5cfa)", gmm: "#5b6683", tab: "#f2661f", crn: "#e5407a" };
+  const box = document.getElementById("miniBoard");
+  box.innerHTML = rows.map((r) => `<div class="mb ${r.key === "picker" ? "me" : ""}"><div class="n">${r.label}</div><div class="t"><i data-w="${(r.real / 0.5) * 100}" style="background:${col[r.key]}"></i></div><div class="v">${r.real.toFixed(3)}</div></div>`).join("");
+  requestAnimationFrame(() => requestAnimationFrame(() => box.querySelectorAll("i").forEach((e) => (e.style.width = e.dataset.w + "%"))));
+})();
+</script>
 <script>
 const PAL = ["#2F6FEB", "#E5407A", "#10A374", "#E89A0C", "#7B5CFA", "#0B9BBE", "#F2661F", "#5B6683", "#B8860B", "#8E44AD", "#16A085", "#C0392B"];
 const NOISE = "#C2C8D4";
