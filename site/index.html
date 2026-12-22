@@ -157,7 +157,8 @@
   <header class="hero">
     <h1>Learning to Cluster</h1>
     <p class="sub">Can a transformer learn what a cluster <em>is</em>, just by seeing millions of made-up examples? A look at the idea from your ChatGPT chat: what's been done, how it works, and a model trained on this Mac that you can poke below.</p>
-    <p class="sub" style="margin-top:14px"><a href="/map.html" style="font-weight:750">Map of every attempt: scores, the tree of ideas, and next steps</a></p>
+    <p class="sub" style="margin-top:14px"><a href="/compare.html" style="font-weight:750">New: your picker vs the field, every dataset visualised (test 8)</a></p>
+    <p class="sub" style="margin-top:6px"><a href="/map.html" style="font-weight:750">Map of every attempt: scores, the tree of ideas, and next steps</a></p>
     <div class="verdict">
       <div><span class="q">Is it feasible?</span><b class="yes">Very</b><p>A small version trains on this MacBook in 25 minutes. The big published ones took 40 to 90 GPU-hours.</p></div>
       <div><span class="q">Is it new?</span><b class="no">The core idea, no</b><p>Learned clustering papers go back to 2019. The best, TabClustPFN (2026), trained on about 5 million synthetic datasets.</p></div>
@@ -168,6 +169,7 @@
 
   <section id="test8" class="away">
     <h2>Dec 21: your picker beats GMM on fresh data (test 8)</h2>
+    <p class="lede"><a href="/compare.html" style="font-weight:750">See it visualised: leaderboard, every dataset, the bootstrap, and what it picked &rarr;</a></p>
     <p class="lede"><b>Your idea:</b> don't blend clustering methods. For each dataset, run five methods, look at the data and at each method's answer, and use the <em>one</em> answer predicted to be best (temperature 0, no mixing). Options: GMM + BIC, the same on directions (&ldquo;sphere&rdquo;), HDBSCAN, our shapes transformer, and nearest-neighbour graph communities. Plan, data list and checksums were committed and pushed before anything was downloaded (<code>final8/</code>).</p>
     <div class="tbl-scroll"><table>
       <thead><tr><th>29 fresh real datasets (14 image, 10 text, 5 table) + 40 fresh shapes</th><th>Picker</th><th>Other</th><th>Difference [95% CI]</th><th>Verdict</th></tr></thead>
@@ -781,9 +783,15 @@ clear.onclick = () => { pts = []; R = 3.2; truth = null; result = null; preset =
 bar.append(again, clear);
 function markPreset() { bar.querySelectorAll("[data-k]").forEach((b) => b.classList.toggle("on", b.dataset.k === preset)); }
 
+// the model runs in server.py on Asher's Mac; the hosted copy of this page has no model behind it
+const OFFLINE = location.hostname === "localhost" || location.hostname === "127.0.0.1"
+  ? "Can't reach the server. Is server.py running?"
+  : "The live demo runs the model on Asher's Mac, so it only works there (python site/server.py). Everything else on this page is static.";
 async function loadPreset() {
   markPreset();
-  const r = await fetch(`/api/preset?kind=${preset}&seed=${seed}&n=260`).then((r) => r.json());
+  let r;
+  try { r = await fetch(`/api/preset?kind=${preset}&seed=${seed}&n=260`).then((r) => r.json()); }
+  catch (e) { result = { error: OFFLINE }; drawAll(); readout(); return; }
   pts = r.points; truth = r.truth; result = null; hover = -1;
   R = Math.max(1.6, 1.12 * Math.max(...pts.map((p) => Math.max(Math.abs(p[0]), Math.abs(p[1])))));
   drawAll(); cluster();
@@ -796,7 +804,7 @@ async function cluster() {
   try {
     const r = await fetch("/api/cluster", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ points: pts, truth }) }).then((r) => r.json());
     result = r.error ? { error: r.error } : r;
-  } catch (e) { result = { error: "Can't reach the server. Is server.py running?" }; }
+  } catch (e) { result = { error: OFFLINE }; }
   busy = false;
   drawAll(); readout();
   if (queued) { queued = false; cluster(); }

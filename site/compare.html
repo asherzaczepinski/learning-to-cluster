@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Picker vs the Field</title>
+<meta name="description" content="Asher's hard picker against GMM, ClustRecNet and TabClustPFN on 29 fresh real datasets and 40 fresh shape datasets (pre-registered test 8)." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,750;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #19213a; --ink2: #4a5573; --ink3: #8a93ad; --rule: #dde3ee; --wash: #f3f6fb; --paper: #fff;
+    --blue: #2f6feb; --rose: #e5407a; --amber: #e89a0c; --mint: #10a374; --violet: #7b5cfa; --cyan: #0b9bbe; --orange: #f2661f; --slate: #5b6683;
+    --display: "Bricolage Grotesque", "Figtree", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 "Figtree", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--display); letter-spacing: -0.025em; line-height: 1.08; margin: 0; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  p { margin: 0 0 14px; }
+  nav.top { display: flex; gap: 18px; align-items: center; padding: 18px 0 0; font-size: 15px; font-weight: 650; }
+  nav.top a { color: var(--ink2); text-decoration: none; }
+  nav.top a:hover { color: var(--ink); }
+  nav.top .here { color: var(--ink); }
+
+  header.hero { padding: 44px 0 10px; }
+  .eyebrow { font-size: 14px; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); }
+  .hero h1 { font-size: clamp(44px, 7.4vw, 96px); font-weight: 800; letter-spacing: -0.045em; line-height: 0.92; margin-top: 10px; }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--blue), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .sub { font-size: clamp(18px, 2vw, 22px); color: var(--ink2); max-width: 780px; margin: 20px 0 0; line-height: 1.45; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 34px; border-top: 2px solid var(--ink); }
+  .stats > div { padding: 14px 18px 4px 0; }
+  .stats > div + div { padding-left: 18px; border-left: 1px solid var(--rule); }
+  .stats b { display: block; font-family: var(--display); font-size: clamp(30px, 3.6vw, 44px); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .stats span { display: block; font-size: 14.5px; color: var(--ink2); margin-top: 6px; line-height: 1.35; }
+
+  section { padding: 64px 0 8px; }
+  section > h2 { font-size: clamp(30px, 4vw, 46px); margin-bottom: 10px; }
+  .lede { color: var(--ink2); max-width: 760px; font-size: 18px; }
+  .card { border: 1px solid var(--rule); border-radius: 18px; padding: 18px; background: #fff; margin-top: 18px; position: relative; }
+  .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; }
+  .controls .lab { font-size: 13.5px; font-weight: 700; color: var(--ink3); margin-right: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .controls .gap { width: 14px; }
+  .chip { font: inherit; font-size: 14px; font-weight: 650; color: var(--ink2); background: #fff; border: 1.5px solid var(--rule); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
+  .chip:hover { border-color: var(--ink3); }
+  .chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  /* leaderboard */
+  .board { display: grid; gap: 7px; }
+  .brow { display: grid; grid-template-columns: 210px minmax(0, 1fr) 64px; gap: 12px; align-items: center; }
+  .brow .nm { font-size: 15px; font-weight: 650; text-align: right; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brow.me .nm { color: var(--blue); font-weight: 800; }
+  .track { height: 26px; background: var(--wash); border-radius: 8px; position: relative; overflow: hidden; }
+  .bar { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 8px; transition: width 0.9s cubic-bezier(.2,.8,.2,1); }
+  .bar.ceil { background: repeating-linear-gradient(135deg, #cfd8e8 0 6px, #e6ecf5 6px 12px); }
+  .brow .val { font-variant-numeric: tabular-nums; font-weight: 750; font-size: 15.5px; }
+  .brow.sep { margin-top: 8px; }
+  .note { font-size: 14px; color: var(--ink3); margin-top: 12px; }
+
+  /* charts */
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { font-family: "Figtree", sans-serif; }
+  .axis text { font-size: 12px; fill: var(--ink3); }
+  .axis line, .grid line { stroke: var(--rule); }
+  .tip { position: fixed; pointer-events: none; z-index: 10; background: var(--ink); color: #fff; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.45; max-width: 290px; opacity: 0; transition: opacity 0.12s; box-shadow: 0 8px 28px rgba(25,33,58,.25); }
+  .tip b { font-family: var(--display); font-size: 15.5px; }
+  .tip .k { color: #aab4cc; }
+  .tip table { border-collapse: collapse; margin-top: 4px; }
+  .tip td { padding: 0 8px 0 0; font-variant-numeric: tabular-nums; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--ink2); margin-top: 10px; }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+  .big-q { font-family: var(--display); font-size: 21px; margin-bottom: 4px; }
+  .cap { font-size: 14.5px; color: var(--ink2); margin-top: 8px; }
+
+  /* waffle */
+  .waffle { display: grid; grid-template-columns: 170px repeat(3, 26px) 1fr; gap: 4px 6px; align-items: center; font-size: 13.5px; }
+  .waffle .wn { text-align: right; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sq { width: 26px; height: 26px; border-radius: 7px; position: relative; }
+  .sq.hit::after { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: #fff; }
+  .waffle .wb { font-size: 12.5px; color: var(--ink3); padding-left: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wcols { columns: 2; column-gap: 28px; }
+  .wcols .waffle { break-inside: avoid; margin-bottom: 4px; }
+
+  .next { background: linear-gradient(135deg, #f3f6fb, #eef0ff); border: 1px solid var(--rule); border-radius: 20px; padding: 26px; margin-top: 18px; }
+  .next h3 { font-size: 26px; margin-bottom: 8px; }
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+  .step { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 12px 14px; font-size: 14.5px; color: var(--ink2); }
+  .step b { display: block; color: var(--ink); font-size: 15.5px; margin-bottom: 2px; }
+  .step.now { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47,111,235,.12); }
+  .step.now b::after { content: " \2022 running"; color: var(--blue); font-size: 13px; }
+  footer { padding: 60px 0 40px; color: var(--ink3); font-size: 14px; }
+
+  @media (max-width: 860px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stats > div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .two { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wcols { columns: 1; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 16px; }
+    .brow { grid-template-columns: 118px minmax(0, 1fr) 50px; gap: 8px; }
+    .brow .nm { font-size: 13px; }
+    .card { padding: 12px; }
+    .waffle { grid-template-columns: 116px repeat(3, 22px) 1fr; }
+    .sq { width: 22px; height: 22px; }
+    .steps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a href="/">Learning to Cluster</a><a href="/map.html">Map of attempts</a><span class="here">Picker vs the field</span></nav>
+
+  <header class="hero">
+    <div class="eyebrow">Pre-registered test 8 &middot; fresh data &middot; Dec 21, 2026</div>
+    <h1>Your picker vs <em>the field</em></h1>
+    <p class="sub">Run five clustering methods, read the data and every method's answer, then keep <b>one</b> answer, with no blending. Tested on 29 real datasets and 40 shape datasets it had never seen, against the plain Gaussian mixture and the two newest published systems.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <section id="board">
+    <h2>The leaderboard</h2>
+    <p class="lede">Average agreement with the true groups (adjusted Rand index: 1 is perfect, 0 is chance), using the same 800-point samples for every method.</p>
+    <div class="card">
+      <div class="controls"><span class="lab">Data</span><button class="chip on" data-set="real">29 real datasets</button><button class="chip" data-set="shapes">40 shape datasets</button></div>
+      <div class="board" id="boardRows"></div>
+      <p class="note">The perfect pick cheats: it looks at the true answer and takes the best of the five methods on each dataset. It's the ceiling a picker could reach.</p>
+    </div>
+  </section>
+
+  <section id="every">
+    <h2>Every dataset, one row each</h2>
+    <p class="lede">The line runs from GMM to your picker: <b style="color:var(--mint)">green</b> means the picker did better, <b style="color:var(--rose)">red</b> means worse. Hover or tap a row for its picks.</p>
+    <div class="card">
+      <div class="controls">
+        <span class="lab">Show</span><button class="chip on" data-kind="all">All</button><button class="chip" data-kind="image">Images</button><button class="chip" data-kind="text">Text</button><button class="chip" data-kind="table">Tables</button>
+        <span class="gap"></span><span class="lab">Sort</span><button class="chip on" data-sort="gain">By gain</button><button class="chip" data-sort="picker">By score</button><button class="chip" data-sort="name">A&ndash;Z</button>
+      </div>
+      <div id="dumb"></div>
+      <div class="legend">
+        <span><i style="background:var(--blue)"></i>Your picker</span>
+        <span><i style="background:var(--slate)"></i>GMM + BIC</span>
+        <span><i style="background:var(--rose)"></i>ClustRecNet (2025)</span>
+        <span><i style="background:var(--orange)"></i>TabClustPFN (2026)</span>
+        <span><i style="background:#fff;border:2px solid var(--ink3)"></i>Perfect pick</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="scatter">
+    <h2>Above the line means it won</h2>
+    <div class="two">
+      <div class="card">
+        <div class="big-q">Picker vs GMM, dataset by dataset</div>
+        <div class="controls"><button class="chip on" data-sc="both">Both</button><button class="chip" data-sc="real">Real</button><button class="chip" data-sc="shapes">Shapes</button></div>
+        <div id="sc"></div>
+        <div class="legend"><span><i style="background:var(--blue)"></i>Image</span><span><i style="background:var(--violet)"></i>Text</span><span><i style="background:var(--amber)"></i>Table</span><span><i style="background:var(--mint)"></i>Shapes</span></div>
+      </div>
+      <div class="card">
+        <div class="big-q">How sure are we? 4,000 reshuffles</div>
+        <div id="boot"></div>
+        <p class="cap" id="bootCap"></p>
+        <div id="forest" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="picks">
+    <h2>What it picked</h2>
+    <p class="lede">Each square is one of the three samples of a dataset, colored by the method the picker chose. A white dot means it chose the method that really was best on that dataset.</p>
+    <div class="card">
+      <div class="legend" id="pickLegend" style="margin:0 0 14px"></div>
+      <div class="wcols" id="waffle"></div>
+    </div>
+  </section>
+
+  <section id="next">
+    <h2>Next: v4, and a fresh test 9</h2>
+    <div class="next">
+      <h3>Bigger practice, more methods, the same single pick</h3>
+      <p class="lede" style="margin:0">v4 practices on about 7,000 problems (v2 had 2,900). These include 27 new datasets, each embedded by three different models, and it chooses among 11 methods (v2 had 5). The new methods are k-means, Ward, spectral, Leiden, UMAP&nbsp;+&nbsp;HDBSCAN and UMAP&nbsp;+&nbsp;GMM. Fresh test data was split off at random, and the split was committed before anything was downloaded.</p>
+      <div class="steps">
+        <div class="step"><b>1 &middot; Plan + split</b>94 candidate datasets, families dealt at random (seed 9); committed and pushed</div>
+        <div class="step now"><b>2 &middot; Embed practice</b>27 practice sets &times; 3 embedding models on a rented GPU</div>
+        <div class="step"><b>3 &middot; Train + gate</b>Versions A / B / C under leave-family-out CV, with a pass rule fixed in advance</div>
+        <div class="step"><b>4 &middot; Test 9</b>32 untouched sets: v4 vs GMM, ClustRecNet, TabClustPFN and v2</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Numbers from <code>final8/raw8.json</code> (pre-registration <code>final8/PREREGISTRATION.md</code>, code at <a href="https://github.com/asherzaczepinski/learning-to-cluster">github.com/asherzaczepinski/learning-to-cluster</a>). Intervals: paired bootstrap over datasets, 4,000 resamples, seed 0. The idea of choosing a clustering method per dataset is not new (De Souto 2008, ML2DAC 2023, ClustRecNet 2025); this page shows evidence that it works on fresh data.</footer>
+</div>
+<div class="tip" id="tip"></div>
+<script src="compare_data.js"></script>
+<script>
+const D = window.T8;
+const C = { GMM: "#5b6683", SPHERE: "#7b5cfa", HDBSCAN: "#e89a0c", SHAPES: "#0b9bbe", GRAPH: "#10a374" };
+const NAMES = { GMM: "GMM + BIC", SPHERE: "Sphere GMM", HDBSCAN: "HDBSCAN", SHAPES: "Shapes model", GRAPH: "kNN graph" };
+const KC = { image: "#2f6feb", text: "#7b5cfa", table: "#e89a0c", shapes: "#10a374" };
+const NS = "http://www.w3.org/2000/svg";
+const f3 = (v) => (v == null ? "–" : v.toFixed(3));
+const sgn = (v) => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(3);
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
+
+/* tooltip */
+const tip = document.getElementById("tip");
+function showTip(html, ev) {
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const x = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 10), y = Math.min(ev.clientY + 14, innerHeight - tip.offsetHeight - 10);
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+const hideTip = () => (tip.style.opacity = 0);
+addEventListener("scroll", hideTip, { passive: true });
+function rowTip(r) {
+  const picks = r.picks.map((p) => `<span style="color:${C[p]}">●</span> ${NAMES[p]}`).join("<br>");
+  return `<b>${r.name}</b><br><span class="k">${r.kind} · ${r.n.toLocaleString()} points · ${r.k} groups</span>
+  <table><tr><td>Your picker</td><td><b>${f3(r.picker)}</b></td></tr><tr><td>GMM + BIC</td><td>${f3(r.gmm)}</td></tr>
+  <tr><td>ClustRecNet</td><td>${f3(r.crn)}</td></tr><tr><td>TabClustPFN</td><td>${f3(r.tab)}</td></tr><tr><td>Perfect pick</td><td>${f3(r.perfect)}</td></tr></table>
+  <span class="k">Picks (3 samples):</span><br>${picks}<br><span class="k">Best single method here: ${NAMES[r.best]}</span>`;
+}
+
+/* stats */
+const tt = D.tests, b = D.boot;
+document.getElementById("stats").innerHTML = [
+  [`+${tt.H1.diff.toFixed(3)}`, `over GMM on real data, 95% CI [+${tt.H1.lo.toFixed(4)}, +${tt.H1.hi.toFixed(3)}]`, "var(--blue)"],
+  [`${b.wins}–${b.losses}`, `datasets won vs lost against GMM (${b.ties} ties)`, "var(--mint)"],
+  [`~2×`, `ClustRecNet's score (0.418 vs 0.214), the 2025 published picker`, "var(--rose)"],
+  [`1st`, `win over GMM on fresh real data in 8 pre-registered tests`, "var(--violet)"],
+].map(([v, t, c]) => `<div><b style="color:${c}">${v}</b><span>${t}</span></div>`).join("");
+
+/* leaderboard */
+function drawBoard(set) {
+  const rows = D.board.filter((r) => r[set] != null);
+  const max = Math.max(...rows.map((r) => r[set]));
+  const box = document.getElementById("boardRows");
+  box.innerHTML = rows.map((r, i) => {
+    const me = r.key === "picker", ceil = r.key === "perfect";
+    const color = me ? "linear-gradient(90deg,#2f6feb,#7b5cfa)" : r.key === "gmm" ? "#5b6683" : r.key === "crn" ? "#e5407a" : r.key === "tab" ? "#f2661f" : ceil ? "" : C[r.key.split(".")[1]] + "99";
+    return `<div class="brow ${me ? "me" : ""} ${i === 5 ? "sep" : ""}"><div class="nm">${r.label}</div><div class="track"><div class="bar ${ceil ? "ceil" : ""}" data-w="${(r[set] / max) * 100}" style="background:${color}"></div></div><div class="val">${r[set].toFixed(3)}</div></div>`;
+  }).join("");
+  requestAnimationFrame(() => requestAnimationFrame(() => box.querySelectorAll(".bar").forEach((x) => (x.style.width = x.dataset.w + "%"))));
+}
+document.querySelectorAll("[data-set]").forEach((c) => c.onclick = () => { document.querySelectorAll("[data-set]").forEach((x) => x.classList.toggle("on", x === c)); drawBoard(c.dataset.set); });
+
+/* dumbbell */
+let kindF = "all", sortF = "gain";
+function drawDumb() {
+  let rows = D.real.filter((r) => kindF === "all" || r.kind === kindF);
+  rows = rows.slice().sort(sortF === "gain" ? (a, b) => (b.picker - b.gmm) - (a.picker - a.gmm) : sortF === "picker" ? (a, b) => b.picker - a.picker : (a, b) => a.name.localeCompare(b.name));
+  const host = document.getElementById("dumb"), W = Math.max(host.clientWidth, 320), narrow = W < 560;
+  const L = narrow ? 112 : 190, R = narrow ? 44 : 70, H = 26, T = 26, h = T + rows.length * H + 8;
+  const x = (v) => L + Math.max(0, v) * (W - L - R);
+  host.innerHTML = "";
+  const s = el("svg", { viewBox: `0 0 ${W} ${h}`, role: "img", "aria-label": "Per-dataset scores" }, host);
+  const g = el("g", { class: "axis" }, s);
+  for (let v = 0; v <= 1.0001; v += narrow ? 0.25 : 0.1) {
+    el("line", { x1: x(v), x2: x(v), y1: T - 6, y2: h - 4, "stroke-dasharray": v % 0.5 < 1e-9 ? "" : "2 4" }, g);
+    el("text", { x: x(v), y: 14, "text-anchor": "middle" }, g).textContent = v.toFixed(narrow ? 2 : 1);
+  }
+  rows.forEach((r, i) => {
+    const y = T + i * H + H / 2, d = r.picker - r.gmm, col = d > 0.005 ? "#10a374" : d < -0.005 ? "#e5407a" : "#b9c2d6";
+    const gr = el("g", { style: "cursor:pointer" }, s);
+    el("rect", { x: 0, y: y - H / 2, width: W, height: H, fill: i % 2 ? "transparent" : "#f8fafd" }, gr);
+    const t = el("text", { x: L - 10, y: y + 4.5, "text-anchor": "end", "font-size": narrow ? 11.5 : 13.5, fill: "#4a5573", "font-weight": 600 }, gr);
+    t.textContent = narrow && r.name.length > 16 ? r.name.slice(0, 15) + "…" : r.name;
+    el("line", { x1: x(r.gmm), x2: x(r.picker), y1: y, y2: y, stroke: col, "stroke-width": 5, "stroke-linecap": "round", opacity: 0.85 }, gr);
+    if (r.crn != null) el("rect", { x: x(r.crn) - 4.5, y: y - 4.5, width: 9, height: 9, fill: "#e5407a", transform: `rotate(45 ${x(r.crn)} ${y})`, opacity: 0.9 }, gr);
+    if (r.tab != null) el("path", { d: `M${x(r.tab)},${y - 5.5} l5,9 h-10 z`, fill: "#f2661f", opacity: 0.9 }, gr);
+    el("circle", { cx: x(r.perfect), cy: y, r: 7, fill: "none", stroke: "#8a93ad", "stroke-width": 1.6 }, gr);
+    el("circle", { cx: x(r.gmm), cy: y, r: 5.5, fill: "#5b6683" }, gr);
+    el("circle", { cx: x(r.picker), cy: y, r: 6.5, fill: "#2f6feb", stroke: "#fff", "stroke-width": 1.5 }, gr);
+    const lab = el("text", { x: W - 4, y: y + 4.5, "text-anchor": "end", "font-size": 12.5, "font-weight": 750, fill: col === "#b9c2d6" ? "#8a93ad" : col }, gr);
+    lab.textContent = sgn(d);
+    gr.addEventListener("pointermove", (e) => showTip(rowTip(r), e));
+    gr.addEventListener("pointerleave", hideTip);
+  });
+}
+document.querySelectorAll("[data-kind]").forEach((c) => c.onclick = () => { kindF = c.dataset.kind; document.querySelectorAll("[data-kind]").forEach((x) => x.classList.toggle("on", x === c)); drawDumb(); });
+document.querySelectorAll("[data-sort]").forEach((c) => c.onclick = () => { sortF = c.dataset.sort; document.querySelectorAll("[data-sort]").forEach((x) => x.classList.toggle("on", x === c)); drawDumb(); });
+
+/* scatter */
+let scF = "both";
+function drawScatter() {
+  const host = document.getElementById("sc"), W = Math.max(host.clientWidth, 280), P = 34, h = W;
+  const x = (v) => P + Math.max(0, v) * (W - P - 8), y = (v) => h - P - Math.max(0, v) * (h - P - 8);
+  host.innerHTML = "";
+  const s = el("svg", { viewBox: `0 0 ${W} ${h}` }, host);
+  el("path", { d: `M${x(0)},${y(0)} L${x(1)},${y(1)} L${x(0)},${y(1)} Z`, fill: "#10a374", opacity: 0.06 }, s);
+  const g = el("g", { class: "axis" }, s);
+  for (let v = 0; v <= 1.0001; v += 0.25) {
+    el("line", { x1: x(v), x2: x(v), y1: y(0), y2: y(1), "stroke-dasharray": "2 4" }, g);
+    el("line", { x1: x(0), x2: x(1), y1: y(v), y2: y(v), "stroke-dasharray": "2 4" }, g);
+    el("text", { x: x(v), y: h - P + 16, "text-anchor": "middle" }, g).textContent = v.toFixed(2);
+    el("text", { x: P - 6, y: y(v) + 4, "text-anchor": "end" }, g).textContent = v.toFixed(2);
+  }
+  el("line", { x1: x(0), y1: y(0), x2: x(1), y2: y(1), stroke: "#19213a", "stroke-width": 1.2, opacity: 0.5 }, s);
+  el("text", { x: x(0.04), y: y(0.93), "font-size": 13, "font-weight": 700, fill: "#10a374" }, s).textContent = "picker better ↑";
+  el("text", { x: x(0.62), y: y(0.06), "font-size": 13, "font-weight": 700, fill: "#e5407a" }, s).textContent = "GMM better ↓";
+  el("text", { x: W / 2, y: h - 2, "text-anchor": "middle", "font-size": 12.5, fill: "#8a93ad" }, s).textContent = "GMM + BIC →";
+  const rows = [...(scF !== "shapes" ? D.real : []), ...(scF !== "real" ? D.shapes : [])];
+  rows.forEach((r) => {
+    const c = el("circle", { cx: x(r.gmm), cy: y(r.picker), r: r.kind === "shapes" ? 4.5 : 6, fill: KC[r.kind], opacity: 0.8, stroke: "#fff", "stroke-width": 1, style: "cursor:pointer" }, s);
+    c.addEventListener("pointermove", (e) => showTip(r.kind === "shapes" ? `<b>Shape set ${r.id.replace("synth", "#")}</b><br><span class="k">${r.k} groups</span><table><tr><td>Picker</td><td><b>${f3(r.picker)}</b></td></tr><tr><td>GMM</td><td>${f3(r.gmm)}</td></tr></table><span class="k">Picked: ${r.picks.map((p) => NAMES[p]).join(", ")}</span>` : rowTip(r), e));
+    c.addEventListener("pointerleave", hideTip);
+  });
+}
+document.querySelectorAll("[data-sc]").forEach((c) => c.onclick = () => { scF = c.dataset.sc; document.querySelectorAll("[data-sc]").forEach((x) => x.classList.toggle("on", x === c)); drawScatter(); });
+
+/* bootstrap histogram + forest */
+function drawBoot() {
+  const host = document.getElementById("boot"), W = Math.max(host.clientWidth, 280), h = 180, P = 24;
+  const n = b.hist.length, step = (b.hi - b.lo) / n, lo = Math.min(b.lo, -0.02), hi = b.hi;
+  const x = (v) => P + ((v - lo) / (hi - lo)) * (W - 2 * P), mx = Math.max(...b.hist);
+  host.innerHTML = "";
+  const s = el("svg", { viewBox: `0 0 ${W} ${h}` }, host);
+  b.hist.forEach((c, i) => {
+    const v0 = b.lo + i * step, pos = v0 + step / 2 > 0;
+    el("rect", { x: x(v0) + 0.5, y: h - 30 - (c / mx) * (h - 50), width: Math.max(1, x(v0 + step) - x(v0) - 1), height: (c / mx) * (h - 50), rx: 1.5, fill: pos ? "#2f6feb" : "#e5407a", opacity: pos ? 0.85 : 0.9 }, s);
+  });
+  el("line", { x1: x(0), x2: x(0), y1: 8, y2: h - 30, stroke: "#19213a", "stroke-width": 1.5 }, s);
+  el("text", { x: x(0) - 4, y: 18, "text-anchor": "end", "font-size": 12, fill: "#4a5573", "font-weight": 700 }, s).textContent = "no difference";
+  el("line", { x1: x(b.mean), x2: x(b.mean), y1: 8, y2: h - 30, stroke: "#2f6feb", "stroke-dasharray": "3 3" }, s);
+  el("text", { x: x(b.mean) + 4, y: 18, "font-size": 12, fill: "#2f6feb", "font-weight": 700 }, s).textContent = `mean ${sgn(b.mean)}`;
+  const g = el("g", { class: "axis" }, s);
+  for (const v of [-0.02, 0, 0.02, 0.04, 0.06, 0.08, 0.1].filter((v) => v >= lo && v <= hi)) el("text", { x: x(v), y: h - 12, "text-anchor": "middle" }, g).textContent = (v > 0 ? "+" : "") + v.toFixed(2);
+  document.getElementById("bootCap").innerHTML = `Resample the 29 datasets 4,000 times and recompute the gap. The picker stays ahead in <b>${(b.pos * 100).toFixed(1)}%</b> of them, just enough to clear the rule fixed before the test. A real edge, but a small one.`;
+
+  const fh = document.getElementById("forest"), FW = Math.max(fh.clientWidth, 280), rows = [["vs GMM, real", tt.H1], ["vs GMM, shapes", tt.H2], ["vs ClustRecNet", tt.H3]];
+  const fx = (v) => 118 + ((v + 0.05) / 0.45) * (FW - 130);
+  fh.innerHTML = "";
+  const fs = el("svg", { viewBox: `0 0 ${FW} ${rows.length * 30 + 22}` }, fh);
+  el("line", { x1: fx(0), x2: fx(0), y1: 0, y2: rows.length * 30, stroke: "#19213a", "stroke-width": 1.2 }, fs);
+  rows.forEach(([lab, r], i) => {
+    const y = i * 30 + 15;
+    el("text", { x: 0, y: y + 4.5, "font-size": 13.5, "font-weight": 650, fill: "#4a5573" }, fs).textContent = lab;
+    el("line", { x1: fx(r.lo), x2: fx(r.hi), y1: y, y2: y, stroke: "#2f6feb", "stroke-width": 4, "stroke-linecap": "round", opacity: 0.45 }, fs);
+    el("circle", { cx: fx(r.diff), cy: y, r: 6, fill: "#2f6feb" }, fs);
+  });
+  const g2 = el("g", { class: "axis" }, fs);
+  for (const v of [0, 0.1, 0.2, 0.3, 0.4]) el("text", { x: fx(v), y: rows.length * 30 + 16, "text-anchor": "middle" }, g2).textContent = v ? "+" + v.toFixed(1) : "0";
+}
+
+/* waffle */
+function drawWaffle() {
+  const cnt = {};
+  D.real.forEach((r) => r.picks.forEach((p) => (cnt[p] = (cnt[p] || 0) + 1)));
+  const hits = D.real.reduce((s, r) => s + r.picks.filter((p) => p === r.best).length, 0);
+  document.getElementById("pickLegend").innerHTML = Object.keys(C).map((k) => `<span><i style="background:${C[k]};border-radius:4px"></i>${NAMES[k]} <b>${cnt[k] || 0}</b></span>`).join("")
+    + `<span style="margin-left:auto">Chose the truly best method: <b>${hits} of ${D.real.length * 3}</b></span>`;
+  const kinds = [["image", "Images"], ["text", "Text"], ["table", "Tables"]];
+  document.getElementById("waffle").innerHTML = kinds.map(([k, lab]) => {
+    const rows = D.real.filter((r) => r.kind === k);
+    return `<div class="waffle"><div class="wn" style="font-weight:800;color:var(--ink)">${lab}</div><div></div><div></div><div></div><div></div>`
+      + rows.map((r) => `<div class="wn">${r.name}</div>` + r.picks.map((p) => `<div class="sq ${p === r.best ? "hit" : ""}" style="background:${C[p]}" data-id="${r.id}"></div>`).join("")
+      + `<div class="wb">best: ${NAMES[r.best]}</div>`).join("") + `</div>`;
+  }).join("");
+  document.querySelectorAll(".sq").forEach((q) => {
+    const r = D.real.find((x) => x.id === q.dataset.id);
+    q.addEventListener("pointermove", (e) => showTip(rowTip(r), e));
+    q.addEventListener("pointerleave", hideTip);
+  });
+}
+
+drawBoard("real"); drawDumb(); drawScatter(); drawBoot(); drawWaffle();
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { drawDumb(); drawScatter(); drawBoot(); }, 120); });
+</script>
+</body>
+</html>
