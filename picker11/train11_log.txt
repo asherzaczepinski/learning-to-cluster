@@ -1,0 +1,25 @@
+versions {"numpy": "2.1.2", "scipy": "1.17.1", "scikit-learn": "1.6.1", "umap-learn": "0.5.7", "leidenalg": "0.10.2", "igraph": "0.11.8", "torch": "2.5.1+cu124", "numba": "0.68.1"}
+fold 1/5 done
+fold 2/5 done
+fold 3/5 done
+fold 4/5 done
+fold 5/5 done
+# Picker v11: arms on the same leave-family-out folds (plan, gate: picker11/PLAN.md)
+
+7952 practice problems (1044 from test 10's spent sets), 2746 families; whole real sets scored: 146 (40 of them test 10's).
+
+| Arm | whole real | vs R0 (v5) [95% CI] | vs LEIDEN alone [95% CI] | worst loss to LEIDEN | test-10 sets only | shapes |
+|---|---:|---:|---:|---:|---:|---:|
+| R0 v5 (pairwise + vote) | 0.393 | +0.000 [+0.000, +0.000] | +0.034 [+0.013, +0.056] | -0.231 | 0.303 | 0.911 |
+| A1 cautious pairwise + vote | 0.390 | -0.003 [-0.009, +0.003] | +0.031 [+0.010, +0.053] | -0.231 | 0.299 | 0.911 |
+| A2 Leiden unless surely better + vote | 0.376 | -0.017 [-0.035, -0.001] | +0.016 [+0.004, +0.031] | -0.161 | 0.296 | 0.909 |
+| B attention + bad heads + vote | 0.383 | -0.010 [-0.024, +0.001] | +0.023 [+0.003, +0.044] | -0.443 | 0.295 | 0.911 |
+| B- attention, no bad heads + vote | 0.389 | -0.004 [-0.015, +0.006] | +0.030 [+0.007, +0.053] | -0.342 | 0.302 | 0.911 |
+
+LEIDEN alone 0.359 (test-10 sets 0.286); GMM 0.330; perfect pick 0.460.
+
+Best arm: A1 cautious pairwise + vote. Rule (fixed before the run): interval vs R0 above 0, interval vs LEIDEN above 0, shapes not more than 0.01 below R0 -> **v5 (keep)**. B- is a descriptive check of the bad heads, never chosen.
+
+How often each arm picks LEIDEN on whole real sets: R0 49%, A1 63%, A2 85%, B 57%, B- 53% 
+TRAIN11 DONE
+exit 0

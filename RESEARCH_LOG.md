@@ -746,3 +746,7 @@ stability (+0.057 [+0.020, +0.091]); agreement +0.022 n.s. on real but +0.244 on
 [+0.019, +0.056]; vs Leiden 0.000. ClustRecNet 0.126, TabClustPFN 0.219, perfect pick 0.379. Deviations: pucrio
 (offline), cic_ids2017 (leak check, likely false positive), mic21 (>20 GB) replaced by reserves by rule. Box ~$1.2.
 Next (Asher): picker v11 = cautious picks + attention picker with a goes-bad head per method, practice incl. test 10.
+
+## Dec 22 ~13:25: picker v11 (Asher's ideas: punish wrong guesses, attention with goes-bad heads) fails its gate
+picker11/results/cv11.md: none of cautious pairwise (-0.003 vs v5), Leiden-anchored (-0.017, worse), attention +
+bad heads (-0.010) beat v5; v5 stays. Practice now includes test 10's 40 sets (1,044 problems).

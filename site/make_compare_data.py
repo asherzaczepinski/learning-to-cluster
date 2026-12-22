@@ -1,5 +1,6 @@
-"""Tests 8 and 9 results -> site/compare_data.js for compare.html and the home page (no models run: it reads
-final8/raw8.json and final9/raw9.json and re-draws each test's paired bootstrap with the same seed for the picture).
+"""Tests 8, 9 and 10 results -> site/compare_data.js for compare.html and the home page (no models run: it reads
+final8/raw8.json, final9/raw9.json and final10/raw10.json and re-draws each test's paired bootstrap with the same seed
+for the picture).
 
     .venv/bin/python site/make_compare_data.py
 """
@@ -28,9 +29,25 @@ PRETTY = {"trashnet": "TrashNet", "fmd_materials": "Materials (FMD)", "kth_tips"
           "ccmt_crop_pest": "Crop pests (CCMT)", "fruitnet": "FruitNet", "rice_leaf_disease": "Rice leaf disease", "nasc_tg2": "Space-station scenes",
           "sat6": "Land cover (SAT-6)", "cretan_pollen": "Cretan pollen", "large_scale_fish": "Fish species", "rvl_cdip": "Document scans (RVL-CDIP)",
           "alzheimer_mri": "Alzheimer MRI", "smallnorb": "Toy objects (NORB)", "airbus_wind_turbines": "Wind turbines (Airbus)",
-          "human_action_images": "Human actions", "mh_weed16": "Weeds (MH-16)", "cnmc_leukemia": "Leukemia cells (C-NMC)"}
+          "human_action_images": "Human actions", "mh_weed16": "Weeds (MH-16)", "cnmc_leukemia": "Leukemia cells (C-NMC)",
+          "hipparcos_spectral_class": "Star spectra (Hipparcos)", "mhealth_activity": "Activity sensors (mHealth)",
+          "harth_activity": "Activity sensors (HARTH)", "tiselac_landcover": "Land cover (TiSeLaC)", "selfback_activity": "Activity sensors (SelfBACK)",
+          "botswana_hyperspectral": "Botswana (hyperspectral)", "fermi_4fgl_class": "Gamma-ray sources (Fermi)", "hyrank_dioni": "Dioni (hyperspectral)",
+          "osha_event_type": "Workplace accidents (OSHA)", "nhtsa_component": "Car complaints (NHTSA)", "youtube_category": "YouTube videos",
+          "xglue_news_category": "News (XGLUE)", "no_robots_category": "Chat prompts (No Robots)", "cve_cwe_type": "Security flaws (CVE)",
+          "opentrivia_category": "Trivia questions", "yc_industry": "Startups (YC)", "recipe_dish_type": "Recipes", "student_question_subject": "Student questions",
+          "icd10_chapter": "Diagnoses (ICD-10)", "sib200_topic": "Sentences (SIB-200)", "osdg_sdg": "UN goals (OSDG)", "shopify_category": "Shop products",
+          "acm_ccs": "CS papers (ACM)", "resume_category": "Resumes", "ccsn_clouds": "Clouds (CCSN)", "pavement_surfaces": "Pavement surfaces",
+          "domars16k_landforms": "Mars landforms", "damage_social": "Damage photos", "recycling_ddg": "Recycling items", "nffa_sem": "Microscope images (SEM)",
+          "phytoplankton": "Phytoplankton", "bd_herbal_plants": "Herbal plants", "water_hyacinth": "Water hyacinth", "ign_france_aerial": "Aerial France (IGN)",
+          "mineral_species": "Minerals", "defungi": "Fungi (DeFungi)", "malaysian_fish": "Fish (Malaysia)", "hurricane_damage": "Hurricane damage",
+          "sorghum_weeds": "Sorghum weeds", "jute_pest": "Jute pests"}
 LABEL = {"SPHERE": "Sphere GMM", "GRAPH": "kNN graph", "HDBSCAN": "HDBSCAN", "SHAPES": "Shapes model", "KMEANS": "k-means",
          "WARD": "Ward", "SPECTRAL": "Spectral", "LEIDEN": "Leiden", "UMAP-HDBSCAN": "UMAP + HDBSCAN", "UMAP-GMM": "UMAP + GMM"}
+# other pickers scored on the same samples (row key -> raw key); raw keys that are not methods ("AMI", "index picks",
+# "CPU seconds ...", "pick v5", "picks v4") are never read
+OTHERS = {"v4": "PICKER v4", "sil": "pick by silhouette", "ch": "pick by Calinski-Harabasz", "db": "pick by Davies-Bouldin",
+          "stab": "pick by stability", "agree": "pick by agreement"}
 
 
 def build(folder, raw_name, picker_key, opts, extra_board):
@@ -43,8 +60,9 @@ def build(folder, raw_name, picker_key, opts, extra_board):
         opt = {o: (v["GMM + BIC"] if o == "GMM" else v[f"alone: {o}"]) for o in opts}
         return {"id": n, "name": PRETTY.get(n, n), "kind": "shapes" if v["group"] == "synthetic" else kind.get(n, "shapes"),
                 "n": v["n"], "k": v["true groups"], "picker": v[picker_key], "gmm": v["GMM + BIC"], "crn": v["ClustRecNet"],
-                "tab": v.get("TabClustPFN"), "v2": v.get("PICKER v2"), "perfect": v["perfect pick"], "opt": opt, "picks": v["picks"],
-                "best": max(opt, key=opt.get)}
+                "tab": v.get("TabClustPFN"), "v2": v.get("PICKER v2"), "perfect": v["perfect pick"], "opt": opt,
+                "picks": v["picks"] if "picks" in v else [v["pick v5"]],   # v5 makes one pick per dataset
+                "best": max(opt, key=opt.get), **{k: v[rk] for k, rk in OTHERS.items() if rk in v and rk != picker_key}}
 
     real = [row(n, v) for n, v in raw.items() if v["group"] == "real"]
     syn = [row(n, v) for n, v in raw.items() if v["group"] == "synthetic"]
@@ -67,8 +85,12 @@ def build(folder, raw_name, picker_key, opts, extra_board):
 T8 = build("final8", "raw8.json", "PICKER", ["GMM", "SPHERE", "HDBSCAN", "SHAPES", "GRAPH"], [])
 T9 = build("final9", "raw9.json", "PICKER v4", ["GMM", "SPHERE", "HDBSCAN", "SHAPES", "GRAPH", "KMEANS", "WARD", "SPECTRAL", "LEIDEN",
                                                 "UMAP-HDBSCAN", "UMAP-GMM"], [("Picker v2 (test 8's)", "v2")])
-open(os.path.join(HERE, "compare_data.js"), "w").write("window.T8 = " + json.dumps(T8, separators=(",", ":")) + ";\nwindow.T9 = "
-                                                       + json.dumps(T9, separators=(",", ":")) + ";\n")
-for n, T in (("test 8", T8), ("test 9", T9)):
+T10 = build("final10", "raw10.json", "PICKER v5", ["GMM", "SPHERE", "HDBSCAN", "SHAPES", "GRAPH", "KMEANS", "WARD", "SPECTRAL", "LEIDEN",
+                                                  "UMAP-HDBSCAN", "UMAP-GMM"],
+            [("Picker v4 (test 9's)", "v4"), ("Pick by agreement", "agree"), ("Pick by stability", "stab"),
+             ("Pick by Calinski-Harabasz", "ch"), ("Pick by silhouette", "sil"), ("Pick by Davies-Bouldin", "db")])
+open(os.path.join(HERE, "compare_data.js"), "w").write("".join(f"window.{n} = " + json.dumps(T, separators=(",", ":")) + ";\n"
+                                                               for n, T in (("T8", T8), ("T9", T9), ("T10", T10))))
+for n, T in (("test 8", T8), ("test 9", T9), ("test 10", T10)):
     print(n, len(T["real"]), "real,", len(T["shapes"]), "shapes; board:", [(b["label"], round(b["real"], 3)) for b in T["board"]],
           "W/L", T["boot"]["wins"], T["boot"]["losses"], "pos", T["boot"]["pos"])

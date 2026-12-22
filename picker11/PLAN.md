@@ -39,3 +39,12 @@ arm picks Leiden.
 2. *Cautious = always Leiden = a tie, never a win.* -> the gate needs an interval above 0 vs Leiden; a tie fails.
 3. *Test 10's sets dominate the comparison.* -> one vote per set; their own mean reported separately.
 4. *Cost.* -> one GPU box: gen (~15 min) + train (~30 min); quoted before renting.
+
+## Result (Dec 22 ~13:25, results/cv11.md): GATE FAIL, v5 stays
+7,952 problems (1,044 from test 10's sets), 146 whole real sets held out by family. R0 (v5) 0.393, +0.034
+[+0.013, +0.056] over Leiden alone (0.359). A1 cautious 0.390 (-0.003 [-0.009, +0.003]); A2 Leiden unless surely
+better 0.376 (-0.017 [-0.035, -0.001], worse; picks Leiden 85%); B attention + bad heads 0.383 (-0.010
+[-0.024, +0.001]); B- without heads 0.389. The bad heads made the worst loss to Leiden larger (-0.443 vs -0.342).
+Shapes unchanged (0.91). Reading: punishing wrong guesses moves picks toward Leiden but gives up as much on good
+switches as it saves on bad ones; the attention picker has too few real families to beat gradient boosting. On test
+10's sets held out, v5 0.303 vs Leiden 0.286. Box $0.45 incl. a slow box cancelled ($0.2).

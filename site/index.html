@@ -203,7 +203,7 @@
   <header class="hero">
     <h1>Learning to Cluster</h1>
     <div class="top-now">
-      <p class="top-lede"><b>What has improved.</b> The project started as a transformer that learns what a cluster is from made-up examples. It beat HDBSCAN, but on real data it kept losing to the plain Gaussian mixture (GMM): significantly worse in test 4, still behind in tests 5 and 6, level in test 7. Your idea in test 8 changed that. Instead of blending methods, the picker runs several methods, reads clues from the data and from each method's answer, and keeps <em>one</em> answer. Test 8 (five methods) beat GMM narrowly. <b>Test 9 (v4: eleven methods, more varied practice) beat it clearly: 0.300 vs 0.244 on 32 fresh real datasets</b> (+0.056, 95% CI +0.019 to +0.094), 0.890 vs 0.566 on shapes, and it beat test 8's picker (+0.050) and ClustRecNet (0.141), the newest published picker, about two to one. Honest catch: one method alone (Leiden) tied it on test 9's real data but collapsed on shapes, and a different method (GMM) was best alone in test 8; the picker gets the best one without knowing which in advance.</p>
+      <p class="top-lede"><b>What has improved.</b> The project started as a transformer that learns what a cluster is from made-up examples. It beat HDBSCAN, but on real data it kept losing to the plain Gaussian mixture (GMM): significantly worse in test 4, still behind in tests 5 and 6, level in test 7. Your idea in test 8 changed that. Instead of blending methods, the picker runs several methods, reads clues from the data and from each method's answer, and keeps <em>one</em> answer. Test 8 (five methods) beat GMM narrowly. Test 9 (v4: eleven methods, more varied practice) beat it clearly: 0.300 vs 0.244 on 32 fresh real datasets (+0.056, 95% CI +0.019 to +0.094), though one method alone (Leiden) tied it there. <b>Test 10 (v5, 40 fresh real datasets) scored highest of every method on real data, 0.308, but its leads over GMM (0.285; +0.022, 95% CI &minus;0.004 to +0.051) and Leiden alone (0.286; +0.021, &minus;0.013 to +0.060) were not significant</b>, so neither win is shown. It did clearly beat choosing a method by silhouette (+0.156), Calinski-Harabasz, Davies-Bouldin or stability (against choosing by agreement its +0.022 lead on real data was not significant), and it was far ahead on shapes: 0.898 vs 0.641 for GMM and 0.370 for Leiden. ClustRecNet, the newest published picker, scored 0.126.</p>
       <div class="tv-card ex-card">
         <div class="tv-h">See it cluster: click through the test 8 datasets</div>
         <div class="tv-s">Real images, text and tables it had never seen, plus synthetic shapes. Left: the real answer. Right: what your picker returned, or switch to any single method.</div>
@@ -213,10 +213,10 @@
         <div class="tv-card">
           <div class="tv-h">The road to beating GMM on real data</div>
           <div class="tv-s">Your best method minus GMM, with 95% interval; right of the line = better</div>
-          <svg id="roadChart" viewBox="0 0 520 268" role="img" aria-label="Difference from GMM on real data, tests 4 to 8"></svg>
+          <svg id="roadChart" viewBox="0 0 520 307" role="img" aria-label="Difference from GMM on real data, tests 4 to 10"></svg>
         </div>
         <div class="tv-card">
-          <div class="tv-h">Test 9: everyone on the same 32 fresh datasets</div>
+          <div class="tv-h" id="miniHead">Test 10: everyone on the same 40 fresh datasets</div>
           <div class="tv-s">Mean agreement with the true groups (ARI) &middot; <a href="/compare.html">every dataset &rarr;</a></div>
           <div id="miniBoard"></div>
         </div>
@@ -224,9 +224,10 @@
       <div class="todo">
         <div class="tv-h" style="margin-bottom:8px">Work to do</div>
         <ul>
+          <li><span class="st later" style="background:#10a374;color:#fff;border-color:#10a374">done</span><b>Picker v5 + test 10.</b> Pairwise models and one vote per dataset, 40 fresh real sets frozen before download. Shapes held (+0.257); the real-data leads over GMM and Leiden alone were not significant.</li>
           <li><span class="st later" style="background:#10a374;color:#fff;border-color:#10a374">done</span><b>Picker v4 + test 9.</b> 11 methods, 27 new practice sets in 3 embeddings, a random family split; every pre-registered hypothesis held (vs GMM, shapes, ClustRecNet, v2).</li>
-          <li><span class="st next">next</span><b>Close the gap to the perfect pick.</b> v4 reached 0.300 of a possible 0.369. Its worst misses are confident wrong picks (Wi-Fi buildings, satellite land cover, wind turbines).</li>
-          <li><span class="st next">next</span><b>Paper:</b> add v4 and test 9, then post to arXiv. Picking a method per dataset is an old idea (2008 on); the contribution is two pre-registered fresh-data wins.</li>
+          <li><span class="st later">tried</span><b>Picker v11.</b> Cautious picks, &ldquo;Leiden unless surely better&rdquo;, and an attention picker with a &ldquo;goes bad&rdquo; head per method, trained with test 10's sets too. None beat v5 in cross-validation (cautious &minus;0.003, attention &minus;0.010; the bad heads made the worst miss larger), so v5 stays.</li>
+          <li><span class="st next">next</span><b>Paper:</b> add test 10, then post to arXiv. Picking a method per dataset is an old idea (2008 on); the contribution is the pre-registered fresh-data evidence: two wins over GMM (tests 8 and 9) and a third test level with it.</li>
           <li><span class="st later">later</span><b>Compare with ML2DAC</b> (AutoML for clustering), clearly labelled as exploratory.</li>
           <li><span class="st later">later</span><b>3D explorer for test 9</b> (it shows test 8's data now; test 9's labels need a short GPU run).</li>
         </ul>
@@ -238,7 +239,7 @@
       <b>Learning What a Cluster Is: Nine Pre-Registered Evaluations of Amortized Clustering and of Picking One Method per Dataset</b>
       <span class="pc-sub">Asher Zaczepinski. New in this version: test 9 (picker v4 beats GMM clearly on 32 fresh real datasets, beats test 8&rsquo;s picker and ClustRecNet), test 8 and test 7.</span>
     </a>
-    <p class="sub" style="margin-top:14px"><a href="/compare.html" style="font-weight:750">New: your picker vs the field, every dataset visualised (test 8)</a></p>
+    <p class="sub" style="margin-top:14px"><a href="/compare.html" style="font-weight:750">New: your picker vs the field, every dataset visualised (tests 8 to 10)</a></p>
     <p class="sub" style="margin-top:6px"><a href="/map.html" style="font-weight:750">Map of every attempt: scores, the tree of ideas, and next steps</a></p>
     <div class="verdict">
       <div><span class="q">Is it feasible?</span><b class="yes">Very</b><p>A small version trains on this MacBook in 25 minutes. The big published ones took 40 to 90 GPU-hours.</p></div>
@@ -837,17 +838,18 @@
 <script src="/explorer.js"></script>
 <script>
 (() => {
-  // tests 4-8: best method of each test minus GMM + BIC on real data (results_tests.json of each test)
+  // tests 4-10: best method of each test minus GMM + BIC on real data (results_tests.json of each test)
   const R = [["Test 4", "transformer", -0.086, -0.180, -0.005], ["Test 5", "GMM-first hybrid", -0.049, -0.178, 0.031],
              ["Test 6", "hybrid, replication", -0.043, -0.099, -0.004], ["Test 7", "5 experts blended", 0.000, -0.075, 0.082],
-             ["Test 8", "hard picker v2", 0.042, 0.0003, 0.088], ["Test 9", "hard picker v4", 0.056, 0.019, 0.094]];
+             ["Test 8", "hard picker v2", 0.042, 0.0003, 0.088], ["Test 9", "hard picker v4", 0.056, 0.019, 0.094],
+             ["Test 10", "hard picker v5", 0.022, -0.004, 0.051]];
   const svg = document.getElementById("roadChart"), NS = "http://www.w3.org/2000/svg";
   const el = (t, a, p = svg) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
   const x = (v) => 190 + ((v + 0.2) / 0.32) * 255;
-  el("rect", { x: x(0), y: 4, width: x(0.12) - x(0), height: 234, fill: "#10a374", opacity: 0.06 });
+  el("rect", { x: x(0), y: 4, width: x(0.12) - x(0), height: 273, fill: "#10a374", opacity: 0.06 });
   for (const v of [-0.2, -0.1, 0, 0.1]) {
-    el("line", { x1: x(v), x2: x(v), y1: 4, y2: 238, stroke: v === 0 ? "#19213a" : "#dde3ee", "stroke-width": v === 0 ? 1.4 : 1, "stroke-dasharray": v === 0 ? "" : "3 4" });
-    el("text", { x: x(v), y: 256, "text-anchor": "middle", "font-size": 12, fill: "#8a93ad" }).textContent = (v > 0 ? "+" : "") + v.toFixed(1);
+    el("line", { x1: x(v), x2: x(v), y1: 4, y2: 277, stroke: v === 0 ? "#19213a" : "#dde3ee", "stroke-width": v === 0 ? 1.4 : 1, "stroke-dasharray": v === 0 ? "" : "3 4" });
+    el("text", { x: x(v), y: 295, "text-anchor": "middle", "font-size": 12, fill: "#8a93ad" }).textContent = (v > 0 ? "+" : "") + v.toFixed(1);
   }
   el("text", { x: x(0) + 6, y: 16, "font-size": 11.5, "font-weight": 700, fill: "#10a374" }).textContent = "better than GMM →";
   R.forEach(([t, what, d, lo, hi], i) => {
@@ -858,9 +860,10 @@
     el("circle", { cx: x(d), cy: y, r: i >= 4 ? 8 : 6, fill: c, stroke: "#fff", "stroke-width": 1.5 });
     el("text", { x: 510, y: y + 4, "text-anchor": "end", "font-size": 12.5, "font-weight": 750, fill: c }).textContent = (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(3);
   });
-  const D = window.T9 || window.T8; if (!D) return;
-  const rows = D.board.filter((b) => ["perfect", "picker", "gmm", "v2", "tab", "crn", "opt.LEIDEN"].includes(b.key));
-  const col = { perfect: "repeating-linear-gradient(135deg,#cfd8e8 0 6px,#e6ecf5 6px 12px)", picker: "linear-gradient(90deg,#2f6feb,#7b5cfa)", gmm: "#5b6683", v2: "#8a93ad", tab: "#f2661f", crn: "#e5407a", "opt.LEIDEN": "#2f6feb88" };
+  const D = window.T10 || window.T9 || window.T8; if (!D) return;
+  document.getElementById("miniHead").textContent = `Test ${D === window.T10 ? 10 : D === window.T9 ? 9 : 8}: everyone on the same ${D.real.length} fresh datasets`;
+  const rows = D.board.filter((b) => ["perfect", "picker", "gmm", "v2", "v4", "opt.LEIDEN", "sil", "tab", "crn"].includes(b.key));
+  const col = { perfect: "repeating-linear-gradient(135deg,#cfd8e8 0 6px,#e6ecf5 6px 12px)", picker: "linear-gradient(90deg,#2f6feb,#7b5cfa)", gmm: "#5b6683", v2: "#8a93ad", v4: "#8a93ad", sil: "#b39ddb", tab: "#f2661f", crn: "#e5407a", "opt.LEIDEN": "#2f6feb88" };
   const box = document.getElementById("miniBoard");
   box.innerHTML = rows.map((r) => `<div class="mb ${r.key === "picker" ? "me" : ""}"><div class="n">${r.label}</div><div class="t"><i data-w="${(r.real / 0.4) * 100}" style="background:${col[r.key]}"></i></div><div class="v">${r.real.toFixed(3)}</div></div>`).join("");
   requestAnimationFrame(() => requestAnimationFrame(() => box.querySelectorAll("i").forEach((e) => (e.style.width = e.dataset.w + "%"))));
