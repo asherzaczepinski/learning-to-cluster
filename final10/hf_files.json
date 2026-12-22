@@ -1,0 +1,1590 @@
+{
+ "rare_species_class": {
+  "repo": "imageomics/rare-species",
+  "rev": "7e984e1f68ab70170e7913286ad1ff1a0e5ac370",
+  "files": [
+   "data/train-00000-of-00009.parquet",
+   "data/train-00001-of-00009.parquet",
+   "data/train-00002-of-00009.parquet",
+   "data/train-00003-of-00009.parquet",
+   "data/train-00004-of-00009.parquet",
+   "data/train-00005-of-00009.parquet",
+   "data/train-00006-of-00009.parquet",
+   "data/train-00007-of-00009.parquet",
+   "data/train-00008-of-00009.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 11983,
+  "route": "native",
+  "bytes": 4322391527,
+  "columns": [
+   "file_name",
+   "rarespecies_id",
+   "eol_content_id",
+   "eol_page_id",
+   "kingdom",
+   "phylum",
+   "class",
+   "order",
+   "family",
+   "genus",
+   "species",
+   "sciName",
+   "common"
+  ],
+  "image_cols": [
+   "file_name"
+  ],
+  "image_storage": "embedded"
+ },
+ "domars16k_landforms": {
+  "repo": "mvdelibas/mars-domars16k-ctx-v1",
+  "rev": "05ab656a791015567c643fb92c5cbabac632efc2",
+  "files": [
+   "default/train/0000.parquet",
+   "default/validation/0000.parquet",
+   "default/test/0000.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train",
+   "validation",
+   "test"
+  ],
+  "rows": 16150,
+  "route": "convert",
+  "bytes": 2654830,
+  "columns": [
+   "image",
+   "label"
+  ],
+  "image_cols": [
+   "image"
+  ],
+  "image_storage": "paths"
+ },
+ "nffa_sem": {
+  "repo": "l11p/nffa-europe-sem-dataset",
+  "rev": "887f3cb42e58bc59262eb686e6103cbd198989f1",
+  "files": [
+   "data/train-00000-of-00010.parquet",
+   "data/train-00001-of-00010.parquet",
+   "data/train-00002-of-00010.parquet",
+   "data/train-00003-of-00010.parquet",
+   "data/train-00004-of-00010.parquet",
+   "data/train-00005-of-00010.parquet",
+   "data/train-00006-of-00010.parquet",
+   "data/train-00007-of-00010.parquet",
+   "data/train-00008-of-00010.parquet",
+   "data/train-00009-of-00010.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 25537,
+  "route": "native",
+  "bytes": 16725120027,
+  "columns": [
+   "image_filename",
+   "label",
+   "image"
+  ],
+  "image_cols": [
+   "image"
+  ],
+  "image_storage": "embedded"
+ },
+ "recycling_ddg": {
+  "repo": "viola77data/recycling-dataset",
+  "rev": "39a89bf524ce089ad893a174273c670a7a1641c5",
+  "files": [
+   "default/train/0000.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 3107,
+  "route": "convert",
+  "bytes": 84910183,
+  "columns": [
+   "image",
+   "label"
+  ],
+  "image_cols": [
+   "image"
+  ],
+  "image_storage": "embedded"
+ },
+ "ign_france_aerial": {
+  "repo": "hadrilec/satellite-pictures-classification-ign-france",
+  "rev": "d0e3bc5c724006680110770cdc4e8c6dd82ace58",
+  "files": [
+   "data/train-00000-of-00001.parquet",
+   "data/val-00000-of-00001.parquet",
+   "data/test-00000-of-00001.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train",
+   "val",
+   "test"
+  ],
+  "rows": 40000,
+  "route": "native",
+  "bytes": 497962686,
+  "columns": [
+   "image",
+   "label"
+  ],
+  "image_cols": [
+   "image"
+  ],
+  "image_storage": "embedded"
+ },
+ "parasite_eggs": {
+  "repo": "EricChan1122/parasite_dataset_classification",
+  "rev": "6f3feb924cfdc8545d98fe102d401d43294e6ea6",
+  "files": [
+   "data/train-00000-of-00001.parquet",
+   "data/validation-00000-of-00001.parquet",
+   "data/test-00000-of-00001.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train",
+   "validation",
+   "test"
+  ],
+  "rows": 11000,
+  "route": "native",
+  "bytes": 130256032,
+  "columns": [
+   "category",
+   "image"
+  ],
+  "image_cols": [
+   "image"
+  ],
+  "image_storage": "embedded"
+ },
+ "mic21_domain": {
+  "repo": "FrancophonIA/MIC21",
+  "rev": "5eafe9ac5fdbe80e4cde12dae3c056e7a74cb4e1",
+  "files": [
+   "data/arts/data-00000-of-00008.parquet",
+   "data/arts/data-00001-of-00008.parquet",
+   "data/arts/data-00002-of-00008.parquet",
+   "data/arts/data-00003-of-00008.parquet",
+   "data/arts/data-00004-of-00008.parquet",
+   "data/arts/data-00005-of-00008.parquet",
+   "data/arts/data-00006-of-00008.parquet",
+   "data/arts/data-00007-of-00008.parquet",
+   "data/security/data-00000-of-00006.parquet",
+   "data/security/data-00001-of-00006.parquet",
+   "data/security/data-00002-of-00006.parquet",
+   "data/security/data-00003-of-00006.parquet",
+   "data/security/data-00004-of-00006.parquet",
+   "data/security/data-00005-of-00006.parquet",
+   "data/sport/data-00000-of-00014.parquet",
+   "data/sport/data-00001-of-00014.parquet",
+   "data/sport/data-00002-of-00014.parquet",
+   "data/sport/data-00003-of-00014.parquet",
+   "data/sport/data-00004-of-00014.parquet",
+   "data/sport/data-00005-of-00014.parquet",
+   "data/sport/data-00006-of-00014.parquet",
+   "data/sport/data-00007-of-00014.parquet",
+   "data/sport/data-00008-of-00014.parquet",
+   "data/sport/data-00009-of-00014.parquet",
+   "data/sport/data-00010-of-00014.parquet",
+   "data/sport/data-00011-of-00014.parquet",
+   "data/sport/data-00012-of-00014.parquet",
+   "data/sport/data-00013-of-00014.parquet",
+   "data/transport/data-00000-of-00016.parquet",
+   "data/transport/data-00001-of-00016.parquet",
+   "data/transport/data-00002-of-00016.parquet",
+   "data/transport/data-00003-of-00016.parquet",
+   "data/transport/data-00004-of-00016.parquet",
+   "data/transport/data-00005-of-00016.parquet",
+   "data/transport/data-00006-of-00016.parquet",
+   "data/transport/data-00007-of-00016.parquet",
+   "data/transport/data-00008-of-00016.parquet",
+   "data/transport/data-00009-of-00016.parquet",
+   "data/transport/data-00010-of-00016.parquet",
+   "data/transport/data-00011-of-00016.parquet",
+   "data/transport/data-00012-of-00016.parquet",
+   "data/transport/data-00013-of-00016.parquet",
+   "data/transport/data-00014-of-00016.parquet",
+   "data/transport/data-00015-of-00016.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 21140,
+  "route": "native",
+  "bytes": 70411764417,
+  "columns": [
+   "image_id",
+   "file_name",
+   "width",
+   "height",
+   "domain",
+   "class_name",
+   "label_de",
+   "label_fi",
+   "label_ru",
+   "label_pt",
+   "label_bg",
+   "label_lt",
+   "label_hr",
+   "label_fr",
+   "label_sk",
+   "label_sl",
+   "label_ca",
+   "label_sq",
+   "label_sr",
+   "label_sv",
+   "label_gl",
+   "label_el",
+   "label_en",
+   "label_is",
+   "label_it",
+   "label_es",
+   "label_eu",
+   "label_pl",
+   "label_da",
+   "label_ro",
+   "label_nl",
+   "objects",
+   "image"
+  ],
+  "image_cols": [
+   "image"
+  ],
+  "image_storage": "embedded"
+ },
+ "bau_insects": {
+  "repo": "Project-AgML/BAU_insectV2_classification",
+  "rev": "e45dd106ed1fba526ab9ad2a83b5093f40866dd9",
+  "files": [
+   "data/train-00000-of-00001.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 2616,
+  "route": "native",
+  "bytes": 64688955,
+  "columns": [
+   "image",
+   "label",
+   "split"
+  ],
+  "image_cols": [
+   "image"
+  ],
+  "image_storage": "embedded"
+ },
+ "phytoplankton": {
+  "repo": "bloombio/phytoplankton-microscopy",
+  "rev": "37d4c9ae30ba698c8edca4825409daa23586bd4b",
+  "files": [
+   "classification/train-00000-of-00007.parquet",
+   "classification/train-00001-of-00007.parquet",
+   "classification/train-00002-of-00007.parquet",
+   "classification/train-00003-of-00007.parquet",
+   "classification/train-00004-of-00007.parquet",
+   "classification/train-00005-of-00007.parquet",
+   "classification/train-00006-of-00007.parquet",
+   "classification/validation-00000-of-00002.parquet",
+   "classification/validation-00001-of-00002.parquet",
+   "classification/test-00000-of-00002.parquet",
+   "classification/test-00001-of-00002.parquet"
+  ],
+  "config": "classification",
+  "splits": [
+   "train",
+   "validation",
+   "test"
+  ],
+  "rows": 10432,
+  "route": "native",
+  "bytes": 2920071768,
+  "columns": [
+   "image",
+   "label",
+   "source_file"
+  ],
+  "image_cols": [
+   "image"
+  ],
+  "image_storage": "embedded"
+ },
+ "geode_objects": {
+  "repo": "MLap/GeoDE",
+  "rev": "acbae31823b22f84c3bbb11585d37d50aabaac44",
+  "files": [
+   "data/train-00000-of-00056.parquet",
+   "data/train-00001-of-00056.parquet",
+   "data/train-00002-of-00056.parquet",
+   "data/train-00003-of-00056.parquet",
+   "data/train-00004-of-00056.parquet",
+   "data/train-00005-of-00056.parquet",
+   "data/train-00006-of-00056.parquet",
+   "data/train-00007-of-00056.parquet",
+   "data/train-00008-of-00056.parquet",
+   "data/train-00009-of-00056.parquet",
+   "data/train-00010-of-00056.parquet",
+   "data/train-00011-of-00056.parquet",
+   "data/train-00012-of-00056.parquet",
+   "data/train-00013-of-00056.parquet",
+   "data/train-00014-of-00056.parquet",
+   "data/train-00015-of-00056.parquet",
+   "data/train-00016-of-00056.parquet",
+   "data/train-00017-of-00056.parquet",
+   "data/train-00018-of-00056.parquet",
+   "data/train-00019-of-00056.parquet",
+   "data/train-00020-of-00056.parquet",
+   "data/train-00021-of-00056.parquet",
+   "data/train-00022-of-00056.parquet",
+   "data/train-00023-of-00056.parquet",
+   "data/train-00024-of-00056.parquet",
+   "data/train-00025-of-00056.parquet",
+   "data/train-00026-of-00056.parquet",
+   "data/train-00027-of-00056.parquet",
+   "data/train-00028-of-00056.parquet",
+   "data/train-00029-of-00056.parquet",
+   "data/train-00030-of-00056.parquet",
+   "data/train-00031-of-00056.parquet",
+   "data/train-00032-of-00056.parquet",
+   "data/train-00033-of-00056.parquet",
+   "data/train-00034-of-00056.parquet",
+   "data/train-00035-of-00056.parquet",
+   "data/train-00036-of-00056.parquet",
+   "data/train-00037-of-00056.parquet",
+   "data/train-00038-of-00056.parquet",
+   "data/train-00039-of-00056.parquet",
+   "data/train-00040-of-00056.parquet",
+   "data/train-00041-of-00056.parquet",
+   "data/train-00042-of-00056.parquet",
+   "data/train-00043-of-00056.parquet",
+   "data/train-00044-of-00056.parquet",
+   "data/train-00045-of-00056.parquet",
+   "data/train-00046-of-00056.parquet",
+   "data/train-00047-of-00056.parquet",
+   "data/train-00048-of-00056.parquet",
+   "data/train-00049-of-00056.parquet",
+   "data/train-00050-of-00056.parquet",
+   "data/train-00051-of-00056.parquet",
+   "data/train-00052-of-00056.parquet",
+   "data/train-00053-of-00056.parquet",
+   "data/train-00054-of-00056.parquet",
+   "data/train-00055-of-00056.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 61925,
+  "route": "native",
+  "bytes": 67889981649,
+  "columns": [
+   "image",
+   "object",
+   "region",
+   "ip_country"
+  ],
+  "image_cols": [
+   "image"
+  ],
+  "image_storage": "embedded"
+ },
+ "ccsn_clouds": {
+  "repo": "aduuuuuu/CCSN",
+  "rev": "cc195cf92fbb4b668b7db0611db8c1015c7f5cd4",
+  "files": [
+   "data/train-00000-of-00001.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 2543,
+  "route": "native",
+  "bytes": 103773179,
+  "columns": [
+   "image",
+   "label"
+  ],
+  "image_cols": [
+   "image"
+  ],
+  "image_storage": "embedded"
+ },
+ "dolly_category": {
+  "repo": "databricks/databricks-dolly-15k",
+  "rev": "02e2f7771c94cb468112bb74462977d267410818",
+  "files": [
+   "default/train/0000.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 15011,
+  "route": "convert",
+  "bytes": 7648780,
+  "columns": [
+   "instruction",
+   "context",
+   "response",
+   "category"
+  ]
+ },
+ "no_robots_category": {
+  "repo": "HuggingFaceH4/no_robots",
+  "rev": "e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b",
+  "files": [
+   "data/train-00000-of-00001.parquet",
+   "data/test-00000-of-00001.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train",
+   "test"
+  ],
+  "rows": 10000,
+  "route": "native",
+  "bytes": 11045587,
+  "columns": [
+   "prompt",
+   "prompt_id",
+   "messages",
+   "category"
+  ]
+ },
+ "osdg_sdg": {
+  "repo": "albertmartinez/OSDG",
+  "rev": "b699ef42c59b8452598e37d69cbb50f586bfd6c0",
+  "files": [
+   "2024-04-01/train-00000-of-00001.parquet",
+   "2024-04-01/test-00000-of-00001.parquet"
+  ],
+  "config": "2024-04-01",
+  "splits": [
+   "train",
+   "test"
+  ],
+  "rows": 43025,
+  "route": "native",
+  "bytes": 16620124,
+  "columns": [
+   "text",
+   "label"
+  ]
+ },
+ "bias_in_bios_profession": {
+  "repo": "LabHC/bias_in_bios",
+  "rev": "052f01de644dba841176e0449528b41f27d94a61",
+  "files": [
+   "data/train-00000-of-00001-0ab65b32c47407e8.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 257478,
+  "route": "native",
+  "bytes": 64908645,
+  "columns": [
+   "hard_text",
+   "profession",
+   "gender"
+  ]
+ },
+ "cve_cwe_type": {
+  "repo": "stasvinokur/cve-and-cwe-dataset-1999-2025",
+  "rev": "22c97a33264458647c7400389cbf8b68e5b96c9a",
+  "files": [
+   "default/train/0000.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 280694,
+  "route": "convert",
+  "bytes": 37751925,
+  "columns": [
+   "ID",
+   "CVE-ID",
+   "CVSS-V4",
+   "CVSS-V3",
+   "CVSS-V2",
+   "SEVERITY",
+   "DESCRIPTION",
+   "CWE-ID"
+  ]
+ },
+ "yc_industry": {
+  "repo": "jeffboudier/yc-companies-august-2025",
+  "rev": "3fae2ef1dd60cb3f01f3cb749f01d9ec373a5aa7",
+  "files": [
+   "default/train/0000.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 5404,
+  "route": "convert",
+  "bytes": 2596455,
+  "columns": [
+   "id",
+   "name",
+   "slug",
+   "small_logo_thumb_url",
+   "website",
+   "all_locations",
+   "long_description",
+   "one_liner",
+   "team_size",
+   "industry",
+   "subindustry",
+   "launched_at",
+   "tags/0",
+   "tags/1",
+   "tags/2",
+   "top_company",
+   "isHiring",
+   "nonprofit",
+   "batch",
+   "status",
+   "industries/0",
+   "industries/1",
+   "regions/0",
+   "regions/1",
+   "regions/2",
+   "regions/3",
+   "stage",
+   "app_video_public",
+   "demo_day_video_public",
+   "app_answers",
+   "question_answers",
+   "url",
+   "api",
+   "former_names/0",
+   "tags/3",
+   "former_names/1",
+   "former_names/2",
+   "tags/4",
+   "regions/4",
+   "regions/5",
+   "regions/6",
+   "regions/7",
+   "former_names/3",
+   "tags_highlighted/0",
+   "former_names/4",
+   "former_names/5",
+   "regions/8",
+   "regions/9",
+   "regions/10",
+   "regions/11",
+   "former_names/6",
+   "tags/5",
+   "former_names/7",
+   "former_names/8",
+   "former_names/9",
+   "former_names/10",
+   "former_names/11",
+   "former_names/12",
+   "former_names/13"
+  ]
+ },
+ "acm_ccs": {
+  "repo": "waashk/acm",
+  "rev": "2b0bbbcaa526800f69ab8853b54f927a4d7ff900",
+  "files": [
+   "test_fold_0.parquet",
+   "test_fold_1.parquet",
+   "test_fold_2.parquet",
+   "test_fold_3.parquet",
+   "test_fold_4.parquet",
+   "test_fold_5.parquet",
+   "test_fold_6.parquet",
+   "test_fold_7.parquet",
+   "test_fold_8.parquet",
+   "test_fold_9.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "test"
+  ],
+  "rows": 24897,
+  "route": "native",
+  "bytes": 6174045,
+  "columns": [
+   "text",
+   "label"
+  ]
+ },
+ "sib200_topic": {
+  "repo": "Davlan/sib200",
+  "rev": "7e0ce17e1d3f52067b5b2b50828345eb77e9f4f6",
+  "files": [
+   "eng_Latn/train/0000.parquet",
+   "eng_Latn/validation/0000.parquet",
+   "eng_Latn/test/0000.parquet"
+  ],
+  "config": "eng_Latn",
+  "splits": [
+   "train",
+   "validation",
+   "test"
+  ],
+  "rows": 1004,
+  "route": "convert",
+  "bytes": 105799,
+  "columns": [
+   "index_id",
+   "category",
+   "text"
+  ]
+ },
+ "xglue_news_category": {
+  "repo": "SetFit/xglue_nc",
+  "rev": "64ae8316e45945c3f42510c063c992ed7a1a8240",
+  "files": [
+   "default/train/0000.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 100000,
+  "route": "convert",
+  "bytes": 173036382,
+  "columns": [
+   "text",
+   "label",
+   "id",
+   "label_text"
+  ]
+ },
+ "youtube_category": {
+  "repo": "astune/text_info_trending_youtube_videos_2019-04-15_to_2020-04-15",
+  "rev": "42df8950a3df64552825d46c65ff9ed7d90099c1",
+  "files": [
+   "data.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 10577,
+  "route": "native",
+  "bytes": 10231329,
+  "columns": [
+   "video_id",
+   "title",
+   "description",
+   "channel_title",
+   "tags",
+   "category_id",
+   "published_at"
+  ]
+ },
+ "congress_policy_area": {
+  "repo": "hheiden/us-congress-117-bills",
+  "rev": "193705ade0da3f50036ba933dc0dd0d4ba526af6",
+  "files": [
+   "default/train/0000.parquet",
+   "default/test/0000.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train",
+   "test"
+  ],
+  "rows": 15186,
+  "route": "convert",
+  "bytes": 117335498,
+  "columns": [
+   "Unnamed: 0",
+   "index",
+   "id",
+   "policy_areas",
+   "cur_summary",
+   "cur_text",
+   "title",
+   "titles_official",
+   "titles_short",
+   "sponsor_name",
+   "sponsor_party",
+   "sponsor_state"
+  ]
+ },
+ "osha_event_type": {
+  "repo": "multabench/extended-text-cls-osha-injury",
+  "rev": "9ccd5cef4f31764ecb7e550bf03a011279d2e226",
+  "files": [
+   "data.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 4847,
+  "route": "native",
+  "bytes": 1213266,
+  "columns": [
+   "Event Date",
+   "Abstract Text",
+   "Event Description",
+   "Event Keywords",
+   "Construction End Use",
+   "Building Stories",
+   "Project Cost",
+   "Project Type",
+   "Degree of Injury",
+   "Nature of Injury",
+   "Part of Body",
+   "Event type",
+   "Environmental Factor",
+   "Human Factor",
+   "hazsub",
+   "fat_cause",
+   "Task Assigned"
+  ]
+ },
+ "shopify_category": {
+  "repo": "Shopify/product-catalogue",
+  "rev": "002ca15536bb015ebc47b99cc2d716d7040bb09e",
+  "files": [
+   "data/train-00000-of-00015.parquet",
+   "data/train-00001-of-00015.parquet",
+   "data/train-00002-of-00015.parquet",
+   "data/train-00003-of-00015.parquet",
+   "data/train-00004-of-00015.parquet",
+   "data/train-00005-of-00015.parquet",
+   "data/train-00006-of-00015.parquet",
+   "data/train-00007-of-00015.parquet",
+   "data/train-00008-of-00015.parquet",
+   "data/train-00009-of-00015.parquet",
+   "data/train-00010-of-00015.parquet",
+   "data/train-00011-of-00015.parquet",
+   "data/train-00012-of-00015.parquet",
+   "data/train-00013-of-00015.parquet",
+   "data/train-00014-of-00015.parquet",
+   "data/test-00000-of-00005.parquet",
+   "data/test-00001-of-00005.parquet",
+   "data/test-00002-of-00005.parquet",
+   "data/test-00003-of-00005.parquet",
+   "data/test-00004-of-00005.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train",
+   "test"
+  ],
+  "rows": 48289,
+  "route": "native",
+  "bytes": 9496974081,
+  "columns": [
+   "product_title",
+   "product_description",
+   "product_image",
+   "potential_product_categories",
+   "ground_truth_brand",
+   "ground_truth_is_secondhand",
+   "ground_truth_category"
+  ],
+  "image_cols": [
+   "product_image"
+  ],
+  "image_storage": "embedded"
+ },
+ "tiselac_landcover": {
+  "repo": "monster-monash/Tiselac",
+  "rev": "9f65ba4302c0f763a88da3ed1af533f699f2fc94",
+  "files": [
+   "Tiselac_X.npy",
+   "Tiselac_y.npy"
+  ],
+  "route": "raw",
+  "bytes": 183823084
+ },
+ "usc_had_activity": {
+  "repo": "monster-monash/USCActivity",
+  "rev": "ded06eb96b677f0e0c6b17cc44f8c72c5c2dece9",
+  "files": [
+   "USCActivity_X.npy",
+   "USCActivity_y.npy"
+  ],
+  "route": "raw",
+  "bytes": 135397280
+ },
+ "unsw_nb15_attack": {
+  "repo": "Mireu-Lab/UNSW-NB15",
+  "rev": "c4013ef0adfeb2e99377bc9a728507e6c7e9c317",
+  "files": [
+   "default/train/0000.parquet",
+   "default/test/0000.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train",
+   "test"
+  ],
+  "rows": 257673,
+  "route": "convert",
+  "bytes": 23912912,
+  "columns": [
+   "id",
+   "dur",
+   "proto",
+   "service",
+   "state",
+   "spkts",
+   "dpkts",
+   "sbytes",
+   "dbytes",
+   "rate",
+   "sttl",
+   "dttl",
+   "sload",
+   "dload",
+   "sloss",
+   "dloss",
+   "sinpkt",
+   "dinpkt",
+   "sjit",
+   "djit",
+   "swin",
+   "stcpb",
+   "dtcpb",
+   "dwin",
+   "tcprtt",
+   "synack",
+   "ackdat",
+   "smean",
+   "dmean",
+   "trans_depth",
+   "response_body_len",
+   "ct_srv_src",
+   "ct_state_ttl",
+   "ct_dst_ltm",
+   "ct_src_dport_ltm",
+   "ct_dst_sport_ltm",
+   "ct_dst_src_ltm",
+   "is_ftp_login",
+   "ct_ftp_cmd",
+   "ct_flw_http_mthd",
+   "ct_src_ltm",
+   "ct_srv_dst",
+   "is_sm_ips_ports",
+   "attack_cat",
+   "label"
+  ]
+ },
+ "botswana_hyperspectral": {
+  "repo": "danaroth/botswana",
+  "rev": "eef966899e92da5eef2302282dcefd195ee4055d",
+  "files": [
+   "Botswana.mat",
+   "Botswana_gt.mat"
+  ],
+  "route": "raw",
+  "bytes": 78915172
+ },
+ "mineral_species": {
+  "repo": "Nech-C/mineralimage5K-98",
+  "rev": "36f71feae7778d32dd94b956bb4976420508cc95",
+  "files": [
+   "data/train-00000-of-00006.parquet",
+   "data/train-00001-of-00006.parquet",
+   "data/train-00002-of-00006.parquet",
+   "data/train-00003-of-00006.parquet",
+   "data/train-00004-of-00006.parquet",
+   "data/train-00005-of-00006.parquet",
+   "data/validation-00000-of-00002.parquet",
+   "data/validation-00001-of-00002.parquet",
+   "data/test-00000-of-00002.parquet",
+   "data/test-00001-of-00002.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train",
+   "validation",
+   "test"
+  ],
+  "rows": 18326,
+  "route": "native",
+  "bytes": 3906028015,
+  "columns": [
+   "image",
+   "name",
+   "description",
+   "mineral_boxes"
+  ],
+  "image_cols": [
+   "image"
+  ],
+  "image_storage": "embedded"
+ },
+ "pavement_surfaces": {
+  "repo": "kauevestena/deep_pavements_surface_patches",
+  "rev": "5e4f978c6cc1d75eb48d91ed8fea664b4abd6502",
+  "files": [
+   "default/train/0000.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 1000,
+  "route": "convert",
+  "bytes": 37042259,
+  "columns": [
+   "image",
+   "label"
+  ],
+  "image_cols": [
+   "image"
+  ],
+  "image_storage": "embedded"
+ },
+ "malaysian_fish": {
+  "repo": "mieraehh/5_Malaysian_Fish_Species_in_Turbid_Water",
+  "rev": "d3eb0bbd6d56256c0e5a27bd13079baa17558ce6",
+  "files": [
+   "default/train/0000.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 5400,
+  "route": "convert",
+  "bytes": 903140,
+  "columns": [
+   "image",
+   "label"
+  ],
+  "image_cols": [
+   "image"
+  ],
+  "image_storage": "paths"
+ },
+ "cottonweed15": {
+  "repo": "Project-AgML/CottonWeedID15_classification",
+  "rev": "1d8da8fd8e93578299e89af5d44527e20d2aaf94",
+  "files": [
+   "data/train-00000-of-00015.parquet",
+   "data/train-00001-of-00015.parquet",
+   "data/train-00002-of-00015.parquet",
+   "data/train-00003-of-00015.parquet",
+   "data/train-00004-of-00015.parquet",
+   "data/train-00005-of-00015.parquet",
+   "data/train-00006-of-00015.parquet",
+   "data/train-00007-of-00015.parquet",
+   "data/train-00008-of-00015.parquet",
+   "data/train-00009-of-00015.parquet",
+   "data/train-00010-of-00015.parquet",
+   "data/train-00011-of-00015.parquet",
+   "data/train-00012-of-00015.parquet",
+   "data/train-00013-of-00015.parquet",
+   "data/train-00014-of-00015.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 5187,
+  "route": "native",
+  "bytes": 10352091364,
+  "columns": [
+   "image",
+   "label",
+   "date",
+   "device"
+  ],
+  "image_cols": [
+   "image"
+  ],
+  "image_storage": "embedded"
+ },
+ "bd_herbal_plants": {
+  "repo": "Project-AgML/BDHerbalPlants_variety_classification",
+  "rev": "e9c03cef7557a8ebb65a005211a2008f79713926",
+  "files": [
+   "raw/train-00000-of-00001.parquet"
+  ],
+  "config": "raw",
+  "splits": [
+   "train"
+  ],
+  "rows": 1792,
+  "route": "native",
+  "bytes": 111363144,
+  "columns": [
+   "image",
+   "label"
+  ],
+  "image_cols": [
+   "image"
+  ],
+  "image_storage": "embedded"
+ },
+ "water_hyacinth": {
+  "repo": "Project-AgML/WaterHyacinth_variety_classification",
+  "rev": "77edfcf1f8abca679a041222d2fd7f18232adc36",
+  "files": [
+   "raw/train-00000-of-00004.parquet",
+   "raw/train-00001-of-00004.parquet",
+   "raw/train-00002-of-00004.parquet",
+   "raw/train-00003-of-00004.parquet"
+  ],
+  "config": "raw",
+  "splits": [
+   "train"
+  ],
+  "rows": 1790,
+  "route": "native",
+  "bytes": 1740748409,
+  "columns": [
+   "image",
+   "label"
+  ],
+  "image_cols": [
+   "image"
+  ],
+  "image_storage": "embedded"
+ },
+ "recipe_dish_type": {
+  "repo": "datahiveai/recipes-with-nutrition",
+  "rev": "4e4a273605c7dac8edd55f7e5ba69cb1694406a8",
+  "files": [
+   "default/train/0000.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 39447,
+  "route": "convert",
+  "bytes": 100010851,
+  "columns": [
+   "recipe_name",
+   "source",
+   "url",
+   "servings",
+   "calories",
+   "total_weight_g",
+   "image_url",
+   "diet_labels",
+   "health_labels",
+   "cautions",
+   "cuisine_type",
+   "meal_type",
+   "dish_type",
+   "ingredient_lines",
+   "ingredients",
+   "total_nutrients",
+   "daily_values",
+   "digest"
+  ]
+ },
+ "opentrivia_category": {
+  "repo": "kth8/OpenTriviaQA",
+  "rev": "5f856c93b8b9b14cd23ff3a8a9a683cca94b4f3f",
+  "files": [
+   "data/train-00000-of-00001.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 49599,
+  "route": "native",
+  "bytes": 5546262,
+  "columns": [
+   "category",
+   "question",
+   "choices",
+   "answer"
+  ]
+ },
+ "nhtsa_component": {
+  "repo": "vic35get/nhtsa_complaints_dataset",
+  "rev": "943738a6baf3e04027da6c199605782342f819b3",
+  "files": [
+   "data/train-00000-of-00001.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 8356,
+  "route": "native",
+  "bytes": 2286614,
+  "columns": [
+   "odiNumber",
+   "dateComplaintFiled",
+   "components",
+   "summary",
+   "label"
+  ]
+ },
+ "icd10_chapter": {
+  "repo": "TachyHealth/International_Classification_Diseases_Clinical_Modification_icd10cm_order_April_2024",
+  "rev": "81f6d158ebd5803353ec39c93e16203e0d7fcc33",
+  "files": [
+   "default/train/0000.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 97296,
+  "route": "convert",
+  "bytes": 3498170,
+  "columns": [
+   "SN",
+   "Code",
+   "Subcode",
+   "Short Description",
+   "Long Description"
+  ]
+ },
+ "resume_category": {
+  "repo": "opensporks/resumes",
+  "rev": "9c27f28f56c6f9f8aa69f56d30e155f99a75e2a9",
+  "files": [
+   "default/train/0000.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 2484,
+  "route": "convert",
+  "bytes": 19980725,
+  "columns": [
+   "ID",
+   "Resume_str",
+   "Resume_html",
+   "Category"
+  ]
+ },
+ "fndds_food_group": {
+  "repo": "hootan09/Food-Composition",
+  "rev": "da7d92cd85431782dea6b738b393396a4f6c9836",
+  "files": [
+   "data/food.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 7083,
+  "route": "native",
+  "bytes": 666278,
+  "columns": [
+   "Category",
+   "Description",
+   "Nutrient Data Bank Number",
+   "Data.Alpha Carotene",
+   "Data.Beta Carotene",
+   "Data.Beta Cryptoxanthin",
+   "Data.Carbohydrate",
+   "Data.Cholesterol",
+   "Data.Choline",
+   "Data.Fiber",
+   "Data.Lutein and Zeaxanthin",
+   "Data.Lycopene",
+   "Data.Niacin",
+   "Data.Protein",
+   "Data.Retinol",
+   "Data.Riboflavin",
+   "Data.Selenium",
+   "Data.Sugar Total",
+   "Data.Thiamin",
+   "Data.Water",
+   "Data.Fat.Monosaturated Fat",
+   "Data.Fat.Polysaturated Fat",
+   "Data.Fat.Saturated Fat",
+   "Data.Fat.Total Lipid",
+   "Data.Major Minerals.Calcium",
+   "Data.Major Minerals.Copper",
+   "Data.Major Minerals.Iron",
+   "Data.Major Minerals.Magnesium",
+   "Data.Major Minerals.Phosphorus",
+   "Data.Major Minerals.Potassium",
+   "Data.Major Minerals.Sodium",
+   "Data.Major Minerals.Zinc",
+   "Data.Vitamins.Vitamin A - RAE",
+   "Data.Vitamins.Vitamin B12",
+   "Data.Vitamins.Vitamin B6",
+   "Data.Vitamins.Vitamin C",
+   "Data.Vitamins.Vitamin E",
+   "Data.Vitamins.Vitamin K"
+  ]
+ },
+ "cic_ids2017_attack": {
+  "repo": "bvsam/cic-ids-2017",
+  "rev": "70bac6246d99cf046186a02e1cce6883e2ffe7ea",
+  "files": [
+   "machine_learning/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv.parquet",
+   "machine_learning/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv.parquet",
+   "machine_learning/Friday-WorkingHours-Morning.pcap_ISCX.csv.parquet",
+   "machine_learning/Monday-WorkingHours.pcap_ISCX.csv.parquet",
+   "machine_learning/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv.parquet",
+   "machine_learning/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv.parquet",
+   "machine_learning/Tuesday-WorkingHours.pcap_ISCX.csv.parquet",
+   "machine_learning/Wednesday-workingHours.pcap_ISCX.csv.parquet"
+  ],
+  "config": "machine_learning",
+  "splits": [
+   "train"
+  ],
+  "rows": 2830743,
+  "route": "native",
+  "bytes": 268547707,
+  "columns": [
+   "Destination Port",
+   "Flow Duration",
+   "Total Fwd Packets",
+   "Total Backward Packets",
+   "Total Length of Fwd Packets",
+   "Total Length of Bwd Packets",
+   "Fwd Packet Length Max",
+   "Fwd Packet Length Min",
+   "Fwd Packet Length Mean",
+   "Fwd Packet Length Std",
+   "Bwd Packet Length Max",
+   "Bwd Packet Length Min",
+   "Bwd Packet Length Mean",
+   "Bwd Packet Length Std",
+   "Flow Bytes/s",
+   "Flow Packets/s",
+   "Flow IAT Mean",
+   "Flow IAT Std",
+   "Flow IAT Max",
+   "Flow IAT Min",
+   "Fwd IAT Total",
+   "Fwd IAT Mean",
+   "Fwd IAT Std",
+   "Fwd IAT Max",
+   "Fwd IAT Min",
+   "Bwd IAT Total",
+   "Bwd IAT Mean",
+   "Bwd IAT Std",
+   "Bwd IAT Max",
+   "Bwd IAT Min",
+   "Fwd PSH Flags",
+   "Bwd PSH Flags",
+   "Fwd URG Flags",
+   "Bwd URG Flags",
+   "Fwd Header Length",
+   "Bwd Header Length",
+   "Fwd Packets/s",
+   "Bwd Packets/s",
+   "Min Packet Length",
+   "Max Packet Length",
+   "Packet Length Mean",
+   "Packet Length Std",
+   "Packet Length Variance",
+   "FIN Flag Count",
+   "SYN Flag Count",
+   "RST Flag Count",
+   "PSH Flag Count",
+   "ACK Flag Count",
+   "URG Flag Count",
+   "CWE Flag Count",
+   "ECE Flag Count",
+   "Down/Up Ratio",
+   "Average Packet Size",
+   "Avg Fwd Segment Size",
+   "Avg Bwd Segment Size",
+   "Fwd Header Length_duplicated_0",
+   "Fwd Avg Bytes/Bulk",
+   "Fwd Avg Packets/Bulk",
+   "Fwd Avg Bulk Rate",
+   "Bwd Avg Bytes/Bulk",
+   "Bwd Avg Packets/Bulk",
+   "Bwd Avg Bulk Rate",
+   "Subflow Fwd Packets",
+   "Subflow Fwd Bytes",
+   "Subflow Bwd Packets",
+   "Subflow Bwd Bytes",
+   "Init_Win_bytes_forward",
+   "Init_Win_bytes_backward",
+   "act_data_pkt_fwd",
+   "min_seg_size_forward",
+   "Active Mean",
+   "Active Std",
+   "Active Max",
+   "Active Min",
+   "Idle Mean",
+   "Idle Std",
+   "Idle Max",
+   "Idle Min",
+   "Label"
+  ]
+ },
+ "fermi_4fgl_class": {
+  "repo": "juliensimon/fermi-4fgl-dr4",
+  "rev": "dd12e8ad2c5a35fa8d6f34b641ae1c961aca7dcf",
+  "files": [
+   "data/fermi_4fgl_dr4.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 7195,
+  "route": "native",
+  "bytes": 562787,
+  "columns": [
+   "source_name",
+   "ra_deg",
+   "dec_deg",
+   "glon_deg",
+   "glat_deg",
+   "significance",
+   "flux_1000_mev",
+   "energy_flux_100_mev",
+   "spectrum_type",
+   "variability_index",
+   "source_class",
+   "association",
+   "flags",
+   "pivot_energy_mev",
+   "power_law_index",
+   "log_parabola_index",
+   "log_parabola_beta",
+   "is_variable"
+  ]
+ },
+ "hipparcos_spectral_class": {
+  "repo": "juliensimon/hipparcos-catalog",
+  "rev": "cfb4c113d3fe2bfd3c38dc9b30ff370b272c31ca",
+  "files": [
+   "data/hipparcos.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 118218,
+  "route": "native",
+  "bytes": 4241004,
+  "columns": [
+   "hip_id",
+   "v_magnitude",
+   "ra_deg",
+   "dec_deg",
+   "parallax_mas",
+   "proper_motion_ra_mas_yr",
+   "proper_motion_dec_mas_yr",
+   "parallax_error_mas",
+   "color_bv",
+   "spectral_type",
+   "distance_pc"
+  ]
+ },
+ "hyrank_dioni": {
+  "repo": "danaroth/hyrank",
+  "rev": "20f167ac87032aa2cb32bdf10150f829d7411efd",
+  "files": [
+   "TrainingSet/Dioni.tif",
+   "TrainingSet/Dioni_GT.tif"
+  ],
+  "route": "raw",
+  "bytes": 121432972
+ },
+ "jpl_sbdb_orbit_class": {
+  "repo": "juliensimon/jpl-small-body-database",
+  "rev": "764f52266319a53ec114d0b2eebd77bcba073cc9",
+  "files": [
+   "data/small_bodies.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 1607075,
+  "route": "native",
+  "bytes": 66669129,
+  "columns": [
+   "spkid",
+   "full_name",
+   "body_type",
+   "neo",
+   "pha",
+   "orbit_class",
+   "eccentricity",
+   "semi_major_axis_au",
+   "inclination_deg",
+   "ascending_node_deg",
+   "arg_perihelion_deg",
+   "mean_anomaly_deg",
+   "epoch_jd",
+   "period_yr",
+   "mean_motion_deg_day",
+   "perihelion_time_jd",
+   "perihelion_au",
+   "aphelion_au",
+   "absolute_magnitude",
+   "diameter_km",
+   "geometric_albedo",
+   "spectral_type_bus",
+   "spectral_type_tholen",
+   "orbit_rms",
+   "data_arc_days",
+   "n_observations",
+   "condition_code",
+   "moid_au",
+   "moid_jupiter_au",
+   "first_observation",
+   "last_observation"
+  ]
+ },
+ "sorghum_weeds": {
+  "repo": "Project-AgML/sorghum_weed_classification",
+  "rev": "539677cb6a26f3d1d293e53e9ea7129a94d8f8df",
+  "files": [
+   "data/train-00000-of-00001.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 4312,
+  "route": "native",
+  "bytes": 67315495,
+  "columns": [
+   "image",
+   "label"
+  ],
+  "image_cols": [
+   "image"
+  ],
+  "image_storage": "embedded"
+ },
+ "malaria_cells": {
+  "repo": "dpdl-benchmark/malaria",
+  "rev": "b66ab891ae8aa7b8fb825cea75782c21e3f915d6",
+  "files": [
+   "data/train-00000-of-00001.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 27558,
+  "route": "native",
+  "bytes": 331796304,
+  "columns": [
+   "image",
+   "label"
+  ],
+  "image_cols": [
+   "image"
+  ],
+  "image_storage": "embedded"
+ },
+ "hurricane_damage": {
+  "repo": "jonathan-roberts1/Satellite-Images-of-Hurricane-Damage",
+  "rev": "4bb60de01b2d9e323d364d76d8b08c2eaeef1a64",
+  "files": [
+   "data/train-00000-of-00001-662258fe8a4f018c.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 10000,
+  "route": "native",
+  "bytes": 26998688,
+  "columns": [
+   "image",
+   "label"
+  ],
+  "image_cols": [
+   "image"
+  ],
+  "image_storage": "embedded"
+ },
+ "student_question_subject": {
+  "repo": "SetFit/student-question-categories",
+  "rev": "ec48b410fbe4297dfc501d791d1fa29c9db74f35",
+  "files": [
+   "default/train/0000.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 117519,
+  "route": "convert",
+  "bytes": 15820217,
+  "columns": [
+   "text",
+   "label",
+   "label_text"
+  ]
+ },
+ "rosetta_code_language": {
+  "repo": "christopher/rosetta-code",
+  "rev": "11d8b38cbd90b0ae5bde304ae2d4ba5ace10af05",
+  "files": [
+   "data/train-00000-of-00001-8b4da49264116bbf.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 79013,
+  "route": "native",
+  "bytes": 36814883,
+  "columns": [
+   "task_url",
+   "task_name",
+   "task_description",
+   "language_url",
+   "language_name",
+   "code"
+  ]
+ },
+ "mathqa_category": {
+  "repo": "regisss/math_qa",
+  "rev": "6c6c4f5ba5e2ea5ea85ce52317f92479c8795a7f",
+  "files": [
+   "data/train-00000-of-00001.parquet"
+  ],
+  "config": "default",
+  "splits": [
+   "train"
+  ],
+  "rows": 29837,
+  "route": "native",
+  "bytes": 8963758,
+  "columns": [
+   "Problem",
+   "Rationale",
+   "options",
+   "correct",
+   "annotated_formula",
+   "linear_formula",
+   "category"
+  ]
+ }
+}

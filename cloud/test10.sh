@@ -10,7 +10,8 @@ TV=$(python -c "import torch; print(torch.__version__)")
 pip install -q --no-deps open_clip_torch timm ftfy > /root/pip.log 2>&1
 pip install -q regex wcwidth datasets pandas scipy certifi ucimlrepo "transformers>=4.44,<4.50" "sentence-transformers>=3.0,<4" >> /root/pip.log 2>&1
 pip install -q -r picker4/requirements.txt >> /root/pip.log 2>&1
-pip install -q tifffile h5py openpyxl pyarrow >> /root/pip.log 2>&1   # raw table files (prep10.py)
+pip install -q tifffile h5py openpyxl pyarrow rarfile >> /root/pip.log 2>&1   # raw table files (prep10.py)
+(apt-get update -qq && apt-get install -y -qq libarchive-tools unrar-free) >> /root/pip.log 2>&1   # emg reserve: a RAR inside the UCI zip
 python -c "import torch, open_clip, umap, leidenalg; assert torch.__version__ == '$TV'; assert torch.cuda.is_available()" >> /root/pip.log 2>&1 || fail "environment"
 (cd final10 && python -X faulthandler prep10.py > prep_log.txt 2>&1) || fail "prep"
 # shapes were built on the Mac (seeds 10000-10041); their checksums go into FROZEN_SHA256 with the real sets

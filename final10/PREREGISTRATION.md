@@ -85,3 +85,17 @@ the claim rule are unchanged.**
 - **Cost:** CPU-seconds per sample to run all 11 options.
 - After test 10 (exploratory, separate, not part of this test): ML2DAC (AutoML for clustering, Treder-Tschechlov et
   al. 2023) on the same samples if it installs, reported as exploratory.
+
+## Amendment 2 (Dec 22, BEFORE any test-10 download or model run; decided from file listings only)
+The loaders were written and checked against file listings and headers (no data, no labels, no model). Two rules
+follow from what they found, both about obtaining files, neither about labels or results:
+- **Download limit:** a set whose files for its frozen split exceed **20 GB** counts as unobtainable for this test and
+  is replaced by the next reserve of its kind (test 9 lost ~5 h to one 45.7 GB set). From hf_files.json this affects
+  **mic21_domain (70.4 GB, test-10 image #5)** and geode_objects (67.9 GB, image reserve). Every other set is under
+  17 GB (largest: nffa_sem 16.7, cottonweed15 10.4, shopify_category 9.5).
+- **pucrio_postures (table #4) is unobtainable by its frozen route:** the UCI zip holds only a 36-row example file
+  and a link to a server that is offline. By the rule it is replaced by the first table reserve (fermi_4fgl_class).
+  The Wayback Machine has a copy, but that is a different route than the frozen one, so it is not used.
+- Image sets stored as file paths (domars16k_landforms, malaysian_fish) or above 6 GB are read one parquet file at a
+  time (prep10.hf_images_stream): same rows, same order, same filters, same duplicate rule; images are kept after
+  CLIP's own resize and centre crop (checked to give the identical CLIP input before use).
