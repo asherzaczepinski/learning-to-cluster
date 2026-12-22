@@ -1,0 +1,67 @@
+# Test 10 order (order10.py, seed 10; written before anything is downloaded)
+
+Test 10: 40 sets; reserves (in order, per kind): 21; unused (other sets of a family): 0. Needed: {'image': 16, 'text': 16, 'table': 8}.
+
+| Kind | Order | Family | Role | Sets |
+|---|---:|---|---|---|
+| image | 1 | ccsn | test10 | ccsn_clouds |
+| image | 2 | deep_pavements | test10 | pavement_surfaces |
+| image | 3 | domars16k | test10 | domars16k_landforms |
+| image | 4 | aub_damage | test10 | damage_social |
+| image | 5 | mic21 | test10 | mic21_domain |
+| image | 6 | viola77_recycling | test10 | recycling_ddg |
+| image | 7 | nffa_europe | test10 | nffa_sem |
+| image | 8 | bloombio_phyto | test10 | phytoplankton |
+| image | 9 | agml_bd_herbal | test10 | bd_herbal_plants |
+| image | 10 | agml_water_hyacinth | test10 | water_hyacinth |
+| image | 11 | ign_france | test10 | ign_france_aerial |
+| image | 12 | mineralimage5k | test10 | mineral_species |
+| image | 13 | defungi | test10 | defungi |
+| image | 14 | turbid_fish_my | test10 | malaysian_fish |
+| image | 15 | hurricane_harvey | test10 | hurricane_damage |
+| image | 16 | agml_sorghum_weed | test10 | sorghum_weeds |
+| image | 17 | jute_pest_bd | reserves | jute_pest |
+| image | 18 | agml_cottonweed15 | reserves | cottonweed15 |
+| image | 19 | eol_rare_species | reserves | rare_species_class |
+| image | 20 | nih_malaria | reserves | malaria_cells |
+| image | 21 | chula_parasite_egg | reserves | parasite_eggs |
+| image | 22 | realwaste_wollongong | reserves | realwaste |
+| image | 23 | agml_bau_insect | reserves | bau_insects |
+| image | 24 | geode_princeton | reserves | geode_objects |
+| text | 1 | osha_accidents | test10 | osha_event_type |
+| text | 2 | nhtsa_odi | test10 | nhtsa_component |
+| text | 3 | youtube_trending | test10 | youtube_category |
+| text | 4 | msn_news | test10 | xglue_news_category |
+| text | 5 | no_robots | test10 | no_robots_category |
+| text | 6 | nvd_cve | test10 | cve_cwe_type |
+| text | 7 | opentriviaqa | test10 | opentrivia_category |
+| text | 8 | yc_companies | test10 | yc_industry |
+| text | 9 | edamam_recipes | test10 | recipe_dish_type |
+| text | 10 | student_questions | test10 | student_question_subject |
+| text | 11 | icd10cm | test10 | icd10_chapter |
+| text | 12 | flores_sib200 | test10 | sib200_topic |
+| text | 13 | osdg | test10 | osdg_sdg |
+| text | 14 | shopify_catalogue | test10 | shopify_category |
+| text | 15 | acm_dl | test10 | acm_ccs |
+| text | 16 | livecareer_resumes | test10 | resume_category |
+| text | 17 | pricerunner | reserves | pricerunner_category |
+| text | 18 | bias_in_bios | reserves | bias_in_bios_profession |
+| text | 19 | rosetta_code | reserves | rosetta_code_language |
+| text | 20 | us_congress_117 | reserves | congress_policy_area |
+| text | 21 | databricks_dolly | reserves | dolly_category |
+| text | 22 | mathqa | reserves | mathqa_category |
+| table | 1 | hipparcos_esa | test10 | hipparcos_spectral_class |
+| table | 2 | mhealth | test10 | mhealth_activity |
+| table | 3 | ntnu_harth | test10 | harth_activity |
+| table | 4 | puc_rio_wearable | test10 | pucrio_postures |
+| table | 5 | tiselac | test10 | tiselac_landcover |
+| table | 6 | rgu_selfback | test10 | selfback_activity |
+| table | 7 | eo1_hyperion_botswana | test10 | botswana_hyperspectral |
+| table | 8 | cic_unb | test10 | cic_ids2017_attack |
+| table | 9 | fermi_lat | reserves | fermi_4fgl_class |
+| table | 10 | hyrank_ntua | reserves | hyrank_dioni |
+| table | 11 | unsw_nb15 | reserves | unsw_nb15_attack |
+| table | 12 | essex_physical_action | reserves | emg_physical_action |
+| table | 13 | usc_had | reserves | usc_had_activity |
+| table | 14 | jpl_sbdb | reserves | jpl_sbdb_orbit_class |
+| table | 15 | usda_fndds | reserves | fndds_food_group |

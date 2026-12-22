@@ -1,0 +1,666 @@
+[
+ {
+  "name": "rare_species_class",
+  "kind": "image",
+  "family": "eol_rare_species",
+  "route": "hf_image",
+  "repo": "imageomics/rare-species",
+  "split": "train",
+  "label": "class",
+  "image": "file_name",
+  "min_count": 500
+ },
+ {
+  "name": "domars16k_landforms",
+  "kind": "image",
+  "family": "domars16k",
+  "route": "hf_image",
+  "repo": "mvdelibas/mars-domars16k-ctx-v1",
+  "label": "label"
+ },
+ {
+  "name": "nffa_sem",
+  "kind": "image",
+  "family": "nffa_europe",
+  "route": "hf_image",
+  "repo": "l11p/nffa-europe-sem-dataset",
+  "split": "train",
+  "label": "label",
+  "image": "image",
+  "min_count": 300
+ },
+ {
+  "name": "recycling_ddg",
+  "kind": "image",
+  "family": "viola77_recycling",
+  "route": "hf_image",
+  "repo": "viola77data/recycling-dataset",
+  "split": "train",
+  "label": "label"
+ },
+ {
+  "name": "realwaste",
+  "kind": "image",
+  "family": "realwaste_wollongong",
+  "route": "zip_image",
+  "url": "https://archive.ics.uci.edu/static/public/908/realwaste.zip",
+  "label": "folder"
+ },
+ {
+  "name": "ign_france_aerial",
+  "kind": "image",
+  "family": "ign_france",
+  "route": "hf_image",
+  "repo": "hadrilec/satellite-pictures-classification-ign-france",
+  "label": "label"
+ },
+ {
+  "name": "parasite_eggs",
+  "kind": "image",
+  "family": "chula_parasite_egg",
+  "route": "hf_image",
+  "repo": "EricChan1122/parasite_dataset_classification",
+  "label": "category"
+ },
+ {
+  "name": "mic21_domain",
+  "kind": "image",
+  "family": "mic21",
+  "route": "hf_image",
+  "repo": "FrancophonIA/MIC21",
+  "config": "default",
+  "split": "train",
+  "label": "domain",
+  "image": "image"
+ },
+ {
+  "name": "bau_insects",
+  "kind": "image",
+  "family": "agml_bau_insect",
+  "route": "hf_image",
+  "repo": "Project-AgML/BAU_insectV2_classification",
+  "split": "train",
+  "label": "label"
+ },
+ {
+  "name": "defungi",
+  "kind": "image",
+  "family": "defungi",
+  "route": "zip_image",
+  "url": "https://archive.ics.uci.edu/static/public/773/defungi.zip",
+  "label": "folder"
+ },
+ {
+  "name": "jute_pest",
+  "kind": "image",
+  "family": "jute_pest_bd",
+  "route": "zip_image",
+  "url": "https://archive.ics.uci.edu/static/public/920/jute+pest+dataset.zip",
+  "label": "folder"
+ },
+ {
+  "name": "damage_social",
+  "kind": "image",
+  "family": "aub_damage",
+  "route": "zip_image",
+  "url": "https://archive.ics.uci.edu/static/public/456/multimodal+damage+identification+for+humanitarian+computing.zip",
+  "label": "folder"
+ },
+ {
+  "name": "phytoplankton",
+  "kind": "image",
+  "family": "bloombio_phyto",
+  "route": "hf_image",
+  "repo": "bloombio/phytoplankton-microscopy",
+  "config": "classification",
+  "label": "label",
+  "keep": [
+   "Pediastrum",
+   "Rhizosolenia",
+   "Scenedesmus",
+   "Aulacoseira",
+   "Chaetoceros",
+   "Navicula",
+   "Cosmarium",
+   "Arthrospira platensis",
+   "Staurastrum",
+   "Asterionellopsis glacialis",
+   "Merismopedia",
+   "Guinardia flaccida"
+  ]
+ },
+ {
+  "name": "geode_objects",
+  "kind": "image",
+  "family": "geode_princeton",
+  "route": "hf_image",
+  "repo": "MLap/GeoDE",
+  "split": "train",
+  "label": "object",
+  "keep": [
+   "chair",
+   "bag",
+   "toothbrush",
+   "hairbrush_comb",
+   "light_switch",
+   "hand_soap",
+   "hat",
+   "toothpaste_toothpowder",
+   "dustbin",
+   "light_fixture",
+   "plate_of_food",
+   "spices"
+  ]
+ },
+ {
+  "name": "ccsn_clouds",
+  "kind": "image",
+  "family": "ccsn",
+  "route": "hf_image",
+  "repo": "aduuuuuu/CCSN",
+  "split": "train",
+  "label": "label"
+ },
+ {
+  "name": "dolly_category",
+  "kind": "text",
+  "family": "databricks_dolly",
+  "route": "hf_text",
+  "repo": "databricks/databricks-dolly-15k",
+  "split": "train",
+  "text": "instruction",
+  "label": "category"
+ },
+ {
+  "name": "no_robots_category",
+  "kind": "text",
+  "family": "no_robots",
+  "route": "hf_text",
+  "repo": "HuggingFaceH4/no_robots",
+  "text": "prompt",
+  "label": "category",
+  "drop": [
+   "Extract"
+  ]
+ },
+ {
+  "name": "osdg_sdg",
+  "kind": "text",
+  "family": "osdg",
+  "route": "hf_text",
+  "repo": "albertmartinez/OSDG",
+  "config": "2024-04-01",
+  "text": "text",
+  "label": "label"
+ },
+ {
+  "name": "bias_in_bios_profession",
+  "kind": "text",
+  "family": "bias_in_bios",
+  "route": "hf_text",
+  "repo": "LabHC/bias_in_bios",
+  "split": "train",
+  "text": "hard_text",
+  "label": "profession",
+  "keep": [
+   "21",
+   "19",
+   "2",
+   "18",
+   "11",
+   "13",
+   "22",
+   "26",
+   "6",
+   "25",
+   "1",
+   "14"
+  ]
+ },
+ {
+  "name": "cve_cwe_type",
+  "kind": "text",
+  "family": "nvd_cve",
+  "route": "hf_text",
+  "repo": "stasvinokur/cve-and-cwe-dataset-1999-2025",
+  "split": "train",
+  "text": "DESCRIPTION",
+  "label": "CWE-ID",
+  "keep": [
+   "CWE-79",
+   "CWE-89",
+   "CWE-787",
+   "CWE-200",
+   "CWE-352",
+   "CWE-125",
+   "CWE-22",
+   "CWE-416",
+   "CWE-78",
+   "CWE-94"
+  ]
+ },
+ {
+  "name": "yc_industry",
+  "kind": "text",
+  "family": "yc_companies",
+  "route": "hf_text",
+  "repo": "jeffboudier/yc-companies-august-2025",
+  "split": "train",
+  "text": "long_description",
+  "label": "industry",
+  "drop": [
+   "Unspecified",
+   "Government"
+  ]
+ },
+ {
+  "name": "acm_ccs",
+  "kind": "text",
+  "family": "acm_dl",
+  "route": "hf_text",
+  "repo": "waashk/acm",
+  "split": "test",
+  "text": "text",
+  "label": "label",
+  "min_count": 300
+ },
+ {
+  "name": "sib200_topic",
+  "kind": "text",
+  "family": "flores_sib200",
+  "route": "hf_text",
+  "repo": "Davlan/sib200",
+  "config": "eng_Latn",
+  "text": "text",
+  "label": "category"
+ },
+ {
+  "name": "pricerunner_category",
+  "kind": "text",
+  "family": "pricerunner",
+  "route": "uci_text",
+  "url": "https://archive.ics.uci.edu/static/public/837/product+classification+and+clustering.zip",
+  "text": "Product Title",
+  "label": "Category Label"
+ },
+ {
+  "name": "xglue_news_category",
+  "kind": "text",
+  "family": "msn_news",
+  "route": "hf_text",
+  "repo": "SetFit/xglue_nc",
+  "split": "train",
+  "text": "text",
+  "label": "label_text",
+  "drop": [
+   "news",
+   "video"
+  ]
+ },
+ {
+  "name": "youtube_category",
+  "kind": "text",
+  "family": "youtube_trending",
+  "route": "hf_text",
+  "repo": "astune/text_info_trending_youtube_videos_2019-04-15_to_2020-04-15",
+  "split": "train",
+  "text": "title",
+  "label": "category_id",
+  "min_count": 250
+ },
+ {
+  "name": "congress_policy_area",
+  "kind": "text",
+  "family": "us_congress_117",
+  "route": "hf_text",
+  "repo": "hheiden/us-congress-117-bills",
+  "text": "cur_summary",
+  "label": "policy_areas",
+  "min_count": 400
+ },
+ {
+  "name": "osha_event_type",
+  "kind": "text",
+  "family": "osha_accidents",
+  "route": "hf_text",
+  "repo": "multabench/extended-text-cls-osha-injury",
+  "split": "train",
+  "text": "Abstract Text",
+  "label": "Event type",
+  "drop": [
+   "Other"
+  ],
+  "min_count": 130
+ },
+ {
+  "name": "shopify_category",
+  "kind": "text",
+  "family": "shopify_catalogue",
+  "route": "hf_text",
+  "repo": "Shopify/product-catalogue",
+  "text": "product_title",
+  "label": "ground_truth_category",
+  "merge_prefix": [
+   "Home & Garden",
+   "Sporting Goods",
+   "Arts & Entertainment",
+   "Hardware",
+   "Vehicles & Parts",
+   "Business & Industrial",
+   "Electronics",
+   "Apparel & Accessories",
+   "Health & Beauty",
+   "Food, Beverages & Tobacco",
+   "Animals & Pet Supplies",
+   "Furniture",
+   "Baby & Toddler",
+   "Toys & Games",
+   "Office Supplies",
+   "Cameras & Optics"
+  ],
+  "min_count": 900
+ },
+ {
+  "name": "harth_activity",
+  "kind": "table",
+  "family": "ntnu_harth",
+  "route": "table",
+  "url": "https://archive.ics.uci.edu/static/public/779/harth.zip",
+  "label": "label"
+ },
+ {
+  "name": "selfback_activity",
+  "kind": "table",
+  "family": "rgu_selfback",
+  "route": "table",
+  "url": "https://archive.ics.uci.edu/static/public/521/selfback.zip",
+  "label": "activity from file name (wt/ folder)"
+ },
+ {
+  "name": "pucrio_postures",
+  "kind": "table",
+  "family": "puc_rio_wearable",
+  "route": "table",
+  "url": "https://archive.ics.uci.edu/static/public/250/wearable+computing+classification+of+body+postures+and+movements+puc+rio.zip",
+  "label": "class"
+ },
+ {
+  "name": "emg_physical_action",
+  "kind": "table",
+  "family": "essex_physical_action",
+  "route": "table",
+  "url": "https://archive.ics.uci.edu/static/public/213/emg+physical+action+data+set.zip",
+  "label": "action from file name"
+ },
+ {
+  "name": "tiselac_landcover",
+  "kind": "table",
+  "family": "tiselac",
+  "route": "table",
+  "url": "https://huggingface.co/datasets/monster-monash/Tiselac/resolve/main/Tiselac_X.npy",
+  "label": "Tiselac_y.npy"
+ },
+ {
+  "name": "usc_had_activity",
+  "kind": "table",
+  "family": "usc_had",
+  "route": "table",
+  "url": "https://huggingface.co/datasets/monster-monash/USCActivity/resolve/main/USCActivity_X.npy",
+  "label": "USCActivity_y.npy"
+ },
+ {
+  "name": "unsw_nb15_attack",
+  "kind": "table",
+  "family": "unsw_nb15",
+  "route": "table",
+  "repo": "Mireu-Lab/UNSW-NB15",
+  "label": "attack_cat",
+  "min_count": 2000
+ },
+ {
+  "name": "botswana_hyperspectral",
+  "kind": "table",
+  "family": "eo1_hyperion_botswana",
+  "route": "table",
+  "url": "https://huggingface.co/datasets/danaroth/botswana/resolve/main/Botswana.mat",
+  "label": "Botswana_gt.mat (0 = unlabelled, dropped)"
+ },
+ {
+  "name": "mineral_species",
+  "kind": "image",
+  "family": "mineralimage5k",
+  "route": "hf_image",
+  "repo": "Nech-C/mineralimage5K-98",
+  "label": "name",
+  "image": "image",
+  "keep": [
+   "quartz",
+   "topaz",
+   "chalcedony",
+   "cassiterite",
+   "hematite",
+   "magnetite",
+   "beryl",
+   "silver",
+   "gold",
+   "corundum",
+   "microcline",
+   "diopside"
+  ]
+ },
+ {
+  "name": "pavement_surfaces",
+  "kind": "image",
+  "family": "deep_pavements",
+  "route": "hf_image",
+  "repo": "kauevestena/deep_pavements_surface_patches",
+  "split": "train",
+  "label": "label"
+ },
+ {
+  "name": "malaysian_fish",
+  "kind": "image",
+  "family": "turbid_fish_my",
+  "route": "hf_image",
+  "repo": "mieraehh/5_Malaysian_Fish_Species_in_Turbid_Water",
+  "split": "train",
+  "label": "label"
+ },
+ {
+  "name": "cottonweed15",
+  "kind": "image",
+  "family": "agml_cottonweed15",
+  "route": "hf_image",
+  "repo": "Project-AgML/CottonWeedID15_classification",
+  "split": "train",
+  "label": "label",
+  "min_count": 200
+ },
+ {
+  "name": "bd_herbal_plants",
+  "kind": "image",
+  "family": "agml_bd_herbal",
+  "route": "hf_image",
+  "repo": "Project-AgML/BDHerbalPlants_variety_classification",
+  "config": "raw",
+  "split": "train",
+  "label": "label"
+ },
+ {
+  "name": "water_hyacinth",
+  "kind": "image",
+  "family": "agml_water_hyacinth",
+  "route": "hf_image",
+  "repo": "Project-AgML/WaterHyacinth_variety_classification",
+  "config": "raw",
+  "split": "train",
+  "label": "label"
+ },
+ {
+  "name": "recipe_dish_type",
+  "kind": "text",
+  "family": "edamam_recipes",
+  "route": "hf_text",
+  "repo": "datahiveai/recipes-with-nutrition",
+  "split": "train",
+  "text": "recipe_name",
+  "label": "dish_type",
+  "keep": [
+   "[\"main course\"]",
+   "[\"desserts\"]",
+   "[\"salad\"]",
+   "[\"condiments and sauces\"]",
+   "[\"starter\"]",
+   "[\"soup\"]",
+   "[\"drinks\"]",
+   "[\"biscuits and cookies\"]",
+   "[\"bread\"]",
+   "[\"alcohol cocktail\"]",
+   "[\"sandwiches\"]"
+  ]
+ },
+ {
+  "name": "opentrivia_category",
+  "kind": "text",
+  "family": "opentriviaqa",
+  "route": "hf_text",
+  "repo": "kth8/OpenTriviaQA",
+  "split": "train",
+  "text": "question",
+  "label": "category",
+  "keep": [
+   "music",
+   "television",
+   "movies",
+   "sports",
+   "science-technology",
+   "history",
+   "animals",
+   "literature",
+   "hobbies",
+   "geography",
+   "religion-faith",
+   "video-games"
+  ]
+ },
+ {
+  "name": "nhtsa_component",
+  "kind": "text",
+  "family": "nhtsa_odi",
+  "route": "hf_text",
+  "repo": "vic35get/nhtsa_complaints_dataset",
+  "split": "train",
+  "text": "summary",
+  "label": "label",
+  "drop": [
+   "OTHER"
+  ]
+ },
+ {
+  "name": "icd10_chapter",
+  "kind": "text",
+  "family": "icd10cm",
+  "route": "hf_text",
+  "repo": "TachyHealth/International_Classification_Diseases_Clinical_Modification_icd10cm_order_April_2024",
+  "split": "train",
+  "text": "Long Description",
+  "label": "Code",
+  "merge_prefix": [
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "J",
+   "K",
+   "L",
+   "M",
+   "N",
+   "O",
+   "Q"
+  ],
+  "keep": [
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "J",
+   "K",
+   "L",
+   "M",
+   "N",
+   "O",
+   "Q"
+  ]
+ },
+ {
+  "name": "resume_category",
+  "kind": "text",
+  "family": "livecareer_resumes",
+  "route": "hf_text",
+  "repo": "opensporks/resumes",
+  "split": "train",
+  "text": "Resume_str",
+  "label": "Category",
+  "min_count": 100
+ },
+ {
+  "name": "fndds_food_group",
+  "kind": "table",
+  "family": "usda_fndds",
+  "route": "table",
+  "repo": "hootan09/Food-Composition",
+  "label": "first digit of 'Nutrient Data Bank Number'",
+  "min_count": 150
+ },
+ {
+  "name": "cic_ids2017_attack",
+  "kind": "table",
+  "family": "cic_unb",
+  "route": "table",
+  "repo": "bvsam/cic-ids-2017",
+  "config": "machine_learning",
+  "split": "train",
+  "label": "Label",
+  "min_count": 5000
+ },
+ {
+  "name": "fermi_4fgl_class",
+  "kind": "table",
+  "family": "fermi_lat",
+  "route": "table",
+  "repo": "juliensimon/fermi-4fgl-dr4",
+  "split": "train",
+  "label": "source_class (lower-cased; drop '', unk, spp)",
+  "min_count": 100
+ },
+ {
+  "name": "hipparcos_spectral_class",
+  "kind": "table",
+  "family": "hipparcos_esa",
+  "route": "table",
+  "repo": "juliensimon/hipparcos-catalog",
+  "split": "train",
+  "label": "first letter of spectral_type",
+  "min_count": 1000
+ },
+ {
+  "name": "hyrank_dioni",
+  "kind": "table",
+  "family": "hyrank_ntua",
+  "route": "table",
+  "url": "https://huggingface.co/datasets/danaroth/hyrank/resolve/main/TrainingSet/Dioni.tif",
+  "label": "TrainingSet/Dioni_GT.tif (0 = unlabelled, dropped)"
+ },
+ {
+  "name": "jpl_sbdb_orbit_class",
+  "kind": "table",
+  "family": "jpl_sbdb",
+  "route": "table",
+  "repo": "juliensimon/jpl-small-body-database",
+  "split": "train",
+  "label": "orbit_class",
+  "min_count": 3000
+ }
+]
