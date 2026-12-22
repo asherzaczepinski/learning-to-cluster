@@ -1,0 +1,246 @@
+1
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+2
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+3
+30
+31
+32
+33
+4
+5
+6
+7
+8
+9
+afhq
+agnews
+airbus_wind_turbines
+airbus_wind_turbines  (family airbus_turbines)
+alzheimer_mri
+alzheimer_mri  (family alzheimer_mri_kaggle)
+animals10
+arem_activity
+arem_activity  (family arem)
+arxiv11
+asirra_cats_dogs  (family asirra)
+atis_intent
+atis_intent  (family atis)
+avila
+bbcnews
+bdd100k_scene  (family bdd100k)
+beans
+biorxiv_subject
+biorxiv_subject  (family openrxiv)
+bitext_support
+bloodmnist
+brain_tumor_mri
+caltech101
+canadian_cropland  (family canadian_cropland)
+ccmt_crop_pest
+ccmt_crop_pest  (family ccmt_ghana)
+cellbench3
+cellbench5
+cerrado_scenes  (family brazil_ufmg_scenes)
+cfpb_complaint_product  (family cfpb)
+chest_xray
+cifar10
+cifar100_20
+clothing_review_department
+clothing_review_department  (family womens_clothing)
+cnmc_leukemia
+cnmc_leukemia  (family cnmc_2019)
+cnn_news_category  (family cnn)
+code_language
+coil100
+coil20
+competition_math_type
+competition_math_type  (family hendrycks_math)
+corn_leaf_disease  (family plantvillage)
+cretan_pollen
+cretan_pollen  (family cretan_pollen)
+crowdsourced_landcover  (family crowdsourced_mapping)
+dbpedia
+deepweeds
+djinni_job_category
+djinni_job_category  (family djinni)
+drug_review_condition  (family drugs_com)
+elderly_rfid_activity  (family adelaide_rfid)
+emg_gestures  (family emg_lobov)
+emotion
+esc50
+eurosat
+fan_accelerometer  (family fan_accel)
+fashion_master
+flowers102
+fmd_materials
+food101
+forest_fires_dz
+forest_type
+fresh_rotten_fruit  (family agml_fresh_rotten)
+fruitnet
+fruitnet  (family fruitnet)
+galaxy10_decals
+gas_home_activity
+gas_home_activity  (family ucsd_gas_sensors)
+gtsrb
+guardian_section
+guardian_section  (family guardian)
+har
+hcv
+headqa_category  (family headqa)
+hhar_activity  (family hhar)
+hm_product_group  (family hm_products)
+horses_humans
+htru2_pulsars  (family htru2)
+humaid_category
+humaid_category  (family humaid)
+human_action_images
+human_action_images  (family har_images_kaggle)
+hurricane_damage  (family hurricane_harvey)
+imagenette
+imagewoof
+imdb
+intel_scenes
+isiis_plankton  (family isiis_plankton)
+isolet
+kather2016
+kidney_ct  (family kidney_ct_kaggle)
+kmnist
+koh2016
+kolodziejczyk
+kth_tips
+kumar2014
+kvasir_v2
+land_mines
+language_id
+large_scale_fish
+large_scale_fish  (family izmir_fish)
+lc25000
+levine13
+levine32_H1
+libras
+malaria_cells  (family nih_malaria)
+manitoba_weeds  (family manitoba_weeds)
+massive_scenario
+mathqa_category  (family mathqa)
+medical_abstracts
+medmcqa_subject  (family medmcqa)
+medquad_question_type
+medquad_question_type  (family medquad)
+medrxiv_subject  (family openrxiv)
+mh_weed16
+mh_weed16  (family mh_weed16)
+mhealth_activity  (family mhealth)
+mice_protein
+mmlu_pro_category  (family mmlu)
+mocap_hand_postures
+mocap_hand_postures  (family mocap_hand)
+mtop_domain
+name
+nasc_tg2
+nasc_tg2  (family nasc_tg2)
+nbaiot_traffic  (family nbaiot)
+news_aggregator_uci
+news_aggregator_uci  (family uci_news_aggregator)
+newsgroups20
+nigeria_news
+nsf_directorate
+nsf_directorate  (family nsf_awards)
+optdigits
+pacs_art_cartoon
+paddy_disease  (family paddy_doctor)
+pamap2_activity
+pamap2_activity  (family pamap2)
+patch_camelyon  (family camelyon)
+patent_cpc
+pathmnist
+pavia_university
+pendigits
+person_localization
+person_localization  (family jsi_localization)
+pets
+plant_seedlings_aarhus  (family aarhus_seedlings)
+play_store_genre
+play_store_genre  (family gp_apps)
+pubmed_rct
+qanta_category  (family qanta)
+raisin
+reddit
+reuters_r8
+rice
+rice_leaf_disease
+rice_leaf_disease  (family agml_rice_leaf)
+rock_paper_scissors
+room_occupancy
+rosetta_code_language  (family rosetta_code)
+rs_c11  (family rs_c11)
+rsi_cb256  (family csu_rsi_cb)
+rsscn7
+rt_iot
+rvl_cdip
+rvl_cdip  (family iit_cdip)
+samusik01
+sat6
+sat6  (family deepsat)
+scene15
+scienceqa_topic  (family scienceqa)
+scotus_issue
+sdss
+searchsnippets
+ships_in_satellite  (family planet_ships)
+siri_whu
+smallnorb
+smallnorb  (family norb)
+sorghum_weeds  (family agml_sorghum_weed)
+soybean_insects  (family agml_soybean_insect)
+stackexchange
+stackoverflow
+stl10
+student_question_subject  (family student_questions)
+svhn
+tf_flowers
+trashnet
+trec
+tweet_topic
+twitter_financial_topic  (family twitter_fin_topic)
+ucr_ecg5000  (family bidmc_ecg)
+ucr_electric_devices  (family uk_household_power)
+ucr_insect_wingbeat  (family ucr_keogh_lab)
+ucr_medical_images  (family ucr_medical_images)
+ucr_mixed_shapes  (family ucr_keogh_lab)
+ucr_starlight  (family starlight)
+ucr_swedish_leaf  (family swedish_leaf)
+ucr_symbols  (family ucr_keogh_lab)
+ucr_uwave_gestures  (family uwave)
+uji_indoor_building
+uji_indoor_building  (family ujiindoorloc)
+urban_land_cover
+usps
+ustc_smoke_rs  (family ustc_smokers)
+vegetables_bd  (family agml_vegetable_bd)
+whu_rs19
+wine_variety
+wine_variety  (family wine_enthusiast)
+wireless_indoor
+wisdm
+yahoo
+zhengmix4eq
