@@ -709,3 +709,9 @@ final8/ (data list 8aed393, plan 4c0738f, data frozen 777df02; all before any mo
 - First pre-registered test in eight where a learned method beats GMM on fresh real data. Deviations: 6 tables lost
   to the (since fixed) leak check, 2 MedMNIST sets unobtainable (Zenodo 403), all in final8/DEVIATIONS.md.
 Cost of test 8 incl. prep and failed boxes ~$1.40; credit $12.37; no boxes running.
+
+## Dec 21 ~21:25: picker v4 passes its gate (picker4/results/cv4.md)
+Leave-family-out CV, 106 held-out whole real sets: v4 (11 options, ~6,900 practice problems incl. 27 new sets x 3
+embeddings) 0.419 vs GMM 0.347 (+0.072 [+0.044, +0.100]) vs v2 recipe 0.379 (v4 - A +0.040 [+0.022, +0.056]).
+The gain comes from the six new options (Leiden, spectral, k-means, Ward, UMAP+HDBSCAN, UMAP+GMM); more data alone
++0.009 (n.s.). Learning curve flat after 50% of families. Next: pre-registered test 9 on the frozen test-9 half.

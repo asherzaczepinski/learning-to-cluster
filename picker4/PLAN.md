@@ -115,3 +115,18 @@ Fixed by rule, not case by case:
    families dealt to practice stay reserved (never test data later).
 Result: 84 candidates (35 image in 35 families, 26 text in 25, 23 tables in 21). split.py deals families as written in
 section 1 (test 9: 14 image, 12 text, 6 table; reserves 4 / 3 / 4); practice gets 17 image + 10 text families.
+
+## Result (Dec 21 ~21:25, results/cv4.md): GATE PASS, C adopted for test 9
+Box 1 (embeddings, $1.31): 27 practice sets x 3 embeddings, no failures. Box 2 (practice run + training, $0.43):
+6,908 problems (one-group problems skipped by rule), 2,706 families; 106 whole real sets scored (held out by family).
+| Version | whole real | vs GMM | vs A |
+|---|---:|---:|---:|
+| A (v2 recipe) | 0.379 | +0.032 [+0.012, +0.054] | |
+| B (5 options, v4 data) | 0.388 | +0.041 [+0.019, +0.064] | +0.009 [-0.002, +0.021] |
+| **C (11 options, v4 data)** | **0.419** | **+0.072 [+0.044, +0.100]** | **+0.040 [+0.022, +0.056]** |
+GMM alone 0.347; perfect pick among 5 options 0.430, among 11 0.491; all three keep shapes at 0.91 (GMM 0.61).
+**Adoption rule: C (better of B and C, passes, beats A). Test 9 uses picker_v4.joblib (11 options).**
+Reading: more data alone helped a little (B - A +0.009, n.s.); the six new options helped clearly (C - A +0.040).
+Learning curve for C: 25% of families 0.406, 50% 0.423, 100% 0.419: flat after half the data, so a bigger practice
+set or a neural picker is not the next lever. Worst loss grew (-0.470 vs -0.392): more options, bigger possible misses.
+Development evidence only (CV on spent data); the claim needs test 9.
