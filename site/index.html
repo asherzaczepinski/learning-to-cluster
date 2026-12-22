@@ -32,6 +32,12 @@
   .verdict p { font-size: 15.5px; color: var(--ink2); margin: 0; }
   .yes { color: var(--mint); } .no { color: var(--rose); } .maybe { color: var(--amber); }
 
+  .paper-card { display: block; margin: 26px 0 4px; padding: 18px 22px; border-radius: 18px; text-decoration: none; color: var(--ink);
+    background: linear-gradient(135deg, #f3f6fb, #eef0ff); border: 1px solid var(--rule); max-width: 860px; transition: transform .15s, box-shadow .15s; }
+  .paper-card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(47,111,235,.14); }
+  .paper-card .pc-tag { display: block; font-size: 13px; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; color: var(--blue); }
+  .paper-card b { display: block; font-family: var(--display); font-size: clamp(21px, 2.4vw, 27px); letter-spacing: -0.02em; line-height: 1.15; margin: 6px 0; }
+  .paper-card .pc-sub { display: block; font-size: 15.5px; color: var(--ink2); }
   section { padding: 56px 0 8px; }
   section > h2 { font-size: clamp(32px, 4.2vw, 48px); margin-bottom: 10px; }
   .lede { color: var(--ink2); max-width: 760px; font-size: 18px; }
@@ -157,6 +163,11 @@
   <header class="hero">
     <h1>Learning to Cluster</h1>
     <p class="sub">Can a transformer learn what a cluster <em>is</em>, just by seeing millions of made-up examples? A look at the idea from your ChatGPT chat: what's been done, how it works, and a model trained on this Mac that you can poke below.</p>
+    <a class="paper-card" href="/paper.pdf">
+      <span class="pc-tag">The paper &middot; updated Dec 21 &middot; 25 pages (PDF)</span>
+      <b>Learning What a Cluster Is: Eight Pre-Registered Evaluations of Amortized Clustering and of Picking One Method per Dataset</b>
+      <span class="pc-sub">Asher Zaczepinski. New in this version: test 7 (blending five methods ties GMM) and test 8 (your hard picker beats GMM on 29 fresh real datasets and beats ClustRecNet).</span>
+    </a>
     <p class="sub" style="margin-top:14px"><a href="/compare.html" style="font-weight:750">New: your picker vs the field, every dataset visualised (test 8)</a></p>
     <p class="sub" style="margin-top:6px"><a href="/map.html" style="font-weight:750">Map of every attempt: scores, the tree of ideas, and next steps</a></p>
     <div class="verdict">
@@ -202,7 +213,7 @@
 
   <section id="away" class="away">
     <h2>Where the project stands</h2>
-    <p class="lede"><a href="/paper.pdf" style="font-weight:750">Read the paper (PDF)</a>: <em>Learning What a Cluster Is: Three Pre-Registered Evaluations of an Amortized Clusterer with a Definition Switch</em>.</p>
+    <p class="lede"><a href="/paper.pdf" style="font-weight:750">Read the paper (PDF)</a>: <em>Learning What a Cluster Is: Eight Pre-Registered Evaluations of Amortized Clustering and of Picking One Method per Dataset</em>.</p>
     <p class="lede" id="away-updated">Updated Dec 20, early afternoon (see the Idea lab below for the night&rsquo;s experiments). Details: <code>final3/RESULTS.md</code>, <code>RESEARCH_LOG.md</code>, <code>NEXT_STEPS.md</code>.</p>
     <div class="tbl-scroll"><table>
       <thead><tr><th>Test (plan committed before any run)</th><th>Data</th><th>Result</th></tr></thead>
