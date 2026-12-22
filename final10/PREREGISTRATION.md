@@ -69,3 +69,19 @@ and FROZEN_SHA256.txt are committed and pushed from the Mac; only then the run i
 checksums (data, pickers, checkpoints), smoke run on 2 DEV datasets, final10/run10.py run, analyze. Nothing is tuned
 after the data are downloaded. Loaders for the frozen sets may be written and checked against file listings before
 the box starts (no model, no labels used to choose anything).
+
+## Amendment 1 (Dec 22, after the pre-registration commit e86ed56 and BEFORE any test-10 download or model run)
+Added so the test answers the questions a reviewer asks first. **All secondary: no claim depends on them, H1-H5 and
+the claim rule are unchanged.**
+- **Choosing by an internal index instead of the picker** (the standard label-free way to choose among clusterings),
+  among the same 11 options on the same samples, one choice per sample, from the clues every picker already sees
+  (picker4/pick4.blocks): pick by **silhouette** (highest), **Calinski-Harabasz** (highest), **Davies-Bouldin**
+  (lowest), **stability** (highest mean ARI with the 3 resamples), **agreement** (highest mean ARI with the other
+  10 answers). An answer with one group is never chosen by an index. Reported: each one's mean ARI and v5 minus it
+  with a 95% interval, real and shapes (final10/run10.py INDEX_PICKERS, index_picks).
+- **AMI** (adjusted mutual information) as a second score next to ARI, for v5, v4, GMM, Leiden, the index pickers
+  and the perfect pick; H1 and H3 recomputed with AMI (reported, not tested).
+- **Wilcoxon signed-rank p-value** next to every bootstrap interval for H1-H5 (the bootstrap still decides).
+- **Cost:** CPU-seconds per sample to run all 11 options.
+- After test 10 (exploratory, separate, not part of this test): ML2DAC (AutoML for clustering, Treder-Tschechlov et
+  al. 2023) on the same samples if it installs, reported as exploratory.

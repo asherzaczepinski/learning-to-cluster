@@ -41,6 +41,31 @@ def datasets(smoke=False):
     return out
 
 
+# Amendment 1 (PREREGISTRATION.md, before any test-10 download): label-free "pick by an internal index" baselines,
+# the standard way to choose among clusterings without labels. Read from the same clues the pickers see (pick4.blocks:
+# B columns 3 silhouette, 6 mean stability over resamples, 9 log Calinski-Harabasz, 10 Davies-Bouldin; PA agreement).
+# An answer with ONE group cannot be scored by these indices and is never picked by them (it would win stability).
+INDEX_PICKERS = ("pick by silhouette", "pick by Calinski-Harabasz", "pick by Davies-Bouldin", "pick by stability",
+                 "pick by agreement")
+
+
+def index_picks(B, PA):
+    one = B[:, 0] <= 1e-9                                   # log(groups) == 0 -> one group
+    bad = np.where(one, -np.inf, 0.0)
+    return {"pick by silhouette": int(np.argmax(B[:, 3] + bad)),
+            "pick by Calinski-Harabasz": int(np.argmax(B[:, 9] + bad)),
+            "pick by Davies-Bouldin": int(np.argmin(B[:, 10] - bad)),
+            "pick by stability": int(np.argmax(B[:, 6] + bad)),
+            "pick by agreement": int(np.argmax(PA.sum(1) - 1 + bad))}
+
+
+def ami(y, lab):
+    from sklearn.metrics import adjusted_mutual_info_score
+
+    k = y >= 0
+    return float(adjusted_mutual_info_score(y[k], np.asarray(lab)[k]))
+
+
 def run(smoke=False):
     import joblib
 
@@ -75,7 +100,7 @@ def run(smoke=False):
     pool = Pool(max(2, (os.cpu_count() or 4) - 2), initializer=pick4.warm)   # before CUDA
     gpu = pick.GPU()
     METHODS = ["PICKER v5", "GMM + BIC", "alone: LEIDEN", "PICKER v4", "ClustRecNet", "TabClustPFN"] + [
-        f"alone: {o}" for o in pick4.OPTIONS if o not in ("GMM", "LEIDEN")]
+        f"alone: {o}" for o in pick4.OPTIONS if o not in ("GMM", "LEIDEN")] + list(INDEX_PICKERS)
     res, t0 = {}, time.time()
     for name, x, y, grp in data:
         its = [it for it in items if it[0] == name]
@@ -84,7 +109,7 @@ def run(smoke=False):
         dec = pool.map(pick.decode_job, [j for jobs, _ in g for j in jobs], chunksize=1)
         c = cpu.get()
         rec = {m: [] for m in METHODS + ["perfect pick"]}
-        picks4, rows, scs = [], [], []
+        picks4, rows, scs, amis, secs, ipk = [], [], [], [], [], []
         for i, ((_, seed, _, _, xs), (_, st), (cf, cs, fgs, ok, sec)) in enumerate(zip(its, g, c)):
             d8 = dec[8 * i:8 * i + 8]
             full = {**cf, "SHAPES": d8[0], "GRAPH": d8[4]}
@@ -94,8 +119,14 @@ def run(smoke=False):
             F4 = pick4.assemble(D[None], B[None], PA[None], opts)
             ch4 = V4["options"][int(np.argmax([m.predict(F4)[0] for m in V4["models"]]))]
             picks4.append(ch4)
-            sc = {o: ari(y, spread(x, xs, full[o])) for o in pick4.OPTIONS}
-            scs.append(sc)
+            lab = {o: spread(x, xs, full[o]) for o in pick4.OPTIONS}
+            sc = {o: ari(y, lab[o]) for o in pick4.OPTIONS}
+            am = {o: ami(y, lab[o]) for o in pick4.OPTIONS}     # Amendment 1: AMI as a second score (secondary)
+            scs.append(sc), amis.append(am), secs.append(float(sum(sec.values())))
+            ip = {k: pick4.OPTIONS[j] for k, j in index_picks(B, PA).items()}
+            ipk.append(ip)
+            for k, o in ip.items():
+                rec[k].append(sc[o])
             rec["PICKER v4"].append(sc[ch4])
             rec["GMM + BIC"].append(sc["GMM"])
             for o in pick4.OPTIONS[1:]:
@@ -108,9 +139,14 @@ def run(smoke=False):
                     rec[label].append(ari(y, spread(x, xs[:u], e[f"{k}|lab"][:u])))
         ch5 = pick5.OPTIONS[pick5.pick_vote(rows)]                           # ONE pick for the dataset (PLAN.md 1, V3)
         rec["PICKER v5"] = [sc[ch5] for sc in scs]
+        AM = {"PICKER v5": [a[ch5] for a in amis], "PICKER v4": [a[o] for a, o in zip(amis, picks4)],
+              "GMM + BIC": [a["GMM"] for a in amis], "alone: LEIDEN": [a["LEIDEN"] for a in amis],
+              "perfect pick (AMI)": [max(a.values()) for a in amis]}
+        AM.update({k: [a[p[k]] for a, p in zip(amis, ipk)] for k in INDEX_PICKERS})
         res[name] = {m: (float(np.mean(v)) if v else None) for m, v in rec.items()}
         res[name].update({"group": grp, "n": int(len(x)), "true groups": int(len(set(y[y >= 0].tolist()))), "pick v5": ch5,
-                          "picks v4": picks4, "fails": sorted({k for s in c for k, v in s[3].items() if not v}),
+                          "picks v4": picks4, "AMI": {k: float(np.mean(v)) for k, v in AM.items()},
+                          "index picks": ipk, "CPU seconds per sample (all 11 options)": float(np.mean(secs)), "fails": sorted({k for s in c for k, v in s[3].items() if not v}),
                           "ClustRecNet algos": [str(ext["ClustRecNet"][f"{key[name, s]}|algo"]) for s in SEEDS] if ext["ClustRecNet"] else []})
         print(f"{time.time() - t0:6.0f}s {name:<26} {grp:<9} v5 {ch5:<13} "
               + "  ".join(f"{m}: {res[name][m]:.3f}" for m in METHODS[:6] if res[name][m] is not None), flush=True)
@@ -127,7 +163,8 @@ def verdict(lo, hi):
     return "**better**" if lo > 0 else ("**worse**" if hi < 0 else "not significant")
 
 
-META = ("group", "n", "true groups", "pick v5", "picks v4", "fails", "ClustRecNet algos")
+META = ("group", "n", "true groups", "pick v5", "picks v4", "fails", "ClustRecNet algos", "AMI", "index picks",
+        "CPU seconds per sample (all 11 options)")
 
 
 def analyze():
@@ -140,8 +177,11 @@ def analyze():
     for h, grp, b in H:
         d = np.array([v["PICKER v5"] - v[b] for v in grp.values() if v[b] is not None])
         m, lo, hi = boot(d, rb)
+        from scipy.stats import wilcoxon
+
+        p = float(wilcoxon(d).pvalue) if np.any(d != 0) else 1.0   # Amendment 1: reported next to the bootstrap, decides nothing
         res[h] = {"diff": m, "lo": lo, "hi": hi, "verdict": verdict(lo, hi), "n": int(len(d)),
-                  "wins": int((d > 0.005).sum()), "losses": int((d < -0.005).sum())}
+                  "wins": int((d > 0.005).sum()), "losses": int((d < -0.005).sum()), "wilcoxon_p": p}
     res["H4"] = {**res["H1"], "verdict": "**not worse**" if res["H1"]["lo"] > -MARGIN else "not shown"}
     if res["H1"]["lo"] > 0 and res["H2"]["lo"] > 0:
         claim = "Picker v5 beats the Gaussian mixture on fresh real data with 2-20 groups and on shapes (H1, H2)."
@@ -155,13 +195,13 @@ def analyze():
     fmt = lambda r: f"{r['diff']:+.3f} [{r['lo']:+.3f}, {r['hi']:+.3f}]"  # noqa: E731
     L = ["# Test 10 results (plan in PREREGISTRATION.md, committed and pushed before any test-10 download)", "",
          f"{len(real)} fresh real datasets, {len(syn)} fresh synthetic shape datasets; ARI on all points, mean of 3 samples of 800.", "",
-         "| | Question | Picker v5 | Other | Difference [95% CI] | wins / losses | Verdict |", "|---|---|---:|---:|---:|---|---|"]
+         "| | Question | Picker v5 | Other | Difference [95% CI] | wins / losses | Wilcoxon p | Verdict |", "|---|---|---:|---:|---:|---|---:|---|"]
     for h, grp, b in H:
         q = {"H1": "better than GMM on real data", "H2": "better than GMM on fresh shapes",
              "H3": "better than Leiden alone on real data", "H5": "better than picker v4 on real data (secondary)"}[h]
         L.append(f"| {h} | {q} | {mean(grp, 'PICKER v5'):.3f} | {mean(grp, b):.3f} | {fmt(res[h])} | "
-                 f"{res[h]['wins']} / {res[h]['losses']} | {res[h]['verdict']} |")
-    L += [f"| H4 | not worse than GMM on real data (margin {MARGIN}) | | | {fmt(res['H1'])} | | {res['H4']['verdict']} |",
+                 f"{res[h]['wins']} / {res[h]['losses']} | {res[h]['wilcoxon_p']:.3g} | {res[h]['verdict']} |")
+    L += [f"| H4 | not worse than GMM on real data (margin {MARGIN}) | | | {fmt(res['H1'])} | | | {res['H4']['verdict']} |",
           "", f"**{claim}**", "", "## Every method (secondary)", "", "| Method | Real | Shapes |", "|---|---:|---:|"]
     for m in next(iter(raw.values())):
         if m in META:
@@ -170,6 +210,30 @@ def analyze():
             L.append(f"| {m} | {mean(real, m):.3f} | {mean(syn, m):.3f} |")
         except Exception:  # noqa: BLE001
             L.append(f"| {m} | - | - |")
+    # Amendment 1 (secondary, decides nothing): v5 vs picking by an internal index; AMI; time
+    L += ["", "## Picker v5 vs choosing by an internal index (secondary; Amendment 1)", "",
+          "| Label-free way to choose among the 11 options | Real | v5 - it, real [95% CI] | Shapes | v5 - it, shapes [95% CI] |",
+          "|---|---:|---:|---:|---:|"]
+    sec = {}
+    for k in INDEX_PICKERS:
+        dr = np.array([v["PICKER v5"] - v[k] for v in real.values()])
+        ds = np.array([v["PICKER v5"] - v[k] for v in syn.values()])
+        r_, s_ = boot(dr, rb), boot(ds, rb)
+        sec[k] = {"real": r_, "shapes": s_}
+        L.append(f"| {k} | {mean(real, k):.3f} | {r_[0]:+.3f} [{r_[1]:+.3f}, {r_[2]:+.3f}] | {mean(syn, k):.3f} | "
+                 f"{s_[0]:+.3f} [{s_[1]:+.3f}, {s_[2]:+.3f}] |")
+    am = lambda grp, m: np.mean([v["AMI"][m] for v in grp.values()])  # noqa: E731
+    L += ["", "## Same comparison scored by AMI instead of ARI (secondary; Amendment 1)", "",
+          "| Method | Real (AMI) | Shapes (AMI) |", "|---|---:|---:|"]
+    L += [f"| {m} | {am(real, m):.3f} | {am(syn, m):.3f} |" for m in next(iter(raw.values()))["AMI"]]
+    for h, b in (("H1 by AMI", "GMM + BIC"), ("H3 by AMI", "alone: LEIDEN")):
+        d = np.array([v["AMI"]["PICKER v5"] - v["AMI"][b] for v in real.values()])
+        sec[h] = boot(d, rb)
+        L.append(f"\n{h}: v5 - {b} = {sec[h][0]:+.3f} [{sec[h][1]:+.3f}, {sec[h][2]:+.3f}] (real data)")
+    t = np.array([v["CPU seconds per sample (all 11 options)"] for v in raw.values()])
+    L += ["", f"Cost: running all 11 options takes {np.median(t):.0f} CPU-seconds per 800-point sample (median; max "
+          f"{t.max():.0f}), plus the shape model on the GPU; the picker itself adds well under a second."]
+    res["secondary"] = sec
     L += ["", "## Real datasets (ARI)", "", "| Dataset | n | groups | v5 | v5 pick | v4 | v4 picks | Leiden | GMM + BIC | perfect |",
           "|---|---:|---:|---:|---|---:|---|---:|---:|---:|"]
     for n, v in real.items():
