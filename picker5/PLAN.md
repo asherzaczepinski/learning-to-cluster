@@ -81,3 +81,21 @@ If v4 is kept by the gate, test 10 runs v4 with the same hypotheses (H5 dropped)
 1. picker5/pick5.py (train5 = V0-V4 + gate) and final10/CANDIDATES.md + order (Mac, free; commit + push).
 2. One CPU box: upload practice4.npz (25 MB), run train5 (~15 min, ~$0.10-0.20). Adoption written here.
 3. final10/PREREGISTRATION.md, commit + push; then prep + test 10 on a GPU box (~$3-4 with retries).
+
+## Result (Dec 22 ~09:18, results/cv5.md): GATE PASS, V3 pairwise + vote adopted for test 10
+One box (32-core RTX 4060 Ti, Utah, $0.11; a first box never started and was deleted at $0). V0 reproduced cv4
+exactly (0.419), so the folds and code match v4's.
+| Version | whole real | vs V0 | vs LEIDEN alone | shapes |
+|---|---:|---:|---:|---:|
+| V0 (v4 as is) | 0.419 | | +0.032 [+0.008, +0.062] | 0.910 |
+| V1 vote | 0.423 | +0.004 [-0.001, +0.010] | +0.036 [+0.012, +0.065] | 0.910 |
+| V2 shared + vote | 0.426 | +0.007 [-0.006, +0.018] | +0.039 [+0.013, +0.069] | 0.908 |
+| **V3 pairwise + vote** | **0.428** | **+0.009 [+0.001, +0.018]** | **+0.041 [+0.016, +0.071]** | **0.911** |
+| V4 blend + vote | 0.425 | +0.007 [+0.001, +0.012] | +0.039 [+0.014, +0.068] | 0.911 |
+LEIDEN alone 0.387, GMM 0.347, perfect pick 0.491. **Adoption rule: V3 (best mean, beats V0, interval vs LEIDEN above
+0, shapes not lower). Test 10 uses results/picker_v5.joblib** (103 MB, too big for GitHub: kept on the Mac, sha256
+13ddc52fed580235f3a01c34f1f1d9fd1a6b814889f2d7df7e058636295f5a89).
+Honest reading: the gain over v4 is small (+0.009). v4's pick changed between a dataset's 3 samples on 75% of the
+whole real sets; the vote removes that, but it moved the mean only +0.004. **And V0 (v4) already beat Leiden in this
+CV (+0.032) yet tied it on test 9's fresh data**, so the CV bar against Leiden is weak evidence: test 10 is the real
+question.

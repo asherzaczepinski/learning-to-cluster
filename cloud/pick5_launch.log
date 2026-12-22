@@ -1,0 +1,32 @@
+[08:34:40] cheapest match: RTX_A4000, 36 CPU cores, $0.138/hr, Estonia,_EE (offer 52396039). Credit $6.66.
+[08:34:40] expected run (75 min estimate) => about $0.17; hard cap 1 h => at most $0.14
+[08:34:41] rented instance 67339282
+[08:50:21] box never came up (created)
+[08:50:27] instance 67339282 deleted (verified gone)
+[08:50:48] cheapest match: RTX_4060_Ti, 32 CPU cores, $0.202/hr, Utah,_US (offer 49992670). Credit $6.66.
+[08:50:48] expected run (75 min estimate) => about $0.25; hard cap 1 h => at most $0.2
+[08:50:49] rented instance 67341384
+[08:51:33] ssh ok (136.36.139.116:18558)
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+/usr/bin/rsync
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+[09:00:53] code copied
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+NVIDIA GeForce RTX 4060 Ti
+128
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+[09:18:43] experiments started; polling
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+Welcome to vast.ai. If authentication fails, try again after a few seconds, and double check your ssh key.
+Have fun!
+[09:19:04] pulled + verified picker5/results5.tgz
+[09:19:06] results pulled
+[09:19:13] instance 67341384 deleted (verified gone)

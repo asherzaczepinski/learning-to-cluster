@@ -28,3 +28,5 @@ picker4/practice/*/
 picker4/practice.tgz
 picker4/results4.tgz
 picker4/results/*.npz
+picker5/results/*.joblib
+picker5/results5.tgz
