@@ -726,3 +726,13 @@ GMM. The picker = the best single method on real data without knowing which in a
 Prep problems (all in DEVIATIONS.md, none touched labels/scores): HF rate limit (429) -> direct file downloads; loader
 bugs rebuilt in place (gas, ccmt, cretan, rvl_cdip, cnmc); bdd100k unobtainable (images missing in repo). Cost: box 1
 $1.31, box 2 $0.43, box 3 $3.93 (download trouble; ran 5.5 h).
+
+## Dec 22 ~09:20: picker v5 gate (picker5/results/cv5.md) and test 10 set up
+Goal: beat Leiden alone, which tied v4 on test 9. v5 = v4's options, clues and practice file, with pairwise models
+(ARI_i - ARI_j for every pair) and ONE vote over a dataset's 3 samples. Leave-family-out CV, v4's folds (V0
+reproduced cv4's 0.419): V3 pairwise + vote 0.428, +0.009 [+0.001, +0.018] over v4, +0.041 [+0.016, +0.071] over
+Leiden alone (0.387). Adopted by the fixed rule. Small gain; v4's pick flipped between samples on 75% of sets, the
+vote fixes that but adds only +0.004. v4 also beat Leiden in CV (+0.032) and tied it on fresh data, so CV is weak
+evidence here. Box $0.11 (a first box never started, $0). Test 10: 54 new candidates + 7 never-run test-9 reserves,
+random order seed 10 (b2086a5), 16 image / 16 text / 8 table + 21 reserves; pre-registration e86ed56 (H3: v5 beats
+Leiden alone). 40 shapes, seeds 10000-10041.
