@@ -29,3 +29,8 @@ had to be fixed on the box this time, and no set was rebuilt.
    clue-group ablations (data clues -0.005 [-0.012, +0.001], internal indices +0.002 [-0.004, +0.007], stability
    -0.002 [-0.008, +0.003]; lines in test10_log.txt). The index-picker CV table and the last two ablations were lost
    (written only at the end). Development data only; test 10's results are complete.
+7. **Exploratory ML2DAC + the rest of the extras (Dec 22 evening, one CPU box, $0.12):** cloud/ml2dac.sh first
+   skipped ML2DAC because final10/data/manifest_synth.json was not uploaded (the rsync filter excluded final10/data;
+   all 81 data files passed). The manifest was uploaded from the Mac and /root/after.sh reran the full checksum (OK)
+   and final10/ml2dac_eval.py unchanged. Result in ML2DAC_EXPLORATORY.md (not pre-registered, decides nothing):
+   ML2DAC 0.144 real / 0.382 shapes vs v5 0.308 / 0.898. extras5 completed all sections (picker5/results/extras5.md).

@@ -750,3 +750,15 @@ Next (Asher): picker v11 = cautious picks + attention picker with a goes-bad hea
 ## Dec 22 ~13:25: picker v11 (Asher's ideas: punish wrong guesses, attention with goes-bad heads) fails its gate
 picker11/results/cv11.md: none of cautious pairwise (-0.003 vs v5), Leiden-anchored (-0.017, worse), attention +
 bad heads (-0.010) beat v5; v5 stays. Practice now includes test 10's 40 sets (1,044 problems).
+
+## Dec 22 evening: ML2DAC (exploratory), clue ablations finished, paper rewritten around the picker
+- ML2DAC (pinned main commit 1e12f84, shipped meta-knowledge, README "paper" preset, 100 trials / 300 s per sample) on
+  test 10's exact 240 samples, run after test 10's results: real 0.144 vs v5 0.308 (-0.164 [-0.221, -0.110], 6 won /
+  33 lost), shapes 0.382 vs 0.898. Chose silhouette on 91/120 real samples; median 18 groups. final10/ML2DAC_EXPLORATORY.md.
+- extras5 (dev CV): index pickers silhouette 0.266, CH 0.377, DB 0.237, stability 0.363, agreement 0.399 vs v5 0.428.
+  Clue ablations: no group matters alone (all |change| <= 0.005, none significant) -> clues are redundant.
+- Box: 16-core Alberta, about 1 h, $0.12 incl. bandwidth (credit $4.89). The first cheap offer vanished ("rent failed").
+- Paper: new title "Picking One Clustering Method per Dataset: Ten Pre-Registered Tests on Data Its Designers Never
+  Saw"; 8-page main text on the picker (4 claims), tests 1-7 + the clusterer in appendices; old version kept as
+  paper/paper_v3_nine_tests.tex. Corrected claim: on shapes the picker MATCHES the shape clusterer alone (0.898 vs
+  0.884); the honest claim is near the top on both real and shapes (mean 0.60 vs best single 0.49).

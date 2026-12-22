@@ -1,0 +1,684 @@
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+data/acm_ccs.npz: OK
+data/bd_herbal_plants.npz: OK
+data/botswana_hyperspectral.npz: OK
+data/ccsn_clouds.npz: OK
+data/cve_cwe_type.npz: OK
+data/damage_social.npz: OK
+data/defungi.npz: OK
+data/domars16k_landforms.npz: OK
+data/fermi_4fgl_class.npz: OK
+data/harth_activity.npz: OK
+data/hipparcos_spectral_class.npz: OK
+data/hurricane_damage.npz: OK
+data/hyrank_dioni.npz: OK
+data/icd10_chapter.npz: OK
+data/ign_france_aerial.npz: OK
+data/jute_pest.npz: OK
+data/malaysian_fish.npz: OK
+data/mhealth_activity.npz: OK
+data/mineral_species.npz: OK
+data/nffa_sem.npz: OK
+data/nhtsa_component.npz: OK
+data/no_robots_category.npz: OK
+data/opentrivia_category.npz: OK
+data/osdg_sdg.npz: OK
+data/osha_event_type.npz: OK
+data/pavement_surfaces.npz: OK
+data/phytoplankton.npz: OK
+data/recipe_dish_type.npz: OK
+data/recycling_ddg.npz: OK
+data/resume_category.npz: OK
+data/selfback_activity.npz: OK
+data/shopify_category.npz: OK
+data/sib200_topic.npz: OK
+data/sorghum_weeds.npz: OK
+data/student_question_subject.npz: OK
+data/synth10000.npz: OK
+data/synth10001.npz: OK
+data/synth10002.npz: OK
+data/synth10004.npz: OK
+data/synth10006.npz: OK
+data/synth10007.npz: OK
+data/synth10008.npz: OK
+data/synth10009.npz: OK
+data/synth10010.npz: OK
+data/synth10011.npz: OK
+data/synth10012.npz: OK
+data/synth10013.npz: OK
+data/synth10014.npz: OK
+data/synth10015.npz: OK
+data/synth10016.npz: OK
+data/synth10017.npz: OK
+data/synth10018.npz: OK
+data/synth10019.npz: OK
+data/synth10020.npz: OK
+data/synth10021.npz: OK
+data/synth10022.npz: OK
+data/synth10023.npz: OK
+data/synth10024.npz: OK
+data/synth10025.npz: OK
+data/synth10026.npz: OK
+data/synth10027.npz: OK
+data/synth10028.npz: OK
+data/synth10029.npz: OK
+data/synth10030.npz: OK
+data/synth10031.npz: OK
+data/synth10032.npz: OK
+data/synth10033.npz: OK
+data/synth10034.npz: OK
+data/synth10035.npz: OK
+data/synth10036.npz: OK
+data/synth10037.npz: OK
+data/synth10038.npz: OK
+data/synth10039.npz: OK
+data/synth10040.npz: OK
+data/synth10041.npz: OK
+data/tiselac_landcover.npz: OK
+data/water_hyacinth.npz: OK
+data/xglue_news_category.npz: OK
+data/yc_industry.npz: OK
+data/youtube_category.npz: OK
+data/manifest.json: OK
+sha256sum: data/manifest_synth.json: No such file or directory
+data/manifest_synth.json: FAILED open or read
+sha256sum: WARNING: 1 listed file could not be read
+baselines/ml2dac/src/ml2dac/data/paper_mkr.json.gz: OK
+ml2dac 1.0.0
+alembic==1.20.1
+cloudpickle==3.1.3
+colorlog==6.12.0
+formulaic==1.2.2
+gower==0.1.2
+hdbscan==0.8.44
+igraph==1.0.0
+interface_meta==2.0.1
+joblib==1.6.0
+Mako==1.4.3
+MarkupSafe==3.0.4
+ml2dac @ file:///root/ltc/baselines/ml2dac
+narwhals==2.31.0
+numpy==2.4.6
+optuna==5.1.0
+packaging==26.4
+pandas==3.1.2
+patsy==1.0.3
+pymfe==0.4.4
+python-dateutil==4.0.0
+PyYAML==6.0.5
+scikit-learn==1.6.1
+scipy==1.17.1
+SQLAlchemy==2.1.10
+statsmodels==0.15.0
+texttable==1.7.6
+threadpoolctl==3.8.0
+tqdm==4.70.2
+typing_extensions==4.16.0
+tzdata==2026.6
+wrapt==2.5.2
+1
+ml2dac exit 1 (sha 1, mkr 0, env 0)
+{
+ "versions": {
+  "python": "3.11.10",
+  "ml2dac": "1.0.0",
+  "scikit-learn": "1.6.1",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "pandas": "3.1.2",
+  "optuna": "5.1.0",
+  "hdbscan": "0.8.44",
+  "pymfe": "0.4.4",
+  "ml2dac commit": "1e12f84eb04184c9bbbc9458bab2de4f56b5c71b",
+  "MKR": "src/ml2dac/data/paper_mkr.json.gz",
+  "MKR sha256": "a9c269013f030d3a762de614fc35a0ad03de2763172d53595c3f5403c7648877"
+ },
+ "preset": {
+  "cvi": "auto",
+  "n_trials": 100,
+  "n_warmstarts": 50,
+  "n_similar": 1,
+  "limit_algorithms": true,
+  "time_limit": 300.0,
+  "max_clusters": "min(200, n // 2)",
+  "optimizer": "optuna",
+  "seed": 0,
+  "normalize": true
+ },
+ "hard_kill_seconds": 900.0,
+ "parallel_jobs": 30,
+ "samples": 240
+}
+    37s s29: agglomerative by silhouette, 200 groups, 100 trials, 35 s [1/240]
+    47s s12: kmeans by cop, 2 groups, 100 trials, 47 s [2/240]
+    50s s6: dbscan by cop, 2 groups, 100 trials, 50 s [3/240]
+    61s s14: birch by silhouette, 7 groups, 100 trials, 61 s [4/240]
+    64s s7: kmeans by cop, 2 groups, 100 trials, 64 s [5/240]
+    66s s10: birch by calinski_harabasz, 11 groups, 100 trials, 65 s [6/240]
+    66s s18: kmeans by cop, 2 groups, 100 trials, 65 s [7/240]
+    74s s27: birch by silhouette, 200 groups, 100 trials, 72 s [8/240]
+    77s s8: spectral by cop, 3 groups, 100 trials, 76 s [9/240]
+    78s s23: agglomerative by silhouette, 13 groups, 100 trials, 77 s [10/240]
+    81s s1: spectral by cop, 2 groups, 100 trials, 81 s [11/240]
+    82s s15: spectral by cop, 3 groups, 100 trials, 82 s [12/240]
+    84s s25: birch by silhouette, 183 groups, 100 trials, 82 s [13/240]
+    84s s24: birch by silhouette, 200 groups, 100 trials, 83 s [14/240]
+    87s s22: agglomerative by silhouette, 13 groups, 100 trials, 87 s [15/240]
+    89s s13: spectral by cop, 3 groups, 100 trials, 89 s [16/240]
+    90s s30: birch by silhouette, 200 groups, 100 trials, 53 s [17/240]
+    91s s28: birch by silhouette, 200 groups, 100 trials, 90 s [18/240]
+    98s s16: birch by silhouette, 200 groups, 100 trials, 97 s [19/240]
+    98s s17: birch by silhouette, 195 groups, 100 trials, 97 s [20/240]
+    99s s2: kmeans by silhouette, 3 groups, 100 trials, 98 s [21/240]
+   112s s26: birch by silhouette, 184 groups, 100 trials, 111 s [22/240]
+   120s s9: meanshift by silhouette, 12 groups, 100 trials, 120 s [23/240]
+   121s s0: meanshift by silhouette, 19 groups, 100 trials, 121 s [24/240]
+   126s s35: kmeans by silhouette, 15 groups, 100 trials, 60 s [25/240]
+   128s s11: kmeans by cop, 2 groups, 100 trials, 127 s [26/240]
+   131s s5: kmeans by silhouette, 2 groups, 100 trials, 131 s [27/240]
+   131s s31: birch by silhouette, 180 groups, 100 trials, 84 s [28/240]
+   140s s42: birch by silhouette, 199 groups, 100 trials, 56 s [29/240]
+   149s s44: birch by silhouette, 199 groups, 100 trials, 61 s [30/240]
+   153s s33: kmeans by silhouette, 13 groups, 100 trials, 91 s [31/240]
+   178s s21: meanshift by silhouette, 7 groups, 100 trials, 177 s [32/240]
+   181s s19: spectral by cop, 2 groups, 100 trials, 180 s [33/240]
+   181s s37: kmeans by cop, 200 groups, 100 trials, 107 s [34/240]
+   182s s3: meanshift by silhouette, 18 groups, 100 trials, 181 s [35/240]
+   183s s32: birch by silhouette, 200 groups, 100 trials, 132 s [36/240]
+   183s s46: kmeans by calinski_harabasz, 3 groups, 100 trials, 93 s [37/240]
+   187s s4: birch by silhouette, 4 groups, 100 trials, 187 s [38/240]
+   198s s40: birch by silhouette, 197 groups, 100 trials, 117 s [39/240]
+   205s s54: kmeans by silhouette, 15 groups, 100 trials, 79 s [40/240]
+   213s s36: kmeans by silhouette, 18 groups, 100 trials, 148 s [41/240]
+   213s s39: birch by silhouette, 200 groups, 100 trials, 134 s [42/240]
+   216s s43: kmeans by silhouette, 12 groups, 100 trials, 131 s [43/240]
+   217s s34: kmeans by silhouette, 13 groups, 100 trials, 152 s [44/240]
+   218s s45: kmeans by calinski_harabasz, 3 groups, 100 trials, 128 s [45/240]
+   230s s51: kmeans by silhouette, 18 groups, 100 trials, 117 s [46/240]
+   230s s55: birch by silhouette, 150 groups, 100 trials, 102 s [47/240]
+   232s s50: spectral by calinski_harabasz, 2 groups, 100 trials, 133 s [48/240]
+   239s s20: spectral by cop, 3 groups, 100 trials, 238 s [49/240]
+   243s s41: birch by silhouette, 200 groups, 100 trials, 160 s [50/240]
+   253s s38: kmeans by silhouette, 14 groups, 100 trials, 176 s [51/240]
+   259s s49: kmeans by silhouette, 19 groups, 100 trials, 161 s [52/240]
+   269s s59: kmeans by silhouette, 20 groups, 100 trials, 119 s [53/240]
+   273s s53: kmeans by silhouette, 15 groups, 100 trials, 152 s [54/240]
+   278s s56: kmeans by silhouette, 20 groups, 100 trials, 147 s [55/240]
+   283s s60: kmeans by silhouette, 13 groups, 100 trials, 130 s [56/240]
+   293s s69: birch by silhouette, 17 groups, 100 trials, 88 s [57/240]
+   294s s48: kmeans by calinski_harabasz, 2 groups, 100 trials, 196 s [58/240]
+   294s s73: birch by silhouette, 194 groups, 100 trials, 77 s [59/240]
+   295s s74: birch by silhouette, 197 groups, 100 trials, 77 s [60/240]
+   301s s47: minibatch_kmeans by calinski_harabasz, 2 groups, 100 trials, 209 s [61/240]
+   304s s66: kmeans by silhouette, 16 groups, 100 trials, 120 s [62/240]
+   307s s52: kmeans by silhouette, 17 groups, 100 trials, 187 s [63/240]
+   310s s63: kmeans by calinski_harabasz, 2 groups, 100 trials, 128 s [64/240]
+   315s s58: kmeans by silhouette, 28 groups, 100 trials, 175 s [65/240]
+   317s s57: kmeans by silhouette, 23 groups, 100 trials, 185 s [66/240]
+   319s s70: gmm by silhouette, 14 groups, 100 trials, 105 s [67/240]
+   326s s81: gmm by silhouette, 15 groups, 100 trials, 67 s [68/240]
+   331s s62: kmeans by silhouette, 14 groups, 100 trials, 150 s [69/240]
+   332s s76: birch by silhouette, 199 groups, 100 trials, 102 s [70/240]
+   334s s68: kmeans by calinski_harabasz, 2 groups, 100 trials, 135 s [71/240]
+   335s s75: agglomerative by silhouette, 7 groups, 100 trials, 104 s [72/240]
+   336s s65: birch by silhouette, 190 groups, 100 trials, 153 s [73/240]
+   338s s72: birch by silhouette, 199 groups, 100 trials, 122 s [74/240]
+   338s s61: kmeans by silhouette, 14 groups, 100 trials, 160 s [75/240]
+   338s s71: spectral by silhouette, 17 groups, 100 trials, 124 s [76/240]
+   348s s82: kmeans by silhouette, 30 groups, 100 trials, 78 s [77/240]
+   353s s67: kmeans by silhouette, 22 groups, 100 trials, 165 s [78/240]
+   354s s78: kmeans by silhouette, 22 groups, 100 trials, 115 s [79/240]
+   357s s79: kmeans by silhouette, 22 groups, 100 trials, 114 s [80/240]
+   360s s64: kmeans by silhouette, 18 groups, 100 trials, 177 s [81/240]
+   368s s77: birch by silhouette, 200 groups, 100 trials, 135 s [82/240]
+   368s s80: kmeans by silhouette, 16 groups, 100 trials, 115 s [83/240]
+   372s s85: agglomerative by cop, 200 groups, 100 trials, 89 s [84/240]
+   376s s83: birch by silhouette, 199 groups, 100 trials, 103 s [85/240]
+   376s s90: agglomerative by cop, 200 groups, 100 trials, 75 s [86/240]
+   388s s96: birch by silhouette, 24 groups, 100 trials, 69 s [87/240]
+   392s s87: birch by silhouette, 186 groups, 100 trials, 97 s [88/240]
+   392s s91: agglomerative by cop, 196 groups, 100 trials, 87 s [89/240]
+   393s s99: birch by silhouette, 194 groups, 100 trials, 61 s [90/240]
+   397s s84: gmm by silhouette, 15 groups, 100 trials, 118 s [91/240]
+   405s s98: agglomerative by silhouette, 47 groups, 100 trials, 73 s [92/240]
+   406s s89: kmeans by silhouette, 2 groups, 100 trials, 110 s [93/240]
+   406s s105: kmeans by silhouette, 2 groups, 100 trials, 67 s [94/240]
+   408s s88: agglomerative by silhouette, 200 groups, 100 trials, 113 s [95/240]
+   410s s101: birch by silhouette, 195 groups, 100 trials, 75 s [96/240]
+   410s s94: birch by silhouette, 17 groups, 100 trials, 95 s [97/240]
+   412s s103: agglomerative by cop, 200 groups, 100 trials, 74 s [98/240]
+   413s s104: agglomerative by cop, 200 groups, 100 trials, 73 s [99/240]
+   415s s86: gmm by silhouette, 15 groups, 100 trials, 121 s [100/240]
+   417s s92: agglomerative by cop, 200 groups, 100 trials, 109 s [101/240]
+   419s s97: birch by silhouette, 20 groups, 100 trials, 92 s [102/240]
+   420s s102: agglomerative by cop, 193 groups, 100 trials, 83 s [103/240]
+   425s s100: birch by silhouette, 195 groups, 100 trials, 90 s [104/240]
+   432s s93: kmeans by silhouette, 16 groups, 100 trials, 122 s [105/240]
+   437s s95: kmeans by silhouette, 21 groups, 100 trials, 120 s [106/240]
+   439s s114: kmeans by calinski_harabasz, 3 groups, 100 trials, 62 s [107/240]
+   440s s120: dbscan by dunn, 3 groups, 100 trials, 43 s [108/240]
+   445s s121: meanshift by dunn, 2 groups, 100 trials, 40 s [109/240]
+   454s s112: birch by silhouette, 200 groups, 100 trials, 85 s [110/240]
+   458s s116: birch by silhouette, 190 groups, 100 trials, 70 s [111/240]
+   459s s110: agglomerative by cop, 200 groups, 100 trials, 99 s [112/240]
+   462s s111: birch by silhouette, 200 groups, 100 trials, 94 s [113/240]
+   465s s115: birch by silhouette, 199 groups, 100 trials, 88 s [114/240]
+   468s s113: birch by silhouette, 193 groups, 100 trials, 96 s [115/240]
+   469s s117: agglomerative by silhouette, 198 groups, 100 trials, 77 s [116/240]
+   478s s106: meanshift by silhouette, 3 groups, 100 trials, 130 s [117/240]
+   485s s131: dbscan by dunn, 29 groups, 100 trials, 66 s [118/240]
+   488s s122: meanshift by dbcv, 3 groups, 100 trials, 82 s [119/240]
+   497s s108: meanshift by silhouette, 5 groups, 100 trials, 142 s [120/240]
+   498s s118: kmeans by silhouette, 196 groups, 100 trials, 105 s [121/240]
+   499s s130: dbscan by dunn, 35 groups, 100 trials, 81 s [122/240]
+   499s s136: birch by dunn, 148 groups, 100 trials, 60 s [123/240]
+   500s s109: meanshift by silhouette, 3 groups, 100 trials, 143 s [124/240]
+   503s s124: dbscan by dunn, 10 groups, 100 trials, 95 s [125/240]
+   503s s135: agglomerative by dunn, 200 groups, 100 trials, 65 s [126/240]
+   513s s119: gmm by silhouette, 195 groups, 100 trials, 119 s [127/240]
+   513s s123: dbscan by dunn, 11 groups, 100 trials, 107 s [128/240]
+   518s s139: dbscan by dbcv, 4 groups, 100 trials, 64 s [129/240]
+   527s s107: meanshift by silhouette, 3 groups, 100 trials, 174 s [130/240]
+   527s s132: agglomerative by dunn, 166 groups, 100 trials, 107 s [131/240]
+   536s s129: dbscan by dunn, 29 groups, 100 trials, 120 s [132/240]
+   541s s133: agglomerative by dunn, 184 groups, 100 trials, 116 s [133/240]
+   544s s138: dbscan by dbcv, 4 groups, 100 trials, 99 s [134/240]
+   548s s147: dbscan by cop, 4 groups, 100 trials, 63 s [135/240]
+   556s s140: dbscan by dbcv, 4 groups, 100 trials, 97 s [136/240]
+   565s s137: agglomerative by dunn, 200 groups, 100 trials, 125 s [137/240]
+   565s s158: dbscan by dunn, 4 groups, 100 trials, 47 s [138/240]
+   579s s125: agglomerative by dunn, 20 groups, 100 trials, 169 s [139/240]
+   580s s156: dbscan by dunn, 4 groups, 100 trials, 67 s [140/240]
+   583s s157: dbscan by dunn, 5 groups, 100 trials, 69 s [141/240]
+   591s s151: birch by cop, 4 groups, 100 trials, 92 s [142/240]
+   609s s148: birch by dbcv, 4 groups, 100 trials, 121 s [143/240]
+   612s s134: agglomerative by dunn, 200 groups, 100 trials, 179 s [144/240]
+   613s s155: dbscan by dunn, 2 groups, 100 trials, 110 s [145/240]
+   614s s154: dbscan by dunn, 2 groups, 100 trials, 110 s [146/240]
+   626s s127: affinity_propagation by calinski_harabasz, 8 groups, 100 trials, 213 s [147/240]
+   626s s128: affinity_propagation by calinski_harabasz, 13 groups, 100 trials, 213 s [148/240]
+   626s s169: birch by cop, 3 groups, 100 trials, 46 s [149/240]
+   644s s153: dbscan by dunn, 2 groups, 100 trials, 143 s [150/240]
+   646s s149: birch by dbcv, 4 groups, 100 trials, 148 s [151/240]
+   646s s152: agglomerative by dunn, 173 groups, 100 trials, 147 s [152/240]
+   648s s171: dbscan by cop, 5 groups, 100 trials, 56 s [153/240]
+   683s s165: kmeans by cop, 2 groups, 100 trials, 126 s [154/240]
+   686s s173: kmeans by cop, 3 groups, 100 trials, 73 s [155/240]
+   697s s177: agglomerative by dunn, 56 groups, 100 trials, 70 s [156/240]
+   699s s176: dbscan by dunn, 5 groups, 100 trials, 74 s [157/240]
+   712s s126: affinity_propagation by calinski_harabasz, 9 groups, 97 trials, 301 s [158/240]
+   715s s141: meanshift by dbcv, 3 groups, 100 trials, 256 s [159/240]
+   719s s172: dbscan by cop, 5 groups, 100 trials, 109 s [160/240]
+   722s s168: birch by cop, 2 groups, 100 trials, 142 s [161/240]
+   722s s170: kmeans by calinski_harabasz, 7 groups, 100 trials, 138 s [162/240]
+SVD did not converge, randomizing and trying again
+   730s s184: dbscan by dunn, 3 groups, 100 trials, 44 s [163/240]
+   747s s174: dbscan by dunn, 5 groups, 100 trials, 134 s [164/240]
+   751s s180: birch by cop, 3 groups, 100 trials, 105 s [165/240]
+   752s s182: kmeans by cop, 7 groups, 100 trials, 103 s [166/240]
+   758s s187: dbscan by dunn, 2 groups, 100 trials, 46 s [167/240]
+   762s s178: dbscan by dunn, 21 groups, 100 trials, 135 s [168/240]
+   765s s142: spectral by dbcv, 136 groups, 81 trials, 302 s [169/240]
+   768s s188: dbscan by dunn, 2 groups, 100 trials, 52 s [170/240]
+   769s s143: spectral by dbcv, 136 groups, 62 trials, 303 s [171/240]
+   774s s144: birch by dbcv, 167 groups, 83 trials, 305 s [172/240]
+   777s s145: agglomerative by dbcv, 177 groups, 61 trials, 307 s [173/240]
+   781s s146: birch by dbcv, 180 groups, 86 trials, 302 s [174/240]
+   786s s186: dbscan by dunn, 15 groups, 100 trials, 86 s [175/240]
+   793s s179: dbscan by dunn, 18 groups, 100 trials, 148 s [176/240]
+   793s s189: dbscan by cop, 2 groups, 100 trials, 73 s [177/240]
+   797s s185: dbscan by dunn, 4 groups, 100 trials, 100 s [178/240]
+   800s s150: dbscan by cop, 2 groups, 85 trials, 302 s [179/240]
+   801s s183: dbscan by dunn, 2 groups, 100 trials, 117 s [180/240]
+   813s s181: spectral by cop, 17 groups, 100 trials, 166 s [181/240]
+   820s s175: agglomerative by dunn, 4 groups, 100 trials, 206 s [182/240]
+   828s s192: agglomerative by dunn, 200 groups, 100 trials, 98 s [183/240]
+   832s s160: spectral by dbcv, 157 groups, 56 trials, 305 s [184/240]
+   835s s159: spectral by dbcv, 197 groups, 72 trials, 308 s [185/240]
+   836s s190: dbscan by dunn, 2 groups, 100 trials, 115 s [186/240]
+   837s s194: dbscan by dunn, 2 groups, 100 trials, 86 s [187/240]
+   844s s161: spectral by dbcv, 142 groups, 78 trials, 308 s [188/240]
+   847s s162: spectral by dbcv, 130 groups, 63 trials, 306 s [189/240]
+   852s s163: spectral by dbcv, 113 groups, 87 trials, 307 s [190/240]
+   852s s209: dbscan by dunn, 3 groups, 100 trials, 50 s [191/240]
+   852s s164: spectral by dbcv, 147 groups, 67 trials, 303 s [192/240]
+   865s s208: dbscan by dunn, 3 groups, 100 trials, 65 s [193/240]
+   870s s166: spectral by dbcv, 146 groups, 64 trials, 304 s [194/240]
+   876s s193: agglomerative by dunn, 200 groups, 100 trials, 128 s [195/240]
+   884s s201: birch by dunn, 200 groups, 100 trials, 110 s [196/240]
+   888s s195: kmeans by dunn, 199 groups, 100 trials, 136 s [197/240]
+   888s s204: dbscan by dunn, 21 groups, 100 trials, 102 s [198/240]
+   889s s199: agglomerative by dunn, 165 groups, 100 trials, 121 s [199/240]
+   890s s206: dbscan by dunn, 19 groups, 100 trials, 96 s [200/240]
+   890s s167: spectral by dbcv, 190 groups, 77 trials, 325 s [201/240]
+   894s s205: dbscan by dunn, 13 groups, 100 trials, 100 s [202/240]
+   904s s197: kmeans by dunn, 188 groups, 100 trials, 141 s [203/240]
+   904s s203: agglomerative by dunn, 119 groups, 100 trials, 122 s [204/240]
+   906s s207: dbscan by dbcv, 3 groups, 100 trials, 108 s [205/240]
+   909s s200: birch by dunn, 191 groups, 100 trials, 140 s [206/240]
+   916s s198: birch by dunn, 200 groups, 100 trials, 151 s [207/240]
+   926s s202: birch by dunn, 200 groups, 100 trials, 149 s [208/240]
+   931s s196: gmm by dunn, 198 groups, 100 trials, 173 s [209/240]
+   935s s218: dbscan by cop, 3 groups, 100 trials, 87 s [210/240]
+   939s s219: dbscan by cop, 2 groups, 100 trials, 86 s [211/240]
+   946s s221: agglomerative by dunn, 200 groups, 100 trials, 93 s [212/240]
+   946s s223: agglomerative by dunn, 200 groups, 100 trials, 76 s [213/240]
+   951s s222: agglomerative by dunn, 199 groups, 100 trials, 86 s [214/240]
+   955s s210: dbscan by dbcv, 2 groups, 100 trials, 142 s [215/240]
+   964s s229: birch by cop, 5 groups, 100 trials, 74 s [216/240]
+   967s s234: agglomerative by dunn, 200 groups, 100 trials, 61 s [217/240]
+   968s s224: agglomerative by dunn, 200 groups, 100 trials, 91 s [218/240]
+   969s s217: dbscan by cop, 3 groups, 100 trials, 125 s [219/240]
+   969s s235: dbscan by dunn, 2 groups, 100 trials, 60 s [220/240]
+   971s s220: kmeans by cop, 2 groups, 100 trials, 119 s [221/240]
+   984s s225: birch by dunn, 164 groups, 100 trials, 100 s [222/240]
+   990s s227: birch by dunn, 191 groups, 100 trials, 102 s [223/240]
+  1005s s230: kmeans by cop, 5 groups, 100 trials, 114 s [224/240]
+  1015s s215: dbscan by dbcv, 2 groups, 100 trials, 178 s [225/240]
+  1019s s211: kmeans by cop, 9 groups, 100 trials, 198 s [226/240]
+  1023s s213: dbscan by dbcv, 2 groups, 100 trials, 191 s [227/240]
+  1025s s226: gmm by dunn, 199 groups, 100 trials, 137 s [228/240]
+  1026s s191: spectral by dbcv, 156 groups, 92 trials, 304 s [229/240]
+  1034s s216: birch by cop, 4 groups, 100 trials, 196 s [230/240]
+  1038s s236: agglomerative by dunn, 200 groups, 100 trials, 122 s [231/240]
+  1046s s237: birch by dunn, 193 groups, 100 trials, 120 s [232/240]
+  1051s s231: gmm by dunn, 200 groups, 100 trials, 157 s [233/240]
+  1054s s212: dbscan by cop, 4 groups, 100 trials, 225 s [234/240]
+  1056s s238: agglomerative by dunn, 191 groups, 100 trials, 125 s [235/240]
+  1060s s239: agglomerative by dunn, 187 groups, 100 trials, 125 s [236/240]
+  1065s s214: dbscan by dbcv, 2 groups, 100 trials, 230 s [237/240]
+  1071s s233: agglomerative by dbcv, 146 groups, 100 trials, 167 s [238/240]
+  1073s s228: kmeans by cop, 5 groups, 100 trials, 184 s [239/240]
+  1080s s232: birch by dbcv, 175 groups, 100 trials, 176 s [240/240]
+ML2DAC RUN DONE: 240 samples, 0 failed, 1080 s
+sha recheck OK
+ml2dac rerun exit 0
+data/acm_ccs.npz: OK
+data/bd_herbal_plants.npz: OK
+data/botswana_hyperspectral.npz: OK
+data/ccsn_clouds.npz: OK
+data/cve_cwe_type.npz: OK
+data/damage_social.npz: OK
+data/defungi.npz: OK
+data/domars16k_landforms.npz: OK
+data/fermi_4fgl_class.npz: OK
+data/harth_activity.npz: OK
+data/hipparcos_spectral_class.npz: OK
+data/hurricane_damage.npz: OK
+data/hyrank_dioni.npz: OK
+data/icd10_chapter.npz: OK
+data/ign_france_aerial.npz: OK
+data/jute_pest.npz: OK
+data/malaysian_fish.npz: OK
+data/mhealth_activity.npz: OK
+data/mineral_species.npz: OK
+data/nffa_sem.npz: OK
+data/nhtsa_component.npz: OK
+data/no_robots_category.npz: OK
+data/opentrivia_category.npz: OK
+data/osdg_sdg.npz: OK
+data/osha_event_type.npz: OK
+data/pavement_surfaces.npz: OK
+data/phytoplankton.npz: OK
+data/recipe_dish_type.npz: OK
+data/recycling_ddg.npz: OK
+data/resume_category.npz: OK
+data/selfback_activity.npz: OK
+data/shopify_category.npz: OK
+data/sib200_topic.npz: OK
+data/sorghum_weeds.npz: OK
+data/student_question_subject.npz: OK
+data/synth10000.npz: OK
+data/synth10001.npz: OK
+data/synth10002.npz: OK
+data/synth10004.npz: OK
+data/synth10006.npz: OK
+data/synth10007.npz: OK
+data/synth10008.npz: OK
+data/synth10009.npz: OK
+data/synth10010.npz: OK
+data/synth10011.npz: OK
+data/synth10012.npz: OK
+data/synth10013.npz: OK
+data/synth10014.npz: OK
+data/synth10015.npz: OK
+data/synth10016.npz: OK
+data/synth10017.npz: OK
+data/synth10018.npz: OK
+data/synth10019.npz: OK
+data/synth10020.npz: OK
+data/synth10021.npz: OK
+data/synth10022.npz: OK
+data/synth10023.npz: OK
+data/synth10024.npz: OK
+data/synth10025.npz: OK
+data/synth10026.npz: OK
+data/synth10027.npz: OK
+data/synth10028.npz: OK
+data/synth10029.npz: OK
+data/synth10030.npz: OK
+data/synth10031.npz: OK
+data/synth10032.npz: OK
+data/synth10033.npz: OK
+data/synth10034.npz: OK
+data/synth10035.npz: OK
+data/synth10036.npz: OK
+data/synth10037.npz: OK
+data/synth10038.npz: OK
+data/synth10039.npz: OK
+data/synth10040.npz: OK
+data/synth10041.npz: OK
+data/tiselac_landcover.npz: OK
+data/water_hyacinth.npz: OK
+data/xglue_news_category.npz: OK
+data/yc_industry.npz: OK
+data/youtube_category.npz: OK
+data/manifest.json: OK
+data/manifest_synth.json: OK
+80 datasets, 240 samples -> /root/ltc/final10/ml2dac_in.npz
+hipparcos_spectral_class     real      ML2DAC 0.072  PICKER v5: 0.213  GMM + BIC: 0.179  alone: LEIDEN: 0.208  alone: SPHERE: 0.211  | meanshift/silhouette, spectral/cop, kmeans/silhouette
+mhealth_activity             real      ML2DAC 0.008  PICKER v5: 0.279  GMM + BIC: 0.279  alone: LEIDEN: 0.284  alone: SPHERE: 0.268  | meanshift/silhouette, birch/silhouette, kmeans/silhouette
+harth_activity               real      ML2DAC 0.253  PICKER v5: 0.612  GMM + BIC: 0.440  alone: LEIDEN: 0.225  alone: SPHERE: 0.228  | dbscan/cop, kmeans/cop, spectral/cop
+tiselac_landcover            real      ML2DAC 0.126  PICKER v5: 0.321  GMM + BIC: 0.224  alone: LEIDEN: 0.321  alone: SPHERE: 0.393  | meanshift/silhouette, birch/calinski_harabasz, kmeans/cop
+selfback_activity            real      ML2DAC 0.044  PICKER v5: 0.110  GMM + BIC: 0.167  alone: LEIDEN: 0.145  alone: SPHERE: 0.148  | kmeans/cop, spectral/cop, birch/silhouette
+botswana_hyperspectral       real      ML2DAC 0.108  PICKER v5: 0.290  GMM + BIC: 0.273  alone: LEIDEN: 0.469  alone: SPHERE: 0.290  | spectral/cop, birch/silhouette, birch/silhouette
+fermi_4fgl_class             real      ML2DAC 0.129  PICKER v5: 0.093  GMM + BIC: 0.152  alone: LEIDEN: 0.081  alone: SPHERE: 0.121  | kmeans/cop, spectral/cop, spectral/cop
+hyrank_dioni                 real      ML2DAC 0.047  PICKER v5: 0.342  GMM + BIC: 0.342  alone: LEIDEN: 0.229  alone: SPHERE: 0.288  | meanshift/silhouette, agglomerative/silhouette, agglomerative/silhouette
+osha_event_type              real      ML2DAC 0.029  PICKER v5: 0.225  GMM + BIC: 0.225  alone: LEIDEN: 0.196  alone: SPHERE: 0.192  | birch/silhouette, birch/silhouette, birch/silhouette
+nhtsa_component              real      ML2DAC 0.041  PICKER v5: 0.442  GMM + BIC: 0.577  alone: LEIDEN: 0.442  alone: SPHERE: 0.534  | birch/silhouette, birch/silhouette, agglomerative/silhouette
+youtube_category             real      ML2DAC 0.040  PICKER v5: 0.190  GMM + BIC: 0.190  alone: LEIDEN: 0.184  alone: SPHERE: 0.142  | birch/silhouette, birch/silhouette, birch/silhouette
+xglue_news_category          real      ML2DAC 0.186  PICKER v5: 0.230  GMM + BIC: 0.295  alone: LEIDEN: 0.230  alone: SPHERE: 0.467  | kmeans/silhouette, kmeans/silhouette, kmeans/silhouette
+no_robots_category           real      ML2DAC 0.106  PICKER v5: 0.236  GMM + BIC: 0.291  alone: LEIDEN: 0.236  alone: SPHERE: 0.241  | kmeans/silhouette, kmeans/cop, kmeans/silhouette
+cve_cwe_type                 real      ML2DAC 0.062  PICKER v5: 0.466  GMM + BIC: 0.466  alone: LEIDEN: 0.336  alone: SPHERE: 0.456  | birch/silhouette, birch/silhouette, birch/silhouette
+opentrivia_category          real      ML2DAC 0.119  PICKER v5: 0.206  GMM + BIC: 0.206  alone: LEIDEN: 0.362  alone: SPHERE: 0.180  | birch/silhouette, kmeans/silhouette, birch/silhouette
+yc_industry                  real      ML2DAC 0.148  PICKER v5: 0.140  GMM + BIC: 0.195  alone: LEIDEN: 0.140  alone: SPHERE: 0.195  | kmeans/calinski_harabasz, kmeans/calinski_harabasz, minibatch_kmeans/calinski_harabasz
+recipe_dish_type             real      ML2DAC 0.140  PICKER v5: 0.141  GMM + BIC: 0.198  alone: LEIDEN: 0.141  alone: SPHERE: 0.215  | kmeans/calinski_harabasz, kmeans/silhouette, spectral/calinski_harabasz
+student_question_subject     real      ML2DAC 0.183  PICKER v5: 0.485  GMM + BIC: 0.485  alone: LEIDEN: 0.263  alone: SPHERE: 0.463  | kmeans/silhouette, kmeans/silhouette, kmeans/silhouette
+icd10_chapter                real      ML2DAC 0.250  PICKER v5: 0.368  GMM + BIC: 0.462  alone: LEIDEN: 0.368  alone: SPHERE: 0.448  | kmeans/silhouette, birch/silhouette, kmeans/silhouette
+sib200_topic                 real      ML2DAC 0.201  PICKER v5: 0.366  GMM + BIC: 0.277  alone: LEIDEN: 0.366  alone: SPHERE: 0.244  | kmeans/silhouette, kmeans/silhouette, kmeans/silhouette
+osdg_sdg                     real      ML2DAC 0.360  PICKER v5: 0.102  GMM + BIC: 0.102  alone: LEIDEN: 0.333  alone: SPHERE: 0.086  | kmeans/silhouette, kmeans/silhouette, kmeans/silhouette
+shopify_category             real      ML2DAC 0.034  PICKER v5: 0.048  GMM + BIC: 0.015  alone: LEIDEN: 0.045  alone: SPHERE: 0.011  | kmeans/calinski_harabasz, kmeans/silhouette, birch/silhouette
+acm_ccs                      real      ML2DAC 0.129  PICKER v5: 0.204  GMM + BIC: 0.139  alone: LEIDEN: 0.204  alone: SPHERE: 0.131  | kmeans/silhouette, kmeans/silhouette, kmeans/calinski_harabasz
+resume_category              real      ML2DAC 0.383  PICKER v5: 0.358  GMM + BIC: 0.158  alone: LEIDEN: 0.358  alone: SPHERE: 0.148  | birch/silhouette, gmm/silhouette, spectral/silhouette
+ccsn_clouds                  real      ML2DAC 0.040  PICKER v5: 0.150  GMM + BIC: 0.105  alone: LEIDEN: 0.150  alone: SPHERE: 0.115  | birch/silhouette, birch/silhouette, birch/silhouette
+pavement_surfaces            real      ML2DAC 0.044  PICKER v5: 0.374  GMM + BIC: 0.238  alone: LEIDEN: 0.374  alone: SPHERE: 0.230  | agglomerative/silhouette, birch/silhouette, birch/silhouette
+domars16k_landforms          real      ML2DAC 0.276  PICKER v5: 0.259  GMM + BIC: 0.109  alone: LEIDEN: 0.259  alone: SPHERE: 0.112  | kmeans/silhouette, kmeans/silhouette, kmeans/silhouette
+damage_social                real      ML2DAC 0.102  PICKER v5: 0.312  GMM + BIC: 0.367  alone: LEIDEN: 0.278  alone: SPHERE: 0.312  | gmm/silhouette, kmeans/silhouette, birch/silhouette
+recycling_ddg                real      ML2DAC 0.386  PICKER v5: 0.522  GMM + BIC: 0.237  alone: LEIDEN: 0.522  alone: SPHERE: 0.271  | gmm/silhouette, agglomerative/cop, gmm/silhouette
+nffa_sem                     real      ML2DAC 0.030  PICKER v5: 0.223  GMM + BIC: 0.177  alone: LEIDEN: 0.223  alone: SPHERE: 0.164  | birch/silhouette, agglomerative/silhouette, kmeans/silhouette
+phytoplankton                real      ML2DAC 0.297  PICKER v5: 0.414  GMM + BIC: 0.414  alone: LEIDEN: 0.575  alone: SPHERE: 0.459  | agglomerative/cop, agglomerative/cop, agglomerative/cop
+bd_herbal_plants             real      ML2DAC 0.596  PICKER v5: 0.747  GMM + BIC: 0.639  alone: LEIDEN: 0.747  alone: SPHERE: 0.764  | kmeans/silhouette, birch/silhouette, kmeans/silhouette
+water_hyacinth               real      ML2DAC 0.246  PICKER v5: 0.368  GMM + BIC: 0.385  alone: LEIDEN: 0.335  alone: SPHERE: 0.455  | birch/silhouette, birch/silhouette, agglomerative/silhouette
+ign_france_aerial            real      ML2DAC 0.049  PICKER v5: 0.748  GMM + BIC: 0.688  alone: LEIDEN: 0.530  alone: SPHERE: 0.748  | birch/silhouette, birch/silhouette, birch/silhouette
+mineral_species              real      ML2DAC 0.015  PICKER v5: 0.161  GMM + BIC: 0.105  alone: LEIDEN: 0.161  alone: SPHERE: 0.065  | agglomerative/cop, agglomerative/cop, agglomerative/cop
+defungi                      real      ML2DAC 0.123  PICKER v5: 0.081  GMM + BIC: 0.132  alone: LEIDEN: 0.081  alone: SPHERE: 0.180  | kmeans/silhouette, meanshift/silhouette, meanshift/silhouette
+malaysian_fish               real      ML2DAC 0.001  PICKER v5: 0.010  GMM + BIC: 0.007  alone: LEIDEN: 0.018  alone: SPHERE: 0.010  | meanshift/silhouette, meanshift/silhouette, agglomerative/cop
+hurricane_damage             real      ML2DAC 0.013  PICKER v5: 0.232  GMM + BIC: 0.399  alone: LEIDEN: 0.165  alone: SPHERE: 0.494  | birch/silhouette, birch/silhouette, birch/silhouette
+sorghum_weeds                real      ML2DAC 0.187  PICKER v5: 0.824  GMM + BIC: 0.778  alone: LEIDEN: 0.454  alone: SPHERE: 0.824  | kmeans/calinski_harabasz, birch/silhouette, birch/silhouette
+jute_pest                    real      ML2DAC 0.148  PICKER v5: 0.412  GMM + BIC: 0.289  alone: LEIDEN: 0.412  alone: SPHERE: 0.288  | agglomerative/silhouette, kmeans/silhouette, gmm/silhouette
+synth10000                   synthetic ML2DAC 0.393  PICKER v5: 0.995  GMM + BIC: 0.552  alone: LEIDEN: 0.526  alone: SPHERE: 0.646  | dbscan/dunn, meanshift/dunn, meanshift/dbcv
+synth10001                   synthetic ML2DAC 0.678  PICKER v5: 0.991  GMM + BIC: 0.560  alone: LEIDEN: 0.951  alone: SPHERE: 0.568  | dbscan/dunn, dbscan/dunn, agglomerative/dunn
+synth10002                   synthetic ML2DAC 0.290  PICKER v5: 0.724  GMM + BIC: 0.573  alone: LEIDEN: 0.228  alone: SPHERE: 0.275  | affinity_propagation/calinski_harabasz, affinity_propagation/calinski_harabasz, affinity_propagation/calinski_harabasz
+synth10004                   synthetic ML2DAC 0.667  PICKER v5: 0.988  GMM + BIC: 0.271  alone: LEIDEN: 0.731  alone: SPHERE: 0.304  | dbscan/dunn, dbscan/dunn, dbscan/dunn
+synth10006                   synthetic ML2DAC 0.014  PICKER v5: 0.996  GMM + BIC: 0.642  alone: LEIDEN: 0.158  alone: SPHERE: 0.190  | agglomerative/dunn, agglomerative/dunn, agglomerative/dunn
+synth10007                   synthetic ML2DAC 0.022  PICKER v5: 0.762  GMM + BIC: 0.520  alone: LEIDEN: 0.236  alone: SPHERE: 0.279  | agglomerative/dunn, birch/dunn, agglomerative/dunn
+synth10008                   synthetic ML2DAC 0.999  PICKER v5: 1.000  GMM + BIC: 1.000  alone: LEIDEN: 0.462  alone: SPHERE: 0.960  | dbscan/dbcv, dbscan/dbcv, dbscan/dbcv
+synth10009                   synthetic ML2DAC 0.248  PICKER v5: 0.884  GMM + BIC: 0.920  alone: LEIDEN: 0.542  alone: SPHERE: 0.558  | meanshift/dbcv, spectral/dbcv, spectral/dbcv
+synth10010                   synthetic ML2DAC 0.011  PICKER v5: 0.937  GMM + BIC: 0.997  alone: LEIDEN: 0.192  alone: SPHERE: 0.189  | birch/dbcv, agglomerative/dbcv, birch/dbcv
+synth10011                   synthetic ML2DAC 1.000  PICKER v5: 1.000  GMM + BIC: 1.000  alone: LEIDEN: 0.451  alone: SPHERE: 0.459  | dbscan/cop, birch/dbcv, birch/dbcv
+synth10012                   synthetic ML2DAC 0.249  PICKER v5: 0.930  GMM + BIC: 0.416  alone: LEIDEN: 0.112  alone: SPHERE: 0.113  | dbscan/cop, birch/cop, agglomerative/dunn
+synth10013                   synthetic ML2DAC 0.755  PICKER v5: 1.000  GMM + BIC: 1.000  alone: LEIDEN: 0.226  alone: SPHERE: 0.363  | dbscan/dunn, dbscan/dunn, dbscan/dunn
+synth10014                   synthetic ML2DAC 0.574  PICKER v5: 0.910  GMM + BIC: 0.936  alone: LEIDEN: 0.662  alone: SPHERE: 0.758  | dbscan/dunn, dbscan/dunn, dbscan/dunn
+synth10015                   synthetic ML2DAC 0.024  PICKER v5: 0.845  GMM + BIC: 0.715  alone: LEIDEN: 0.390  alone: SPHERE: 0.531  | spectral/dbcv, spectral/dbcv, spectral/dbcv
+synth10016                   synthetic ML2DAC 0.014  PICKER v5: 0.916  GMM + BIC: 0.951  alone: LEIDEN: 0.179  alone: SPHERE: 0.199  | spectral/dbcv, spectral/dbcv, spectral/dbcv
+synth10017                   synthetic ML2DAC 0.332  PICKER v5: 0.980  GMM + BIC: 0.979  alone: LEIDEN: 0.156  alone: SPHERE: 0.238  | kmeans/cop, spectral/dbcv, spectral/dbcv
+synth10018                   synthetic ML2DAC 0.538  PICKER v5: 0.781  GMM + BIC: 0.447  alone: LEIDEN: 0.209  alone: SPHERE: 0.248  | birch/cop, birch/cop, kmeans/calinski_harabasz
+synth10019                   synthetic ML2DAC 0.570  PICKER v5: 1.000  GMM + BIC: 1.000  alone: LEIDEN: 0.410  alone: SPHERE: 0.500  | dbscan/cop, dbscan/cop, kmeans/cop
+synth10020                   synthetic ML2DAC 0.695  PICKER v5: 0.996  GMM + BIC: 0.979  alone: LEIDEN: 0.798  alone: SPHERE: 0.891  | dbscan/dunn, agglomerative/dunn, dbscan/dunn
+synth10021                   synthetic ML2DAC 0.845  PICKER v5: 0.995  GMM + BIC: 0.470  alone: LEIDEN: 0.984  alone: SPHERE: 0.487  | agglomerative/dunn, dbscan/dunn, dbscan/dunn
+synth10022                   synthetic ML2DAC 0.234  PICKER v5: 0.887  GMM + BIC: 0.269  alone: LEIDEN: 0.140  alone: SPHERE: 0.130  | birch/cop, spectral/cop, kmeans/cop
+synth10023                   synthetic ML2DAC 0.719  PICKER v5: 1.000  GMM + BIC: 1.000  alone: LEIDEN: 0.137  alone: SPHERE: 0.160  | dbscan/dunn, dbscan/dunn, dbscan/dunn
+synth10024                   synthetic ML2DAC 0.713  PICKER v5: 0.821  GMM + BIC: 0.847  alone: LEIDEN: 0.199  alone: SPHERE: 0.577  | dbscan/dunn, dbscan/dunn, dbscan/dunn
+synth10025                   synthetic ML2DAC 0.297  PICKER v5: 0.548  GMM + BIC: 0.548  alone: LEIDEN: 0.296  alone: SPHERE: 0.268  | dbscan/cop, dbscan/dunn, spectral/dbcv
+synth10026                   synthetic ML2DAC 0.128  PICKER v5: 0.998  GMM + BIC: 0.998  alone: LEIDEN: 0.332  alone: SPHERE: 0.308  | agglomerative/dunn, agglomerative/dunn, dbscan/dunn
+synth10027                   synthetic ML2DAC 0.006  PICKER v5: 0.971  GMM + BIC: 0.249  alone: LEIDEN: 0.081  alone: SPHERE: 0.064  | kmeans/dunn, gmm/dunn, kmeans/dunn
+synth10028                   synthetic ML2DAC 0.013  PICKER v5: 0.995  GMM + BIC: 0.170  alone: LEIDEN: 0.135  alone: SPHERE: -0.000  | birch/dunn, agglomerative/dunn, birch/dunn
+synth10029                   synthetic ML2DAC 0.031  PICKER v5: 0.753  GMM + BIC: 0.158  alone: LEIDEN: 0.123  alone: SPHERE: 0.001  | birch/dunn, birch/dunn, agglomerative/dunn
+synth10030                   synthetic ML2DAC 0.658  PICKER v5: 1.000  GMM + BIC: 0.331  alone: LEIDEN: 0.988  alone: SPHERE: 0.448  | dbscan/dunn, dbscan/dunn, dbscan/dunn
+synth10031                   synthetic ML2DAC 0.815  PICKER v5: 1.000  GMM + BIC: 0.257  alone: LEIDEN: 0.157  alone: SPHERE: 0.235  | dbscan/dbcv, dbscan/dunn, dbscan/dunn
+synth10032                   synthetic ML2DAC 0.130  PICKER v5: 0.865  GMM + BIC: 0.119  alone: LEIDEN: 0.068  alone: SPHERE: 0.055  | dbscan/dbcv, kmeans/cop, dbscan/cop
+synth10033                   synthetic ML2DAC 0.343  PICKER v5: 0.930  GMM + BIC: 0.925  alone: LEIDEN: 0.785  alone: SPHERE: 0.632  | dbscan/dbcv, dbscan/dbcv, dbscan/dbcv
+synth10034                   synthetic ML2DAC 0.675  PICKER v5: 0.977  GMM + BIC: 0.984  alone: LEIDEN: 0.507  alone: SPHERE: 0.511  | birch/cop, dbscan/cop, dbscan/cop
+synth10035                   synthetic ML2DAC 0.137  PICKER v5: 0.719  GMM + BIC: 0.719  alone: LEIDEN: 0.137  alone: SPHERE: 0.178  | dbscan/cop, kmeans/cop, agglomerative/dunn
+synth10036                   synthetic ML2DAC 0.279  PICKER v5: 0.934  GMM + BIC: 0.548  alone: LEIDEN: 0.910  alone: SPHERE: 0.476  | agglomerative/dunn, agglomerative/dunn, agglomerative/dunn
+synth10037                   synthetic ML2DAC 0.008  PICKER v5: 0.174  GMM + BIC: 0.174  alone: LEIDEN: 0.110  alone: SPHERE: 0.106  | birch/dunn, gmm/dunn, birch/dunn
+synth10038                   synthetic ML2DAC 0.912  PICKER v5: 0.950  GMM + BIC: 0.950  alone: LEIDEN: 0.550  alone: SPHERE: 0.591  | kmeans/cop, birch/cop, kmeans/cop
+synth10039                   synthetic ML2DAC 0.007  PICKER v5: 0.946  GMM + BIC: 0.231  alone: LEIDEN: 0.082  alone: SPHERE: 0.069  | gmm/dunn, birch/dbcv, agglomerative/dbcv
+synth10040                   synthetic ML2DAC 0.250  PICKER v5: 0.864  GMM + BIC: 0.951  alone: LEIDEN: 0.245  alone: SPHERE: 0.643  | agglomerative/dunn, dbscan/dunn, agglomerative/dunn
+synth10041                   synthetic ML2DAC 0.025  PICKER v5: 0.941  GMM + BIC: 0.268  alone: LEIDEN: 0.206  alone: SPHERE: 0.193  | birch/dunn, agglomerative/dunn, agglomerative/dunn
+# ML2DAC on test 10's data: exploratory, not pre-registered, run after test 10's results were known
+
+> This comparison was NOT in PREREGISTRATION.md. It was planned and run after test 10's results (RESULTS.md) were known, decides nothing, and must not be reported as a confirmatory test. Test 10's data, samples and scoring are reused unchanged; only ML2DAC is new.
+
+## What was run
+
+- **ML2DAC**: github.com/tschechlovdev/ml2dac, branch `main`, commit `1e12f84eb04184c9bbbc9458bab2de4f56b5c71b`: the authors' modernised Python 3.11+ re-implementation. It is NOT the paper's exact code (that is the `paper` branch: Python 3.9, scikit-learn 0.24, SMAC 1.4). Differences the authors list: Optuna TPE instead of SMAC, the meta-knowledge rebuilt by the library from the paper's 78 synthetic meta-datasets (not a bit-exact copy of the paper's), search-space pruning user-set instead of meta-learned.
+- **Meta-knowledge**: `src/ml2dac/data/paper_mkr.json.gz` as shipped (sha256 `a9c269013f030d3a762de614fc35a0ad03de2763172d53595c3f5403c7648877`), nothing built or trained here.
+- **Settings**: the README's `--preset paper` (SIGMOD '23 application settings): CVI predicted by the meta-knowledge's random forest (`cvi=auto`), 50 warm starts from the 1 most similar meta-dataset, search space limited to the warm starts' algorithms, k up to min(200, n // 2) (= 200 here), clustering on a standardised copy, Optuna TPE, seed 0. No labels are used (the preset's `max(k, true k + 2)` floor was dropped: it needs labels, and 200 > 20 anyway).
+- **Budget per sample**: 100 trials or 300 s, whichever came first (ML2DAC's own time limit, checked between trials; the paper allowed 2 h, the preset 15 min); a worker still running after 900 s is killed (one group). 30 samples in parallel, one BLAS thread each.
+- **Samples and scoring**: exactly run10.py's: 240 samples (3 of 800 per dataset, seeds 0-2), answer spread to all points by 1-nearest neighbour, ARI on all points, mean of the 3 samples. Comparison columns are read from raw10.json (test 10's run); nothing else was re-run.
+- **Versions** (ML2DAC venv): python 3.11.10, ml2dac 1.0.0, scikit-learn 1.6.1, numpy 2.4.6, scipy 1.17.1, pandas 3.1.2, optuna 5.1.0, hdbscan 0.8.44, pymfe 0.4.4.
+
+## Results (ARI; paired bootstrap 95% CI, 4,000 resamples, seed 0)
+
+| Data | Compared with | ML2DAC | Other | ML2DAC - other [95% CI] | wins / losses | Reading |
+|---|---|---:|---:|---:|---|---|
+| real data (40) | PICKER v5 | 0.144 | 0.308 | -0.164 [-0.221, -0.110] | 6 / 33 | ML2DAC worse |
+| real data (40) | GMM + BIC | 0.144 | 0.285 | -0.141 [-0.201, -0.082] | 5 / 35 | ML2DAC worse |
+| real data (40) | alone: LEIDEN | 0.144 | 0.286 | -0.142 [-0.182, -0.104] | 7 / 32 | ML2DAC worse |
+| real data (40) | alone: SPHERE | 0.144 | 0.290 | -0.146 [-0.209, -0.083] | 7 / 32 | ML2DAC worse |
+| shapes (40) | PICKER v5 | 0.382 | 0.898 | -0.515 [-0.604, -0.423] | 0 / 38 | ML2DAC worse |
+| shapes (40) | GMM + BIC | 0.382 | 0.641 | -0.258 [-0.365, -0.148] | 7 / 31 | ML2DAC worse |
+| shapes (40) | alone: LEIDEN | 0.382 | 0.370 | +0.013 [-0.077, +0.109] | 16 / 22 | no clear difference |
+| shapes (40) | alone: SPHERE | 0.382 | 0.360 | +0.023 [-0.056, +0.104] | 22 / 18 | no clear difference |
+
+Context (means only, from raw10.json): 
+- real data: ML2DAC 0.144, ClustRecNet 0.126, TabClustPFN 0.219, perfect pick 0.379
+- shapes: ML2DAC 0.382, ClustRecNet 0.637, TabClustPFN 0.510, perfect pick 0.914
+
+## What ML2DAC chose (over all samples)
+
+- real data: CVI silhouette 91, cop 20, calinski_harabasz 9; algorithm kmeans 43, birch 39, agglomerative 15, meanshift 8, spectral 8, gmm 5, dbscan 1, minibatch_kmeans 1; groups found, median 18
+- shapes: CVI dunn 65, dbcv 28, cop 23, calinski_harabasz 4; algorithm dbscan 47, agglomerative 23, birch 19, spectral 12, kmeans 10, meanshift 3, affinity_propagation 3, gmm 3; groups found, median 12
+
+## Budget use and failures
+
+- Wall time of the whole ML2DAC run: 18.1 min (30 in parallel).
+- Per sample: median 112 s (max 325 s), median 40 CPU-seconds; trials done median 100 of 100; 16 of 240 successful samples stopped at the 300 s limit.
+- Failures (scored as one group, ARI 0): 0 of 240 samples.
+
+## Per dataset (ARI)
+
+| Dataset | kind | n | groups | ML2DAC | ML2DAC chose (algorithm / CVI, 3 samples) | v5 | GMM + BIC | Leiden | Sphere |
+|---|---|---:|---:|---:|---|---:|---:|---:|---:|
+| hipparcos_spectral_class | real | 20,000 | 6 | 0.072 | meanshift/silhouette; spectral/cop; kmeans/silhouette | 0.213 | 0.179 | 0.208 | 0.211 |
+| mhealth_activity | real | 20,000 | 12 | 0.008 | meanshift/silhouette; birch/silhouette; kmeans/silhouette | 0.279 | 0.279 | 0.284 | 0.268 |
+| harth_activity | real | 20,000 | 12 | 0.253 | dbscan/cop; kmeans/cop; spectral/cop | 0.612 | 0.440 | 0.225 | 0.228 |
+| tiselac_landcover | real | 20,000 | 9 | 0.126 | meanshift/silhouette; birch/calinski_harabasz; kmeans/cop | 0.321 | 0.224 | 0.321 | 0.393 |
+| selfback_activity | real | 20,000 | 9 | 0.044 | kmeans/cop; spectral/cop; birch/silhouette | 0.110 | 0.167 | 0.145 | 0.148 |
+| botswana_hyperspectral | real | 3,248 | 14 | 0.108 | spectral/cop; birch/silhouette; birch/silhouette | 0.290 | 0.273 | 0.469 | 0.290 |
+| fermi_4fgl_class | real | 4,253 | 5 | 0.129 | kmeans/cop; spectral/cop; spectral/cop | 0.093 | 0.152 | 0.081 | 0.121 |
+| hyrank_dioni | real | 19,257 | 12 | 0.047 | meanshift/silhouette; agglomerative/silhouette; agglomerative/silhouette | 0.342 | 0.342 | 0.229 | 0.288 |
+| osha_event_type | real | 4,077 | 7 | 0.029 | birch/silhouette; birch/silhouette; birch/silhouette | 0.225 | 0.225 | 0.196 | 0.192 |
+| nhtsa_component | real | 6,685 | 4 | 0.041 | birch/silhouette; birch/silhouette; agglomerative/silhouette | 0.442 | 0.577 | 0.442 | 0.534 |
+| youtube_category | real | 10,428 | 12 | 0.040 | birch/silhouette; birch/silhouette; birch/silhouette | 0.190 | 0.190 | 0.184 | 0.142 |
+| xglue_news_category | real | 20,000 | 8 | 0.186 | kmeans/silhouette; kmeans/silhouette; kmeans/silhouette | 0.230 | 0.295 | 0.230 | 0.467 |
+| no_robots_category | real | 9,808 | 9 | 0.106 | kmeans/silhouette; kmeans/cop; kmeans/silhouette | 0.236 | 0.291 | 0.236 | 0.241 |
+| cve_cwe_type | real | 20,000 | 10 | 0.062 | birch/silhouette; birch/silhouette; birch/silhouette | 0.466 | 0.466 | 0.336 | 0.456 |
+| opentrivia_category | real | 20,000 | 12 | 0.119 | birch/silhouette; kmeans/silhouette; birch/silhouette | 0.206 | 0.206 | 0.362 | 0.180 |
+| yc_industry | real | 4,992 | 7 | 0.148 | kmeans/calinski_harabasz; kmeans/calinski_harabasz; minibatch_kmeans/calinski_harabasz | 0.140 | 0.195 | 0.140 | 0.195 |
+| recipe_dish_type | real | 20,000 | 11 | 0.140 | kmeans/calinski_harabasz; kmeans/silhouette; spectral/calinski_harabasz | 0.141 | 0.198 | 0.141 | 0.215 |
+| student_question_subject | real | 20,000 | 4 | 0.183 | kmeans/silhouette; kmeans/silhouette; kmeans/silhouette | 0.485 | 0.485 | 0.263 | 0.463 |
+| icd10_chapter | real | 20,000 | 12 | 0.250 | kmeans/silhouette; birch/silhouette; kmeans/silhouette | 0.368 | 0.462 | 0.368 | 0.448 |
+| sib200_topic | real | 1,004 | 7 | 0.201 | kmeans/silhouette; kmeans/silhouette; kmeans/silhouette | 0.366 | 0.277 | 0.366 | 0.244 |
+| osdg_sdg | real | 20,000 | 16 | 0.360 | kmeans/silhouette; kmeans/silhouette; kmeans/silhouette | 0.102 | 0.102 | 0.333 | 0.086 |
+| shopify_category | real | 20,000 | 16 | 0.034 | kmeans/calinski_harabasz; kmeans/silhouette; birch/silhouette | 0.048 | 0.015 | 0.045 | 0.011 |
+| acm_ccs | real | 20,000 | 10 | 0.129 | kmeans/silhouette; kmeans/silhouette; kmeans/calinski_harabasz | 0.204 | 0.139 | 0.204 | 0.131 |
+| resume_category | real | 2,167 | 19 | 0.383 | birch/silhouette; gmm/silhouette; spectral/silhouette | 0.358 | 0.158 | 0.358 | 0.148 |
+| ccsn_clouds | real | 2,526 | 11 | 0.040 | birch/silhouette; birch/silhouette; birch/silhouette | 0.150 | 0.105 | 0.150 | 0.115 |
+| pavement_surfaces | real | 1,000 | 10 | 0.044 | agglomerative/silhouette; birch/silhouette; birch/silhouette | 0.374 | 0.238 | 0.374 | 0.230 |
+| domars16k_landforms | real | 16,150 | 15 | 0.276 | kmeans/silhouette; kmeans/silhouette; kmeans/silhouette | 0.259 | 0.109 | 0.259 | 0.112 |
+| damage_social | real | 5,847 | 6 | 0.102 | gmm/silhouette; kmeans/silhouette; birch/silhouette | 0.312 | 0.367 | 0.278 | 0.312 |
+| recycling_ddg | real | 2,957 | 11 | 0.386 | gmm/silhouette; agglomerative/cop; gmm/silhouette | 0.522 | 0.237 | 0.522 | 0.271 |
+| nffa_sem | real | 20,000 | 8 | 0.030 | birch/silhouette; agglomerative/silhouette; kmeans/silhouette | 0.223 | 0.177 | 0.223 | 0.164 |
+| phytoplankton | real | 6,814 | 12 | 0.297 | agglomerative/cop; agglomerative/cop; agglomerative/cop | 0.414 | 0.414 | 0.575 | 0.459 |
+| bd_herbal_plants | real | 1,790 | 8 | 0.596 | kmeans/silhouette; birch/silhouette; kmeans/silhouette | 0.747 | 0.639 | 0.747 | 0.764 |
+| water_hyacinth | real | 1,787 | 4 | 0.246 | birch/silhouette; birch/silhouette; agglomerative/silhouette | 0.368 | 0.385 | 0.335 | 0.455 |
+| ign_france_aerial | real | 20,000 | 4 | 0.049 | birch/silhouette; birch/silhouette; birch/silhouette | 0.748 | 0.688 | 0.530 | 0.748 |
+| mineral_species | real | 7,920 | 12 | 0.015 | agglomerative/cop; agglomerative/cop; agglomerative/cop | 0.161 | 0.105 | 0.161 | 0.065 |
+| defungi | real | 9,055 | 5 | 0.123 | kmeans/silhouette; meanshift/silhouette; meanshift/silhouette | 0.081 | 0.132 | 0.081 | 0.180 |
+| malaysian_fish | real | 4,889 | 5 | 0.001 | meanshift/silhouette; meanshift/silhouette; agglomerative/cop | 0.010 | 0.007 | 0.018 | 0.010 |
+| hurricane_damage | real | 9,995 | 2 | 0.013 | birch/silhouette; birch/silhouette; birch/silhouette | 0.232 | 0.399 | 0.165 | 0.494 |
+| sorghum_weeds | real | 4,312 | 3 | 0.187 | kmeans/calinski_harabasz; birch/silhouette; birch/silhouette | 0.824 | 0.778 | 0.454 | 0.824 |
+| jute_pest | real | 7,136 | 17 | 0.148 | agglomerative/silhouette; kmeans/silhouette; gmm/silhouette | 0.412 | 0.289 | 0.412 | 0.288 |
+| synth10000 | shape | 2,000 | 6 | 0.393 | dbscan/dunn; meanshift/dunn; meanshift/dbcv | 0.995 | 0.552 | 0.526 | 0.646 |
+| synth10001 | shape | 2,000 | 24 | 0.678 | dbscan/dunn; dbscan/dunn; agglomerative/dunn | 0.991 | 0.560 | 0.951 | 0.568 |
+| synth10002 | shape | 2,000 | 3 | 0.290 | affinity_propagation/calinski_harabasz; affinity_propagation/calinski_harabasz; affinity_propagation/calinski_harabasz | 0.724 | 0.573 | 0.228 | 0.275 |
+| synth10004 | shape | 2,000 | 46 | 0.667 | dbscan/dunn; dbscan/dunn; dbscan/dunn | 0.988 | 0.271 | 0.731 | 0.304 |
+| synth10006 | shape | 2,000 | 3 | 0.014 | agglomerative/dunn; agglomerative/dunn; agglomerative/dunn | 0.996 | 0.642 | 0.158 | 0.190 |
+| synth10007 | shape | 2,000 | 4 | 0.022 | agglomerative/dunn; birch/dunn; agglomerative/dunn | 0.762 | 0.520 | 0.236 | 0.279 |
+| synth10008 | shape | 2,000 | 4 | 0.999 | dbscan/dbcv; dbscan/dbcv; dbscan/dbcv | 1.000 | 1.000 | 0.462 | 0.960 |
+| synth10009 | shape | 2,000 | 6 | 0.248 | meanshift/dbcv; spectral/dbcv; spectral/dbcv | 0.884 | 0.920 | 0.542 | 0.558 |
+| synth10010 | shape | 2,000 | 2 | 0.011 | birch/dbcv; agglomerative/dbcv; birch/dbcv | 0.937 | 0.997 | 0.192 | 0.189 |
+| synth10011 | shape | 2,000 | 4 | 1.000 | dbscan/cop; birch/dbcv; birch/dbcv | 1.000 | 1.000 | 0.451 | 0.459 |
+| synth10012 | shape | 2,000 | 2 | 0.249 | dbscan/cop; birch/cop; agglomerative/dunn | 0.930 | 0.416 | 0.112 | 0.113 |
+| synth10013 | shape | 2,000 | 3 | 0.755 | dbscan/dunn; dbscan/dunn; dbscan/dunn | 1.000 | 1.000 | 0.226 | 0.363 |
+| synth10014 | shape | 2,000 | 10 | 0.574 | dbscan/dunn; dbscan/dunn; dbscan/dunn | 0.910 | 0.936 | 0.662 | 0.758 |
+| synth10015 | shape | 2,000 | 3 | 0.024 | spectral/dbcv; spectral/dbcv; spectral/dbcv | 0.845 | 0.715 | 0.390 | 0.531 |
+| synth10016 | shape | 2,000 | 2 | 0.014 | spectral/dbcv; spectral/dbcv; spectral/dbcv | 0.916 | 0.951 | 0.179 | 0.199 |
+| synth10017 | shape | 2,000 | 3 | 0.332 | kmeans/cop; spectral/dbcv; spectral/dbcv | 0.980 | 0.979 | 0.156 | 0.238 |
+| synth10018 | shape | 2,000 | 3 | 0.538 | birch/cop; birch/cop; kmeans/calinski_harabasz | 0.781 | 0.447 | 0.209 | 0.248 |
+| synth10019 | shape | 2,000 | 6 | 0.570 | dbscan/cop; dbscan/cop; kmeans/cop | 1.000 | 1.000 | 0.410 | 0.500 |
+| synth10020 | shape | 2,000 | 10 | 0.695 | dbscan/dunn; agglomerative/dunn; dbscan/dunn | 0.996 | 0.979 | 0.798 | 0.891 |
+| synth10021 | shape | 2,000 | 25 | 0.845 | agglomerative/dunn; dbscan/dunn; dbscan/dunn | 0.995 | 0.470 | 0.984 | 0.487 |
+| synth10022 | shape | 2,000 | 4 | 0.234 | birch/cop; spectral/cop; kmeans/cop | 0.887 | 0.269 | 0.140 | 0.130 |
+| synth10023 | shape | 2,000 | 4 | 0.719 | dbscan/dunn; dbscan/dunn; dbscan/dunn | 1.000 | 1.000 | 0.137 | 0.160 |
+| synth10024 | shape | 2,000 | 3 | 0.713 | dbscan/dunn; dbscan/dunn; dbscan/dunn | 0.821 | 0.847 | 0.199 | 0.577 |
+| synth10025 | shape | 2,000 | 5 | 0.297 | dbscan/cop; dbscan/dunn; spectral/dbcv | 0.548 | 0.548 | 0.296 | 0.268 |
+| synth10026 | shape | 2,000 | 4 | 0.128 | agglomerative/dunn; agglomerative/dunn; dbscan/dunn | 0.998 | 0.998 | 0.332 | 0.308 |
+| synth10027 | shape | 2,000 | 2 | 0.006 | kmeans/dunn; gmm/dunn; kmeans/dunn | 0.971 | 0.249 | 0.081 | 0.064 |
+| synth10028 | shape | 2,000 | 2 | 0.013 | birch/dunn; agglomerative/dunn; birch/dunn | 0.995 | 0.170 | 0.135 | -0.000 |
+| synth10029 | shape | 2,000 | 3 | 0.031 | birch/dunn; birch/dunn; agglomerative/dunn | 0.753 | 0.158 | 0.123 | 0.001 |
+| synth10030 | shape | 2,000 | 28 | 0.658 | dbscan/dunn; dbscan/dunn; dbscan/dunn | 1.000 | 0.331 | 0.988 | 0.448 |
+| synth10031 | shape | 2,000 | 2 | 0.815 | dbscan/dbcv; dbscan/dunn; dbscan/dunn | 1.000 | 0.257 | 0.157 | 0.235 |
+| synth10032 | shape | 2,000 | 3 | 0.130 | dbscan/dbcv; kmeans/cop; dbscan/cop | 0.865 | 0.119 | 0.068 | 0.055 |
+| synth10033 | shape | 2,000 | 8 | 0.343 | dbscan/dbcv; dbscan/dbcv; dbscan/dbcv | 0.930 | 0.925 | 0.785 | 0.632 |
+| synth10034 | shape | 2,000 | 4 | 0.675 | birch/cop; dbscan/cop; dbscan/cop | 0.977 | 0.984 | 0.507 | 0.511 |
+| synth10035 | shape | 2,000 | 3 | 0.137 | dbscan/cop; kmeans/cop; agglomerative/dunn | 0.719 | 0.719 | 0.137 | 0.178 |
+| synth10036 | shape | 2,000 | 22 | 0.279 | agglomerative/dunn; agglomerative/dunn; agglomerative/dunn | 0.934 | 0.548 | 0.910 | 0.476 |
+| synth10037 | shape | 2,000 | 3 | 0.008 | birch/dunn; gmm/dunn; birch/dunn | 0.174 | 0.174 | 0.110 | 0.106 |
+| synth10038 | shape | 2,000 | 5 | 0.912 | kmeans/cop; birch/cop; kmeans/cop | 0.950 | 0.950 | 0.550 | 0.591 |
+| synth10039 | shape | 2,000 | 2 | 0.007 | gmm/dunn; birch/dbcv; agglomerative/dbcv | 0.946 | 0.231 | 0.082 | 0.069 |
+| synth10040 | shape | 2,000 | 4 | 0.250 | agglomerative/dunn; dbscan/dunn; agglomerative/dunn | 0.864 | 0.951 | 0.245 | 0.643 |
+| synth10041 | shape | 2,000 | 3 | 0.025 | birch/dunn; agglomerative/dunn; agglomerative/dunn | 0.941 | 0.268 | 0.206 | 0.193 | 
+ML2DAC EVAL DONE

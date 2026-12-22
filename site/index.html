@@ -227,17 +227,18 @@
           <li><span class="st later" style="background:#10a374;color:#fff;border-color:#10a374">done</span><b>Picker v5 + test 10.</b> Pairwise models and one vote per dataset, 40 fresh real sets frozen before download. Shapes held (+0.257); the real-data leads over GMM and Leiden alone were not significant.</li>
           <li><span class="st later" style="background:#10a374;color:#fff;border-color:#10a374">done</span><b>Picker v4 + test 9.</b> 11 methods, 27 new practice sets in 3 embeddings, a random family split; every pre-registered hypothesis held (vs GMM, shapes, ClustRecNet, v2).</li>
           <li><span class="st later">tried</span><b>Picker v11.</b> Cautious picks, &ldquo;Leiden unless surely better&rdquo;, and an attention picker with a &ldquo;goes bad&rdquo; head per method, trained with test 10's sets too. None beat v5 in cross-validation (cautious &minus;0.003, attention &minus;0.010; the bad heads made the worst miss larger), so v5 stays.</li>
-          <li><span class="st next">next</span><b>Paper:</b> add test 10, then post to arXiv. Picking a method per dataset is an old idea (2008 on); the contribution is the pre-registered fresh-data evidence: two wins over GMM (tests 8 and 9) and a third test level with it.</li>
-          <li><span class="st later">later</span><b>Compare with ML2DAC</b> (AutoML for clustering), clearly labelled as exploratory.</li>
+          <li><span class="st later" style="background:#10a374;color:#fff;border-color:#10a374">done</span><b>Compare with ML2DAC</b> (AutoML for clustering, exploratory, run after test 10 on its exact samples): 0.144 on real data vs the picker&rsquo;s 0.308 (lost 33 of 40), 0.382 vs 0.898 on shapes. It mostly chose by silhouette and found too many groups.</li>
+          <li><span class="st later" style="background:#10a374;color:#fff;border-color:#10a374">done</span><b>Which clues matter:</b> removing any one group of clues changes the score by 0.005 or less. They overlap, so the picker can rebuild each from the others.</li>
+          <li><span class="st next">next</span><b>Paper:</b> rewritten around the picker (four claims, 8-page main text); next, post to arXiv, then TMLR or a workshop.</li>
           <li><span class="st later">later</span><b>3D explorer for test 9</b> (it shows test 8's data now; test 9's labels need a short GPU run).</li>
         </ul>
       </div>
     </div>
     <p class="sub">Can a transformer learn what a cluster <em>is</em>, just by seeing millions of made-up examples? A look at the idea from your ChatGPT chat: what's been done, how it works, and a model trained on this Mac that you can poke below.</p>
     <a class="paper-card" href="/paper.pdf">
-      <span class="pc-tag">The paper &middot; updated Dec 22 &middot; 27 pages (PDF)</span>
-      <b>Learning What a Cluster Is: Nine Pre-Registered Evaluations of Amortized Clustering and of Picking One Method per Dataset</b>
-      <span class="pc-sub">Asher Zaczepinski. New in this version: test 9 (picker v4 beats GMM clearly on 32 fresh real datasets, beats test 8&rsquo;s picker and ClustRecNet), test 8 and test 7.</span>
+      <span class="pc-tag">The paper &middot; rewritten Dec 22 &middot; 8-page main text + appendices (PDF)</span>
+      <b>Picking One Clustering Method per Dataset: Ten Pre-Registered Tests on Data Its Designers Never Saw</b>
+      <span class="pc-sub">Asher Zaczepinski. Now built around the picker: test 10, v11 (failed, reported), ML2DAC (0.144 vs the picker&rsquo;s 0.308 on real data) and which clues matter. Tests 1&ndash;7 moved to appendices.</span>
     </a>
     <p class="sub" style="margin-top:14px"><a href="/compare.html" style="font-weight:750">New: your picker vs the field, every dataset visualised (tests 8 to 10)</a></p>
     <p class="sub" style="margin-top:6px"><a href="/map.html" style="font-weight:750">Map of every attempt: scores, the tree of ideas, and next steps</a></p>

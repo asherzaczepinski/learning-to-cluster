@@ -1,0 +1,1082 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage[section]{placeins}  % keep figures inside their own section
+\captionsetup{font=small}
+\emergencystretch=2em
+
+\title{Learning What a Cluster Is:\\Nine Pre-Registered Evaluations of Amortized Clustering\\and of Picking One Method per Dataset}
+\author{Asher Zaczepinski\\\small{(affiliation)}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Amortized clusterers, networks trained on synthetic datasets that cluster new data in one forward pass, are usually
+evaluated on benchmarks their authors have already seen. We train transformers that predict same-cluster probabilities
+for every pair of points in 2 to 16 dimensions, add a one-bit definition switch (whether touching regions count as one
+cluster or several), and evaluate them in nine pre-registered tests, each freezing the model, its decoding, untouched
+test data and the hypotheses before any run. In the first (primary group: 47 real datasets), a 6.5M-parameter model
+beat HDBSCAN (adjusted Rand index 0.416 vs 0.331; difference $+0.084$, 95\% CI $[+0.010, +0.162]$) and Cluster-PFN,
+and tied TabClustPFN and a Gaussian mixture chosen by BIC. In the second (99 new datasets in 66 families), an ensemble
+chosen on development data by committed rules beat HDBSCAN (0.713 vs 0.587; $+0.125$ $[+0.067, +0.185]$), the Gaussian
+mixture ($+0.092$ $[+0.033, +0.153]$) and TabClustPFN ($+0.172$ $[+0.102, +0.242]$), but not the first model ($+0.019$
+$[-0.005, +0.045]$). 72 of these 99 datasets are artificial shape benchmarks that suit our prior; on its 10 real
+datasets the ensemble beats HDBSCAN but ties the Gaussian mixture and TabClustPFN. Given the true number of clusters
+it was the most accurate method in the second test, but not in the first, where $k$-means led on tabular data. Unlike
+the learned competitors our models can answer ``one cluster'' (92\% of fresh single-cluster datasets, against 48\% for
+HDBSCAN). At up to a million points (third test), 400 sampled points with nearest-neighbour labelling tied
+HDBSCAN, far faster. On 19 real datasets from four new fields (fourth test), a
+per-dataset blur and method picker beat HDBSCAN and tied TabClustPFN but lost to the Gaussian mixture; two more
+tests found a mixture-first hybrid far better than the mixture on fresh shapes but worse on new real data. A seventh
+test found that blending five methods per pair of points only tied the mixture on real data. The eighth tested the
+opposite design, a \emph{hard picker} that runs five methods, reads label-free clues from the data and from each
+method's answer, and keeps exactly one answer. On 29 fresh real datasets (image, text and tables, 2 to 20 groups) it
+beat the Gaussian mixture ($0.418$ vs $0.376$; $+0.042$ $[+0.0003, +0.088]$, borderline), on 40 fresh shape datasets
+far more ($+0.270$ $[+0.178, +0.371]$), and it beat ClustRecNet, a published learned algorithm recommender, run by its
+own recipe ($0.418$ vs $0.214$; $+0.203$ $[+0.144, +0.263]$). A ninth test, on 32 further real datasets split off at
+random before any download, evaluated a version with eleven methods and more varied practice: it beat the mixture
+clearly ($0.300$ vs $0.244$; $+0.056$ $[+0.019, +0.094]$), the earlier picker ($+0.050$ $[+0.017, +0.085]$) and ClustRecNet
+($+0.158$ $[+0.111, +0.213]$). A single method (Leiden communities) matched it on that real data but not on shapes.
+Choosing a clustering algorithm per dataset is an old idea; the contribution is two pre-registered tests on data its
+designers never saw.
+\end{abstract}
+
+\section{Introduction}
+
+Every classical clustering algorithm encodes one definition of a cluster: $k$-means prefers round blobs of similar
+size, DBSCAN and HDBSCAN prefer dense regions separated by sparse ones, spectral clustering prefers well-connected
+graphs. Amortized clustering replaces the hand-written definition with a learned one: a network is trained on many
+synthetic datasets with known groupings and then clusters new data in one forward pass
+\cite{lee2019set,lee2019dac,pakman2020ncp,coward2020abc,bhaskaran2025clusterpfn,zhao2026tabclustpfn}.
+
+Two questions decide whether this is useful. First, \emph{which} definition does the network learn? A synthetic prior
+is itself a definition, and real benchmarks do not agree on one (are two touching diamonds one cluster or two?).
+Second, does the learned clusterer actually beat well-tuned classical methods on data its designers have not looked
+at? Clustering papers usually tune on the same public benchmarks they report, and with no labels at test time, small
+design choices made after looking at results can decide the comparison.
+
+We address the first question with a \emph{definition switch}, one input bit that selects between two labelling
+conventions, and the second with nine \emph{pre-registered} evaluations: each time, the model, its decoding, the test
+datasets and the hypotheses were frozen and committed to a public repository before any model or baseline was run on
+the test data, and every competitor was run on identical subsamples. The second test, on 99 datasets gathered after
+the first, checks whether the first result holds up and whether the improvements we made in between are real. The third
+runs the methods on full datasets of 4{,}000 to 1{,}000{,}000 points instead of 400-point subsamples, and the fourth
+on real data only, from four fields none of the methods had been evaluated on. The later tests follow what the
+first four taught: no single method, ours included, wins on every kind of data, so the last tests ask whether a
+system can combine methods per dataset. Blending them (the seventh test) did not beat the Gaussian mixture on real
+data; picking exactly one of them per dataset (the eighth) did, and a larger picker (the ninth) did so clearly.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{A universal pairwise clusterer with a definition switch} for 2--16 features
+(Section~\ref{sec:method}), trained only on synthetic problems.
+\item \textbf{Nine pre-registered evaluations} against HDBSCAN, a Gaussian mixture with BIC, given-$K$ methods and
+published learned clusterers. In the first (193 datasets, Section~\ref{sec:prereg}) the model significantly beats
+HDBSCAN and Cluster-PFN and ties TabClustPFN; in the second (99 new datasets, Section~\ref{sec:prereg2}) an ensemble
+significantly beats HDBSCAN, the Gaussian mixture and TabClustPFN, but not the first model. We report where each
+loses, including that the second test is dominated by artificial shape benchmarks. In the third (31 full datasets
+of up to a million points, Section~\ref{sec:size}) no method is significantly better than HDBSCAN; ours are much
+faster. In the fourth (19 real datasets from cytometry, single-cell RNA-seq and image and text embeddings,
+Section~\ref{sec:prereg4}) our best method beats HDBSCAN, ties TabClustPFN and loses to the Gaussian mixture. In the
+fifth (Section~\ref{sec:prereg5}) a mixture-first hybrid beats the mixture on fresh shapes but is not shown to match it
+on new real data, and the sixth, a replication, finds it significantly worse there.
+\item \textbf{A hard picker that beats the Gaussian mixture and a published algorithm recommender on fresh real data}
+(Section~\ref{sec:prereg8}): five methods, label-free clues about the data and each method's answer, one
+gradient-boosted predictor per method, and the single answer predicted best. Blending the same kind of methods per
+pair of points (seventh test) only tied the mixture. A version with eleven methods (ninth test) beat the mixture
+clearly and the first picker significantly (Section~\ref{sec:prereg9}).
+\item \textbf{A capability the learned competitors lack}: answering ``there is only one cluster
+(Section~\ref{sec:onecluster}).
+\end{enumerate}
+The appendices report the development experiments behind each design choice (Appendix~\ref{sec:dev}), how the
+second test's model was selected (Appendix~\ref{sec:explore}), zoom-in clustering with a calibrated learned
+clusterability test for fixed-resolution clusterers (Appendix~\ref{sec:zoomall}), negative results
+(Appendix~\ref{sec:negative}) and per-region algorithm routing (Appendix~\ref{app:router}).
+
+\section{Related work}
+
+\paragraph{Amortized clustering.} The Set Transformer \cite{lee2019set} introduced attention over sets and amortized
+mixture-model fitting; DAC \cite{lee2019dac} extracts one cluster per pass; Neural Clustering Processes
+\cite{pakman2020ncp} assign points sequentially; Attention-Based Clustering \cite{coward2020abc} predicts a pairwise
+similarity matrix, the design closest to our clusterer. Prior-fitted networks extend this to Bayesian clustering
+(Cluster-PFN \cite{bhaskaran2025clusterpfn}), tabular data (TabClustPFN \cite{zhao2026tabclustpfn}), and cluster-count
+estimation (TabK \cite{tabk2026}). All of them produce one partition at one resolution.
+
+\paragraph{Splitting while a test rejects.} X-means \cite{pelleg2000xmeans}, G-means \cite{hamerly2003gmeans} and
+Dip-means \cite{kalogeratos2012dipmeans} split clusters recursively while a statistical criterion rejects a single
+cluster; UniForCE \cite{vardakas2023uniforce} merges neighboring pieces whose union passes a unimodality test. Our loop
+has the same shape, but both the splitter and the test are learned, and the test is calibrated on the fragments it
+actually judges.
+
+\paragraph{Clusterability.} Adolfsson et al.\ \cite{adolfsson2019} showed that classical clusterability tests are fooled
+by single non-convex clusters and recommend the dip test on pairwise distances. Learned clusterability classifiers
+exist \cite{reunanen2022,actgnn2025}, but are not calibrated as tests and were not evaluated on held-out single-cluster
+shapes. Testing clusters chosen from the same data inflates false alarms \cite{gao2022selective}; our fragment
+calibration addresses the same issue empirically.
+
+\paragraph{Choosing a clustering algorithm per dataset.} Meta-learning for clustering algorithm selection predicts,
+from features of a dataset, which algorithm will do best \cite{desouto2008,ferrari2015}; AutoML systems for clustering
+search algorithms and settings with internal validity measures \cite{automl4clust2021,ml2dac2023}, and ClustRecNet
+\cite{clustrecnet2025} learns the mapping from raw data to a recommended algorithm end to end on 34{,}000 synthetic
+datasets. Our picker (Section~\ref{sec:prereg8}) belongs to this family. It differs in looking at each candidate's
+\emph{output} (its stability under resampling, neighbour agreement, agreement with the other candidates) as well as the
+data, and in being evaluated once, pre-registered, on data gathered after it was built, against ClustRecNet run by its
+own recipe.
+
+\paragraph{Pre-registration.} Pre-registering hypotheses and analyses before seeing results is standard in clinical
+trials and increasingly in psychology; in machine learning it has been proposed as a publication model
+\cite{prereg2020} but remains rare. We apply it to a single paper's final evaluation.
+
+\section{Method}\label{sec:method}
+
+\subsection{Pairwise amortized clusterer}
+Each point is a token; there is no positional encoding, so the network is permutation-equivariant. Coordinates are
+lifted with random Fourier features \cite{rahimi2007rff} ($2 \to 66$ dimensions in 2-D), processed by a pre-norm
+transformer, and mapped to unit vectors $u_i$. The same-cluster probability is
+$S_{ij} = \sigma(\tau\, u_i^\top u_j + b)$, trained with binary cross-entropy against the true co-assignment matrix,
+which sidesteps label switching. A second head flags noise points. To decode, we merge groups by average linkage while
+their mean $S$ exceeds $1/2$, so the number of clusters is not fixed in advance. Models: 1.2M parameters (128 wide,
+6 layers) for the 2-D experiments; 6.5M (256 wide, 8 layers) for the universal model.
+
+\subsection{A universal synthetic prior}
+We train one 6.5M-parameter model on a mixture of: separated shapes, moons/rings/spirals, 8--30 clusters, overlapping
+Gaussians labeled by component, multi-scale scenes, very different densities, unbalanced sizes, nested clusters,
+chains, single clusters, noise and outliers. 2-D problems are also tilted into random planes of 3--16-dimensional space
+and warped there, and native high-dimensional problems include Gaussians with random covariances and clusters
+separated only along low-variance directions. Inputs are zero-padded to 16 features and randomly rotated. Training:
+5.8M problems on one rented RTX 4090 in 70 minutes (about \$0.50).
+
+\subsection{A definition switch}
+The universal model learns one definition: a cluster is a region separated from others by a gap. Many benchmarks
+instead label touching or overlapping regions that differ in shape or density as separate clusters. We fine-tune with
+one extra input feature, the same for every point: $c=0$ asks for the \emph{gap} convention (touching regions form one
+cluster), $c=1$ for the \emph{component} convention. The two conventions share the whole training mixture and differ
+only on a family of problems with 2--4 touching uniform shapes; we also add scenes of 20--50 tiny clusters and, in
+higher dimensions, rings linked like a chain and touching balls. The switch's input weights start at zero, so training
+begins from the universal model. All real-data results use $c=1$, fixed in advance.
+
+\subsection{Test-time averaging}
+The clusterer is equivariant to permutations but not to rotations. At test time we average the pair and noise
+probabilities over the data and 7 fixed random rotations/reflections of it, then decode once.
+
+\paragraph{Model used in the tests.} \texttt{s1} is the universal model (6.5M parameters) fine-tuned with the
+definition switch (the run with seed 1), used with switch $c=1$ and the decoding above. The development experiments
+that motivated each design choice, including the effect of the switch on real data, are in Appendix~\ref{sec:dev}.
+
+\section{First pre-registered test}\label{sec:prereg}
+
+\subsection{Protocol}
+In one commit, before any model or baseline was run on them, we froze 193 test datasets in three groups.
+\textbf{Pooled real} (primary, 47 datasets): the 20 real Gagolewski datasets outside the development set (\texttt{cdc}
+12, \texttt{sipu} 4, \texttt{other} 2, MNIST digits 2; Fashion-MNIST was excluded because it is in our scraped training
+pool), the 24 of TabClustPFN's 44 real benchmark datasets that overlap neither our development set nor our training
+pool (\texttt{iris} counted once), and Cluster-PFN's 4 labelled real datasets. \textbf{Gaussian batteries}
+(secondary): Gagolewski's \texttt{g2mg} and \texttt{h2mg}, 72 datasets each, two Gaussian or hub-shaped clusters in 1
+to 128 dimensions with increasing overlap. Overlap with training data was checked by name, by identical rows and by
+columns of matching precise values. In a second commit we froze the model (\texttt{s1} with test-time averaging,
+switch $c=1$, average-linkage decoding at $1/2$) and four hypotheses on the pooled real group, each tested with a
+paired bootstrap over datasets (4000 resamples) and claimed only if the whole 95\% interval lies above zero:
+\textbf{H1} better than HDBSCAN (min\_cluster\_size 10, the setting of every earlier table);
+\textbf{H2} better than TabClustPFN choosing $K$ on its own benchmark;
+\textbf{H3} better than Cluster-PFN choosing $K$;
+\textbf{H4} with the true $K$ given to every method, different from spectral clustering and from Genie
+\cite{gagolewski2016genie} (two-sided).
+The preprocessing is that of the development set. Three deviations, all crashes fixed without changing any method,
+are listed in the repository (single-feature inputs for Genie and Cluster-PFN; competitors first launched in the
+wrong software environment and rerun in their own).
+
+\subsection{Results}
+
+\begin{table}[t]\centering\small
+\begin{tabular}{llrl}\toprule
+ & Comparison & Difference [95\% CI] & Verdict \\\midrule
+H1 & ours $-$ HDBSCAN, pooled real (47) & $+0.084$ $[+0.010, +0.162]$ & \textbf{better} \\
+H2 & ours $-$ TabClustPFN, its own benchmark (24) & $-0.113$ $[-0.225, +0.010]$ & not significant \\
+H3 & ours $-$ Cluster-PFN, pooled real & $+0.101$ $[+0.011, +0.188]$ & \textbf{better} \\
+H4a & ours $-$ spectral, all given $K$, pooled real & $-0.025$ $[-0.111, +0.063]$ & not significant \\
+H4b & ours $-$ Genie, all given $K$, pooled real & $-0.046$ $[-0.113, +0.020]$ & not significant \\\bottomrule
+\end{tabular}
+\caption{The four pre-registered hypotheses of the first test.}\label{tab:hyp}
+\end{table}
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lrrrrr}\toprule
+Mean ARI & Pooled (47) & 2-D (15) & 3+ feat.\ (32) & \texttt{g2mg} (72) & \texttt{h2mg} (72) \\\midrule
+\multicolumn{6}{l}{\emph{Number of clusters chosen by the method}} \\
+\textbf{Ours} (\texttt{s1} + averaging) & 0.416 & \textbf{0.715} & 0.276 & 0.305 & 0.157 \\
+TabClustPFN & 0.415 & 0.549 & \textbf{0.353} & \textbf{0.568} & \textbf{0.229} \\
+GMM + BIC & \textbf{0.426} & 0.583 & 0.352 & 0.269 & 0.193 \\
+Cluster-PFN (hard) & 0.315 & 0.507 & 0.224 & 0.366 & 0.169 \\
+HDBSCAN (default) & 0.331 & 0.679 & 0.168 & 0.200 & 0.213 \\
+\midrule
+\multicolumn{6}{l}{\emph{True number of clusters given}} \\
+Ours & 0.459 & \textbf{0.878} & 0.263 & 0.382 & 0.271 \\
+TabClustPFN & 0.457 & 0.555 & 0.411 & 0.588 & 0.225 \\
+Genie & 0.506 & 0.798 & 0.369 & 0.418 & 0.480 \\
+Spectral & 0.484 & 0.718 & 0.374 & 0.602 & \textbf{0.585} \\
+$k$-means & \textbf{0.576} & 0.718 & \textbf{0.510} & \textbf{0.667} & 0.562 \\
+\midrule
+HDBSCAN oracle (best of 18 settings) & 0.496 & 0.843 & 0.333 & 0.286 & 0.304 \\\bottomrule
+\end{tabular}
+\caption{Pre-registered test data. Bold: best in each column within each block. The 2-D / 3+ split and the Gaussian batteries are secondary; the oracle chooses HDBSCAN's settings with the true labels and is an upper bound, not a method.}\label{tab:pretest}
+\end{table}
+
+\paragraph{Against HDBSCAN and Cluster-PFN (H1, H3).} Both pre-registered claims hold (Table~\ref{tab:hyp}). The
+advantage over HDBSCAN comes from data with three or more features ($+0.107$ $[+0.014, +0.209]$); on the 15
+two-dimensional test datasets the two are statistically tied ($+0.036$ $[-0.074, +0.177]$), as on the development set.
+On \texttt{g2mg} the model is also better than HDBSCAN ($+0.105$ $[+0.049, +0.165]$); on \texttt{h2mg} it is worse
+($-0.056$ $[-0.104, -0.000]$). A Gaussian mixture with the number of components chosen by BIC, a baseline we reported but
+did not include in the hypotheses, is statistically tied with ours on the pooled data (0.426 vs 0.416;
+$-0.010$ $[-0.093, +0.073]$): it is behind on 2-D data ($+0.132$ for ours, $[-0.024, +0.316]$) and ahead on data with
+3+ features ($-0.076$ $[-0.163, +0.009]$).
+
+\paragraph{Against TabClustPFN (H2).} On the pooled real data the two learned clusterers tie (0.416 vs 0.415), but they
+win in different places (Table~\ref{tab:pretest}): ours on two-dimensional shape data (0.715 vs 0.549; on the 20 untouched
+Gagolewski sets $+0.125$ $[-0.008, +0.272]$), TabClustPFN on tabular data with three or more features and on the
+Gaussian batteries (\texttt{g2mg} $-0.263$ $[-0.332, -0.197]$). H2 is not supported: on TabClustPFN's own benchmark
+our model is behind by $0.113$, with an interval that just includes zero. TabClustPFN was trained on Gaussian-like
+mixtures of tabular features, our model mostly on shapes; each wins on data like its prior. Part of the
+\texttt{g2mg} gap is structural: as the two Gaussians overlap, every method that may answer ``one cluster''
+(ours, HDBSCAN, GMM+BIC) eventually does, and scores 0, while TabClustPFN always predicts at least two clusters.
+
+\paragraph{Given the true number of clusters (H4).} Ours ties spectral clustering and Genie. The best method on the
+pooled real data is plain $k$-means given $K$ (0.576), driven by the tabular datasets (0.510 vs at most 0.411 for any
+other method on data with 3+ features). On two-dimensional data, however, our pair probabilities cut at the true $K$
+are the most accurate of all methods (0.878, above HDBSCAN's oracle 0.843). Our given-$K$ mode is weakest when
+clusters overlap: average linkage on pair probabilities then splits off outliers instead of cutting through the
+overlap that $k$-means cuts.
+
+\subsection{Saying ``one cluster''}\label{sec:onecluster}
+TabClustPFN predicts between 2 and 10 clusters, and $k$-means, spectral clustering, Genie and Cluster-PFN's
+given-$K$ mode require $K\ge 2$, so none of them can report that a dataset has no cluster structure. We pre-registered a
+capability test with fresh seeds (Table~\ref{tab:one}): 120 synthetic single clusters (Gaussian, uniform ball,
+heavy-tailed, curved) in 2--16 dimensions, 60 real single classes from held-out datasets that form one connected piece,
+and 120 sets of 2--8 clearly separated clusters. Our model calls 92\% of synthetic single clusters one cluster, against
+48\% for HDBSCAN and GMM+BIC, without losing any multi-cluster set. On real single classes all methods are poor
+(15--33\%): a real class that is one connected piece is often still lumpy.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lrrrr}\toprule
+ & One cluster, synthetic (120) & One cluster, real (60) & Several: says $\ge 2$ (120) & Balanced \\\midrule
+\textbf{Ours} & \textbf{92\%} & 32\% & 100\% & \textbf{81\%} \\
+HDBSCAN & 48\% & 33\% & 100\% & 70\% \\
+GMM + BIC & 48\% & 15\% & 100\% & 66\% \\\bottomrule
+\end{tabular}
+\caption{Capability test: share of single-cluster datasets called one cluster, and of multi-cluster datasets
+called several. Balanced = mean of the single-cluster average and the multi-cluster share.}\label{tab:one}
+\end{table}
+
+\section{Second pre-registered test}\label{sec:prereg2}
+
+\subsection{Protocol}
+\paragraph{Data.} 99 labelled datasets gathered after the first test and frozen (with file hashes) before any model or
+baseline was run on them: 72 artificial benchmarks from Barton's clustering-benchmark collection (shapes, densities and
+Gaussians from the clustering literature; 65 two-dimensional), 5 SIPU sets not in the Gagolewski battery, 11 ELKI sets
+(including nine 10- and 40-dimensional sets with 10 or 100 Gaussian clusters), the \texttt{mclust} cross, and 10 real
+datasets with meaningful groups (UCI: wifi localization, anuran calls, dry bean; Rdatasets: crabs, diabetes, olive,
+hawks; CRAN: Swiss banknotes, flea beetles, coffee). Of 146 candidates, 47 were dropped as copies of data we had used
+or as near-duplicates of each other, checked by name, raw values and nearest-point distances. 71 datasets are 2-D and
+28 have 3--64 features. Preprocessing and subsampling are those of the first test.
+
+\paragraph{Analysis.} The unit is the \emph{family}: variants of one generator or source (e.g.\ seven \texttt{disk}
+sets, nine ELKI SNN sets) are averaged first, giving 66 families. Each hypothesis is a paired bootstrap over families
+(4000 resamples), claimed only if the whole 95\% interval lies above zero:
+\textbf{H1} better than HDBSCAN (min\_cluster\_size 10); \textbf{H2} better than GMM + BIC (the baseline that tied us
+in the first test); \textbf{H3} better than TabClustPFN choosing $K$; \textbf{H4} better than \texttt{s1} with
+test-time averaging, the first test's model. All four use the number of clusters chosen by each method. Real data
+only, 2-D vs 3+ features, each source, given-$K$ methods, HDBSCAN's oracle and the grid model are secondary.
+
+\paragraph{Deviation.} One: the HDBSCAN oracle crashed on a 30-point dataset because some of its settings need more
+points than that; we skip such settings. No result had been saved, and only the oracle, an upper bound, is affected.
+
+\subsection{Results}
+
+\begin{table}[t]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrl}\toprule
+ & Comparison (all 99 datasets, 66 families) & Mean ARI & Difference [95\% CI] & Verdict \\\midrule
+H1 & ensemble $-$ HDBSCAN & 0.713 vs 0.587 & $+0.125$ $[+0.067, +0.185]$ & \textbf{better} \\
+H2 & ensemble $-$ GMM + BIC & 0.713 vs 0.621 & $+0.092$ $[+0.033, +0.153]$ & \textbf{better} \\
+H3 & ensemble $-$ TabClustPFN & 0.713 vs 0.541 & $+0.172$ $[+0.102, +0.242]$ & \textbf{better} \\
+H4 & ensemble $-$ \texttt{s1} & 0.713 vs 0.693 & $+0.019$ $[-0.005, +0.045]$ & not significant \\\bottomrule
+\end{tabular}
+\caption{The four pre-registered hypotheses of the second test (family-weighted means).}\label{tab:hyp2}
+\end{table}
+
+\begin{table}[t]\centering\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrrr}\toprule
+Mean ARI (family-weighted) & All (99) & Real (10) & 2-D (71) & 3+ feat.\ (28) & Barton (72) & SIPU (5) & ELKI (11) \\\midrule
+\multicolumn{8}{l}{\emph{Number of clusters chosen by the method}} \\
+\textbf{Ensemble} & \textbf{0.713} & \textbf{0.684} & 0.735 & \textbf{0.669} & 0.720 & \textbf{0.890} & 0.581 \\
+\texttt{s1} (first test's model) & 0.693 & 0.571 & \textbf{0.738} & 0.592 & \textbf{0.727} & 0.841 & 0.585 \\
+Grid model & 0.654 & 0.595 & 0.686 & 0.589 & 0.677 & 0.833 & 0.360 \\
+GMM + BIC & 0.621 & 0.594 & 0.635 & 0.602 & 0.607 & 0.802 & \textbf{0.651} \\
+HDBSCAN (default) & 0.587 & 0.311 & 0.636 & 0.479 & 0.665 & 0.638 & 0.390 \\
+TabClustPFN & 0.541 & 0.638 & 0.536 & 0.575 & 0.548 & 0.408 & 0.344 \\
+\midrule
+\multicolumn{8}{l}{\emph{True number of clusters given}} \\
+\textbf{Ensemble} & \textbf{0.801} & \textbf{0.809} & \textbf{0.818} & \textbf{0.766} & \textbf{0.814} & \textbf{0.899} & 0.644 \\
+\texttt{s1} & 0.775 & 0.756 & 0.797 & 0.730 & 0.791 & 0.898 & \textbf{0.645} \\
+Spectral & 0.736 & 0.702 & 0.749 & 0.714 & 0.757 & 0.856 & 0.575 \\
+Genie & 0.689 & 0.643 & 0.705 & 0.664 & 0.702 & 0.866 & 0.580 \\
+$k$-means & 0.636 & 0.649 & 0.631 & 0.667 & 0.639 & 0.837 & 0.477 \\
+TabClustPFN & 0.596 & 0.706 & 0.585 & 0.643 & 0.587 & 0.607 & 0.423 \\
+\midrule
+HDBSCAN oracle (best of 18 settings) & 0.736 & 0.624 & 0.773 & 0.652 & 0.780 & 0.790 & 0.546 \\\bottomrule
+\end{tabular}}
+\caption{Second test. Bold: best in each column within each block. All columns but the first are secondary.}\label{tab:pretest2}
+\end{table}
+
+\paragraph{The hypotheses.} H1--H3 hold, with intervals well clear of zero (Table~\ref{tab:hyp2}); H4 does not. The
+ensemble's development gain over \texttt{s1} ($+0.017$) reappears on the test ($+0.019$), but its interval includes
+zero. The two models tie on 2-D data ($-0.003$ $[-0.026, +0.017]$); the ensemble is better on data with three or more
+features ($+0.077$ $[+0.024, +0.144]$) and on the real datasets ($+0.112$ $[+0.020, +0.226]$), both secondary.
+
+\paragraph{The data are mostly artificial shapes.} 72 of the 99 datasets and 48 of the 66 families come from Barton's
+collection of artificial benchmarks, which resemble our synthetic prior. Family weighting removes near-copies but not
+the dominance of one source. On the 10 real datasets (secondary) the ensemble beats HDBSCAN ($+0.373$
+$[+0.165, +0.578]$) and \texttt{s1}, but ties the Gaussian mixture ($+0.089$ $[-0.077, +0.278]$) and TabClustPFN
+($+0.046$ $[-0.048, +0.158]$); ten datasets are too few to separate them. In an analysis we did not pre-register,
+dropping every Barton set (27 datasets, 18 families) keeps the advantage over HDBSCAN ($+0.311$ $[+0.180, +0.448]$)
+and TabClustPFN ($+0.170$ $[+0.050, +0.306]$) but not over the Gaussian mixture ($+0.033$ $[-0.086, +0.156]$). On the
+ELKI sets, mostly 10 or 100 Gaussian clusters in 10--40 dimensions, the Gaussian mixture is best (0.651 vs 0.581).
+
+\paragraph{Relation to the first test.} Both tests find a clear win over HDBSCAN. In the first, TabClustPFN tied our
+model on pooled real data and led on its own tabular benchmark; here it trails overall and on the data without
+Barton sets, but ties on the real datasets. Across both tests, on real data our models beat HDBSCAN and tie the
+Gaussian mixture and TabClustPFN.
+
+\paragraph{Given the true number of clusters.} Cutting the ensemble's average-linkage tree at the true $K$ is the most
+accurate method in every column but ELKI, above spectral clustering ($+0.065$ $[+0.023, +0.109]$), Genie, $k$-means and
+TabClustPFN given $K$ (all intervals above zero; secondary, computed with the same bootstrap after the pre-registered
+analysis) and above HDBSCAN's oracle (0.801 vs 0.736). This differs from the first test, where $k$-means given $K$ was
+best, driven by tabular data; on the 10 real datasets here the ensemble given $K$ scores 0.809 against 0.649 for
+$k$-means and 0.706 for TabClustPFN.
+
+\paragraph{Grid model (secondary).} Grouping occupied hypercubes scores 0.654: above HDBSCAN ($+0.067$
+$[+0.011, +0.124]$) and TabClustPFN ($+0.113$ $[+0.038, +0.186]$), tied with the Gaussian mixture ($+0.033$
+$[-0.028, +0.095]$), and below \texttt{s1} (0.693). It is weakest on ELKI (0.360), where cells in 10--40 dimensions are
+coarse. Because every test uses subsamples of at most 400 points, this test does not measure what the grid is for,
+clustering many points at once; Section~\ref{sec:size} does.
+
+\section{Size test: full datasets up to one million points}\label{sec:size}
+
+Both tests above score every method on subsamples of at most 400 points. A third pre-registered test asks whether the
+approach still works on \emph{full} datasets of 4{,}000 to 1{,}000{,}000 points, and how fast it is there.
+
+\subsection{Protocol}
+\paragraph{Methods.} (i) The grid model of Appendix~\ref{sec:explore} on all points; (ii) the second test's ensemble on
+400 random points, every other point taking the group of its nearest sampled point; (iii) HDBSCAN with
+min\_cluster\_size 10, as in every earlier table, and (iv) HDBSCAN with min\_cluster\_size $\max(10, n/1000)$, so the
+setting grows with the data, both on all points with a 900-second limit (a run past it is \emph{DNF}).
+
+\paragraph{Data.} 31 items in 12 families, fixed in the plan: six large Gagolewski sets (\texttt{worms\_2},
+\texttt{worms\_64}, \texttt{birch1}, \texttt{birch2}, MNIST digits and Fashion-MNIST, 70{,}000 to 105{,}600 points),
+the 16 second-test datasets with at least 4{,}000 points at full size, and synthetic data generated with fixed seeds (a
+6-component Gaussian mixture in 2-D and in 8-D, and 2-D shapes with 3\% noise) at $n =$ 10{,}000, 100{,}000 and
+1{,}000{,}000.
+
+\paragraph{Hypotheses.} Paired bootstrap over families (4000 resamples), on the items where both methods finished:
+\textbf{S1}, \textbf{S2} grid model vs the two HDBSCAN settings; \textbf{S3}, \textbf{S4} ensemble + nearest neighbour vs
+the two HDBSCAN settings; \textbf{S5} grid model vs ensemble + nearest neighbour. \emph{Better} if the whole 95\%
+interval is above zero, \emph{not worse} if its lower end is above $-0.05$, \emph{worse} if the whole interval is below
+zero, otherwise inconclusive. We committed to claim ``beats HDBSCAN at scale'' only for a method better than both
+settings, and ``as accurate and faster'' only for one not worse than both and faster at a million points. Speed is
+descriptive.
+
+\paragraph{Deviations.} Four, each committed before the results it could affect. (1) The test ran on a laptop
+(Apple M-series, 16\,GB) because a travel connection could not upload the models to a rented GPU; HDBSCAN and nearest
+neighbour used 6 CPU cores. (2) The planned 60 more minutes of grid training ran out of the laptop's memory; the
+committed development rule then kept the existing grid model. (3) In 16 features even two slices per axis can give
+far more than 1{,}024 occupied cells, which the grid model cannot attend over; such items are recorded as ``cannot
+run'' and every grid comparison is also reported with them scored as ARI 0. (4) The last two items (8-D mixture and
+shapes at one million points) ran on a rented RTX 4090 with the same 6-core setting; our models' times on those two
+come from that GPU.
+
+\subsection{Results}
+
+\begin{table}[t]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrlr}\toprule
+ & Comparison (12 families) & Difference [95\% CI] & Verdict & Items (dropped) \\\midrule
+S1 & grid model $-$ HDBSCAN default & $-0.121$ $[-0.325, +0.065]$ & inconclusive & 24 (7) \\
+S2 & grid model $-$ HDBSCAN scaled & $-0.125$ $[-0.321, +0.053]$ & inconclusive & 23 (8) \\
+S3 & ensemble + NN $-$ HDBSCAN default & $-0.005$ $[-0.155, +0.140]$ & inconclusive & 31 (0) \\
+S4 & ensemble + NN $-$ HDBSCAN scaled & $-0.014$ $[-0.158, +0.130]$ & inconclusive & 30 (1) \\
+S5 & grid model $-$ ensemble + NN & $-0.141$ $[-0.287, -0.026]$ & \textbf{worse} & 24 (7) \\\bottomrule
+\end{tabular}
+\caption{The five pre-registered comparisons of the size test. Scoring the grid model's 7 cannot-run items as ARI 0
+gives S1 $-0.132$, S2 $-0.137$ (both inconclusive) and S5 $-0.127$ $[-0.274, -0.020]$ (worse).}\label{tab:size}
+\end{table}
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lrrrrr}\toprule
+ & Mean ARI & Cannot run / DNF & \multicolumn{3}{c}{Median seconds per dataset} \\
+ & (families) & & $n<$ 20k (19) & 20k--200k (9) & 1M (3) \\\midrule
+Grid model (all points) & 0.384 & 7 & 0.0 & 0.1 & 0.3 \\
+Ensemble, 400 points + NN & 0.500 & 0 & 0.4 & 0.4 & 0.6 \\
+HDBSCAN default & 0.505 & 0 & 0.7 & 2.1 & 22.3 \\
+HDBSCAN scaled & 0.513 & 1 & 0.7 & 2.5 & 279.4 \\\bottomrule
+\end{tabular}
+\caption{Size test: accuracy (family-weighted, items where the method finished) and run time. Our models run on a GPU,
+HDBSCAN on 6 CPU cores, so the times compare practical set-ups, not algorithms on equal hardware.}\label{tab:sizetime}
+\end{table}
+
+\paragraph{No pre-registered claim holds.} No comparison with HDBSCAN is significant in either direction
+(Table~\ref{tab:size}). The ensemble with nearest-neighbour labelling matches HDBSCAN on average (0.500 vs 0.505), but
+its interval reaches $-0.155$, so ``not worse'' (lower end above $-0.05$) is not shown either; with 12 families the
+test cannot separate methods whose per-family results differ this much. The grid model, which was meant for exactly
+this setting, is worse than the subsample-and-propagate ensemble (S5) and cannot run on 7 of the 31 items, all with 16
+features.
+
+\paragraph{Where each method wins.} The family results are far apart in both directions. HDBSCAN wins clearly on
+\texttt{birch2} (100 clusters on a sine curve: 0.995 vs 0.036), where 400 sampled points leave about four per cluster,
+and on the \texttt{disk} family (a disk inside a touching ring that differs from it only in density), where both our
+methods score 0 on all five sets and HDBSCAN averages 0.44. Ours win on the real tabular sets (dry bean 0.545 vs 0.034, anuran calls 0.905 vs 0.735,
+Fashion-MNIST 0.357 vs 0.106) and on overlapping Gaussians in 2-D, where HDBSCAN at a million points collapses
+(0.054, and DNF for the scaled setting) while the ensemble holds 0.560 and the grid model 0.588. On the ELKI sets with
+100 Gaussian clusters every method scores about 0.
+
+\paragraph{Speed.} At a million points the ensemble labelled every point in 0.5--2.2 seconds and the grid model in
+0.3--1.8 seconds, against 22--125 seconds for HDBSCAN default and 55--279 seconds, or no result within 900 seconds,
+for the scaled setting (Table~\ref{tab:sizetime}). Most of our time is the fixed cost of 400 points or 1{,}024 cells;
+HDBSCAN's grows with $n$. The comparison mixes hardware (a GPU for our models, 6 CPU cores for HDBSCAN) and was
+descriptive by plan.
+
+\paragraph{What this says.} Clustering a 400-point sample and propagating by nearest neighbour keeps accuracy level with
+HDBSCAN on full data at a small, nearly constant cost, but the sample limits it: many small clusters (\texttt{birch},
+100-cluster ELKI sets) are lost before the model sees them. Grouping occupied hypercubes, our attempt to see every point,
+does not help: cells in many dimensions are either too many to attend over or too coarse.
+\section{Fourth pre-registered test: real data from four fields}\label{sec:prereg4}
+
+The second test had only 10 real datasets among 99. The fourth test uses real data only, from four fields our models
+and the published competitors had not been evaluated on.
+
+\subsection{Protocol}
+\paragraph{Data.} 19 datasets whose labels are genuine groups: cytometry with expert manual gating (Levine 13- and
+32-marker, Samusik; 3 datasets), single-cell RNA-seq with labels independent of clustering (cells purified or
+genotyped before sequencing: Zhengmix4eq, Koh, Kolodziejczyk, two CellBench mixtures; 5), image embeddings (CLIP
+ViT-L/14 features of CIFAR-10, STL-10, Imagenette, EuroSAT, Oxford-IIIT Pets, COIL-20; 6) and text embeddings
+(all-mpnet-base-v2 features of AG News, BBC News, DBpedia-14, StackOverflow, SearchSnippets; 5). None was used by this
+project before, nor by the benchmarks of TabClustPFN or Cluster-PFN. Sources, preprocessing (reduction to 16 features,
+at most 20{,}000 points) and file hashes were committed before any download was used. A planned family of digit tables
+was removed before any run because it appeared in the training pool of one ensemble member; this and four other
+pre-result changes (a download mirror, two code fixes) are listed in the repository.
+
+\paragraph{Method.} The method was fixed on development data before the test: a picker that chooses, for each
+dataset, one of five blur levels (one mean-shift step that tightens groups) and one of six clustering methods (our
+model, HDBSCAN, $k$-means, spectral clustering, GMM + BIC, mean shift), applied to 800 sampled points, with our large
+model after four more hours of training on a mix weighted towards higher dimensions as the main model. The picker is a
+gradient-boosted regressor trained on 3{,}000 synthetic problems only to predict each choice's accuracy. On the
+development set it scored 0.647 against 0.611 for the main model alone ($+0.036$ $[+0.004, +0.073]$).
+
+\paragraph{Analysis.} Every method clusters the same three random 800-point samples per dataset; other points take
+the group of their nearest sampled point; the score is the ARI on all points. Families as in the second test (two
+pairs of datasets share sources). Four hypotheses, paired bootstrap over families: \textbf{H1} better than GMM + BIC,
+\textbf{H2} better than TabClustPFN, \textbf{H3} better than HDBSCAN, \textbf{H4} better than the second test's
+ensemble. The claim ``beats the strongest baselines on real data'' required both H1 and H2.
+
+\subsection{Results}
+
+\begin{table}[htbp]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrl}\toprule
+ & Comparison (19 datasets, 17 families) & Mean ARI & Difference [95\% CI] & Verdict \\\midrule
+H1 & ours $-$ GMM + BIC & 0.418 vs 0.504 & $-0.086$ $[-0.180, -0.005]$ & \textbf{worse} \\
+H2 & ours $-$ TabClustPFN & 0.418 vs 0.385 & $+0.034$ $[-0.119, +0.198]$ & not significant \\
+H3 & ours $-$ HDBSCAN & 0.418 vs 0.288 & $+0.130$ $[+0.049, +0.219]$ & \textbf{better} \\
+H4 & ours $-$ second test's ensemble & 0.418 vs 0.228 & $+0.190$ $[+0.061, +0.317]$ & \textbf{better} \\\bottomrule
+\end{tabular}
+\caption{The four pre-registered hypotheses of the fourth test (family-weighted means). The claim rule (H1 and H2)
+was not met.}\label{tab:hyp4}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrr}\toprule
+Mean ARI & Cytometry (3) & scRNA-seq (5) & Images (6) & Text (5) \\\midrule
+Ours (blur + method picker) & 0.418 & 0.630 & 0.529 & 0.197 \\
+GMM + BIC & 0.594 & \textbf{0.698} & 0.501 & \textbf{0.358} \\
+TabClustPFN & \textbf{0.677} & 0.505 & 0.203 & 0.283 \\
+HDBSCAN & 0.251 & 0.337 & \textbf{0.540} & 0.035 \\
+Second test's ensemble & 0.501 & 0.262 & 0.210 & 0.019 \\
+Main model alone (no picker) & 0.441 & 0.446 & 0.194 & 0.020 \\\bottomrule
+\end{tabular}
+\caption{Fourth test by field (secondary). Bold: best in each column.}\label{tab:test4kinds}
+\end{table}
+
+\paragraph{The Gaussian mixture is the strongest method on these data.} Our method is significantly worse than GMM +
+BIC (H1), statistically tied with TabClustPFN (H2), and better than HDBSCAN (H3) and the second test's ensemble (H4).
+No method is best in every field (Table~\ref{tab:test4kinds}): TabClustPFN leads on cytometry, GMM on single-cell and
+text embeddings, and HDBSCAN and our method on image embeddings, where TabClustPFN fails (0.203). Our method's largest
+losses are BBC News (0.017 against 0.574 for GMM) and EuroSAT (0.028 against 0.242).
+
+\paragraph{What the picker changed.} On the same samples, the main model alone scores 0.256 and with the picker
+0.418. The picker often hands the data to another method after blurring (HDBSCAN in 14 of 57 samples, GMM in 12),
+which is how it beats both our earlier models; the second test's ensemble, which always uses our models, scores 0.228.
+Our pairwise models trained on synthetic shapes transfer poorly to these high-dimensional embeddings and cytometry
+panels; a well-specified Gaussian mixture is the stronger default there.
+
+\paragraph{Relation to the earlier tests.} The first two tests, dominated by benchmark collections close to our prior,
+found our models better than HDBSCAN and, in the second, than GMM and TabClustPFN. On real data from new fields the
+advantage over HDBSCAN remains, but the Gaussian mixture is better. Learned clusterers trained on synthetic data
+inherit their prior: ours suits shapes, TabClustPFN suits cytometry, and neither is a safe default for embeddings.
+
+\section{Fifth and sixth pre-registered tests: a Gaussian-mixture-first hybrid}\label{sec:prereg5}
+
+The fourth test suggested combining the two families: the Gaussian mixture where groups are blob-like, our method
+where they are shapes. The \emph{hybrid} runs GMM + BIC and the fourth test's method on the same sample, and a
+gradient-boosted switch keeps our answer only when it predicts it will be more accurate; its inputs need no labels
+(size, the mixture's fit and confidence, how non-Gaussian its components are, our method's own signals, and how much
+the two answers agree). The switch was trained on real datasets from the training pool and on fresh synthetic shapes,
+never on development or test data. On the development set the hybrid scored 0.656, against 0.645 for our method alone
+($+0.011$ $[+0.001, +0.025]$) and 0.499 for the mixture.
+
+\paragraph{Protocol.} New data, frozen before the hybrid existed: 11 real datasets not used before (CLIP embeddings of
+COIL-100, GTSRB, Caltech-101, Food-101 and Flowers-102; sentence embeddings of 20 Newsgroups and the first MTEB Reddit
+and StackExchange clustering sets; Kumar 2014 single-cell; ISOLET; Rice) and 40 synthetic shape datasets from seeds
+never used before. Samples, scoring and the bootstrap as in the fourth test, each dataset its own family.
+\textbf{H1}: on real data the hybrid is not worse than the mixture (the lower end of the 95\% interval of the
+difference above $-0.05$); \textbf{H2}: on fresh shapes it is better; \textbf{H3}: on real data it is better. The
+claim ``as good as the Gaussian mixture on real data and better on shapes'' required H1 and H2.
+
+\begin{table}[htbp]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrl}\toprule
+ & Question & Hybrid vs GMM & Difference [95\% CI] & Verdict \\\midrule
+H1 & not worse on real data (11) & 0.163 vs 0.212 & $-0.049$ $[-0.178, +0.031]$ & not shown \\
+H2 & better on fresh shapes (40) & 0.855 vs 0.619 & $+0.235$ $[+0.147, +0.323]$ & \textbf{better} \\
+H3 & better on real data (11) & 0.163 vs 0.212 & $-0.049$ $[-0.178, +0.031]$ & not significant \\\bottomrule
+\end{tabular}
+\caption{Fifth test. Secondary, mean ARI on real data / shapes: our method alone 0.077 / 0.865, TabClustPFN
+0.149 / 0.539, HDBSCAN 0.117 / 0.741.}\label{tab:hyp5}
+\end{table}
+
+\paragraph{Results.} The hybrid is far better than the mixture on fresh shapes (H2), but H1 is not shown, so the claim
+is not met (Table~\ref{tab:hyp5}). On nine of the eleven real datasets the switch kept the mixture's answer in all
+three samples, matching it exactly; it chose our method on Rice (0.423 against 0.309) and on Kumar 2014, a 246-cell
+dataset, where it was wrong (0.143 against 0.797); that single dataset decides the average. The switch did rescue our
+method on real data (0.077 alone, 0.163 in the hybrid), and the hybrid is the most accurate method on shapes and ahead
+of TabClustPFN and HDBSCAN on both groups. All methods score low on these real datasets, most of which have 43 to 102
+groups, more than the mixture (at most 10 components) or our models handle well.
+
+
+\paragraph{Replication (sixth pre-registered test).} We repeated the test on new data within a scope fixed in
+advance, real data with 2 to 20 groups: 12 datasets (CLIP embeddings of SVHN, CIFAR-100 superclasses and Imagewoof;
+sentence embeddings of Yahoo Answers and TREC; CLAP embeddings of ESC-50 sounds; Raisin, Avila, mouse protein
+expression, forest types, human activity recognition, and SDSS colours) and 40 new synthetic shape datasets, with
+the same switch (a version with entropy features and a larger switch training set scored lower on the development
+data, 0.648 against 0.656, and is secondary). On shapes the hybrid again beat the mixture ($0.827$ vs $0.536$,
+$+0.291$ $[+0.198, +0.380]$). On real data it was significantly \emph{worse} ($0.163$ vs $0.206$, $-0.043$
+$[-0.099, -0.004]$): the switch passed several real tables to our method (forest types, SDSS, Raisin, Avila), where it
+scored near zero, while each correct choice of our method gained little. Two tests agree: with these switches,
+always using the mixture is the better rule on real data, and our models are the better choice on shapes.
+
+\section{Seventh and eighth pre-registered tests: blending methods versus picking one}\label{sec:prereg8}
+
+The fourth to sixth tests showed that no single method wins everywhere: the Gaussian mixture on real embeddings, our
+models on shapes. The last two tests ask whether a learned system can use several methods per dataset.
+
+\paragraph{Seventh test: five experts blended per pair.} A model that combines five fixed experts (our shape
+transformer, a Gaussian mixture, a mixture on unit directions, shared nearest neighbours and graph communities), each
+rescaled by a learned stretch and shift, then mixed for every pair of points by an attention gate. Data: 14 real
+datasets with 2 to 20 groups not used before (CLIP embeddings of KMNIST, TF-Flowers, Rock-Paper-Scissors,
+Horses-or-Humans and Beans; sentence embeddings of Emotion, IMDB, PubMed RCT, arXiv-11 and TweetTopic; five tables)
+and 40 fresh shape datasets; protocol as in the fifth test with samples of 800 points. The blend tied the Gaussian
+mixture on real data ($0.256$ vs $0.256$; $+0.000$ $[-0.075, +0.082]$), beat it on shapes ($0.871$ vs $0.651$;
+$+0.220$ $[+0.137, +0.304]$), and beat its own best expert ($+0.098$ $[+0.026, +0.200]$); the claim (better than the
+mixture on real data) was not met. A later diagnostic on spent data showed why: the learned rescaling had broken the
+model's own Gaussian expert (real ARI $0.150$, against $0.315$ before rescaling and $0.368$ for the plain mixture;
+22 of 50 real sets collapsed to one group), and blending averages good and bad answers into a third answer that can be
+worse than both.
+
+\paragraph{The hard picker.} The opposite design never mixes: run every option on the same 800-point sample, and use
+the one answer predicted to be best (argmax, no averaging). Options: GMM + BIC exactly as the baseline, the same
+mixture on unit directions, HDBSCAN (minimum cluster size 10), our shape transformer alone, and communities of the
+15-nearest-neighbour graph. The picker never sees labels. Its 162 clues describe the data (size, dimension, spread
+along the top directions, the mixture's fit signals, the shape model's pair statistics) and each option's answer: the
+number and evenness of groups, noise share, silhouette, Calinski--Harabasz and Davies--Bouldin indices, whether a
+point's ten nearest neighbours share its group, stability (the option rerun on three 500-point resamples: does it give
+the same answer?), agreement with every other option, and each clue relative to the best option's. One gradient-boosted
+regressor per option (300 trees, learning rate 0.05, minimum leaf 20, fixed in advance) predicts that option's ARI
+minus the mean over options. Practice problems were drawn only from spent or training data: the real datasets of tests
+4--7 (whole, and random subsets of 2 to 20 of their groups), the development sets, 618 OpenML training tables and 600
+synthetic shape problems (2{,}900 problems). Under leave-family-out cross-validation (related sources held out
+together), with a gate fixed before the run, the picker scored $0.410$ against $0.357$ for the mixture on the held-out
+whole real datasets ($+0.053$ $[+0.020, +0.086]$); this version replaced a first one with fewer clues by a rule fixed in
+advance. Two further variants (weighting practice problems by how real they look; defaulting to the mixture unless
+another option is predicted better by 0.05) did not improve it and were not used.
+
+\paragraph{Eighth test: protocol.} New data with 2 to 20 groups, listed and frozen before download: 14 image datasets
+(CLIP ViT-L/14: TrashNet, materials, textures, Scene-15, Intel scenes, three aerial-scene sets, Galaxy10, Kvasir
+endoscopy, colorectal tissue, brain MRI, DeepWeeds, fashion photos), 10 text datasets (all-mpnet-base-v2: MASSIVE and
+MTOP voice requests, medical abstracts, Reuters R8, patents, US Supreme Court cases, support chats, code language,
+language identification, Nigerian news) and 5 tables (Pavia hyperspectral pixels, urban land cover, Wi-Fi rooms,
+hepatitis C, Libras), plus 40 fresh shape datasets. Exact duplicates were removed and every table passed a leak check
+against the training pool; six planned tables failed that check (it proved too strict and was fixed for later tests),
+and two medical image sets could not be downloaded and were replaced by reserves in the frozen order. All deviations
+were recorded before any model ran. ClustRecNet \cite{clustrecnet2025} was run with its released model and its own
+real-data recipe (it predicts one of ten algorithms; the number of groups, 2 to 15, is chosen by silhouette; density
+methods use library defaults). \textbf{H1}: the picker beats GMM + BIC on real data; \textbf{H2}: on shapes;
+\textbf{H3}: it beats ClustRecNet on real data; H4 (secondary): not worse than the mixture (margin 0.05).
+
+\begin{table}[htbp]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrl}\toprule
+ & Question & Picker vs other & Difference [95\% CI] & Verdict \\\midrule
+H1 & better than GMM + BIC, real data (29) & 0.418 vs 0.376 & $+0.042$ $[+0.0003, +0.088]$ & \textbf{better} \\
+H2 & better than GMM + BIC, fresh shapes (40) & 0.865 vs 0.595 & $+0.270$ $[+0.178, +0.371]$ & \textbf{better} \\
+H3 & better than ClustRecNet, real data (29) & 0.418 vs 0.214 & $+0.203$ $[+0.144, +0.263]$ & \textbf{better} \\
+H4 & not worse than GMM + BIC (margin 0.05) & & $+0.042$ $[+0.0003, +0.088]$ & \textbf{not worse} \\\bottomrule
+\end{tabular}
+\caption{Eighth test. Secondary, mean ARI on real data / shapes: TabClustPFN 0.263 / 0.556; each option alone:
+sphere mixture 0.365 / 0.390, graph communities 0.313 / 0.368, HDBSCAN 0.238 / 0.703, shape transformer 0.145 / 0.867;
+the perfect pick among the five options (uses labels; a ceiling, not a method) 0.457 / 0.884.}\label{tab:hyp8}
+\end{table}
+
+\paragraph{Results.} All four hypotheses hold (Table~\ref{tab:hyp8}), so the pre-registered claim is met: the picker
+beats the Gaussian mixture on fresh real data with 2 to 20 groups and on shapes, and beats an existing published
+recommender. The real-data margin is small and borderline: the lower end of the interval is $+0.0003$, and in 97.5\%
+of bootstrap resamples the picker stays ahead. Per dataset it won 15, lost 11 and tied 3 against the mixture; the gain
+held for each kind of data (images 0.416 vs 0.387, text 0.421 vs 0.358, tables 0.416 vs 0.380). The largest gains came
+when it moved away from the mixture with confidence (language identification 0.84 vs 0.46 and
+aerial scenes 0.79 vs 0.43, both with HDBSCAN); the largest loss was a confident wrong pick (fashion photos). It chose the
+option that was truly best on 35 of 87 samples and recovered $0.042$ of the $0.081$ gap between the mixture and the
+perfect pick. ClustRecNet's weak score is not explained by its density methods running on library defaults: those
+were chosen on only 7 of 87 samples, and on the other datasets it scored 0.239 against the picker's 0.435.
+
+Picking succeeded where blending (seventh test) and a mixture-first switch (fifth and sixth tests) had not. A picker
+can only be as good as its best option on each dataset and never produces an answer worse than all of them, whereas
+blending can, and a binary switch between two methods offers too few choices to recover from a poor default.
+
+\section{Ninth pre-registered test: a larger picker}\label{sec:prereg9}
+
+\paragraph{Picker v4.} The same hard pick with more options and more varied practice. Six options were added, with
+settings fixed in advance: $k$-means and Ward linkage (number of groups 2--20 by silhouette), spectral clustering on
+the 15-nearest-neighbour graph (number of groups by the largest eigengap), Leiden communities on the same graph, and
+UMAP (five dimensions) followed by HDBSCAN or by GMM + BIC. Practice data grew to 6{,}908 problems in 2{,}706 families:
+the spent data of tests 4--8 and 27 new datasets, each embedded by three different models (images: CLIP ViT-L/14,
+CLIP ViT-B/32, DINOv2; text: all-mpnet-base-v2, all-MiniLM-L6-v2, e5-base-v2), with all embeddings of one dataset in
+one family. New datasets came from a list of 94 candidates whose families were dealt at random (seed 9) into practice
+and test before anything was downloaded. Under leave-family-out cross-validation on 106 held-out whole real datasets,
+three versions were compared under a rule fixed in advance: the old recipe 0.379, five options with the new data
+0.388, eleven options 0.419 (GMM 0.347); the eleven-option version was adopted (+0.040 [+0.022, +0.056] over the old
+recipe). Performance stopped improving after half of the practice families.
+
+\paragraph{Protocol.} The test half of the random split: 14 image, 12 text and 6 table datasets (2 to 20 groups), with
+reserves in a fixed order, plus 40 fresh shape datasets. Rules as in the eighth test, plus a near-copy check against
+the practice data (a set is dropped if more than 1\% of its points have a practice point at cosine similarity above
+0.99; none was). Deviations, recorded before any model ran: one table matched the training pool and two could not be
+downloaded; one image set was broken at its source; five sets that failed on our side (loader bugs) were fixed and
+rebuilt in place rather than replaced. \textbf{H1}: v4 beats GMM + BIC on real data; \textbf{H2}: on shapes;
+\textbf{H3}: it beats ClustRecNet; H4: not worse than GMM (margin 0.05); H5 (secondary): it beats the eighth test's
+picker.
+
+\begin{table}[htbp]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrl}\toprule
+ & Question & v4 vs other & Difference [95\% CI] & Verdict \\\midrule
+H1 & better than GMM + BIC, real data (32) & 0.300 vs 0.244 & $+0.056$ $[+0.019, +0.094]$ & \textbf{better} \\
+H2 & better than GMM + BIC, fresh shapes (40) & 0.890 vs 0.566 & $+0.325$ $[+0.224, +0.430]$ & \textbf{better} \\
+H3 & better than ClustRecNet, real data & 0.300 vs 0.141 & $+0.158$ $[+0.111, +0.213]$ & \textbf{better} \\
+H4 & not worse than GMM + BIC (margin 0.05) & & $+0.056$ $[+0.019, +0.094]$ & \textbf{not worse} \\
+H5 & better than the eighth test's picker & 0.300 vs 0.250 & $+0.050$ $[+0.017, +0.085]$ & \textbf{better} \\\bottomrule
+\end{tabular}
+\caption{Ninth test. Secondary, mean ARI on real data / shapes: TabClustPFN 0.219 / 0.547 (run after the main
+analysis on the same samples, its code having been left out of the upload); options alone: Leiden 0.299 / 0.406,
+UMAP + GMM 0.277 / 0.394, UMAP + HDBSCAN 0.261 / 0.491, spectral 0.253 / 0.388, $k$-means 0.249 / 0.606, sphere
+mixture 0.246 / 0.403, Ward 0.210 / 0.599, graph communities 0.177 / 0.407, HDBSCAN 0.106 / 0.667, shape transformer
+0.085 / 0.893; perfect pick among the eleven 0.369 / 0.897.}\label{tab:hyp9}
+\end{table}
+
+\paragraph{Results.} All five hypotheses hold (Table~\ref{tab:hyp9}). Unlike the eighth test, the real-data margin
+over the mixture is clear (lower end $+0.019$; the picker stays ahead in 99.8\% of bootstrap resamples; 20 datasets
+won, 8 lost, 4 tied), and v4 improves on the earlier picker on the same fresh data. The largest gains came on
+human-action photographs (0.53 vs 0.26), job advertisements (0.29 vs 0.09), document scans (0.31 vs 0.14) and
+newspaper sections (0.62 vs 0.34); the largest losses on satellite land cover (0.61 vs 0.73), Wi-Fi building
+fingerprints (0.33 vs 0.50) and wind-turbine patches (0.31 vs 0.41). One caveat matters for interpretation: Leiden
+communities alone scored 0.299 on these real datasets, level with the picker, but 0.406 on shapes, and in the eighth
+test the best single option was the mixture. The picker's value is to match the best single method without knowing
+in advance which one it will be, while keeping a large advantage on shapes; it does not beat the best single method
+chosen with hindsight. It recovered 0.056 of the 0.125 gap between the mixture and the perfect pick.
+
+\section{Limitations}
+Synthetic priors encode a definition of ``cluster''; benchmarks disagree on whether overlapping Gaussians are one
+cluster or several, and our results depend on that choice (the switch makes it explicit but does not remove it). The
+first test's win over HDBSCAN was modest ($+0.084$, interval from $+0.010$) and came from data with three or more
+features. The second test's wins are larger, but 72 of its 99 datasets are artificial shape benchmarks close to our
+prior, and it has only 10 real datasets; on real data, in both tests, our models tie the Gaussian mixture and
+TabClustPFN rather than beat them, and on real data from four new fields (fourth test) the Gaussian mixture is
+significantly better than our best method; in the fifth and sixth tests a hybrid that defers to the mixture
+was not as good as it on real data, because its switch sometimes chose our method where it fails. The second test did not show that the ensemble is better than the first model
+(H4). The ensemble is costly: seven networks (60.6M parameters) run on 8 views each, 56 forward passes per dataset.
+The first two tests use subsamples of at most 400 points. On full datasets (Section~\ref{sec:size}) our best route
+to scale, a 400-point sample with nearest-neighbour labelling, only ties HDBSCAN and loses data with many small
+clusters, and the grid model built for large data is worse and cannot run on large data with 16 features; that test
+has only 12 families. All inputs have at most 16 features after PCA. Calibration of the learned clusterability test on truly novel
+shapes is not exact and depends on the training recipe. Attention cost grows quadratically with the number of points. The picker's win over the Gaussian mixture on real
+data was borderline in the eighth test (interval from $+0.0003$) and clear in the ninth (from $+0.019$), each on about
+30 datasets; in the ninth a single method chosen with hindsight (Leiden) matched it on real data; its worst errors are
+confident wrong picks, and per-dataset algorithm selection itself is not new \cite{desouto2008,ml2dac2023,clustrecnet2025}.
+
+\section{Conclusion}
+Transformers trained only on synthetic problems, told which of two definitions of a cluster to use, beat HDBSCAN on
+untouched data in all three pre-registered accuracy tests (the first, second and fourth) and tied it at full scale (the
+third). Against the strongest baselines the picture depends on the data: on the second test, dominated by benchmark
+collections close to our prior, an ensemble beat a BIC-selected Gaussian mixture and TabClustPFN; on real data from
+four new fields (the fourth test), the Gaussian mixture was significantly better than our best method and
+TabClustPFN was tied with it. A learned clusterer's strengths follow its prior: shapes for ours, Gaussian-like
+cytometry for TabClustPFN, and neither is a safe default for high-dimensional embeddings, where a well-specified
+Gaussian mixture remains hard to beat. Choosing the blur and the method per dataset helped most among the variants we
+tried, but did not close that gap, and deferring to the mixture when the data look Gaussian (the fifth test) kept a
+large advantage on shapes but lost to the mixture on real data in two tests: for real data the mixture remains
+the better default. The models can also report that data contain a single cluster, which the learned
+competitors cannot. The one design that finally beat the mixture on fresh real data did not replace it but kept it as
+one option: a picker that runs five methods, reads label-free clues about the data and each method's answer, and keeps
+a single answer beat the mixture on 29 new real datasets (narrowly) and on shapes (by a wide margin), and beat a
+published algorithm recommender by a large margin; a larger version with eleven methods then beat the mixture clearly
+on 32 further real datasets and beat the first picker. Pre-registration made each of these conclusions, including the
+unfavourable ones, possible to state with confidence.
+
+\paragraph{Code and data.} All code, trained models, the pre-registration commits and result tables:
+\url{https://github.com/asherzaczepinski/learning-to-cluster} (MIT license).
+
+\appendix
+\section{Development experiments}\label{sec:dev}
+All development used 71 real datasets from the benchmark battery of Gagolewski \cite{gagolewski2022} (56
+two-dimensional, 15 with 3--60 features), three 400-point subsamples each, columns standardized when $D>2$ and wider
+datasets reduced to 16 features with PCA. ARI is computed on non-noise points. Paired comparisons evaluate every method
+on the same subsamples; intervals are bootstrap 95\% CIs of the mean difference over datasets. Because we looked at
+these datasets many times, we treat them only as a development set.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lrrrrrr}\toprule
+Mean ARI & Universal & + switch & HDBSCAN & GMM & $k$-means$^*$ & Spectral$^*$ \\\midrule
+2-D classic suites (synthetic) & \textbf{0.972} & 0.92--0.97 & 0.833 & 0.418 & 0.602 & 0.734 \\
+Multi-scale (synthetic) & \textbf{0.965} & 0.92--0.97 & 0.843 & 0.557 & 0.457 & 0.852 \\
+3--16 dimensions (synthetic) & \textbf{0.925} & 0.92--0.97 & 0.624 & 0.621 & 0.539 & 0.627 \\
+Real, 2-D (56, dev) & 0.511 & 0.599 & 0.603 & 0.533 & 0.538 & \textbf{0.696} \\
+Real, 3--60 features (15, dev) & 0.427 & 0.536 & 0.400 & 0.474 & 0.446 & \textbf{0.619} \\\bottomrule
+\end{tabular}
+\caption{Development results (one view, no test-time averaging). $^*$Given the true number of clusters.
+``+ switch'' is the second, independent switch run (\texttt{s1}) that was later pre-registered.}
+\label{tab:dev}
+\end{table}
+
+\paragraph{The universal model and its definition.} On every held-out synthetic suite the universal model is best
+(Table~\ref{tab:dev}); it solves multi-scale data in a single pass and answers ``one cluster'' for 100\% of
+single-cluster datasets (HDBSCAN 10\%, GMM+BIC 20\%). On the real development data it is weak: 0.511 on the 56
+two-dimensional datasets, below a narrower 2-D model (0.637; $-0.126$ $[-0.195, -0.064]$). The failures are
+systematic: on two touching diamonds, 50 small clusters subsampled to about 8 points each, or noisy zigzags, it
+predicts one cluster with mean same-cluster probability up to 0.99, and no merge threshold fixes this (0.40--0.50 for
+thresholds 0.5--0.95). A broad prior buys robustness on its own definition of a cluster at the price of agreement with
+benchmark conventions.
+
+\paragraph{The switch.} With $c=1$, real 2-D accuracy rises from 0.511 to 0.588 ($+0.077$ $[+0.022, +0.142]$); the
+same fine-tuned model scores 0.458 with $c=0$ ($+0.129$ $[+0.056, +0.215]$ for the switch itself). An independent
+repeat with a different seed gives 0.599 ($+0.088$ $[+0.031, +0.155]$) and 0.536 on the higher-dimensional sets
+($+0.109$ $[+0.003, +0.242]$); the latter includes two problem families added after we saw the chain-linked rings of
+FCPS \texttt{chainlink} and the touching balls of \texttt{tetra} fail, so that higher-dimensional gain is biased
+(excluding those two datasets: $+0.008$ $[-0.036, +0.056]$). Synthetic accuracy is unchanged. Figure~\ref{fig:switch}
+shows the trade-off: the switch separates two touching diamonds (0.00 to 0.94) but can merge small neighbouring
+clusters (\texttt{a1}, 0.75 to 0.34).
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.6\linewidth]{figs/switch_examples.png}
+\caption{Real development datasets (400-point subsamples). The definition switch fixes touching regions
+(\texttt{twodiamonds}) but can merge small neighbouring clusters (\texttt{a1}).}\label{fig:switch}
+\end{figure}
+
+\paragraph{Choosing the model for the first test.} Before computing any of the numbers below, we committed decision rules:
+\emph{dev score} = average of the mean ARI on the 2-D and on the higher-dimensional development datasets; a candidate
+is excluded if it loses more than 0.01 on any synthetic suite; test-time averaging is adopted if it adds at least
+0.005; ties within 0.005 go to the simpler model. Four candidates were compared (Table~\ref{tab:select}): the switch
+model \texttt{s1}; \texttt{s1} further trained with an adaptive curriculum and repaired real data
+(Appendix~\ref{sec:negative}); that model trained 40 minutes more (control); and the same 40 minutes with local-density
+inputs (log distance to the 4th, 12th and 32nd neighbour). Test-time averaging added 0.02--0.03 to every candidate.
+The control had the best dev score but lost 0.011 on the multi-scale suite, so the rules selected \texttt{s1} with
+test-time averaging.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lrrrr}\toprule
+Candidate (all with test-time averaging) & Dev score & 2-D (56) & 3+ features (15) & Worst synthetic drop \\\midrule
+More training (control) & 0.593 & 0.622 & 0.563 & $-0.011$ (excluded) \\
+\textbf{\texttt{s1} (selected)} & \textbf{0.590} & 0.615 & 0.564 & 0 (reference) \\
+Local-density inputs & 0.588 & 0.624 & 0.552 & $-0.004$ \\
+Adaptive curriculum & 0.587 & 0.624 & 0.549 & $-0.006$ \\
+\midrule
+\texttt{s1}, one view & 0.567 & 0.599 & 0.536 & \\
+HDBSCAN (default) & 0.501 & 0.603 & 0.400 & \\\bottomrule
+\end{tabular}
+\caption{Model selection on the development set, by rules committed before these numbers existed.}\label{tab:select}
+\end{table}
+
+\paragraph{Earlier comparison with published learned clusterers.} On the 56 two-dimensional development datasets,
+the switch model (0.599) was already significantly better than TabClustPFN \cite{zhao2026tabclustpfn} and Cluster-PFN
+\cite{bhaskaran2025clusterpfn} run with their released weights on the same subsamples, whether they chose the number
+of clusters themselves ($+0.152$ $[+0.067, +0.236]$ and $+0.176$ $[+0.077, +0.277]$) or were given it ($+0.092$ and
+$+0.119$, both CIs above zero). Since these datasets had guided our design, we did not treat this as evidence; it
+motivated the first pre-registered test.
+
+\section{Model selection for the second test}\label{sec:explore}
+After the first test we explored on development data and fresh synthetic Gaussian mixtures only; none of this is
+evidence until Section~\ref{sec:prereg2}. Six alternative decoders (thresholds, other linkages, local moves on the
+pairwise log-likelihood, choosing among classical partitions by that likelihood) changed the dev score by at most
+$+0.006$: decoding is not the bottleneck. Adding overlapping Gaussian mixtures (30\% of problems) to fine-tuning raised
+higher-dimensional development accuracy ($0.564 \to 0.582$) and synthetic mixture accuracy ($0.839 \to 0.864$) but
+lowered 2-D ($0.615 \to 0.602$). Averaging the pair probabilities of three fine-tuned models raised the dev score from
+0.590 to 0.615, but that combination was picked out of 15 after seeing their scores, so we did not use it.
+
+\paragraph{New models.} On one rented GPU we trained a 21.6M-parameter model (384 wide, 12 layers) from scratch for
+150 minutes on the switch mixture plus 15\% overlapping Gaussians, and three more models fine-tuned from \texttt{s1}
+for 45 minutes each (Gaussian share 0.15, 0.3 and 0, different seeds).
+
+\paragraph{Choosing the model for the second test.} While these were still training, we committed decision rules:
+the same dev score as before; a candidate is excluded if it loses more than 0.01 against \texttt{s1} on any synthetic
+suite or more than 5 points on a one-cluster check; the highest remaining dev score wins, ties within 0.005 going to
+fewer parameters; and if no candidate beats \texttt{s1} by at least 0.005 there is no second test of a new model.
+Five candidates were fixed in advance (Table~\ref{tab:select2}). The large model alone had the best dev score but lost
+0.027 on the higher-dimensional synthetic suite and was excluded. The rules selected \emph{big + ens-all}: equal
+weight on the large model and on the mean of the six \texttt{s1}-family models (\texttt{s1}, the Gaussian-trained
+model, the control of Table~\ref{tab:select}, and the three new fine-tunes), each averaged over 8 views as before;
+60.6M parameters in all. The candidate list was itself shaped by exploring the development set; the test data were
+untouched.
+
+\begin{table}[t]\centering\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrl}\toprule
+Candidate (test-time averaging) & Dev score & 2-D (56) & 3+ feat.\ (15) & Says ``one'' & Rule \\\midrule
+\texttt{s1} (first test) & 0.591 & 0.615 & 0.568 & 85\% & reference \\
+Large model (21.6M) & 0.612 & 0.621 & 0.603 & 98\% & excluded ($-0.027$ synthetic) \\
+Three new fine-tunes & 0.575 & 0.596 & 0.555 & 90\% & below \texttt{s1} \\
+Six \texttt{s1}-family models & 0.596 & 0.592 & 0.599 & 90\% & only $+0.004$ \\
+\textbf{Large + six (selected)} & \textbf{0.608} & 0.611 & 0.605 & 98\% & highest remaining \\\bottomrule
+\end{tabular}}
+\caption{Model selection for the second test, by rules committed before these numbers existed. ``Says one'': share of
+fresh synthetic single clusters called one cluster.}\label{tab:select2}
+\end{table}
+
+\paragraph{Grid tokens.} The pairwise model sees at most a few hundred points because attention cost grows with the
+square of the number of tokens. To cluster any number of points, we also fine-tuned \texttt{s1} (about 30 minutes) to
+group \emph{occupied hypercubes} instead of points: the data are cut into the finest grid, at most 32 slices per axis
+in all $D$ features (no projection), with at most 1{,}024 occupied cells; each cell becomes a token holding the mean of
+its points and its log count (centred), the pair loss is weighted by $\sqrt{c_i c_j}$ for cells with $c_i$ and $c_j$
+points, and every point inherits its cell's group. On the development set it matched the point model seen once
+(0.569 vs 0.567; better on 2-D, 0.633 vs 0.599, worse with more features, 0.505 vs 0.536). It was pre-registered as a
+secondary method.
+
+\section{Zoom-in clustering with a learned clusterability test}\label{sec:zoomall}
+Before the universal model, our 2-D clusterer failed on multi-scale data: after normalization, four tiny groups next to
+large structures collapse into one dot (Figure~\ref{fig:zoom}). We fix this without retraining by zooming in, using a
+learned clusterability test as the stopping rule. The universal model, trained on multi-scale problems, no longer needs
+it (zoom-in: 0.964 vs one pass 0.965), so this section concerns clusterers that see a single scale.
+
+\subsection{Learned clusterability test}\label{sec:test}
+The test shares the encoder and adds a pooled head that outputs $p(\text{more than one cluster})$. Its threshold is set
+like a statistical test: the maximum over single-cluster training families of each family's 95th percentile score.
+
+\paragraph{Shape-neutral prior (v2).} Single clusters come from 11 families (Gaussian, uniform disk and square,
+heavy-tailed, Laplace, skewed, core-plus-halo, unimodal mixtures, filled and hollow random outlines, random curves),
+60\% of them passed through random smooth warps $x \mapsto x + A\tanh(Wx + c)$ (a continuous warp of a connected set
+stays connected). Multi-cluster examples are 2--5 pieces drawn from the \emph{same} generator and pulled apart with a
+gap, plus well-separated Gaussians and classic layouts. Because both classes use the same pieces, shape carries no
+information; only gaps do.
+
+\subsection{Zoom-in clustering}\label{sec:zoom}
+(1) Run the clusterer on the whole dataset. (2) For every group with at least 24 points (depth $\le 3$), re-normalize
+it to zero mean and unit spread (the zoom) and compute the test score; split with the clusterer only if the score
+exceeds $\tau_{\text{sure}}$, then recurse into the pieces. (3) Merge neighboring groups (gap below three times their
+internal nearest-neighbor spacing) when their union scores below the 5\% threshold.
+
+\paragraph{Fragment calibration.} The test is applied to groups the clusterer carved out, not to clean prior samples.
+We collect 2{,}328 true single-cluster fragments from the coarse pass on held-out multi-cluster data and set
+$\tau_{\text{sure}}$ to the 99th percentile of their scores.
+
+\subsection{Results: the clusterability test}
+Table~\ref{tab:cltest} compares false alarms (single-cluster data, lower is better) and detection (multi-cluster data).
+The first version (v1), trained on 7 single-cluster shapes, false-alarms on 85\% of held-out single shapes: it learned
+\emph{which shapes} are single clusters. The shape-neutral prior (v2) brings this to 16\% and to 25\% on 8 shapes
+never seen by either version (rose curves, a Sierpinski gasket, a thick letter S, Swiss roll, and others), against
+32--37\% for the classical tests. v2 detects moons, concentric rings and interlocking spirals 100\% of the time, where
+the classical tests range from 13\% to 97\%.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lrrrrr}\toprule
+ & \textbf{v2 (ours)} & v1 & Dip (dist.) & Dip (PCA) & Gap \\\midrule
+False alarms, v1 held-out shapes (avg of 8) & 16\% & 85\% & 17\% & 5\% & 27\% \\
+False alarms, never-seen shapes (avg of 8) & 25\% & 65\% & 32\% & 37\% & 32\% \\
+Detect two moons & 100\% & 100\% & 34\% & 76\% & 25\% \\
+Detect concentric rings & 100\% & 100\% & 96\% & 50\% & 13\% \\
+Detect two Gaussians, 3 sd apart & 79\% & 100\% & 0\% & 36\% & 87\% \\\bottomrule
+\end{tabular}
+\caption{Clusterability tests, 100 fresh datasets of 250 points per row.}\label{tab:cltest}
+\end{table}
+
+\paragraph{Robustness.} Five repeat trainings with a faster recipe (batch 256, 1.5M puzzles each) give
+$34.3\% \pm 2.7\%$ never-seen false alarms with higher power ($87.7\% \pm 5.0\%$ at 3 sd); the original recipe scores
+23.3\% and 70.0\% under the same protocol. The recipe therefore trades power against out-of-distribution false alarms,
+and the advantage over classical tests on unseen shapes is recipe-dependent. Detection of moons, rings and
+multi-cluster data was 100\% in every run. Leave-one-family-out: false alarms on the held-out family were 0--6.5\% for
+9 of 11 families; thin curves (85\%) and hollow outlines (54\%) remain failure modes.
+
+\subsection{Results: zoom-in}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.9\linewidth]{figs/zoom_examples.png}
+\caption{Multi-scale datasets, zoomed on four tiny groups (rightmost: the whole dataset). One pass labels the tiny
+groups as a single cluster; zoom-in separates them.}\label{fig:zoom}
+\end{figure}
+
+\paragraph{Selection bias.} On fragments, the threshold calibrated to 1\% false alarms on clean single clusters
+false-alarmed 5.6\% of the time, and the 5\% threshold 13.2\%. Calibrating on fragments raised the share of datasets
+with the right number of clusters from 77\% to 84\%.
+
+\paragraph{Main result.} Table~\ref{tab:zoom} reports a paired comparison on 200 multi-scale datasets. Zooming improves
+ARI by $+0.349$ $[+0.336, +0.361]$. Inside the same loop, the learned, fragment-calibrated test beats every classical
+split rule. On never-seen shapes it also beats dip-on-distances ($+0.037$) and G-means ($+0.163$) and ties the dip
+test; on ordinary scenes and noisy data all rules tie, and the learned test is never significantly worse.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lrr}\toprule
+Split rule inside the zoom loop & Mean ARI & Learned minus this [95\% CI] \\\midrule
+\textbf{Learned test, fragment-calibrated} & \textbf{0.929} & --- \\
+Dip test, main direction & 0.897 & $+0.032$ $[+0.025, +0.039]$ \\
+Dip test, pairwise distances & 0.898 & $+0.032$ $[+0.025, +0.038]$ \\
+G-means (Anderson--Darling) & 0.903 & $+0.026$ $[+0.019, +0.034]$ \\
+No zoom (one pass) & 0.580 & $+0.349$ $[+0.336, +0.361]$ \\\bottomrule
+\end{tabular}
+\caption{Paired comparison on 200 multi-scale datasets (300 points each).}\label{tab:zoom}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.7\linewidth]{figs/zoom_split_rules.png}
+\caption{Split rules inside the same zoom loop (Table~\ref{tab:zoom}).}\label{fig:splitrules}
+\end{figure}
+
+\paragraph{Negative result: context.} Showing the refiner nearby points outside the zoomed group (flagged as context)
+\emph{hurt} on multi-scale data (0.92 $\to$ 0.71; limiting context to nearby points did not help) and improved real
+data only marginally ($+0.008$). We attribute this to a mismatch between training and inference: the context model was
+trained on focus groups of 1--3 clusters, 20\% of them half-clusters whose correct answer is ``do not split''.
+
+\subsection{Zoom-in on multi-dimensional data}\label{sec:zoomhd}
+To zoom in on data with more than two features, we train a second clusterability test with the same shape-neutral
+principle in 2--16 dimensions: single clusters are 2-D prior samples tilted into random planes (with small noise in the
+remaining directions and optional warps) or native $D$-dimensional clusters (Gaussians with random covariance, uniform
+balls, heavy-tailed); multi-cluster examples are the same pieces pulled apart with a gap. Its merge threshold is
+calibrated on clean single clusters and its ``sure'' threshold on 1{,}530 fragments produced by the universal
+clusterer's coarse pass. Table~\ref{tab:zoomhd} reports zoom-in against one pass on multi-scale and nested data in
+3, 5 and 10 dimensions, and on ordinary high-dimensional data. With the universal clusterer, zoom-in neither helps nor hurts: the coarse pass is
+already right (multi-scale 0.959 in one pass, vs HDBSCAN 0.70--0.80), so the confident test almost never asks for a
+split. The multi-dimensional test is in place for clusterers that, unlike this one, were not trained on multi-scale data.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lrrr}\toprule
+Data (40 datasets each) & Zoom-in & One pass & Difference [95\% CI] \\\midrule
+Multi-scale, 3/5/10-D & 0.958 & 0.959 & $-0.005$ to $+0.004$ (all CIs contain 0) \\
+Nested, 3/5/10-D & 0.812 & 0.812 & $-0.003$ to $+0.003$ (all CIs contain 0) \\
+Gaussian blobs / hidden clusters, 5/10-D & 0.928 & 0.928 & $0.000$ to $+0.001$ \\\bottomrule
+\end{tabular}
+\caption{Zoom-in with the 2--16-D clusterability test and the universal clusterer.}\label{tab:zoomhd}
+\end{table}
+
+\section{Negative results}\label{sec:negative}
+\paragraph{A learned merge judge.} Instead of joining groups while their average pair probability exceeds $1/2$, we
+over-split (pairs with $P>0.9$) and let a second transformer judge, from the shapes of two neighboring fragments
+(points tagged by fragment), whether they belong together, merging the most confident pair first. Trained on true
+clusters cut in two, the judge was worse than averaging on every suite (real 2-D $-0.023$ [$-0.081$, $+0.036$]; real
+higher-D $-0.084$ [$-0.144$, $-0.034$]; touching shapes $-0.126$). It under-merges: on touching shapes the over-split
+gives 14.6 fragments for 2.6 true clusters, averaging ends at 2.8, the judge at 5.1. Retraining on realistic
+fragments (2--8 irregular pieces per cluster) did not fix it (real 2-D $-0.042$, higher-D $-0.104$): decisions made
+one pair at a time compound their errors, while averaging pools evidence from every pair of points.
+
+\paragraph{Real labeled data, as is.} Continuing training with 35\% of puzzles drawn from OpenML classification
+datasets (class $=$ cluster; benchmark datasets excluded by name) improved the loss on held-out OpenML datasets
+($0.71\to0.60$) but lowered real-benchmark agreement (2-D $0.599\to0.552$, higher-D $0.536\to0.514$). Classification
+labels are mostly not clusters: only 7\% of such puzzles pass a simple check (85\% of each point's 8 nearest
+neighbors share its label, and each label forms one connected piece).
+
+\paragraph{Per-region routing.} A router that picks a classical algorithm for every region beat a per-dataset oracle on
+scene types it was trained on but not on new ones (Appendix~\ref{app:router}).
+
+\paragraph{Data hygiene.} Dataset names are not enough to keep test data out of a scraped training pool. We found
+benchmark sets under other names (an upload of \emph{ionosphere}, and \emph{segment} with five resampled copies,
+which is the benchmark's \emph{statlog}); \emph{segment} was in the pool of the run above. We now compare every
+pool dataset with every benchmark set by identical rows and by columns of matching precise values; the check catches
+all eight known copies, flags no other dataset, and training refuses to start if it finds one.
+
+\paragraph{An adaptive curriculum.} Sampling problem types in proportion to recent learning progress (half of the mix)
+and drawing real puzzles only from labels repaired into connected pieces undid the harm of raw labels but added
+nothing on average (development 2-D 0.599 vs 0.599, higher-D 0.533 vs 0.536), while changing 54 of 71 datasets in
+both directions.
+
+\paragraph{Local-density inputs.} Giving every point its log distance to the 4th, 12th and 32nd nearest neighbour
+(minus the dataset average) lowered the synthetic validation loss slightly but did not improve the development score
+(0.560 vs 0.569 for the same training without them); on the test data it scored 0.400 vs 0.416.
+
+\paragraph{Naming clusters directly.} Instead of pair probabilities followed by merging, a head with 64 learned slot
+queries (a small transformer decoder over the point features) assigns every point to a slot, trained with
+cross-entropy after Hungarian matching of true clusters to slots; decoding is an argmax and needs no merging. Trained
+jointly with the encoder for 40 minutes it scored 0.479 on the development set against 0.567 for the pair head
+(one view each) and damaged the shared encoder; with the encoder frozen (20{,}000 steps) it reached 0.520, and
+called a single cluster ``one'' 68\% of the time against 88\%. Its loss had levelled off. Pairwise probabilities
+pooled by averaging remain the better output.
+
+\paragraph{Training the grid model longer (after the size test, development data only).} The 60 extra minutes of grid
+training that the laptop could not run (deviation 2) were run afterwards on a rented RTX 4090 (batch 3, 1{,}024 cells).
+On the full development datasets the result scores 0.577 against 0.575 before (2-D 0.648 vs 0.655, higher-D 0.506
+vs 0.495), and on 400-point subsamples 0.542 against 0.569. More training does not fix the grid model; its limit is
+the cells.
+
+
+\section{Per-region algorithm routing}\label{app:router}
+We also trained a router that, for every point, predicts trust weights over 11 classical clusterings ($k$-means with
+$K \in \{2,3,4,5,6,8\}$, HDBSCAN at two settings, spectral with $K \in \{2,3,4\}$) and blends their co-association
+matrices pairwise with $w^a_{ij} \propto \sqrt{g^a_i g^a_j}$ (the localized form of \cite{gonen2014localized}).
+On scenes mixing touching blobs with moons and rings, the router scores 0.93 ARI, above a per-dataset oracle that picks
+the best single algorithm (0.80), the same network forced to one global choice (0.79), and LWCA \cite{huang2018lwca}
+given the true $K$ (0.76) (Figure~\ref{fig:router}). On mixed scenes built from pieces never combined in training,
+however, the router (0.764) falls below the oracle (0.801, difference $-0.037$ $[-0.053, -0.023]$), and training on a
+more varied mix made it worse (0.734). We report this as a limitation: experts run on the whole scene, so the router can
+only choose among globally tuned answers. Running experts locally inside zoomed regions is future work.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.75\linewidth]{figs/router_map_hard.png}
+\caption{Router trust maps (third column): touching blobs trust $k$-means (blue), moons and cores HDBSCAN (pink),
+rings spectral clustering (green).}\label{fig:router}
+\end{figure}
+
+\FloatBarrier
+\begin{thebibliography}{99}\small
+\bibitem{lee2019set} J.~Lee, Y.~Lee, J.~Kim, A.~Kosiorek, S.~Choi, Y.~W.~Teh. Set Transformer. ICML 2019. arXiv:1810.00825.
+\bibitem{lee2019dac} J.~Lee, Y.~Lee, Y.~W.~Teh. Deep Amortized Clustering. arXiv:1909.13433, 2019.
+\bibitem{pakman2020ncp} A.~Pakman, Y.~Wang, C.~Mitelut, J.~Lee, L.~Paninski. Neural Clustering Processes. ICML 2020. arXiv:1901.00409.
+\bibitem{coward2020abc} Coward et al. Attention-Based Clustering: Learning a Kernel from Context. arXiv:2010.01040, 2020.
+\bibitem{bhaskaran2025clusterpfn} P.~Bhaskaran, T.~Viering. Transformers can do Bayesian Clustering. arXiv:2510.24318, 2025.
+\bibitem{zhao2026tabclustpfn} T.~Zhao, G.~Wang, Y.~S.~Tan, Q.~Zhang. TabClustPFN: A Prior-Fitted Network for Tabular Data Clustering. arXiv:2601.21656, 2026.
+\bibitem{tabk2026} TabK. arXiv:2611.28335, 2026.
+\bibitem{pelleg2000xmeans} D.~Pelleg, A.~Moore. X-means. ICML 2000.
+\bibitem{hamerly2003gmeans} G.~Hamerly, C.~Elkan. Learning the k in k-means. NIPS 2003.
+\bibitem{kalogeratos2012dipmeans} A.~Kalogeratos, A.~Likas. Dip-means: an incremental clustering method for estimating the number of clusters. NIPS 2012.
+\bibitem{vardakas2023uniforce} G.~Vardakas, A.~Kalogeratos, A.~Likas. UniForCE. arXiv:2312.11323, 2023.
+\bibitem{adolfsson2019} A.~Adolfsson, M.~Ackerman, N.~C.~Brownstein. To cluster, or not to cluster: An analysis of clusterability methods. Pattern Recognition 88, 2019. arXiv:1808.08317.
+\bibitem{reunanen2022} N.~Reunanen, T.~R\"aty, T.~Lintonen, J.~Jokinen. Assessment of the clusterability of data using a multimodal convolutional neural network. IEEE Trans.\ AI 3(3), 2022.
+\bibitem{actgnn2025} Y.~Luo, E.~Papalexakis. ACTGNN: Assessment of Clustering Tendency with Synthetically-Trained Graph Neural Networks. arXiv:2501.18112, 2025.
+\bibitem{gao2022selective} L.~L.~Gao, J.~Bien, D.~Witten. Selective inference for hierarchical clustering. JASA, 2022. arXiv:2012.02936.
+\bibitem{rahimi2007rff} A.~Rahimi, B.~Recht. Random features for large-scale kernel machines. NIPS 2007.
+\bibitem{gonen2014localized} M.~G\"onen, A.~A.~Margolin. Localized data fusion for kernel k-means clustering. NIPS 2014.
+\bibitem{huang2018lwca} D.~Huang, C.-D.~Wang, J.-H.~Lai. Locally weighted ensemble clustering. IEEE Trans.\ Cybernetics, 2018. arXiv:1605.05011.
+\bibitem{gagolewski2022} M.~Gagolewski. A framework for benchmarking clustering algorithms. SoftwareX 20, 2022.
+\bibitem{prereg2020} L.~Bertinetto, J.~F.~Henriques, S.~Albanie, M.~Paganini, G.~Varol (eds.). NeurIPS 2020 Workshop on Pre-registration in Machine Learning. PMLR 148, 2021.
+\bibitem{gagolewski2016genie} M.~Gagolewski, M.~Bartoszuk, A.~Cena. Genie: A new, fast, and outlier-resistant hierarchical clustering algorithm. Information Sciences 363, 2016.
+\bibitem{desouto2008} M.~C.~P.~de Souto, R.~B.~C.~Prud\^encio, R.~G.~F.~Soares, D.~S.~A.~de Araujo, I.~G.~Costa, T.~B.~Ludermir, A.~Schliep. Ranking and selecting clustering algorithms using a meta-learning approach. IJCNN 2008.
+\bibitem{ferrari2015} D.~G.~Ferrari, L.~N.~de Castro. Clustering algorithm selection by meta-learning systems: A new distance-based problem characterization and ranking combination methods. Information Sciences 301, 2015.
+\bibitem{automl4clust2021} D.~Tschechlov, M.~Fritz, H.~Schwarz. AutoML4Clust: Efficient AutoML for clustering analyses. EDBT 2021.
+\bibitem{ml2dac2023} D.~Treder-Tschechlov, M.~Fritz, H.~Schwarz, B.~Mitschang. ML2DAC: Meta-learning to democratize AutoML for clustering analysis. Proc.\ ACM Manag.\ Data 1(2), 2023.
+\bibitem{clustrecnet2025} ClustRecNet: A novel end-to-end deep learning framework for clustering algorithm recommendation. arXiv:2509.25289, 2025.
+\end{thebibliography}
+\end{document}
+
