@@ -1,0 +1,842 @@
+== pamap2_activity (table, family pamap2)
+  downloading https://archive.ics.uci.edu/static/public/231/pamap2+physical+activity+monitoring.zip
+  pamap2_activity: (200000, 51), label 'activity', 9 exact duplicate rows removed, groups ['1', '12', '13', '16', '17', '2', '24', '3', '4', '5', '6', '7']
+  leak check pamap2_activity: 0 hits
+OK pamap2_activity: 20000 points, 16 features, 12 groups (table)
+== htru2_pulsars (table, family htru2)
+  downloading https://archive.ics.uci.edu/static/public/372/htru2.zip
+  reading HTRU_2.csv (1,730,114 bytes)
+  htru2_pulsars: (17898, 8), label 'class', 0 exact duplicate rows removed, groups ['0', '1']
+  leak check htru2_pulsars: 1 hits
+    45558.npz (Pulsar-Dataset-HTRU2): identical rows
+FAILED htru2_pulsars: RuntimeError("leak check: htru2_pulsars matches the training pool: ['45558.npz (Pulsar-Dataset-HTRU2): identical rows']")
+Traceback (most recent call last):
+  File "/root/ltc/final9/prep9.py", line 255, in main
+    m = build(c)
+        ^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 231, in build
+    return globals()[c["name"]]() | {"family": c["family"]}
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 125, in htru2_pulsars
+    return _df_table("htru2_pulsars", df, "class")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 74, in _df_table
+    return P.table(name, df, label, drop)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/picker4/../final8/prep8.py", line 369, in table
+    leak_check(name, X)
+  File "/root/ltc/final9/prep9.py", line 221, in table_leak
+    raise RuntimeError(f"leak check: {name} matches the training pool: {hits}")
+RuntimeError: leak check: htru2_pulsars matches the training pool: ['45558.npz (Pulsar-Dataset-HTRU2): identical rows']
+== ucr_uwave_gestures (table, family uwave)
+  downloading https://www.timeseriesclassification.com/aeon-toolkit/UWaveGestureLibraryAll.zip
+FAILED ucr_uwave_gestures: <HTTPError 403: 'Forbidden'>
+Traceback (most recent call last):
+  File "/root/ltc/final9/prep9.py", line 255, in main
+    m = build(c)
+        ^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 231, in build
+    return globals()[c["name"]]() | {"family": c["family"]}
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 112, in ucr_uwave_gestures
+    return _aeon("ucr_uwave_gestures", "UWaveGestureLibraryAll")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 85, in _aeon
+    z = zipfile.ZipFile(P.fetch(f"https://www.timeseriesclassification.com/aeon-toolkit/{slug}.zip", f"{slug}.zip"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/picker4/../final8/prep8.py", line 43, in fetch
+    with urllib.request.urlopen(req, timeout=600, context=ctx) as r, open(f + ".part", "wb") as w:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 403: Forbidden
+== person_localization (table, family jsi_localization)
+  downloading https://archive.ics.uci.edu/static/public/196/localization+data+for+person+activity.zip
+  reading ConfLongDemo_JSI.txt (21,546,346 bytes)
+  person_localization: (164860, 3), label 'activity', 0 exact duplicate rows removed, groups ['falling', 'lying', 'lying down', 'on all fours', 'sitting', 'sitting down', 'sitting on the ground', 'standing up from lying', 'standing up from sitting', 'standing up from sitting on the ground', 'walking']
+  leak check person_localization: 0 hits
+OK person_localization: 20000 points, 3 features, 11 groups (table)
+== uji_indoor_building (table, family ujiindoorloc)
+  downloading https://archive.ics.uci.edu/static/public/310/ujiindoorloc.zip
+  uji_indoor_building: (21048, 520), label 'BUILDINGID', 855 exact duplicate rows removed, groups ['0', '1', '2']
+  leak check uji_indoor_building: 0 hits
+OK uji_indoor_building: 20000 points, 16 features, 3 groups (table)
+== ucr_ecg5000 (table, family bidmc_ecg)
+  downloading https://www.timeseriesclassification.com/aeon-toolkit/ECG5000.zip
+FAILED ucr_ecg5000: <HTTPError 403: 'Forbidden'>
+Traceback (most recent call last):
+  File "/root/ltc/final9/prep9.py", line 255, in main
+    m = build(c)
+        ^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 231, in build
+    return globals()[c["name"]]() | {"family": c["family"]}
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 116, in ucr_ecg5000
+    return _aeon("ucr_ecg5000", "ECG5000", min_count=100)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 85, in _aeon
+    z = zipfile.ZipFile(P.fetch(f"https://www.timeseriesclassification.com/aeon-toolkit/{slug}.zip", f"{slug}.zip"))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/picker4/../final8/prep8.py", line 43, in fetch
+    with urllib.request.urlopen(req, timeout=600, context=ctx) as r, open(f + ".part", "wb") as w:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 403: Forbidden
+== gas_home_activity (table, family ucsd_gas_sensors)
+  downloading https://archive.ics.uci.edu/static/public/362/gas+sensors+for+home+activity+monitoring.zip
+FAILED gas_home_activity: StopIteration()
+Traceback (most recent call last):
+  File "/root/ltc/final9/prep9.py", line 255, in main
+    m = build(c)
+        ^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 231, in build
+    return globals()[c["name"]]() | {"family": c["family"]}
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 171, in gas_home_activity
+    dat = next(n for n in z.namelist() if n.endswith("HT_Sensor_dataset.dat"))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration
+== arem_activity (table, family arem)
+  downloading https://archive.ics.uci.edu/static/public/366/activity+recognition+system+based+on+multisensor+data+fusion+arem.zip
+  arem_activity: (42237, 6), label 'activity', 5622 exact duplicate rows removed, groups ['bending1', 'bending2', 'cycling', 'lying', 'sitting', 'standing', 'walking']
+  leak check arem_activity: 0 hits
+OK arem_activity: 20000 points, 6 features, 7 groups (table)
+== mocap_hand_postures (table, family mocap_hand)
+  downloading https://archive.ics.uci.edu/static/public/405/motion+capture+hand+postures.zip
+  reading Postures.csv (33,961,749 bytes)
+  mocap_hand_postures: (78095, 21), label 'Class', 0 exact duplicate rows removed, groups ['1', '2', '3', '4', '5']
+  leak check mocap_hand_postures: 0 hits
+OK mocap_hand_postures: 20000 points, 16 features, 5 groups (table)
+== mhealth_activity (table, family mhealth)
+  downloading https://archive.ics.uci.edu/static/public/319/mhealth+dataset.zip
+  mhealth_activity: (200000, 23), label 'activity', 0 exact duplicate rows removed, groups ['1', '10', '11', '12', '2', '3', '4', '5', '6', '7', '8', '9']
+  leak check mhealth_activity: 0 hits
+OK mhealth_activity: 20000 points, 16 features, 12 groups (table)
+table: 6 of 6 built
+== humaid_category (text, family humaid)
+Generating train split:   0%|          | 0/53531 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 53531/53531 [00:00<00:00, 733536.61 examples/s]
+Generating validation split: 0 examples [00:00, ? examples/s]Generating validation split: 7793 examples [00:00, 698931.08 examples/s]
+Generating test split:   0%|          | 0/15160 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 15160/15160 [00:00<00:00, 653299.59 examples/s]
+  QCRI/HumAID-all revision None: ExpectedMoreSplitsError("{'dev'}")
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 53531 examples [00:00, 717069.73 examples/s]
+Generating validation split: 0 examples [00:00, ? examples/s]Generating validation split: 7793 examples [00:00, 603211.31 examples/s]
+Generating test split: 0 examples [00:00, ? examples/s]Generating test split: 15160 examples [00:00, 653413.71 examples/s]
+  QCRI/HumAID-all: 53531 rows, columns ['tweet_text', 'class_label'] (revision refs/convert/parquet)
+  labels kept: 53281 of 53531 rows, 9 groups [('rescue_volunteering_or_donation_effort', 14891), ('other_relevant_information', 8501), ('sympathy_and_support', 6250), ('infrastructure_and_utility_damage', 5715), ('injured_or_dead_people', 5110), ('not_humanitarian', 4407), ('caution_and_advice', 3774), ('displaced_people_and_evacuations', 2800), ('requests_or_urgent_needs', 1833)]
+  humaid_category: 53281 texts, 0 exact duplicates removed
+  near-copy check humaid_category: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK humaid_category: 20000 points, 16 features, 9 groups (text (mpnet))
+== competition_math_type (text, family hendrycks_math)
+Generating train split:   0%|          | 0/12500 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 12500/12500 [00:00<00:00, 235357.92 examples/s]
+  qwedsacf/competition_math: 12500 rows, columns ['problem', 'level', 'type', 'solution']
+  labels kept: 12500 of 12500 rows, 7 groups [('Algebra', 2931), ('Intermediate Algebra', 2198), ('Prealgebra', 2076), ('Number Theory', 1409), ('Geometry', 1349), ('Precalculus', 1292), ('Counting & Probability', 1245)]
+  competition_math_type: 12500 texts, 1 exact duplicates removed
+  near-copy check competition_math_type: 0.13% of points at cosine > 0.99 (most: mmlu_pro_category.npy 0.13%)
+OK competition_math_type: 12499 points, 16 features, 7 groups (text (mpnet))
+== atis_intent (text, family atis)
+Generating train split:   0%|          | 0/4978 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 4978/4978 [00:00<00:00, 450838.77 examples/s]
+Generating test split:   0%|          | 0/893 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 893/893 [00:00<00:00, 158051.88 examples/s]
+  tuetschek/atis: 5871 rows, columns ['id', 'intent', 'text', 'slots']
+  labels kept: 5435 of 5871 rows, 5 groups [('flight', 4298), ('airfare', 471), ('ground_service', 291), ('airline', 195), ('abbreviation', 180)]
+  atis_intent: 5435 texts, 375 exact duplicates removed
+  near-copy check atis_intent: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK atis_intent: 5060 points, 16 features, 5 groups (text (mpnet))
+== medquad_question_type (text, family medquad)
+Generating train split:   0%|          | 0/47441 [00:00<?, ? examples/s]Generating train split:  27%|██▋       | 13000/47441 [00:00<00:00, 115846.04 examples/s]Generating train split: 100%|██████████| 47441/47441 [00:00<00:00, 282873.48 examples/s]
+  lavita/MedQuAD: 47441 rows, columns ['document_id', 'document_source', 'document_url', 'category', 'umls_cui', 'umls_semantic_types', 'umls_semantic_group', 'synonyms', 'question_id', 'question_focus', 'question_type', 'question', 'answer']
+  labels kept: 36341 of 47441 rows, 15 groups [('information', 9214), ('symptoms', 4338), ('treatment', 3906), ('causes', 2436), ('outlook', 2232), ('exams and tests', 2058), ('when to contact a medical professional', 1738), ('inheritance', 1446), ('precautions', 1413), ('side effects', 1301), ('other information', 1280), ('indication', 1258), ('usage', 1244), ('prevention', 1239), ('brand names', 1238)]
+  medquad_question_type: 36341 texts, 2429 exact duplicates removed
+  near-copy check medquad_question_type: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK medquad_question_type: 20000 points, 16 features, 15 groups (text (mpnet))
+== biorxiv_subject (text, family openrxiv)
+Generating test split:   0%|          | 0/53787 [00:00<?, ? examples/s]Generating test split:  11%|█▏        | 6144/53787 [00:00<00:01, 46605.23 examples/s]Generating test split:  34%|███▍      | 18532/53787 [00:00<00:00, 67501.32 examples/s]Generating test split:  57%|█████▋    | 30771/53787 [00:00<00:00, 71378.71 examples/s]Generating test split:  80%|███████▉  | 42983/53787 [00:00<00:00, 73782.52 examples/s]Generating test split: 100%|██████████| 53787/53787 [00:00<00:00, 76353.30 examples/s]Generating test split: 100%|██████████| 53787/53787 [00:00<00:00, 72755.83 examples/s]
+  mteb/biorxiv-clustering-p2p: 53787 rows, columns ['sentences', 'labels']
+  labels kept: 49925 of 53787 rows, 17 groups [('neuroscience', 9821), ('microbiology', 5368), ('bioinformatics', 4324), ('cell biology', 3179), ('biophysics', 2700), ('immunology', 2632), ('evolutionary biology', 2548), ('ecology', 2467), ('genomics', 2423), ('biochemistry', 2167), ('cancer biology', 2105), ('molecular biology', 2094), ('plant biology', 2005), ('developmental biology', 1720), ('genetics', 1668), ('bioengineering', 1626), ('systems biology', 1078)]
+  biorxiv_subject: 49925 texts, 3 exact duplicates removed
+  near-copy check biorxiv_subject: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK biorxiv_subject: 20000 points, 16 features, 17 groups (text (mpnet))
+== wine_variety (text, family wine_enthusiast)
+Generating train split:   0%|          | 0/196630 [00:00<?, ? examples/s]Generating train split:  12%|█▏        | 24000/196630 [00:00<00:00, 213331.62 examples/s]Generating train split:  40%|████      | 79000/196630 [00:00<00:00, 398458.55 examples/s]Generating train split:  70%|██████▉   | 137000/196630 [00:00<00:00, 473638.48 examples/s]Generating train split: 100%|█████████▉| 196000/196630 [00:00<00:00, 498595.50 examples/s]Generating train split: 100%|██████████| 196630/196630 [00:00<00:00, 458043.70 examples/s]
+Generating validation split:   0%|          | 0/28090 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 28090/28090 [00:00<00:00, 517731.12 examples/s]
+Generating test split:   0%|          | 0/56181 [00:00<?, ? examples/s]Generating test split:  98%|█████████▊| 55000/56181 [00:00<00:00, 542585.46 examples/s]Generating test split: 100%|██████████| 56181/56181 [00:00<00:00, 538165.78 examples/s]
+  spawn99/wine-reviews: 196630 rows, columns ['country', 'description', 'designation', 'points', 'price', 'province', 'region_1', 'region_2', 'variety', 'winery', 'taster_name', 'taster_twitter_handle', 'title']
+  labels kept: 109226 of 196630 rows, 10 groups [('Pinot Noir', 19317), ('Chardonnay', 18351), ('Cabernet Sauvignon', 15584), ('Red Blend', 13380), ('Bordeaux-style Red Blend', 9908), ('Sauvignon Blanc', 7872), ('Riesling', 7605), ('Syrah', 6906), ('Merlot', 5731), ('Zinfandel', 4572)]
+  wine_variety: 109226 texts, 33401 exact duplicates removed
+  near-copy check wine_variety: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK wine_variety: 20000 points, 16 features, 10 groups (text (mpnet))
+== guardian_section (text, family guardian)
+Generating train split:   0%|          | 0/10367 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 10367/10367 [00:00<00:00, 32683.40 examples/s]Generating train split: 100%|██████████| 10367/10367 [00:00<00:00, 32633.43 examples/s]
+Generating test split:   0%|          | 0/4446 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 4446/4446 [00:00<00:00, 37524.43 examples/s]Generating test split: 100%|██████████| 4446/4446 [00:00<00:00, 37381.65 examples/s]
+  jeferal/the_guardian_news: 14813 rows, columns ['title', 'section', 'category', 'url', 'date', 'body', 'word_count', 'thumbnail']
+  labels kept: 14813 of 14813 rows, 10 groups [('Film', 1493), ('Politics', 1492), ('Technology', 1490), ('Music', 1490), ('Business', 1489), ('Sport', 1488), ('Books', 1480), ('Science', 1467), ('Travel', 1464), ('Fashion', 1460)]
+  guardian_section: 14813 texts, 0 exact duplicates removed
+  near-copy check guardian_section: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK guardian_section: 14813 points, 16 features, 10 groups (text (mpnet))
+== nsf_directorate (text, family nsf_awards)
+Generating train split:   0%|          | 0/525420 [00:00<?, ? examples/s]Generating train split:   0%|          | 1000/525420 [00:00<01:15, 6913.90 examples/s]Generating train split:   1%|          | 5000/525420 [00:00<00:25, 20285.05 examples/s]Generating train split:   2%|▏         | 9000/525420 [00:00<00:22, 23451.66 examples/s]Generating train split:   2%|▏         | 12000/525420 [00:00<00:21, 23515.69 examples/s]Generating train split:   3%|▎         | 16000/525420 [00:00<00:20, 25177.54 examples/s]Generating train split:   4%|▍         | 20000/525420 [00:00<00:19, 25742.07 examples/s]Generating train split:   5%|▍         | 26000/525420 [00:00<00:15, 31926.88 examples/s]Generating train split:   6%|▌         | 32000/525420 [00:01<00:14, 33491.81 examples/s]Generating train split:   8%|▊         | 40000/525420 [00:01<00:11, 42133.30 examples/s]Generating train split:   9%|▊         | 45000/525420 [00:01<00:11, 42356.93 examples/s]Generating train split:  10%|▉         | 51000/525420 [00:01<00:10, 45263.95 examples/s]Generating train split:  11%|█         | 58000/525420 [00:01<00:09, 48543.46 examples/s]Generating train split:  12%|█▏        | 63000/525420 [00:01<00:10, 43662.91 examples/s]Generating train split:  13%|█▎        | 68000/525420 [00:01<00:13, 34731.41 examples/s]Generating train split:  14%|█▎        | 72000/525420 [00:02<00:14, 30922.32 examples/s]Generating train split:  14%|█▍        | 76000/525420 [00:02<00:15, 29797.55 examples/s]Generating train split:  15%|█▌        | 80000/525420 [00:02<00:14, 30222.71 examples/s]Generating train split:  16%|█▌        | 84000/525420 [00:02<00:14, 29663.91 examples/s]Generating train split:  17%|█▋        | 88570/525420 [00:02<00:13, 32274.40 examples/s]Generating train split:  21%|██        | 109570/525420 [00:02<00:05, 73618.95 examples/s]Generating train split:  27%|██▋       | 139570/525420 [00:02<00:02, 129030.74 examples/s]Generating train split:  29%|██▉       | 154570/525420 [00:03<00:03, 115274.30 examples/s]Generating train split:  32%|███▏      | 168570/525420 [00:03<00:03, 105524.93 examples/s]Generating train split:  34%|███▍      | 181140/525420 [00:03<00:03, 95227.24 examples/s] Generating train split:  37%|███▋      | 195140/525420 [00:03<00:03, 90020.11 examples/s]Generating train split:  40%|███▉      | 208140/525420 [00:03<00:03, 86161.88 examples/s]Generating train split:  42%|████▏     | 221140/525420 [00:03<00:03, 80544.45 examples/s]Generating train split:  44%|████▍     | 232140/525420 [00:04<00:03, 74088.84 examples/s]Generating train split:  46%|████▌     | 240140/525420 [00:04<00:03, 74296.11 examples/s]Generating train split:  47%|████▋     | 249140/525420 [00:04<00:03, 74896.94 examples/s]Generating train split:  49%|████▉     | 259140/525420 [00:04<00:03, 69890.22 examples/s]Generating train split:  51%|█████     | 267710/525420 [00:04<00:05, 44850.45 examples/s]Generating train split:  52%|█████▏    | 273710/525420 [00:05<00:06, 40322.18 examples/s]Generating train split:  53%|█████▎    | 278710/525420 [00:05<00:06, 37196.64 examples/s]Generating train split:  54%|█████▍    | 284710/525420 [00:05<00:06, 36282.41 examples/s]Generating train split:  55%|█████▍    | 288710/525420 [00:05<00:07, 33146.08 examples/s]Generating train split:  56%|█████▌    | 292710/525420 [00:05<00:06, 33975.29 examples/s]Generating train split:  57%|█████▋    | 297710/525420 [00:05<00:06, 34283.53 examples/s]Generating train split:  58%|█████▊    | 304710/525420 [00:05<00:05, 41226.24 examples/s]Generating train split:  59%|█████▉    | 310710/525420 [00:06<00:04, 44349.23 examples/s]Generating train split:  60%|██████    | 315710/525420 [00:06<00:05, 38755.68 examples/s]Generating train split:  61%|██████    | 321710/525420 [00:06<00:05, 38347.62 examples/s]Generating train split:  62%|██████▏   | 327710/525420 [00:06<00:05, 34650.55 examples/s]Generating train split:  63%|██████▎   | 331710/525420 [00:06<00:05, 33377.62 examples/s]Generating train split:  64%|██████▍   | 335710/525420 [00:06<00:05, 31931.68 examples/s]Generating train split:  65%|██████▍   | 339710/525420 [00:07<00:05, 31246.33 examples/s]Generating train split:  66%|██████▌   | 344710/525420 [00:07<00:06, 28716.31 examples/s]Generating train split:  66%|██████▋   | 348710/525420 [00:07<00:06, 28512.36 examples/s]Generating train split:  67%|██████▋   | 353280/525420 [00:07<00:06, 25370.85 examples/s]Generating train split:  68%|██████▊   | 356280/525420 [00:07<00:06, 24319.61 examples/s]Generating train split:  69%|██████▊   | 360280/525420 [00:07<00:06, 26235.67 examples/s]Generating train split:  75%|███████▌  | 395280/525420 [00:07<00:01, 94296.75 examples/s]Generating train split:  82%|████████▏ | 430280/525420 [00:08<00:00, 151570.03 examples/s]Generating train split:  85%|████████▌ | 448850/525420 [00:08<00:00, 102875.18 examples/s]Generating train split:  88%|████████▊ | 463850/525420 [00:08<00:00, 99754.91 examples/s] Generating train split:  91%|█████████ | 478850/525420 [00:08<00:00, 97458.68 examples/s]Generating train split:  93%|█████████▎| 490850/525420 [00:08<00:00, 90532.67 examples/s]Generating train split:  96%|█████████▌| 503850/525420 [00:09<00:00, 86472.20 examples/s]Generating train split:  98%|█████████▊| 513850/525420 [00:09<00:00, 78992.10 examples/s]Generating train split: 100%|█████████▉| 524850/525420 [00:09<00:00, 74653.33 examples/s]Generating train split: 100%|██████████| 525420/525420 [00:09<00:00, 55753.57 examples/s]
+  davidheineman/nsf-awards: 525420 rows, columns ['awd_id', 'agcy_id', 'tran_type', 'awd_istr_txt', 'awd_titl_txt', 'cfda_num', 'org_code', 'po_phone', 'po_email', 'po_sign_block_name', 'awd_eff_date', 'awd_exp_date', 'tot_intn_awd_amt', 'awd_amount', 'awd_min_amd_letter_date', 'awd_max_amd_letter_date', 'awd_abstract_narration', 'awd_arra_amount', 'dir_abbr', 'org_dir_long_name', 'div_abbr', 'org_div_long_name', 'awd_agcy_code', 'fund_agcy_code', 'pi', 'inst', 'perf_inst', 'pgm_ele', 'pgm_ref', 'app_fund', 'oblg_fy', 'por']
+  labels kept: 499959 of 525420 rows, 8 groups [('MPS', 108866), ('GEO', 72862), ('BIO', 70973), ('ENG', 69503), ('CSE', 67679), ('EDU', 48246), ('SBE', 41916), ('TIP', 19914)]
+  nsf_directorate: 399929 texts, 46955 exact duplicates removed
+  near-copy check nsf_directorate: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK nsf_directorate: 20000 points, 16 features, 8 groups (text (mpnet))
+== clothing_review_department (text, family womens_clothing)
+Generating train split:   0%|          | 0/20641 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 20641/20641 [00:00<00:00, 289477.55 examples/s]
+Generating test split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1000/1000 [00:00<00:00, 158766.90 examples/s]
+Generating val split:   0%|          | 0/1000 [00:00<?, ? examples/s]Generating val split: 100%|██████████| 1000/1000 [00:00<00:00, 148718.36 examples/s]
+  saattrupdan/womens-clothing-ecommerce-reviews: 20641 rows, columns ['review_text', 'age', 'rating', 'positive_feedback_count', 'division_name', 'department_name', 'class_name', 'recommended_ind']
+  labels kept: 20529 of 20641 rows, 5 groups [('Tops', 9134), ('Dresses', 5630), ('Bottoms', 3355), ('Intimate', 1497), ('Jackets', 913)]
+  clothing_review_department: 20529 texts, 5 exact duplicates removed
+  near-copy check clothing_review_department: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK clothing_review_department: 20000 points, 16 features, 5 groups (text (mpnet))
+== play_store_genre (text, family gp_apps)
+Generating train split:   0%|          | 0/589143 [00:00<?, ? examples/s]Generating train split:   2%|▏         | 14097/589143 [00:00<00:05, 108363.24 examples/s]Generating train split:   6%|▌         | 33884/589143 [00:00<00:04, 118926.89 examples/s]Generating train split:  10%|▉         | 56271/589143 [00:00<00:04, 132775.06 examples/s]Generating train split:  13%|█▎        | 76846/589143 [00:00<00:03, 150826.04 examples/s]Generating train split:  19%|█▊        | 109047/589143 [00:00<00:02, 163082.87 examples/s]Generating train split:  24%|██▎       | 138717/589143 [00:00<00:02, 162574.52 examples/s]Generating train split:  27%|██▋       | 161198/589143 [00:01<00:02, 166400.05 examples/s]Generating train split:  31%|███▏      | 184892/589143 [00:01<00:02, 167135.17 examples/s]Generating train split:  37%|███▋      | 215245/589143 [00:01<00:02, 166588.37 examples/s]Generating train split:  43%|████▎     | 250891/589143 [00:01<00:01, 180679.85 examples/s]Generating train split:  48%|████▊     | 280171/589143 [00:01<00:01, 191855.75 examples/s]Generating train split:  53%|█████▎    | 313449/589143 [00:01<00:01, 192375.76 examples/s]Generating train split:  59%|█████▊    | 345517/589143 [00:02<00:01, 191511.88 examples/s]Generating train split:  62%|██████▏   | 367473/589143 [00:02<00:01, 179224.84 examples/s]Generating train split:  68%|██████▊   | 398436/589143 [00:02<00:01, 183201.73 examples/s]Generating train split:  72%|███████▏  | 422259/589143 [00:02<00:00, 168293.32 examples/s]Generating train split:  75%|███████▍  | 440733/589143 [00:02<00:00, 158644.31 examples/s]Generating train split:  79%|███████▉  | 466976/589143 [00:02<00:00, 162440.39 examples/s]Generating train split:  82%|████████▏ | 484541/589143 [00:02<00:00, 163455.11 examples/s]Generating train split:  89%|████████▊ | 522775/589143 [00:03<00:00, 185438.30 examples/s]Generating train split:  94%|█████████▎| 552250/589143 [00:03<00:00, 183534.87 examples/s]Generating train split:  99%|█████████▉| 584218/589143 [00:03<00:00, 185852.62 examples/s]Generating train split: 100%|██████████| 589143/589143 [00:03<00:00, 172471.04 examples/s]
+  Jl-wei/gp-app-description: 589143 rows, columns ['title', 'description', 'genreId', 'appId']
+  labels kept: 470474 of 589143 rows, 13 groups [('EDUCATION', 85765), ('PERSONALIZATION', 45481), ('TOOLS', 42065), ('BUSINESS', 37303), ('MUSIC_AND_AUDIO', 36647), ('BOOKS_AND_REFERENCE', 33989), ('LIFESTYLE', 33889), ('ENTERTAINMENT', 32054), ('HEALTH_AND_FITNESS', 30686), ('FOOD_AND_DRINK', 27272), ('PRODUCTIVITY', 23716), ('SHOPPING', 21034), ('FINANCE', 20573)]
+  play_store_genre: 470474 texts, 28539 exact duplicates removed
+  near-copy check play_store_genre: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK play_store_genre: 20000 points, 16 features, 13 groups (text (mpnet))
+== djinni_job_category (text, family djinni)
+Generating train split:   0%|          | 0/141897 [00:00<?, ? examples/s]Generating train split:   4%|▍         | 6000/141897 [00:00<00:02, 54635.86 examples/s]Generating train split:  11%|█▏        | 16000/141897 [00:00<00:01, 74754.64 examples/s]Generating train split:  18%|█▊        | 26000/141897 [00:00<00:01, 83289.64 examples/s]Generating train split:  26%|██▌       | 37000/141897 [00:00<00:01, 87880.11 examples/s]Generating train split:  34%|███▍      | 48000/141897 [00:00<00:01, 90762.85 examples/s]Generating train split:  42%|████▏     | 60000/141897 [00:00<00:00, 97051.39 examples/s]Generating train split:  50%|█████     | 71000/141897 [00:00<00:00, 97349.17 examples/s]Generating train split:  58%|█████▊    | 82000/141897 [00:00<00:00, 98374.79 examples/s]Generating train split:  65%|██████▍   | 92000/141897 [00:01<00:00, 95924.78 examples/s]Generating train split:  74%|███████▍  | 105000/141897 [00:01<00:00, 88700.33 examples/s]Generating train split:  84%|████████▍ | 119000/141897 [00:01<00:00, 87232.24 examples/s]Generating train split:  91%|█████████ | 129000/141897 [00:01<00:00, 86856.95 examples/s]Generating train split:  99%|█████████▊| 140000/141897 [00:01<00:00, 90544.68 examples/s]Generating train split: 100%|██████████| 141897/141897 [00:01<00:00, 90354.67 examples/s]
+  lang-uk/recruitment-dataset-job-descriptions-english: 141897 rows, columns ['Position', 'Long Description', 'Company Name', 'Exp Years', 'Primary Keyword', 'English Level', 'Published', 'Long Description_lang', 'id', '__index_level_0__']
+  labels kept: 97780 of 141897 rows, 14 groups [('JavaScript', 17903), ('Java', 8712), ('DevOps', 7979), ('.NET', 7826), ('QA Automation', 7047), ('Marketing', 6933), ('QA', 6774), ('Node.js', 6416), ('PHP', 5740), ('Python', 5735), ('Project Manager', 4618), ('HR', 4063), ('Design', 4020), ('Sales', 4014)]
+  djinni_job_category: 97780 texts, 0 exact duplicates removed
+  near-copy check djinni_job_category: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK djinni_job_category: 20000 points, 16 features, 14 groups (text (mpnet))
+== news_aggregator_uci (text, family uci_news_aggregator)
+  downloading https://archive.ics.uci.edu/static/public/359/news+aggregator.zip
+  labels kept: 422937 of 422937 rows, 4 groups [('e', 152828), ('b', 115967), ('t', 108503), ('m', 45639)]
+  news_aggregator_uci: 422937 texts, 15993 exact duplicates removed
+  near-copy check news_aggregator_uci: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK news_aggregator_uci: 20000 points, 16 features, 4 groups (text (mpnet))
+text: 12 of 12 built
+== ccmt_crop_pest (image, family ccmt_ghana)
+Generating train split:   0%|          | 0/25170 [00:00<?, ? examples/s]Generating train split:   7%|▋         | 1734/25170 [00:00<00:06, 3868.69 examples/s]Generating train split:  14%|█▍        | 3468/25170 [00:00<00:03, 6826.54 examples/s]Generating train split:  21%|██        | 5202/25170 [00:00<00:02, 8142.78 examples/s]Generating train split:  28%|██▊       | 6936/25170 [00:00<00:01, 9575.95 examples/s]Generating train split:  40%|████      | 10124/25170 [00:01<00:01, 8590.73 examples/s]Generating train split:  47%|████▋     | 11858/25170 [00:01<00:01, 9749.35 examples/s]Generating train split:  61%|██████    | 15326/25170 [00:01<00:00, 12684.37 examples/s]Generating train split:  74%|███████▎  | 18514/25170 [00:01<00:00, 10333.97 examples/s]Generating train split:  87%|████████▋ | 21982/25170 [00:02<00:00, 12121.82 examples/s]Generating train split:  94%|█████████▍| 23716/25170 [00:02<00:00, 11838.81 examples/s]Generating train split: 100%|██████████| 25170/25170 [00:02<00:00, 10629.56 examples/s]
+  Project-AgML/crop_pest_disease_classification: 25170 rows, columns ['image', 'label', 'crop']
+  labels kept: 25170 of 25170 rows, 18 groups [('healthy', 3235), ('septoria leaf spot', 2743), ('bacterial blight', 2614), ('leaf blight', 2292), ('anthracnose', 1729), ('red rust', 1682), ('brown spot', 1481), ('leaf miner', 1378), ('leaf spot', 1249), ('mosaic', 1205), ('green mite', 1015), ('streak virus', 972), ('leaf beetle', 938), ('verticulium wilt', 773), ('grasshoper', 673), ('leaf curl', 514), ('gumosis', 392), ('fall armyworm', 285)]
+  ccmt_crop_pest: 25170 images, 831 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+FAILED ccmt_crop_pest: OSError('broken data stream when reading image file')
+Traceback (most recent call last):
+  File "/root/ltc/final9/prep9.py", line 255, in main
+    m = build(c)
+        ^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 232, in build
+    return Q.build(c, ["clipL"] if c["kind"] == "image" else ["mpnet"])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 248, in build
+    return hf_images_c(c, embs or IMG)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 181, in hf_images_c
+    return images_out(c["name"], blobs, [labs[i] for i in ok], embs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 192, in images_out
+    return [_write(e, image_feats(e, blobs, idx), y, f"image ({e})") for e in embs]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 192, in <listcomp>
+    return [_write(e, image_feats(e, blobs, idx), y, f"image ({e})") for e in embs]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 81, in image_feats
+    batch = list(ex.map(one, idx[k:k + 128]))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/conda/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 75, in one
+    return pre(im.convert("RGB"))
+               ^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/PIL/Image.py", line 922, in convert
+    self.load()
+  File "/opt/conda/lib/python3.11/site-packages/PIL/ImageFile.py", line 310, in load
+    raise _get_oserror(err_code, encoder=False)
+OSError: broken data stream when reading image file
+== fruitnet (image, family fruitnet)
+Generating train split:   0%|          | 0/19526 [00:00<?, ? examples/s]Generating train split:   2%|▏         | 487/19526 [00:00<00:16, 1125.88 examples/s]Generating train split:   5%|▍         | 974/19526 [00:00<00:09, 1954.78 examples/s]Generating train split:  14%|█▎        | 2657/19526 [00:01<00:05, 2847.96 examples/s]Generating train split:  16%|█▌        | 3144/19526 [00:01<00:05, 2981.08 examples/s]Generating train split:  19%|█▊        | 3631/19526 [00:01<00:05, 3104.38 examples/s]Generating train split:  25%|██▍       | 4827/19526 [00:01<00:04, 3076.94 examples/s]Generating train split:  27%|██▋       | 5314/19526 [00:01<00:04, 2951.22 examples/s]Generating train split:  30%|██▉       | 5801/19526 [00:02<00:04, 3115.84 examples/s]Generating train split:  36%|███▌      | 6997/19526 [00:02<00:04, 2953.73 examples/s]Generating train split:  38%|███▊      | 7484/19526 [00:02<00:04, 2945.24 examples/s]Generating train split:  41%|████      | 7971/19526 [00:02<00:03, 3028.77 examples/s]Generating train split:  47%|████▋     | 9167/19526 [00:03<00:03, 3413.10 examples/s]Generating train split:  49%|████▉     | 9654/19526 [00:03<00:02, 3469.60 examples/s]Generating train split:  58%|█████▊    | 11337/19526 [00:03<00:02, 3377.82 examples/s]Generating train split:  63%|██████▎   | 12311/19526 [00:03<00:02, 3570.13 examples/s]Generating train split:  69%|██████▉   | 13506/19526 [00:04<00:01, 3782.41 examples/s]Generating train split:  72%|███████▏  | 13993/19526 [00:04<00:01, 3728.40 examples/s]Generating train split:  74%|███████▍  | 14480/19526 [00:04<00:01, 3710.90 examples/s]Generating train split:  80%|████████  | 15675/19526 [00:04<00:01, 3439.34 examples/s]Generating train split:  83%|████████▎ | 16162/19526 [00:05<00:01, 3267.11 examples/s]Generating train split:  85%|████████▌ | 16649/19526 [00:05<00:00, 3144.56 examples/s]Generating train split:  91%|█████████▏| 17844/19526 [00:05<00:00, 3002.03 examples/s]Generating train split:  94%|█████████▍| 18331/19526 [00:05<00:00, 3096.10 examples/s]Generating train split:  96%|█████████▋| 18818/19526 [00:05<00:00, 3312.10 examples/s]Generating train split: 100%|██████████| 19526/19526 [00:05<00:00, 3274.98 examples/s]
+  Project-AgML/FruitNet_quality_classification: 19526 rows, columns ['image', 'label', 'crop']
+  labels kept: 19526 of 19526 rows, 7 groups [('Pomegranate', 7252), ('Orange', 2500), ('Banana', 2485), ('Guava', 2429), ('Apple', 2403), ('Lime', 2179), ('Lemon', 278)]
+  fruitnet: 19526 images, 0 exact duplicates removed
+  near-copy check fruitnet: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK fruitnet: 19526 points, 16 features, 7 groups (image (clipL))
+== rice_leaf_disease (image, family agml_rice_leaf)
+Generating train split:   0%|          | 0/3829 [00:00<?, ? examples/s]Generating train split:   9%|▊         | 330/3829 [00:00<00:03, 973.74 examples/s]Generating train split:  17%|█▋        | 660/3829 [00:00<00:02, 1196.68 examples/s]Generating train split:  26%|██▌       | 990/3829 [00:00<00:02, 1277.14 examples/s]Generating train split:  42%|████▏     | 1607/3829 [00:01<00:01, 1599.64 examples/s]Generating train split:  51%|█████     | 1937/3829 [00:01<00:01, 1703.08 examples/s]Generating train split:  59%|█████▉    | 2267/3829 [00:01<00:00, 1962.19 examples/s]Generating train split:  75%|███████▌  | 2883/3829 [00:01<00:00, 1406.16 examples/s]Generating train split: 100%|██████████| 3829/3829 [00:02<00:00, 2331.61 examples/s]Generating train split: 100%|██████████| 3829/3829 [00:02<00:00, 1813.82 examples/s]
+  Project-AgML/rice_leaf_disease_classification: 3829 rows, columns ['image', 'label']
+  labels kept: 3829 of 3829 rows, 6 groups [('Healthy_Rice_Leaf', 653), ('Brown_Spot', 646), ('Bacterial_Leaf_Blight', 636), ('Leaf_Blast', 634), ('Sheath_Blight', 632), ('Leaf_Scald', 628)]
+  rice_leaf_disease: 3829 images, 31 exact duplicates removed
+  near-copy check rice_leaf_disease: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK rice_leaf_disease: 3798 points, 16 features, 6 groups (image (clipL))
+== nasc_tg2 (image, family nasc_tg2)
+Generating train split:   0%|          | 0/20000 [00:00<?, ? examples/s]Generating train split:  50%|█████     | 10000/20000 [00:00<00:00, 90779.91 examples/s]Generating train split: 100%|██████████| 20000/20000 [00:00<00:00, 106747.97 examples/s]
+  jonathan-roberts1/NaSC-TG2: 20000 rows, columns ['image', 'label']
+  labels kept: 20000 of 20000 rows, 10 groups [('beach', 2000), ('circular farmland', 2000), ('cloud', 2000), ('desert', 2000), ('forest', 2000), ('mountain', 2000), ('rectangular farmland', 2000), ('residential', 2000), ('river', 2000), ('snowberg', 2000)]
+  nasc_tg2: 20000 images, 5 exact duplicates removed
+  near-copy check nasc_tg2: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK nasc_tg2: 19995 points, 16 features, 10 groups (image (clipL))
+== sat6 (image, family deepsat)
+Generating train split:   0%|          | 0/81000 [00:00<?, ? examples/s]Generating train split:  22%|██▏       | 18000/81000 [00:00<00:00, 161361.10 examples/s]Generating train split:  69%|██████▉   | 56000/81000 [00:00<00:00, 280830.80 examples/s]Generating train split: 100%|██████████| 81000/81000 [00:00<00:00, 294653.67 examples/s]
+  jonathan-roberts1/SAT-6: 81000 rows, columns ['image', 'label']
+  labels kept: 81000 of 81000 rows, 6 groups [('water', 30068), ('barren land', 18367), ('trees', 14185), ('grassland', 12596), ('building', 3714), ('road', 2070)]
+  sat6: 30000 images, 2 exact duplicates removed
+  near-copy check sat6: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK sat6: 20000 points, 16 features, 6 groups (image (clipL))
+== cretan_pollen (image, family cretan_pollen)
+Generating train split:   0%|          | 0/4027 [00:00<?, ? examples/s]Generating train split:  40%|███▉      | 1600/4027 [00:00<00:00, 14090.15 examples/s]Generating train split:  79%|███████▉  | 3200/4027 [00:00<00:00, 12971.95 examples/s]Generating train split: 100%|██████████| 4027/4027 [00:00<00:00, 15066.34 examples/s]
+  dronefreak/Cretan-Pollen-CPD-1: 4027 rows, columns ['image', 'isolated', 'isolated_file', 'pair', 'label', 'folder', 'file', 'source_image', 'grain_index', 'width', 'height', 'crop_x', 'crop_y', 'box_iou', 'isolated_kept_fraction']
+  labels kept: 4027 of 4027 rows, 20 groups [('Olea', 790), ('Myrtus', 786), ('Calicotome', 298), ('Vitis', 269), ('Castanea', 218), ('Sinapis', 197), ('Erica', 181), ('Salvia', 178), ('Origanum', 171), ('Eucalyptus', 170), ('Thymbra', 146), ('Oxalis', 139), ('Urginea', 109), ('Ceratonia', 100), ('Ferula', 83), ('Satureja', 71), ('Asphodelus', 35), ('Pistacia', 34), ('Pinus', 30), ('Ebenus', 22)]
+FAILED cretan_pollen: TypeError("'NoneType' object is not subscriptable")
+Traceback (most recent call last):
+  File "/root/ltc/final9/prep9.py", line 255, in main
+    m = build(c)
+        ^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 232, in build
+    return Q.build(c, ["clipL"] if c["kind"] == "image" else ["mpnet"])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 248, in build
+    return hf_images_c(c, embs or IMG)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 180, in hf_images_c
+    blobs = [r["bytes"] if r["bytes"] is not None else open(r["path"], "rb").read() for r in col]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 180, in <listcomp>
+    blobs = [r["bytes"] if r["bytes"] is not None else open(r["path"], "rb").read() for r in col]
+                           ~^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+== large_scale_fish (image, family izmir_fish)
+Downloading data:   0%|          | 0/36 [00:00<?, ?files/s]Downloading data:   3%|▎         | 1/36 [00:21<12:35, 21.60s/files]Downloading data:   6%|▌         | 2/36 [00:59<17:32, 30.96s/files]Downloading data:   8%|▊         | 3/36 [01:39<19:24, 35.30s/files]Downloading data:  11%|█         | 4/36 [02:17<19:28, 36.50s/files]Downloading data:  14%|█▍        | 5/36 [02:44<17:04, 33.06s/files]Downloading data:  17%|█▋        | 6/36 [03:28<18:16, 36.53s/files]Downloading data:  19%|█▉        | 7/36 [04:08<18:12, 37.66s/files]Downloading data:  22%|██▏       | 8/36 [04:44<17:20, 37.16s/files]Downloading data:  25%|██▌       | 9/36 [05:08<14:54, 33.12s/files]Downloading data:  28%|██▊       | 10/36 [05:44<14:40, 33.87s/files]Downloading data:  31%|███       | 11/36 [06:24<14:54, 35.78s/files]Downloading data:  33%|███▎      | 12/36 [06:55<13:45, 34.41s/files]Downloading data:  36%|███▌      | 13/36 [07:16<11:41, 30.52s/files]Downloading data:  39%|███▉      | 14/36 [07:48<11:16, 30.75s/files]Downloading data:  42%|████▏     | 15/36 [08:27<11:38, 33.27s/files]Downloading data:  44%|████▍     | 16/36 [09:10<12:07, 36.36s/files]Downloading data:  47%|████▋     | 17/36 [09:47<11:33, 36.51s/files]Downloading data:  50%|█████     | 18/36 [10:10<09:41, 32.31s/files]Downloading data:  53%|█████▎    | 19/36 [11:37<13:47, 48.66s/files]Downloading data:  56%|█████▌    | 20/36 [12:00<10:58, 41.13s/files]Downloading data:  58%|█████▊    | 21/36 [12:22<08:52, 35.47s/files]Downloading data:  61%|██████    | 22/36 [12:44<07:19, 31.43s/files]Downloading data:  64%|██████▍   | 23/36 [13:06<06:10, 28.52s/files]Downloading data:  67%|██████▋   | 24/36 [13:28<05:17, 26.47s/files]Downloading data:  69%|██████▉   | 25/36 [13:49<04:34, 24.99s/files]Downloading data:  72%|███████▏  | 26/36 [14:19<04:24, 26.48s/files]Downloading data:  75%|███████▌  | 27/36 [14:52<04:16, 28.47s/files]Downloading data:  78%|███████▊  | 28/36 [15:25<03:56, 29.60s/files]Downloading data:  81%|████████  | 29/36 [15:48<03:14, 27.75s/files]Downloading data:  83%|████████▎ | 30/36 [16:12<02:39, 26.64s/files]Downloading data:  86%|████████▌ | 31/36 [16:37<02:11, 26.24s/files]Downloading data:  89%|████████▉ | 32/36 [17:03<01:44, 26.14s/files]Downloading data:  92%|█████████▏| 33/36 [17:29<01:17, 25.86s/files]Downloading data:  94%|█████████▍| 34/36 [17:54<00:51, 25.59s/files]Downloading data:  97%|█████████▋| 35/36 [18:20<00:25, 25.92s/files]Downloading data: 100%|██████████| 36/36 [18:46<00:00, 25.94s/files]Downloading data: 100%|██████████| 36/36 [18:46<00:00, 31.30s/files]
+Generating train split:   0%|          | 0/7200 [00:00<?, ? examples/s]Generating train split:   1%|          | 40/7200 [00:00<01:03, 112.57 examples/s]Generating train split:   2%|▏         | 120/7200 [00:00<00:27, 257.45 examples/s]Generating train split:   3%|▎         | 200/7200 [00:00<00:20, 348.68 examples/s]Generating train split:   4%|▍         | 280/7200 [00:01<00:24, 287.13 examples/s]Generating train split:   4%|▍         | 320/7200 [00:01<00:23, 297.09 examples/s]Generating train split:   5%|▌         | 360/7200 [00:01<00:22, 304.97 examples/s]Generating train split:   6%|▌         | 440/7200 [00:01<00:24, 278.31 examples/s]Generating train split:   7%|▋         | 520/7200 [00:01<00:19, 337.91 examples/s]Generating train split:   8%|▊         | 600/7200 [00:01<00:17, 383.56 examples/s]Generating train split:   9%|▉         | 680/7200 [00:02<00:22, 289.71 examples/s]Generating train split:  11%|█         | 760/7200 [00:02<00:19, 332.47 examples/s]Generating train split:  12%|█▏        | 840/7200 [00:02<00:20, 313.78 examples/s]Generating train split:  13%|█▎        | 920/7200 [00:02<00:17, 355.43 examples/s]Generating train split:  14%|█▍        | 1000/7200 [00:03<00:15, 402.01 examples/s]Generating train split:  15%|█▌        | 1080/7200 [00:03<00:20, 304.88 examples/s]Generating train split:  16%|█▌        | 1160/7200 [00:03<00:18, 330.45 examples/s]Generating train split:  17%|█▋        | 1240/7200 [00:03<00:19, 304.55 examples/s]Generating train split:  18%|█▊        | 1320/7200 [00:04<00:17, 334.72 examples/s]Generating train split:  19%|█▉        | 1360/7200 [00:04<00:17, 339.97 examples/s]Generating train split:  20%|██        | 1440/7200 [00:04<00:19, 293.99 examples/s]Generating train split:  21%|██        | 1520/7200 [00:04<00:16, 343.76 examples/s]Generating train split:  22%|██▏       | 1600/7200 [00:04<00:14, 383.75 examples/s]Generating train split:  23%|██▎       | 1680/7200 [00:05<00:17, 310.10 examples/s]Generating train split:  24%|██▍       | 1760/7200 [00:05<00:16, 339.56 examples/s]Generating train split:  26%|██▌       | 1840/7200 [00:05<00:17, 301.39 examples/s]Generating train split:  27%|██▋       | 1920/7200 [00:05<00:16, 329.77 examples/s]Generating train split:  28%|██▊       | 2000/7200 [00:06<00:13, 386.73 examples/s]Generating train split:  29%|██▉       | 2080/7200 [00:06<00:16, 314.38 examples/s]Generating train split:  30%|███       | 2160/7200 [00:06<00:14, 354.86 examples/s]Generating train split:  31%|███       | 2240/7200 [00:06<00:15, 316.67 examples/s]Generating train split:  32%|███▏      | 2320/7200 [00:07<00:13, 356.71 examples/s]Generating train split:  33%|███▎      | 2400/7200 [00:07<00:11, 415.22 examples/s]Generating train split:  34%|███▍      | 2480/7200 [00:07<00:14, 327.30 examples/s]Generating train split:  36%|███▌      | 2560/7200 [00:07<00:12, 357.32 examples/s]Generating train split:  37%|███▋      | 2640/7200 [00:08<00:14, 308.15 examples/s]Generating train split:  37%|███▋      | 2680/7200 [00:08<00:14, 319.28 examples/s]Generating train split:  38%|███▊      | 2760/7200 [00:08<00:12, 345.57 examples/s]Generating train split:  39%|███▉      | 2840/7200 [00:08<00:13, 326.72 examples/s]Generating train split:  41%|████      | 2920/7200 [00:08<00:11, 364.27 examples/s]Generating train split:  42%|████▏     | 3000/7200 [00:08<00:10, 411.86 examples/s]Generating train split:  43%|████▎     | 3080/7200 [00:09<00:12, 322.71 examples/s]Generating train split:  44%|████▍     | 3160/7200 [00:09<00:11, 352.90 examples/s]Generating train split:  45%|████▌     | 3240/7200 [00:09<00:11, 332.76 examples/s]Generating train split:  46%|████▌     | 3320/7200 [00:10<00:10, 354.25 examples/s]Generating train split:  47%|████▋     | 3400/7200 [00:10<00:09, 395.78 examples/s]Generating train split:  48%|████▊     | 3480/7200 [00:10<00:12, 301.10 examples/s]Generating train split:  49%|████▉     | 3560/7200 [00:10<00:10, 348.12 examples/s]Generating train split:  51%|█████     | 3640/7200 [00:10<00:10, 338.00 examples/s]Generating train split:  52%|█████▏    | 3720/7200 [00:11<00:09, 377.37 examples/s]Generating train split:  53%|█████▎    | 3800/7200 [00:11<00:08, 417.32 examples/s]Generating train split:  54%|█████▍    | 3880/7200 [00:11<00:10, 329.34 examples/s]Generating train split:  55%|█████▌    | 3960/7200 [00:11<00:08, 362.05 examples/s]Generating train split:  56%|█████▌    | 4040/7200 [00:12<00:09, 326.23 examples/s]Generating train split:  57%|█████▋    | 4120/7200 [00:12<00:08, 366.20 examples/s]Generating train split:  58%|█████▊    | 4200/7200 [00:12<00:07, 404.43 examples/s]Generating train split:  59%|█████▉    | 4280/7200 [00:12<00:09, 321.10 examples/s]Generating train split:  61%|██████    | 4360/7200 [00:12<00:08, 353.97 examples/s]Generating train split:  62%|██████▏   | 4440/7200 [00:13<00:08, 331.85 examples/s]Generating train split:  63%|██████▎   | 4520/7200 [00:13<00:07, 358.48 examples/s]Generating train split:  64%|██████▍   | 4600/7200 [00:13<00:06, 398.82 examples/s]Generating train split:  65%|██████▌   | 4680/7200 [00:13<00:08, 314.07 examples/s]Generating train split:  66%|██████▌   | 4760/7200 [00:14<00:07, 340.22 examples/s]Generating train split:  67%|██████▋   | 4840/7200 [00:14<00:07, 321.96 examples/s]Generating train split:  68%|██████▊   | 4920/7200 [00:14<00:06, 358.58 examples/s]Generating train split:  69%|██████▉   | 5000/7200 [00:14<00:05, 397.89 examples/s]Generating train split:  71%|███████   | 5080/7200 [00:15<00:06, 315.96 examples/s]Generating train split:  71%|███████   | 5120/7200 [00:15<00:06, 325.72 examples/s]Generating train split:  72%|███████▏  | 5160/7200 [00:15<00:06, 336.24 examples/s]Generating train split:  73%|███████▎  | 5240/7200 [00:15<00:06, 301.59 examples/s]Generating train split:  73%|███████▎  | 5280/7200 [00:15<00:06, 314.03 examples/s]Generating train split:  74%|███████▍  | 5360/7200 [00:15<00:05, 341.24 examples/s]Generating train split:  76%|███████▌  | 5440/7200 [00:16<00:05, 303.86 examples/s]Generating train split:  77%|███████▋  | 5520/7200 [00:16<00:04, 337.78 examples/s]Generating train split:  78%|███████▊  | 5600/7200 [00:16<00:04, 385.68 examples/s]Generating train split:  79%|███████▉  | 5680/7200 [00:16<00:04, 320.24 examples/s]Generating train split:  79%|███████▉  | 5720/7200 [00:17<00:04, 321.18 examples/s]Generating train split:  80%|████████  | 5760/7200 [00:17<00:04, 330.78 examples/s]Generating train split:  81%|████████  | 5840/7200 [00:17<00:04, 299.83 examples/s]Generating train split:  82%|████████▏ | 5920/7200 [00:17<00:03, 347.09 examples/s]Generating train split:  83%|████████▎ | 6000/7200 [00:17<00:03, 396.92 examples/s]Generating train split:  84%|████████▍ | 6080/7200 [00:18<00:03, 310.11 examples/s]Generating train split:  86%|████████▌ | 6160/7200 [00:18<00:02, 348.95 examples/s]Generating train split:  87%|████████▋ | 6240/7200 [00:18<00:03, 313.99 examples/s]Generating train split:  88%|████████▊ | 6320/7200 [00:18<00:02, 343.21 examples/s]Generating train split:  88%|████████▊ | 6360/7200 [00:18<00:02, 349.97 examples/s]Generating train split:  89%|████████▉ | 6440/7200 [00:19<00:02, 306.85 examples/s]Generating train split:  90%|█████████ | 6480/7200 [00:19<00:02, 317.12 examples/s]Generating train split:  91%|█████████ | 6560/7200 [00:19<00:01, 346.02 examples/s]Generating train split:  92%|█████████▏| 6640/7200 [00:19<00:01, 310.19 examples/s]Generating train split:  93%|█████████▎| 6680/7200 [00:19<00:01, 321.45 examples/s]Generating train split:  93%|█████████▎| 6720/7200 [00:20<00:01, 335.01 examples/s]Generating train split:  94%|█████████▍| 6760/7200 [00:20<00:01, 337.18 examples/s]Generating train split:  95%|█████████▌| 6840/7200 [00:20<00:01, 312.56 examples/s]Generating train split:  96%|█████████▌| 6920/7200 [00:20<00:00, 376.92 examples/s]Generating train split:  97%|█████████▋| 7000/7200 [00:20<00:00, 442.18 examples/s]Generating train split:  98%|█████████▊| 7080/7200 [00:21<00:00, 346.70 examples/s]Generating train split:  99%|█████████▉| 7160/7200 [00:21<00:00, 353.01 examples/s]Generating train split: 100%|██████████| 7200/7200 [00:21<00:00, 338.08 examples/s]
+Generating validation split:   0%|          | 0/900 [00:00<?, ? examples/s]Generating validation split:   4%|▍         | 40/900 [00:00<00:04, 178.50 examples/s]Generating validation split:  13%|█▎        | 120/900 [00:00<00:02, 326.37 examples/s]Generating validation split:  24%|██▍       | 220/900 [00:00<00:02, 307.20 examples/s]Generating validation split:  29%|██▉       | 260/900 [00:00<00:02, 315.79 examples/s]Generating validation split:  33%|███▎      | 300/900 [00:00<00:01, 308.30 examples/s]Generating validation split:  44%|████▍     | 400/900 [00:01<00:01, 288.24 examples/s]Generating validation split:  53%|█████▎    | 480/900 [00:01<00:01, 338.93 examples/s]Generating validation split:  64%|██████▍   | 580/900 [00:01<00:01, 312.25 examples/s]Generating validation split:  69%|██████▉   | 620/900 [00:02<00:00, 303.82 examples/s]Generating validation split:  78%|███████▊  | 700/900 [00:02<00:00, 366.44 examples/s]Generating validation split:  84%|████████▍ | 760/900 [00:02<00:00, 311.72 examples/s]Generating validation split:  93%|█████████▎| 840/900 [00:02<00:00, 343.76 examples/s]Generating validation split: 100%|██████████| 900/900 [00:02<00:00, 332.10 examples/s]
+Generating test split:   0%|          | 0/900 [00:00<?, ? examples/s]Generating test split:   4%|▍         | 40/900 [00:00<00:04, 178.11 examples/s]Generating test split:   9%|▉         | 80/900 [00:00<00:03, 240.13 examples/s]Generating test split:  18%|█▊        | 160/900 [00:00<00:02, 356.21 examples/s]Generating test split:  24%|██▍       | 220/900 [00:00<00:02, 279.94 examples/s]Generating test split:  29%|██▉       | 260/900 [00:00<00:02, 299.51 examples/s]Generating test split:  38%|███▊      | 340/900 [00:01<00:01, 373.71 examples/s]Generating test split:  44%|████▍     | 400/900 [00:01<00:01, 274.73 examples/s]Generating test split:  49%|████▉     | 440/900 [00:01<00:01, 288.99 examples/s]Generating test split:  58%|█████▊    | 520/900 [00:01<00:01, 360.74 examples/s]Generating test split:  64%|██████▍   | 580/900 [00:01<00:01, 290.84 examples/s]Generating test split:  69%|██████▉   | 620/900 [00:02<00:00, 306.09 examples/s]Generating test split:  78%|███████▊  | 700/900 [00:02<00:00, 386.46 examples/s]Generating test split:  84%|████████▍ | 760/900 [00:02<00:00, 290.68 examples/s]Generating test split:  89%|████████▉ | 800/900 [00:02<00:00, 299.83 examples/s]Generating test split:  98%|█████████▊| 880/900 [00:02<00:00, 369.60 examples/s]Generating test split: 100%|██████████| 900/900 [00:02<00:00, 323.01 examples/s]
+  FriedParrot/a-large-scale-fish-dataset: 9000 rows, columns ['image_id', 'image', 'mask', 'class_id', 'class_name']
+  labels kept: 9000 of 9000 rows, 9 groups [('Gilt-Head Bream', 1000), ('Hourse Mackerel', 1000), ('Red Sea Bream', 1000), ('Striped Red Mullet', 1000), ('Shrimp', 1000), ('Sea Bass', 1000), ('Red Mullet', 1000), ('Black Sea Sprat', 1000), ('Trout', 1000)]
+  large_scale_fish: 9000 images, 0 exact duplicates removed
+  near-copy check large_scale_fish: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK large_scale_fish: 9000 points, 16 features, 9 groups (image (clipL))
+== rvl_cdip (image, family iit_cdip)
+  chainyo/rvl-cdip revision None: OSError('Not enough disk space. Needed: 114.84 GiB (download: 42.52 GiB, generated: 45.19 GiB')
+Downloading data:   0%|          | 0/119 [00:00<?, ?files/s]Downloading data:   1%|          | 1/119 [03:30<6:53:38, 210.33s/files]Downloading data:   2%|▏         | 2/119 [06:48<6:36:24, 203.29s/files]Downloading data:   3%|▎         | 3/119 [09:54<6:17:55, 195.48s/files]Downloading data:   3%|▎         | 4/119 [13:01<6:08:05, 192.05s/files]Downloading data:   4%|▍         | 5/119 [16:26<6:13:45, 196.71s/files]Downloading data:   5%|▌         | 6/119 [19:42<6:10:00, 196.46s/files]Downloading data:   6%|▌         | 7/119 [22:06<5:34:45, 179.34s/files]Downloading data:   7%|▋         | 8/119 [23:50<4:47:17, 155.29s/files]Downloading data:   8%|▊         | 9/119 [25:06<3:59:14, 130.49s/files]Downloading data:   8%|▊         | 10/119 [26:31<3:31:43, 116.55s/files]== restart Tue Dec 22 06:21:39 UTC 2026 (split-only loading; failed sets not retried)
+table: 6 of 6 built
+text: 12 of 12 built
+== rvl_cdip (image, family iit_cdip)
+Generating test split: 0 examples [00:00, ? examples/s]Generating test split: 2667 examples [00:00, 2817.93 examples/s]Generating test split: 5334 examples [00:01, 3812.11 examples/s]Generating test split: 8001 examples [00:01, 4845.52 examples/s]Generating test split: 10668 examples [00:02, 4998.78 examples/s]Generating test split: 13335 examples [00:02, 4734.63 examples/s]Generating test split: 16002 examples [00:03, 4423.61 examples/s]Generating test split: 18669 examples [00:04, 4300.51 examples/s]Generating test split: 21336 examples [00:04, 4335.01 examples/s]Generating test split: 24003 examples [00:05, 4029.36 examples/s]Generating test split: 26670 examples [00:06, 3992.68 examples/s]Generating test split: 29336 examples [00:06, 4128.97 examples/s]Generating test split: 32002 examples [00:07, 4052.27 examples/s]Generating test split: 34668 examples [00:08, 3577.52 examples/s]Generating test split: 37334 examples [00:09, 3778.78 examples/s]Generating test split: 40000 examples [00:09, 3842.83 examples/s]Generating test split: 40000 examples [00:09, 4054.96 examples/s]
+  chainyo/rvl-cdip: 40000 rows from 15 'test' parquet files only, columns ['image', 'label']
+FAILED rvl_cdip: IndexError('list index out of range')
+Traceback (most recent call last):
+  File "/root/ltc/final9/prep9.py", line 282, in main
+    m = build(c)
+        ^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 258, in build
+    return Q.build(c, ["clipL"] if c["kind"] == "image" else ["mpnet"])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 248, in build
+    return hf_images_c(c, embs or IMG)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 173, in hf_images_c
+    icol = c.get("image") or [k for k, f in d.features.items() if isinstance(f, HFImage)][0]
+                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+== alzheimer_mri (image, family alzheimer_mri_kaggle)
+Generating train split:   0%|          | 0/5120 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 5120/5120 [00:00<00:00, 61808.23 examples/s]
+Generating test split:   0%|          | 0/1280 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 1280/1280 [00:00<00:00, 58763.04 examples/s]
+  Falah/Alzheimer_MRI: 6400 rows, columns ['image', 'label']
+  labels kept: 6400 of 6400 rows, 4 groups [('Non_Demented', 3200), ('Very_Mild_Demented', 2240), ('Mild_Demented', 896), ('Moderate_Demented', 64)]
+  alzheimer_mri: 6400 images, 0 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+  near-copy check alzheimer_mri: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK alzheimer_mri: 6400 points, 16 features, 4 groups (image (clipL))
+== smallnorb (image, family norb)
+== restart Tue Dec 22 06:47:15 UTC 2026 (image columns marked after split-only load)
+table: 6 of 6 built
+text: 12 of 12 built
+== smallnorb (image, family norb)
+Generating train split:   0%|          | 0/24300 [00:00<?, ? examples/s]Generating train split:  16%|█▋        | 4000/24300 [00:00<00:00, 34646.85 examples/s]Generating train split:  55%|█████▍    | 13300/24300 [00:00<00:00, 60975.62 examples/s]Generating train split: 100%|██████████| 24300/24300 [00:00<00:00, 80714.36 examples/s]Generating train split: 100%|██████████| 24300/24300 [00:00<00:00, 72396.90 examples/s]
+Generating test split:   0%|          | 0/24300 [00:00<?, ? examples/s]Generating test split:  27%|██▋       | 6600/24300 [00:00<00:00, 62634.13 examples/s]Generating test split:  66%|██████▌   | 16000/24300 [00:00<00:00, 80265.87 examples/s]Generating test split: 100%|██████████| 24300/24300 [00:00<00:00, 89658.22 examples/s]
+  dpdl-benchmark/smallnorb: 48600 rows, columns ['image', 'image2', 'label_category', 'instance', 'label_elevation', 'label_azimuth', 'label_lighting']
+  labels kept: 48600 of 48600 rows, 5 groups [('cars', 9720), ('four-legged animals', 9720), ('airplanes', 9720), ('human figures', 9720), ('trucks', 9720)]
+  smallnorb: 30000 images, 0 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+  near-copy check smallnorb: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK smallnorb: 20000 points, 16 features, 5 groups (image (clipL))
+== airbus_wind_turbines (image, family airbus_turbines)
+Generating train split:   0%|          | 0/71504 [00:00<?, ? examples/s]Generating train split:  28%|██▊       | 20000/71504 [00:00<00:00, 194803.93 examples/s]Generating train split:  69%|██████▊   | 49000/71504 [00:00<00:00, 201833.69 examples/s]Generating train split: 100%|██████████| 71504/71504 [00:00<00:00, 230026.53 examples/s]
+  jonathan-roberts1/Airbus-Wind-Turbines-Patches: 71504 rows, columns ['image', 'label']
+  labels kept: 71504 of 71504 rows, 2 groups [('no wind turbine', 40513), ('wind turbine', 30991)]
+  airbus_wind_turbines: 30000 images, 3 exact duplicates removed
+  near-copy check airbus_wind_turbines: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK airbus_wind_turbines: 20000 points, 16 features, 2 groups (image (clipL))
+== bdd100k_scene (image, family bdd100k)
+Downloading data:   0%|          | 0/70000 [00:00<?, ?files/s]Downloading data:   0%|          | 1/70000 [00:12<236:25:14, 12.16s/files]Downloading data:   0%|          | 3/70000 [00:12<62:21:05,  3.21s/files] Downloading data:   0%|          | 6/70000 [00:12<24:41:13,  1.27s/files]Downloading data:   0%|          | 17/70000 [00:12<6:14:44,  3.11files/s]Downloading data:   0%|          | 21/70000 [00:13<4:50:47,  4.01files/s]Downloading data:   0%|          | 24/70000 [00:14<5:24:28,  3.59files/s]Downloading data:   0%|          | 38/70000 [00:14<2:39:56,  7.29files/s]Downloading data:   0%|          | 45/70000 [00:14<1:57:27,  9.93files/s]Downloading data:   0%|          | 49/70000 [00:15<2:01:03,  9.63files/s]Downloading data:   0%|          | 52/70000 [00:17<3:50:52,  5.05files/s]Downloading data:   0%|          | 76/70000 [00:17<1:20:09, 14.54files/s]Downloading data:   0%|          | 85/70000 [00:18<1:21:43, 14.26files/s]Downloading data:   0%|          | 92/70000 [00:18<1:26:48, 13.42files/s]Downloading data:   0%|          | 97/70000 [00:19<1:25:15, 13.67files/s]Downloading data:   0%|          | 101/70000 [00:19<1:25:00, 13.71files/s]Downloading data:   0%|          | 105/70000 [00:19<1:19:13, 14.70files/s]Downloading data:   0%|          | 108/70000 [00:19<1:31:33, 12.72files/s]Downloading data:   0%|          | 111/70000 [00:20<1:45:58, 10.99files/s]Downloading data:   0%|          | 115/70000 [00:20<1:59:38,  9.74files/s]Downloading data:   0%|          | 124/70000 [00:21<1:15:49, 15.36files/s]Downloading data:   0%|          | 127/70000 [00:21<1:18:42, 14.79files/s]Downloading data:   0%|          | 129/70000 [00:23<3:53:06,  5.00files/s]Downloading data:   0%|          | 152/70000 [00:23<1:11:45, 16.22files/s]Downloading data:   0%|          | 160/70000 [00:24<1:36:04, 12.12files/s]Downloading data:   0%|          | 168/70000 [00:24<1:14:13, 15.68files/s]Downloading data:   0%|          | 174/70000 [00:25<1:18:26, 14.84files/s]Downloading data:   0%|          | 179/70000 [00:25<1:21:46, 14.23files/s]Downloading data:   0%|          | 183/70000 [00:25<1:15:20, 15.45files/s]Downloading data:   0%|          | 187/70000 [00:26<1:35:19, 12.21files/s]Downloading data:   0%|          | 191/70000 [00:26<1:21:58, 14.19files/s]Downloading data:   0%|          | 194/70000 [00:26<1:21:47, 14.22files/s]Downloading data:   0%|          | 197/70000 [00:26<1:28:37, 13.13files/s]Downloading data:   0%|          | 200/70000 [00:27<2:27:27,  7.89files/s]Downloading data:   0%|          | 210/70000 [00:27<1:16:48, 15.14files/s]Downloading data:   0%|          | 214/70000 [00:28<1:33:48, 12.40files/s]Downloading data:   0%|          | 217/70000 [00:28<1:29:12, 13.04files/s]Downloading data:   0%|          | 220/70000 [00:28<1:38:34, 11.80files/s]Downloading data:   0%|          | 225/70000 [00:28<1:16:41, 15.16files/s]Downloading data:   0%|          | 228/70000 [00:29<1:56:54,  9.95files/s]Downloading data:   0%|          | 235/70000 [00:29<1:18:01, 14.90files/s]Downloading data:   0%|          | 238/70000 [00:29<1:14:01, 15.71files/s]Downloading data:   0%|          | 241/70000 [00:30<1:50:48, 10.49files/s]Downloading data:   0%|          | 246/70000 [00:30<1:22:52, 14.03files/s]Downloading data:   0%|          | 249/70000 [00:32<3:20:24,  5.80files/s]Downloading data:   0%|          | 267/70000 [00:32<1:13:36, 15.79files/s]Downloading data:   0%|          | 272/70000 [00:32<1:16:43, 15.15files/s]Downloading data:   0%|          | 272/70000 [00:32<2:20:32,  8.27files/s]
+  dronefreak/BDD100K-Scenario-Classification revision None: HfHubHTTPError("429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/dronefreak/BDD100K-Scenario-Classification/xet-read-token/b94ae7833c07c2f73b2d7c954dee8476e91a6a05 (Request ID: Root=1-6b2a1ecd-312e65a333ae53be1e92f855;88159b7a-6487-406f-96db-be3505b32572)\n\nWe had to rate limit your IP (82.178.70.112). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.")
+  dronefreak/BDD100K-Scenario-Classification revision refs/convert/parquet: HfHubHTTPError("429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/dronefreak/BDD100K-Scenario-Classification/revision/refs%2Fconvert%2Fparquet (Request ID: Root=1-6b2a1ecf-264973c6503de8cd1345d671;81754cc7-29a3-43cc-b4eb-e4225031942d)\n\nWe had to rate limit your IP (82.178.70.112). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.")
+FAILED bdd100k_scene: RuntimeError('dronefreak/BDD100K-Scenario-Classification: not loadable')
+Traceback (most recent call last):
+  File "/root/ltc/final9/prep9.py", line 287, in main
+    m = build(c)
+        ^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 263, in build
+    return Q.build(c, ["clipL"] if c["kind"] == "image" else ["mpnet"])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 248, in build
+    return hf_images_c(c, embs or IMG)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 172, in hf_images_c
+    d = P.hf_load(c["repo"], c.get("config"), c.get("split"))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 96, in hf_load_split
+    return _hf_load(repo, config, split)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/picker4/../final8/prep8.py", line 135, in hf_load
+    raise RuntimeError(f"{repo}: not loadable")
+RuntimeError: dronefreak/BDD100K-Scenario-Classification: not loadable
+== human_action_images (image, family har_images_kaggle)
+  split-only load failed (HfHubHTTPError("429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/Bingsu/Human_Action_Recognition/tree/main?recursive=True&expand=False (Request ID: Root=1-6b2a1ed0-62b1ef27157558680c2bcd18;9deac9ec-f9fa-4d21-9807-12a0129d3e7c)\n\nWe had to rate limit your IP (82.178.70.112). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.")); falling back
+  Bingsu/Human_Action_Recognition revision None: HfHubHTTPError("429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/Bingsu/Human_Action_Recognition/revision/6c1a1284eb3557055d7c57b91cd7e68e3252b32c (Request ID: Root=1-6b2a1ed2-3c6f92b37fcba2003e986d1b;9000f259-b0ab-40d3-80b1-722fb7390a08)\n\nWe had to rate limit your IP (82.178.70.112). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.")
+  Bingsu/Human_Action_Recognition revision refs/convert/parquet: HfHubHTTPError("429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/Bingsu/Human_Action_Recognition/revision/refs%2Fconvert%2Fparquet (Request ID: Root=1-6b2a1ed2-4342c6d3454431264c2fd668;cbeb7836-1a0f-4025-b484-f79826b83d57)\n\nWe had to rate limit your IP (82.178.70.112). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.")
+FAILED human_action_images: RuntimeError('Bingsu/Human_Action_Recognition: not loadable')
+Traceback (most recent call last):
+  File "/root/ltc/final9/prep9.py", line 287, in main
+    m = build(c)
+        ^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 263, in build
+    return Q.build(c, ["clipL"] if c["kind"] == "image" else ["mpnet"])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 248, in build
+    return hf_images_c(c, embs or IMG)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 172, in hf_images_c
+    d = P.hf_load(c["repo"], c.get("config"), c.get("split"))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 96, in hf_load_split
+    return _hf_load(repo, config, split)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/picker4/../final8/prep8.py", line 135, in hf_load
+    raise RuntimeError(f"{repo}: not loadable")
+RuntimeError: Bingsu/Human_Action_Recognition: not loadable
+== mh_weed16 (image, family mh_weed16)
+  Project-AgML/MH_Weed16_weed_variety_classification revision None: HfHubHTTPError("429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/Project-AgML/MH_Weed16_weed_variety_classification/revision/a4f457ec4816851ef21b676f4908d570d33c6a39 (Request ID: Root=1-6b2a1ed3-128b5bc9343253955f618b4d;d2e52ae5-d613-4ee9-ab51-209fa2d4a063)\n\nWe had to rate limit your IP (82.178.70.112). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.")
+  Project-AgML/MH_Weed16_weed_variety_classification revision refs/convert/parquet: HfHubHTTPError("429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/Project-AgML/MH_Weed16_weed_variety_classification/revision/refs%2Fconvert%2Fparquet (Request ID: Root=1-6b2a1ed4-74f269466b24802b0f8d22c9;b5a36e77-45dd-4448-8ed3-1d7136fa0d6b)\n\nWe had to rate limit your IP (82.178.70.112). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.")
+FAILED mh_weed16: RuntimeError('Project-AgML/MH_Weed16_weed_variety_classification: not loadable')
+Traceback (most recent call last):
+  File "/root/ltc/final9/prep9.py", line 287, in main
+    m = build(c)
+        ^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 263, in build
+    return Q.build(c, ["clipL"] if c["kind"] == "image" else ["mpnet"])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 248, in build
+    return hf_images_c(c, embs or IMG)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 172, in hf_images_c
+    d = P.hf_load(c["repo"], c.get("config"), c.get("split"))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 96, in hf_load_split
+    return _hf_load(repo, config, split)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/picker4/../final8/prep8.py", line 135, in hf_load
+    raise RuntimeError(f"{repo}: not loadable")
+RuntimeError: Project-AgML/MH_Weed16_weed_variety_classification: not loadable
+== cnmc_leukemia (image, family cnmc_2019)
+  dwb2023/cnmc-leukemia-2019 revision None: HfHubHTTPError("429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/dwb2023/cnmc-leukemia-2019/revision/38b2e27ffce1e3396f17612da973231e1467f110 (Request ID: Root=1-6b2a1ed5-4fe36c58548b538d6987b05e;8eef0952-d881-4c53-8f53-902a01720e00)\n\nWe had to rate limit your IP (82.178.70.112). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.")
+  dwb2023/cnmc-leukemia-2019 revision refs/convert/parquet: HfHubHTTPError("429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/dwb2023/cnmc-leukemia-2019/revision/refs%2Fconvert%2Fparquet (Request ID: Root=1-6b2a1ed6-4de28a6b0e0015b877cb5f24;e6c4d6ab-5783-4ffb-a47b-8513917d5c2d)\n\nWe had to rate limit your IP (82.178.70.112). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.")
+FAILED cnmc_leukemia: RuntimeError('dwb2023/cnmc-leukemia-2019: not loadable')
+Traceback (most recent call last):
+  File "/root/ltc/final9/prep9.py", line 287, in main
+    m = build(c)
+        ^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 263, in build
+    return Q.build(c, ["clipL"] if c["kind"] == "image" else ["mpnet"])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 248, in build
+    return hf_images_c(c, embs or IMG)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 172, in hf_images_c
+    d = P.hf_load(c["repo"], c.get("config"), c.get("split"))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 96, in hf_load_split
+    return _hf_load(repo, config, split)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/picker4/../final8/prep8.py", line 135, in hf_load
+    raise RuntimeError(f"{repo}: not loadable")
+RuntimeError: dwb2023/cnmc-leukemia-2019: not loadable
+== sorghum_weeds (image, family agml_sorghum_weed)
+  Project-AgML/sorghum_weed_classification revision None: HfHubHTTPError("429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/Project-AgML/sorghum_weed_classification/revision/539677cb6a26f3d1d293e53e9ea7129a94d8f8df (Request ID: Root=1-6b2a1ed7-39164c9d04cb2e192fc11950;c4b9dd46-e3db-4f82-9ae4-884b65e37e3c)\n\nWe had to rate limit your IP (82.178.70.112). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.")
+  Project-AgML/sorghum_weed_classification revision refs/convert/parquet: HfHubHTTPError("429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/Project-AgML/sorghum_weed_classification/revision/refs%2Fconvert%2Fparquet (Request ID: Root=1-6b2a1ed8-21fd359c4516740a5784c2c4;79bfca3a-3de7-47b9-8e60-7aac86d761d1)\n\nWe had to rate limit your IP (82.178.70.112). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.")
+FAILED sorghum_weeds: RuntimeError('Project-AgML/sorghum_weed_classification: not loadable')
+Traceback (most recent call last):
+  File "/root/ltc/final9/prep9.py", line 287, in main
+    m = build(c)
+        ^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 263, in build
+    return Q.build(c, ["clipL"] if c["kind"] == "image" else ["mpnet"])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 248, in build
+    return hf_images_c(c, embs or IMG)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 172, in hf_images_c
+    d = P.hf_load(c["repo"], c.get("config"), c.get("split"))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 96, in hf_load_split
+    return _hf_load(repo, config, split)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/picker4/../final8/prep8.py", line 135, in hf_load
+    raise RuntimeError(f"{repo}: not loadable")
+RuntimeError: Project-AgML/sorghum_weed_classification: not loadable
+== malaria_cells (image, family nih_malaria)
+  dpdl-benchmark/malaria revision None: HfHubHTTPError("429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/dpdl-benchmark/malaria/revision/b66ab891ae8aa7b8fb825cea75782c21e3f915d6 (Request ID: Root=1-6b2a1ed9-13d7493e32ac037a425bf953;21cb3ad5-91b6-42ef-9809-ca7417c8d00a)\n\nWe had to rate limit your IP (82.178.70.112). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.")
+  dpdl-benchmark/malaria revision refs/convert/parquet: HfHubHTTPError("429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/dpdl-benchmark/malaria/revision/refs%2Fconvert%2Fparquet (Request ID: Root=1-6b2a1eda-74b1ca512684960652dbbcf2;bc95aa70-3718-495d-b165-74fbd887811b)\n\nWe had to rate limit your IP (82.178.70.112). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.")
+FAILED malaria_cells: RuntimeError('dpdl-benchmark/malaria: not loadable')
+Traceback (most recent call last):
+  File "/root/ltc/final9/prep9.py", line 287, in main
+    m = build(c)
+        ^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 263, in build
+    return Q.build(c, ["clipL"] if c["kind"] == "image" else ["mpnet"])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 248, in build
+    return hf_images_c(c, embs or IMG)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 172, in hf_images_c
+    d = P.hf_load(c["repo"], c.get("config"), c.get("split"))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 96, in hf_load_split
+    return _hf_load(repo, config, split)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/picker4/../final8/prep8.py", line 135, in hf_load
+    raise RuntimeError(f"{repo}: not loadable")
+RuntimeError: dpdl-benchmark/malaria: not loadable
+== hurricane_damage (image, family hurricane_harvey)
+  jonathan-roberts1/Satellite-Images-of-Hurricane-Damage revision None: HfHubHTTPError("429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/jonathan-roberts1/Satellite-Images-of-Hurricane-Damage/revision/4bb60de01b2d9e323d364d76d8b08c2eaeef1a64 (Request ID: Root=1-6b2a1edb-1f532b133da731dd56c090b9;18bcf2be-ad11-4569-bbcd-d0f868219381)\n\nWe had to rate limit your IP (82.178.70.112). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.")
+  jonathan-roberts1/Satellite-Images-of-Hurricane-Damage revision refs/convert/parquet: HfHubHTTPError("429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/jonathan-roberts1/Satellite-Images-of-Hurricane-Damage/revision/refs%2Fconvert%2Fparquet (Request ID: Root=1-6b2a1edc-7ab7b2ad73ff4848082a2d78;190ecf25-bd7f-4145-8759-87d8a460f225)\n\nWe had to rate limit your IP (82.178.70.112). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.")
+FAILED hurricane_damage: RuntimeError('jonathan-roberts1/Satellite-Images-of-Hurricane-Damage: not loadable')
+Traceback (most recent call last):
+  File "/root/ltc/final9/prep9.py", line 287, in main
+    m = build(c)
+        ^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 263, in build
+    return Q.build(c, ["clipL"] if c["kind"] == "image" else ["mpnet"])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 248, in build
+    return hf_images_c(c, embs or IMG)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 172, in hf_images_c
+    d = P.hf_load(c["repo"], c.get("config"), c.get("split"))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 96, in hf_load_split
+    return _hf_load(repo, config, split)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/picker4/../final8/prep8.py", line 135, in hf_load
+    raise RuntimeError(f"{repo}: not loadable")
+RuntimeError: jonathan-roberts1/Satellite-Images-of-Hurricane-Damage: not loadable
+image: 8 of 14 built
+DONE 26 sets
+== stage 1b Tue Dec 22 06:56:17 UTC 2026: rate-limit failures cleared, images resumed
+== bdd100k_scene (image, family bdd100k)
+Downloading data:   0%|          | 0/70000 [00:00<?, ?files/s]Downloading data:   0%|          | 1/70000 [00:14<278:18:59, 14.31s/files]Downloading data:   0%|          | 4/70000 [00:14<53:29:53,  2.75s/files] Downloading data:   0%|          | 16/70000 [00:14<9:49:02,  1.98files/s]Downloading data:   0%|          | 20/70000 [00:15<7:39:13,  2.54files/s]Downloading data:   0%|          | 23/70000 [00:15<6:07:03,  3.18files/s]Downloading data:   0%|          | 26/70000 [00:15<4:53:43,  3.97files/s]Downloading data:   0%|          | 28/70000 [00:15<4:11:37,  4.63files/s]Downloading data:   0%|          | 31/70000 [00:15<3:13:20,  6.03files/s]Downloading data:   0%|          | 33/70000 [00:16<3:11:31,  6.09files/s]Downloading data:   0%|          | 35/70000 [00:16<3:38:00,  5.35files/s]Downloading data:   0%|          | 43/70000 [00:16<1:47:01, 10.90files/s]Downloading data:   0%|          | 46/70000 [00:16<1:34:38, 12.32files/s]Downloading data:   0%|          | 49/70000 [00:17<1:43:15, 11.29files/s]Downloading data:   0%|          | 51/70000 [00:17<1:46:36, 10.93files/s]Downloading data:   0%|          | 53/70000 [00:17<1:37:06, 12.01files/s]Downloading data:   0%|          | 55/70000 [00:17<1:34:06, 12.39files/s]Downloading data:   0%|          | 59/70000 [00:17<1:18:56, 14.76files/s]Downloading data:   0%|          | 61/70000 [00:18<1:17:49, 14.98files/s]Downloading data:   0%|          | 63/70000 [00:18<1:26:23, 13.49files/s]Downloading data:   0%|          | 65/70000 [00:18<1:32:14, 12.64files/s]Downloading data:   0%|          | 67/70000 [00:18<1:31:56, 12.68files/s]Downloading data:   0%|          | 69/70000 [00:18<1:38:27, 11.84files/s]Downloading data:   0%|          | 71/70000 [00:18<1:46:02, 10.99files/s]Downloading data:   0%|          | 76/70000 [00:19<1:07:56, 17.15files/s]Downloading data:   0%|          | 78/70000 [00:19<1:09:03, 16.87files/s]Downloading data:   0%|          | 80/70000 [00:19<1:15:38, 15.41files/s]Downloading data:   0%|          | 82/70000 [00:19<1:43:43, 11.23files/s]Downloading data:   0%|          | 84/70000 [00:19<1:40:03, 11.65files/s]Downloading data:   0%|          | 87/70000 [00:19<1:22:19, 14.15files/s]Downloading data:   0%|          | 89/70000 [00:20<1:18:34, 14.83files/s]Downloading data:   0%|          | 92/70000 [00:20<1:06:52, 17.42files/s]Downloading data:   0%|          | 94/70000 [00:20<1:17:18, 15.07files/s]Downloading data:   0%|          | 96/70000 [00:20<1:22:20, 14.15files/s]Downloading data:   0%|          | 98/70000 [00:20<1:34:34, 12.32files/s]Downloading data:   0%|          | 100/70000 [00:21<1:44:45, 11.12files/s]Downloading data:   0%|          | 102/70000 [00:21<1:33:39, 12.44files/s]Downloading data:   0%|          | 106/70000 [00:21<1:06:16, 17.58files/s]Downloading data:   0%|          | 109/70000 [00:21<1:16:31, 15.22files/s]Downloading data:   0%|          | 111/70000 [00:21<1:35:46, 12.16files/s]Downloading data:   0%|          | 113/70000 [00:21<1:32:42, 12.56files/s]Downloading data:   0%|          | 116/70000 [00:22<1:37:50, 11.90files/s]Downloading data:   0%|          | 120/70000 [00:22<1:16:07, 15.30files/s]Downloading data:   0%|          | 123/70000 [00:22<1:05:20, 17.82files/s]Downloading data:   0%|          | 126/70000 [00:22<1:22:06, 14.18files/s]Downloading data:   0%|          | 128/70000 [00:23<1:41:17, 11.50files/s]Downloading data:   0%|          | 130/70000 [00:23<1:31:48, 12.68files/s]Downloading data:   0%|          | 132/70000 [00:23<1:41:56, 11.42files/s]Downloading data:   0%|          | 136/70000 [00:23<1:15:26, 15.44files/s]Downloading data:   0%|          | 139/70000 [00:23<1:05:11, 17.86files/s]Downloading data:   0%|          | 142/70000 [00:23<1:28:38, 13.13files/s]Downloading data:   0%|          | 144/70000 [00:24<1:37:04, 11.99files/s]Downloading data:   0%|          | 146/70000 [00:24<1:32:10, 12.63files/s]Downloading data:   0%|          | 149/70000 [00:24<1:26:56, 13.39files/s]Downloading data:   0%|          | 151/70000 [00:24<1:24:02, 13.85files/s]Downloading data:   0%|          | 154/70000 [00:24<1:28:13, 13.19files/s]Downloading data:   0%|          | 157/70000 [00:25<1:18:03, 14.91files/s]Downloading data:   0%|          | 159/70000 [00:25<1:17:46, 14.97files/s]Downloading data:   0%|          | 161/70000 [00:25<1:30:19, 12.89files/s]Downloading data:   0%|          | 164/70000 [00:25<1:17:40, 14.98files/s]Downloading data:   0%|          | 166/70000 [00:25<1:17:37, 14.99files/s]Downloading data:   0%|          | 168/70000 [00:25<1:14:01, 15.72files/s]Downloading data:   0%|          | 170/70000 [00:25<1:13:08, 15.91files/s]Downloading data:   0%|          | 172/70000 [00:26<1:30:33, 12.85files/s]Downloading data:   0%|          | 174/70000 [00:26<1:43:17, 11.27files/s]Downloading data:   0%|          | 176/70000 [00:26<1:42:26, 11.36files/s]Downloading data:   0%|          | 178/70000 [00:26<1:43:12, 11.28files/s]Downloading data:   0%|          | 181/70000 [00:26<1:34:43, 12.28files/s]Downloading data:   0%|          | 185/70000 [00:27<1:11:35, 16.25files/s]Downloading data:   0%|          | 188/70000 [00:27<1:14:18, 15.66files/s]Downloading data:   0%|          | 190/70000 [00:27<1:32:18, 12.60files/s]Downloading data:   0%|          | 192/70000 [00:27<1:34:52, 12.26files/s]Downloading data:   0%|          | 194/70000 [00:27<1:32:00, 12.64files/s]Downloading data:   0%|          | 197/70000 [00:28<1:21:14, 14.32files/s]Downloading data:   0%|          | 199/70000 [00:28<1:15:42, 15.37files/s]Downloading data:   0%|          | 201/70000 [00:28<1:13:05, 15.92files/s]Downloading data:   0%|          | 203/70000 [00:28<1:09:57, 16.63files/s]Downloading data:   0%|          | 205/70000 [00:28<1:22:24, 14.12files/s]Downloading data:   0%|          | 207/70000 [00:28<1:30:43, 12.82files/s]Downloading data:   0%|          | 209/70000 [00:28<1:29:04, 13.06files/s]Downloading data:   0%|          | 211/70000 [00:28<1:22:23, 14.12files/s]Downloading data:   0%|          | 213/70000 [00:29<1:20:32, 14.44files/s]Downloading data:   0%|          | 215/70000 [00:29<1:35:21, 12.20files/s]Downloading data:   0%|          | 218/70000 [00:29<1:15:30, 15.40files/s]Downloading data:   0%|          | 220/70000 [00:29<1:28:01, 13.21files/s]Downloading data:   0%|          | 222/70000 [00:29<1:31:32, 12.70files/s]Downloading data:   0%|          | 224/70000 [00:29<1:29:57, 12.93files/s]Downloading data:   0%|          | 226/70000 [00:30<1:23:51, 13.87files/s]Downloading data:   0%|          | 229/70000 [00:30<1:18:35, 14.80files/s]Downloading data:   0%|          | 231/70000 [00:30<1:25:47, 13.55files/s]Downloading data:   0%|          | 234/70000 [00:30<1:13:13, 15.88files/s]Downloading data:   0%|          | 236/70000 [00:30<1:25:38, 13.58files/s]Downloading data:   0%|          | 238/70000 [00:31<1:34:53, 12.25files/s]Downloading data:   0%|          | 240/70000 [00:31<1:31:32, 12.70files/s]Downloading data:   0%|          | 243/70000 [00:31<1:12:45, 15.98files/s]Downloading data:   0%|          | 245/70000 [00:31<1:32:54, 12.51files/s]Downloading data:   0%|          | 247/70000 [00:31<1:26:26, 13.45files/s]Downloading data:   0%|          | 250/70000 [00:31<1:09:39, 16.69files/s]Downloading data:   0%|          | 252/70000 [00:31<1:18:38, 14.78files/s]Downloading data:   0%|          | 254/70000 [00:32<1:41:58, 11.40files/s]Downloading data:   0%|          | 256/70000 [00:32<1:41:51, 11.41files/s]Downloading data:   0%|          | 259/70000 [00:32<1:24:50, 13.70files/s]Downloading data:   0%|          | 261/70000 [00:32<1:24:43, 13.72files/s]Downloading data:   0%|          | 263/70000 [00:32<1:21:27, 14.27files/s]Downloading data:   0%|          | 265/70000 [00:33<1:32:08, 12.61files/s]Downloading data:   0%|          | 268/70000 [00:33<1:16:51, 15.12files/s]Downloading data:   0%|          | 270/70000 [00:33<1:27:20, 13.31files/s]Downloading data:   0%|          | 271/70000 [00:33<2:23:51,  8.08files/s]
+  dronefreak/BDD100K-Scenario-Classification revision None: HfHubHTTPError("429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/dronefreak/BDD100K-Scenario-Classification/xet-read-token/b94ae7833c07c2f73b2d7c954dee8476e91a6a05 (Request ID: Root=1-6b2a1fab-3f4cf1246b2779a17c543b61;248067cf-2435-49c8-9f8f-4b78e7e149b8)\n\nWe had to rate limit your IP (82.178.70.112). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.")
+  dronefreak/BDD100K-Scenario-Classification revision refs/convert/parquet: HfHubHTTPError("429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/dronefreak/BDD100K-Scenario-Classification/revision/refs%2Fconvert%2Fparquet (Request ID: Root=1-6b2a1fad-02c545511a5e69693342db81;f0ccdd4c-4b96-43ea-86d6-1943483c7fdc)\n\nWe had to rate limit your IP (82.178.70.112). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.")
+FAILED bdd100k_scene: RuntimeError('dronefreak/BDD100K-Scenario-Classification: not loadable')
+Traceback (most recent call last):
+  File "/root/ltc/final9/prep9.py", line 298, in main
+    m = build(c)
+        ^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 274, in build
+    return Q.build(c, ["clipL"] if c["kind"] == "image" else ["mpnet"])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 248, in build
+    return hf_images_c(c, embs or IMG)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 172, in hf_images_c
+    d = P.hf_load(c["repo"], c.get("config"), c.get("split"))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 107, in hf_load_split
+    return _hf_load(repo, config, split)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/picker4/../final8/prep8.py", line 135, in hf_load
+    raise RuntimeError(f"{repo}: not loadable")
+RuntimeError: dronefreak/BDD100K-Scenario-Classification: not loadable
+== human_action_images (image, family har_images_kaggle)
+  Bingsu/Human_Action_Recognition: rate limited (429); waiting 60 s (1/30)
+  Bingsu/Human_Action_Recognition: rate limited (429); waiting 60 s (2/30)
+== stage 1b Tue Dec 22 07:11:26 UTC 2026: rate-limit failures cleared, images resumed
+== bdd100k_scene (image, family bdd100k)
+Downloading data:   0%|          | 0/70000 [00:00<?, ?files/s]Downloading data:   0%|          | 1/70000 [00:14<280:51:55, 14.44s/files]Downloading data:   0%|          | 17/70000 [00:14<12:02:41,  1.61files/s]Downloading data:   0%|          | 24/70000 [00:15<7:58:29,  2.44files/s] Downloading data:   0%|          | 28/70000 [00:15<6:27:21,  3.01files/s]Downloading data:   0%|          | 31/70000 [00:15<5:25:51,  3.58files/s]Downloading data:   0%|          | 34/70000 [00:15<4:41:40,  4.14files/s]Downloading data:   0%|          | 38/70000 [00:16<3:36:05,  5.40files/s]Downloading data:   0%|          | 40/70000 [00:16<3:31:00,  5.53files/s]Downloading data:   0%|          | 45/70000 [00:16<2:24:36,  8.06files/s]Downloading data:   0%|          | 47/70000 [00:16<2:15:34,  8.60files/s]Downloading data:   0%|          | 49/70000 [00:17<2:27:41,  7.89files/s]Downloading data:   0%|          | 52/70000 [00:17<2:01:19,  9.61files/s]Downloading data:   0%|          | 56/70000 [00:17<1:39:15, 11.75files/s]Downloading data:   0%|          | 59/70000 [00:17<1:27:59, 13.25files/s]Downloading data:   0%|          | 61/70000 [00:17<1:26:55, 13.41files/s]Downloading data:   0%|          | 63/70000 [00:18<1:33:46, 12.43files/s]Downloading data:   0%|          | 65/70000 [00:18<1:48:13, 10.77files/s]Downloading data:   0%|          | 69/70000 [00:18<1:32:07, 12.65files/s]Downloading data:   0%|          | 73/70000 [00:18<1:23:11, 14.01files/s]Downloading data:   0%|          | 77/70000 [00:18<1:18:36, 14.82files/s]Downloading data:   0%|          | 79/70000 [00:19<1:22:28, 14.13files/s]Downloading data:   0%|          | 81/70000 [00:19<1:41:17, 11.51files/s]Downloading data:   0%|          | 84/70000 [00:19<1:21:14, 14.34files/s]Downloading data:   0%|          | 86/70000 [00:19<1:25:50, 13.57files/s]Downloading data:   0%|          | 89/70000 [00:19<1:28:20, 13.19files/s]Downloading data:   0%|          | 93/70000 [00:20<1:14:38, 15.61files/s]Downloading data:   0%|          | 95/70000 [00:20<1:17:21, 15.06files/s]Downloading data:   0%|          | 97/70000 [00:20<1:47:49, 10.81files/s]Downloading data:   0%|          | 101/70000 [00:20<1:23:13, 14.00files/s]Downloading data:   0%|          | 105/70000 [00:21<1:25:21, 13.65files/s]Downloading data:   0%|          | 109/70000 [00:21<1:15:29, 15.43files/s]Downloading data:   0%|          | 111/70000 [00:21<1:22:15, 14.16files/s]Downloading data:   0%|          | 113/70000 [00:21<1:42:10, 11.40files/s]Downloading data:   0%|          | 115/70000 [00:21<1:32:09, 12.64files/s]Downloading data:   0%|          | 118/70000 [00:22<1:17:30, 15.03files/s]Downloading data:   0%|          | 121/70000 [00:22<1:15:23, 15.45files/s]Downloading data:   0%|          | 123/70000 [00:22<1:17:17, 15.07files/s]Downloading data:   0%|          | 126/70000 [00:22<1:37:17, 11.97files/s]Downloading data:   0%|          | 129/70000 [00:22<1:35:22, 12.21files/s]Downloading data:   0%|          | 131/70000 [00:23<1:34:09, 12.37files/s]Downloading data:   0%|          | 133/70000 [00:23<1:51:40, 10.43files/s]Downloading data:   0%|          | 139/70000 [00:23<1:10:49, 16.44files/s]Downloading data:   0%|          | 142/70000 [00:23<1:31:46, 12.69files/s]Downloading data:   0%|          | 145/70000 [00:24<1:22:04, 14.19files/s]Downloading data:   0%|          | 147/70000 [00:24<1:30:19, 12.89files/s]Downloading data:   0%|          | 150/70000 [00:24<1:17:16, 15.06files/s]Downloading data:   0%|          | 152/70000 [00:24<1:15:55, 15.33files/s]Downloading data:   0%|          | 154/70000 [00:24<1:12:46, 16.00files/s]Downloading data:   0%|          | 156/70000 [00:24<1:10:36, 16.49files/s]Downloading data:   0%|          | 158/70000 [00:24<1:20:22, 14.48files/s]Downloading data:   0%|          | 160/70000 [00:25<1:15:31, 15.41files/s]Downloading data:   0%|          | 162/70000 [00:25<1:26:42, 13.42files/s]Downloading data:   0%|          | 164/70000 [00:25<1:42:18, 11.38files/s]Downloading data:   0%|          | 169/70000 [00:25<1:16:02, 15.30files/s]Downloading data:   0%|          | 171/70000 [00:25<1:23:53, 13.87files/s]Downloading data:   0%|          | 174/70000 [00:26<1:20:03, 14.54files/s]Downloading data:   0%|          | 176/70000 [00:26<1:19:16, 14.68files/s]Downloading data:   0%|          | 178/70000 [00:26<1:22:24, 14.12files/s]Downloading data:   0%|          | 180/70000 [00:26<1:33:09, 12.49files/s]Downloading data:   0%|          | 183/70000 [00:26<1:20:07, 14.52files/s]Downloading data:   0%|          | 185/70000 [00:26<1:25:11, 13.66files/s]Downloading data:   0%|          | 187/70000 [00:27<1:22:03, 14.18files/s]Downloading data:   0%|          | 190/70000 [00:27<1:24:37, 13.75files/s]Downloading data:   0%|          | 192/70000 [00:27<2:00:35,  9.65files/s]Downloading data:   0%|          | 195/70000 [00:27<1:37:41, 11.91files/s]Downloading data:   0%|          | 199/70000 [00:27<1:10:09, 16.58files/s]Downloading data:   0%|          | 202/70000 [00:28<1:13:05, 15.92files/s]Downloading data:   0%|          | 204/70000 [00:28<1:29:49, 12.95files/s]Downloading data:   0%|          | 208/70000 [00:28<1:34:43, 12.28files/s]Downloading data:   0%|          | 211/70000 [00:28<1:23:57, 13.85files/s]Downloading data:   0%|          | 214/70000 [00:28<1:14:26, 15.63files/s]Downloading data:   0%|          | 216/70000 [00:29<1:20:42, 14.41files/s]Downloading data:   0%|          | 218/70000 [00:29<1:16:51, 15.13files/s]Downloading data:   0%|          | 220/70000 [00:29<1:23:59, 13.85files/s]Downloading data:   0%|          | 223/70000 [00:29<1:12:23, 16.06files/s]Downloading data:   0%|          | 225/70000 [00:29<1:33:55, 12.38files/s]Downloading data:   0%|          | 227/70000 [00:29<1:26:46, 13.40files/s]Downloading data:   0%|          | 230/70000 [00:30<1:17:37, 14.98files/s]Downloading data:   0%|          | 232/70000 [00:30<1:24:19, 13.79files/s]Downloading data:   0%|          | 235/70000 [00:30<1:16:28, 15.20files/s]Downloading data:   0%|          | 237/70000 [00:30<1:15:46, 15.34files/s]Downloading data:   0%|          | 239/70000 [00:30<1:21:44, 14.22files/s]Downloading data:   0%|          | 241/70000 [00:30<1:37:27, 11.93files/s]Downloading data:   0%|          | 243/70000 [00:31<1:57:56,  9.86files/s]Downloading data:   0%|          | 247/70000 [00:31<1:18:49, 14.75files/s]Downloading data:   0%|          | 250/70000 [00:31<1:14:43, 15.56files/s]Downloading data:   0%|          | 252/70000 [00:31<1:21:21, 14.29files/s]Downloading data:   0%|          | 254/70000 [00:31<1:25:35, 13.58files/s]Downloading data:   0%|          | 256/70000 [00:32<1:22:26, 14.10files/s]Downloading data:   0%|          | 258/70000 [00:32<1:47:37, 10.80files/s]Downloading data:   0%|          | 261/70000 [00:32<1:23:51, 13.86files/s]Downloading data:   0%|          | 263/70000 [00:32<1:18:40, 14.77files/s]Downloading data:   0%|          | 265/70000 [00:32<1:18:00, 14.90files/s]Downloading data:   0%|          | 267/70000 [00:32<1:18:11, 14.86files/s]Downloading data:   0%|          | 270/70000 [00:33<1:31:33, 12.69files/s]Downloading data:   0%|          | 271/70000 [00:33<2:22:34,  8.15files/s]
+  dronefreak/BDD100K-Scenario-Classification revision None: HfHubHTTPError("429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/dronefreak/BDD100K-Scenario-Classification/xet-read-token/b94ae7833c07c2f73b2d7c954dee8476e91a6a05 (Request ID: Root=1-6b2a233a-570340f41fc730d84779401b;f04a52e9-d675-43cf-9246-91e8d35759e3)\n\nWe had to rate limit your IP (82.178.70.112). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.")
+  dronefreak/BDD100K-Scenario-Classification revision refs/convert/parquet: HfHubHTTPError("429 Client Error: Too Many Requests for url: https://huggingface.co/api/datasets/dronefreak/BDD100K-Scenario-Classification/revision/refs%2Fconvert%2Fparquet (Request ID: Root=1-6b2a233d-2d0b71505c6d49482d561a52;0bc8ccd5-0ce6-478e-8d3a-914f6d02b223)\n\nWe had to rate limit your IP (82.178.70.112). To continue using our service, create a HF account or login to your existing account, and make sure you pass a HF_TOKEN if you're using the API.")
+FAILED bdd100k_scene: RuntimeError('dronefreak/BDD100K-Scenario-Classification: not loadable')
+Traceback (most recent call last):
+  File "/root/ltc/final9/prep9.py", line 298, in main
+    m = build(c)
+        ^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 274, in build
+    return Q.build(c, ["clipL"] if c["kind"] == "image" else ["mpnet"])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 248, in build
+    return hf_images_c(c, embs or IMG)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 172, in hf_images_c
+    d = P.hf_load(c["repo"], c.get("config"), c.get("split"))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 107, in hf_load_split
+    return _hf_load(repo, config, split)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/picker4/../final8/prep8.py", line 135, in hf_load
+    raise RuntimeError(f"{repo}: not loadable")
+RuntimeError: dronefreak/BDD100K-Scenario-Classification: not loadable
+== human_action_images (image, family har_images_kaggle)
+  Bingsu/Human_Action_Recognition: rate limited (429); waiting 60 s (1/30)
+  Bingsu/Human_Action_Recognition: rate limited (429); waiting 60 s (2/30)
+== stage 1b Tue Dec 22 07:16:12 UTC 2026: rate-limit failures cleared, images resumed
+== bdd100k_scene (image, family bdd100k)
+  downloading https://huggingface.co/datasets/dronefreak/BDD100K-Scenario-Classification/resolve/refs%2Fconvert%2Fparquet/default/train/0000.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 29600 examples [00:00, 294555.00 examples/s]Generating train split: 66800 examples [00:00, 339779.07 examples/s]Generating train split: 70000 examples [00:00, 327873.21 examples/s]
+  dronefreak/BDD100K-Scenario-Classification: 70000 rows from 1 parquet files downloaded directly (refs/convert/parquet), columns ['image', 'label']
+  labels kept: 69478 of 70000 rows, 4 groups [('city street', 43581), ('highway', 17414), ('residential', 8105), ('parking lot', 378)]
+FAILED bdd100k_scene: FileNotFoundError(2, 'No such file or directory')
+Traceback (most recent call last):
+  File "/root/ltc/final9/prep9.py", line 330, in main
+    m = build(c)
+        ^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 306, in build
+    return Q.build(c, ["clipL"] if c["kind"] == "image" else ["mpnet"])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 248, in build
+    return hf_images_c(c, embs or IMG)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 180, in hf_images_c
+    blobs = [r["bytes"] if r["bytes"] is not None else open(r["path"], "rb").read() for r in col]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 180, in <listcomp>
+    blobs = [r["bytes"] if r["bytes"] is not None else open(r["path"], "rb").read() for r in col]
+                                                       ^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'hf://datasets/dronefreak/BDD100K-Scenario-Classification@b94ae7833c07c2f73b2d7c954dee8476e91a6a05/data/images/train/shard_000/0000f77c-62c2a288.jpg'
+== human_action_images (image, family har_images_kaggle)
+  downloading https://huggingface.co/datasets/Bingsu/Human_Action_Recognition/resolve/main/data/train-00000-of-00001.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 10000 examples [00:00, 20630.71 examples/s]Generating train split: 12600 examples [00:00, 24385.69 examples/s]
+  Bingsu/Human_Action_Recognition: 12600 rows from 1 parquet files downloaded directly (main), columns ['image', 'labels']
+  labels kept: 12600 of 12600 rows, 15 groups [('11', 840), ('14', 840), ('7', 840), ('12', 840), ('4', 840), ('1', 840), ('3', 840), ('2', 840), ('0', 840), ('8', 840), ('5', 840), ('6', 840), ('9', 840), ('10', 840), ('13', 840)]
+  human_action_images: 12600 images, 111 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+  near-copy check human_action_images: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK human_action_images: 12489 points, 16 features, 15 groups (image (clipL))
+== mh_weed16 (image, family mh_weed16)
+  downloading https://huggingface.co/datasets/Project-AgML/MH_Weed16_weed_variety_classification/resolve/main/data/train-00000-of-00004.parquet
+  downloading https://huggingface.co/datasets/Project-AgML/MH_Weed16_weed_variety_classification/resolve/main/data/train-00001-of-00004.parquet
+  downloading https://huggingface.co/datasets/Project-AgML/MH_Weed16_weed_variety_classification/resolve/main/data/train-00002-of-00004.parquet
+  downloading https://huggingface.co/datasets/Project-AgML/MH_Weed16_weed_variety_classification/resolve/main/data/train-00003-of-00004.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 1099 examples [00:00, 2939.82 examples/s]Generating train split: 2198 examples [00:00, 4810.75 examples/s]Generating train split: 3297 examples [00:00, 6176.53 examples/s]Generating train split: 5885 examples [00:01, 5400.00 examples/s]Generating train split: 6984 examples [00:01, 4207.49 examples/s]Generating train split: 8083 examples [00:01, 4517.64 examples/s]Generating train split: 10670 examples [00:02, 4863.26 examples/s]Generating train split: 12868 examples [00:02, 6418.68 examples/s]Generating train split: 15455 examples [00:02, 5972.36 examples/s]Generating train split: 16554 examples [00:02, 6487.48 examples/s]Generating train split: 18752 examples [00:03, 8236.50 examples/s]Generating train split: 19141 examples [00:03, 6095.65 examples/s]
+  Project-AgML/MH_Weed16_weed_variety_classification: 19141 rows from 4 parquet files downloaded directly (main), columns ['image', 'label']
+  labels kept: 19141 of 19141 rows, 16 groups [('Moti_dudhi(Euphorbia_geneculata_L)', 3002), ('Little_Mallow(Malva parviflora)', 2100), ('Kena_(Commplina_benghalensio)', 1704), ('Obscure_morning _glory(Ipomoea obscura)', 1637), ('Digitaria_SP_(Digitaria Sanguinalis )', 1561), ('Gajar_gavat_(Parthenium hysterophorus)', 1543), ('Dwarf_cassia_(Chamaecrista pumila)', 1306), ('Lavhala_(Cyperus_Rotundus)', 1177), ('Bilayat_(Mexicana_Argemone)', 859), ('Lamber_Quarter_plant(Chenopodium )', 836), ('Harali_(Cynodon_dactylon)', 709), ('Asian_Pigeonwings_(Clitoria Ternatea)', 678), ('Sicklepod_(Senna obtusifolia)', 643), ('Choti_dudhi_(Euphorbia_hirta)', 580), ('Punarnava _(Boerhaavia diffusa)', 544), ('Graceful_Sandmart_(Euphorbia hypericifolia)', 262)]
+  mh_weed16: 19141 images, 297 exact duplicates removed
+  near-copy check mh_weed16: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK mh_weed16: 18844 points, 16 features, 16 groups (image (clipL))
+== cnmc_leukemia (image, family cnmc_2019)
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00000-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00001-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00002-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00003-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00004-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00005-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00006-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00007-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00008-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00009-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00010-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00011-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00012-of-00013.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 100 examples [00:00, 293.87 examples/s]Generating train split: 200 examples [00:00, 485.42 examples/s]Generating train split: 400 examples [00:00, 750.46 examples/s]Generating train split: 500 examples [00:00, 801.00 examples/s]Generating train split: 700 examples [00:00, 890.90 examples/s]Generating train split: 921 examples [00:01, 739.04 examples/s]Generating train split: 1021 examples [00:01, 760.23 examples/s]Generating train split: 1121 examples [00:01, 720.18 examples/s]Generating train split: 1221 examples [00:01, 752.18 examples/s]Generating train split: 1321 examples [00:01, 748.84 examples/s]Generating train split: 1421 examples [00:01, 784.51 examples/s]Generating train split: 1641 examples [00:02, 1046.60 examples/s]Generating train split: 1841 examples [00:02, 741.91 examples/s] Generating train split: 1941 examples [00:02, 736.42 examples/s]Generating train split: 2041 examples [00:02, 755.04 examples/s]Generating train split: 2141 examples [00:02, 782.38 examples/s]Generating train split: 2241 examples [00:02, 753.49 examples/s]Generating train split: 2561 examples [00:03, 757.55 examples/s]Generating train split: 2661 examples [00:03, 772.96 examples/s]Generating train split: 2761 examples [00:03, 786.36 examples/s]Generating train split: 2861 examples [00:03, 803.80 examples/s]Generating train split: 2961 examples [00:03, 831.48 examples/s]Generating train split: 3061 examples [00:03, 838.16 examples/s]Generating train split: 3161 examples [00:04, 857.32 examples/s]Generating train split: 3381 examples [00:04, 746.19 examples/s]Generating train split: 3481 examples [00:04, 733.78 examples/s]Generating train split: 3581 examples [00:04, 748.54 examples/s]Generating train split: 3681 examples [00:04, 773.99 examples/s]Generating train split: 3881 examples [00:04, 928.81 examples/s]Generating train split: 3981 examples [00:05, 911.20 examples/s]Generating train split: 4201 examples [00:05, 741.91 examples/s]Generating train split: 4301 examples [00:05, 770.96 examples/s]Generating train split: 4501 examples [00:05, 869.96 examples/s]Generating train split: 4601 examples [00:05, 863.98 examples/s]Generating train split: 4801 examples [00:06, 919.35 examples/s]Generating train split: 5021 examples [00:06, 790.21 examples/s]Generating train split: 5121 examples [00:06, 786.28 examples/s]Generating train split: 5321 examples [00:06, 862.06 examples/s]Generating train split: 5521 examples [00:06, 972.09 examples/s]Generating train split: 5841 examples [00:07, 850.98 examples/s]Generating train split: 5941 examples [00:07, 797.55 examples/s]Generating train split: 6141 examples [00:07, 913.45 examples/s]Generating train split: 6341 examples [00:07, 929.92 examples/s]Generating train split: 6441 examples [00:07, 926.89 examples/s]Generating train split: 6661 examples [00:08, 822.39 examples/s]Generating train split: 6861 examples [00:08, 861.34 examples/s]Generating train split: 6961 examples [00:08, 861.69 examples/s]Generating train split: 7161 examples [00:08, 906.82 examples/s]Generating train split: 7481 examples [00:09, 858.35 examples/s]Generating train split: 7581 examples [00:09, 866.35 examples/s]Generating train split: 7681 examples [00:09, 829.27 examples/s]Generating train split: 7881 examples [00:09, 950.29 examples/s]Generating train split: 7981 examples [00:09, 943.47 examples/s]Generating train split: 8081 examples [00:09, 934.09 examples/s]Generating train split: 8301 examples [00:10, 843.07 examples/s]Generating train split: 8401 examples [00:10, 836.04 examples/s]Generating train split: 8501 examples [00:10, 846.43 examples/s]Generating train split: 8901 examples [00:10, 1351.23 examples/s]Generating train split: 9121 examples [00:10, 995.72 examples/s] Generating train split: 9321 examples [00:11, 953.19 examples/s]Generating train split: 9521 examples [00:11, 917.63 examples/s]Generating train split: 9621 examples [00:11, 914.58 examples/s]Generating train split: 9721 examples [00:11, 836.09 examples/s]Generating train split: 9941 examples [00:11, 766.69 examples/s]Generating train split: 10041 examples [00:12, 794.76 examples/s]Generating train split: 10141 examples [00:12, 803.03 examples/s]Generating train split: 10241 examples [00:12, 832.36 examples/s]Generating train split: 10441 examples [00:12, 909.53 examples/s]Generating train split: 10541 examples [00:12, 862.69 examples/s]Generating train split: 10661 examples [00:12, 841.75 examples/s]
+  dwb2023/cnmc-leukemia-2019: 10661 rows from 13 parquet files downloaded directly (main), columns ['subject_id', 'image_number', 'cell_count', 'image', 'label', 'class_label', 'fold', 'original_image_name', 'relative_file_path']
+  labels kept: 10661 of 10661 rows, 2 groups [('all', 7272), ('hem', 3389)]
+  cnmc_leukemia: 10661 images, 453 exact duplicates removed
+FAILED cnmc_leukemia: UnidentifiedImageError('cannot identify image file <_io.BytesIO object at 0x7fc5b1706e80>')
+Traceback (most recent call last):
+  File "/root/ltc/final9/prep9.py", line 330, in main
+    m = build(c)
+        ^^^^^^^^
+  File "/root/ltc/final9/prep9.py", line 306, in build
+    return Q.build(c, ["clipL"] if c["kind"] == "image" else ["mpnet"])[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 248, in build
+    return hf_images_c(c, embs or IMG)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 181, in hf_images_c
+    return images_out(c["name"], blobs, [labs[i] for i in ok], embs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 192, in images_out
+    return [_write(e, image_feats(e, blobs, idx), y, f"image ({e})") for e in embs]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 192, in <listcomp>
+    return [_write(e, image_feats(e, blobs, idx), y, f"image ({e})") for e in embs]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 81, in image_feats
+    batch = list(ex.map(one, idx[k:k + 128]))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/conda/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final9/../picker4/prep4.py", line 74, in one
+    im = Image.open(io.BytesIO(blobs[i])) if isinstance(blobs[i], (bytes, bytearray)) else blobs[i]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/PIL/Image.py", line 3309, in open
+    raise UnidentifiedImageError(msg)
+PIL.UnidentifiedImageError: cannot identify image file <_io.BytesIO object at 0x7fc5b1706e80>
+== sorghum_weeds (image, family agml_sorghum_weed)
+  downloading https://huggingface.co/datasets/Project-AgML/sorghum_weed_classification/resolve/main/data/train-00000-of-00001.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 4312 examples [00:00, 17949.89 examples/s]Generating train split: 4312 examples [00:00, 17921.16 examples/s]
+  Project-AgML/sorghum_weed_classification: 4312 rows from 1 parquet files downloaded directly (main), columns ['image', 'label']
+  labels kept: 4312 of 4312 rows, 3 groups [('Grass', 1467), ('BroadLeafWeed', 1441), ('Sorghum', 1404)]
+  sorghum_weeds: 4312 images, 0 exact duplicates removed
+  near-copy check sorghum_weeds: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK sorghum_weeds: 4312 points, 16 features, 3 groups (image (clipL))
+== malaria_cells (image, family nih_malaria)
+  downloading https://huggingface.co/datasets/dpdl-benchmark/malaria/resolve/main/data/train-00000-of-00001.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 3100 examples [00:00, 30667.42 examples/s]Generating train split: 9500 examples [00:00, 49819.64 examples/s]Generating train split: 16200 examples [00:00, 56271.79 examples/s]Generating train split: 23300 examples [00:00, 61680.42 examples/s]Generating train split: 27558 examples [00:00, 58851.16 examples/s]
+  dpdl-benchmark/malaria: 27558 rows from 1 parquet files downloaded directly (main), columns ['image', 'label']
+  labels kept: 27558 of 27558 rows, 2 groups [('1', 13779), ('0', 13779)]
+  malaria_cells: 27558 images, 0 exact duplicates removed
+  near-copy check malaria_cells: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK malaria_cells: 20000 points, 16 features, 2 groups (image (clipL))
+== hurricane_damage (image, family hurricane_harvey)
+  downloading https://huggingface.co/datasets/jonathan-roberts1/Satellite-Images-of-Hurricane-Damage/resolve/main/data/train-00000-of-00001-662258fe8a4f018c.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 10000 examples [00:00, 130319.00 examples/s]
+  jonathan-roberts1/Satellite-Images-of-Hurricane-Damage: 10000 rows from 1 parquet files downloaded directly (main), columns ['image', 'label']
+  labels kept: 10000 of 10000 rows, 2 groups [('0', 5000), ('1', 5000)]
+  hurricane_damage: 10000 images, 5 exact duplicates removed
+  near-copy check hurricane_damage: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK hurricane_damage: 9995 points, 16 features, 2 groups (image (clipL))
+image: 13 of 14 built
+DONE 31 sets
+== rescue Tue Dec 22 07:42:06 UTC 2026
+== rebuild gas_home_activity
+  downloading https://archive.ics.uci.edu/static/public/362/gas+sensors+for+home+activity+monitoring.zip
+  gas_home_activity: (200000, 10), label 'stimulus', 0 exact duplicate rows removed, groups ['background', 'banana', 'wine']
+  leak check gas_home_activity: 0 hits
+OK gas_home_activity: 20000 points, 10 features, 3 groups (table)
+REBUILT gas_home_activity: {'name': 'gas_home_activity', 'kind': 'table', 'n': 20000, 'd': 10, 'K': 3, 'family': 'ucsd_gas_sensors'}
+== rebuild ccmt_crop_pest
+  downloading https://huggingface.co/datasets/Project-AgML/crop_pest_disease_classification/resolve/main/raw/train-00000-of-00003.parquet
+  downloading https://huggingface.co/datasets/Project-AgML/crop_pest_disease_classification/resolve/main/raw/train-00001-of-00003.parquet
+  downloading https://huggingface.co/datasets/Project-AgML/crop_pest_disease_classification/resolve/main/raw/train-00002-of-00003.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 1734 examples [00:00, 5201.67 examples/s]Generating train split: 3468 examples [00:00, 8504.63 examples/s]Generating train split: 5202 examples [00:00, 9924.20 examples/s]Generating train split: 10124 examples [00:01, 11010.27 examples/s]Generating train split: 13592 examples [00:01, 14024.69 examples/s]Generating train split: 18514 examples [00:01, 12605.69 examples/s]Generating train split: 21982 examples [00:01, 14682.39 examples/s]Generating train split: 25170 examples [00:01, 17380.85 examples/s]Generating train split: 25170 examples [00:01, 13674.16 examples/s]
+  Project-AgML/crop_pest_disease_classification: 25170 rows from 3 parquet files downloaded directly (main), columns ['image', 'label', 'crop']
+  labels kept: 25170 of 25170 rows, 18 groups [('healthy', 3235), ('septoria leaf spot', 2743), ('bacterial blight', 2614), ('leaf blight', 2292), ('anthracnose', 1729), ('red rust', 1682), ('brown spot', 1481), ('leaf miner', 1378), ('leaf spot', 1249), ('mosaic', 1205), ('green mite', 1015), ('streak virus', 972), ('leaf beetle', 938), ('verticulium wilt', 773), ('grasshoper', 673), ('leaf curl', 514), ('gumosis', 392), ('fall armyworm', 285)]
+  ccmt_crop_pest: 25170 rows, 0 without an image, 44 undecodable -> dropped
+  ccmt_crop_pest: 25126 images, 831 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+  near-copy check ccmt_crop_pest: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK ccmt_crop_pest: 20000 points, 16 features, 18 groups (image (clipL))
+REBUILT ccmt_crop_pest: {'name': 'ccmt_crop_pest', 'kind': 'image (clipL)', 'n': 20000, 'd': 16, 'K': 18, 'family': 'ccmt_ghana'}
+== rebuild cretan_pollen
+  downloading https://huggingface.co/datasets/dronefreak/Cretan-Pollen-CPD-1/resolve/main/data/train-00.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 1000 examples [00:00, 7968.81 examples/s]Generating train split: 2600 examples [00:00, 11348.99 examples/s]Generating train split: 4027 examples [00:00, 12218.80 examples/s]
+  dronefreak/Cretan-Pollen-CPD-1: 4027 rows from 1 parquet files downloaded directly (main), columns ['image', 'isolated', 'isolated_file', 'pair', 'label', 'folder', 'file', 'source_image', 'grain_index', 'width', 'height', 'crop_x', 'crop_y', 'box_iou', 'isolated_kept_fraction']
+  labels kept: 4027 of 4027 rows, 20 groups [('Olea', 790), ('Myrtus', 786), ('Calicotome', 298), ('Vitis', 269), ('Castanea', 218), ('Sinapis', 197), ('Erica', 181), ('Salvia', 178), ('Origanum', 171), ('Eucalyptus', 170), ('Thymbra', 146), ('Oxalis', 139), ('Urginea', 109), ('Ceratonia', 100), ('Ferula', 83), ('Satureja', 71), ('Asphodelus', 35), ('Pistacia', 34), ('Pinus', 30), ('Ebenus', 22)]
+  cretan_pollen: 4027 rows, 2 without an image, 0 undecodable -> dropped
+  cretan_pollen: 4025 images, 0 exact duplicates removed
+  near-copy check cretan_pollen: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK cretan_pollen: 4025 points, 16 features, 20 groups (image (clipL))
+REBUILT cretan_pollen: {'name': 'cretan_pollen', 'kind': 'image (clipL)', 'n': 4025, 'd': 16, 'K': 20, 'family': 'cretan_pollen'}
+== rebuild rvl_cdip
+  downloading https://huggingface.co/datasets/chainyo/rvl-cdip/resolve/main/data/test-00000-of-00015.parquet
+  downloading https://huggingface.co/datasets/chainyo/rvl-cdip/resolve/main/data/test-00001-of-00015.parquet
+  downloading https://huggingface.co/datasets/chainyo/rvl-cdip/resolve/main/data/test-00002-of-00015.parquet
+  downloading https://huggingface.co/datasets/chainyo/rvl-cdip/resolve/main/data/test-00003-of-00015.parquet
+  downloading https://huggingface.co/datasets/chainyo/rvl-cdip/resolve/main/data/test-00004-of-00015.parquet
+  downloading https://huggingface.co/datasets/chainyo/rvl-cdip/resolve/main/data/test-00005-of-00015.parquet
+  downloading https://huggingface.co/datasets/chainyo/rvl-cdip/resolve/main/data/test-00006-of-00015.parquet
+  downloading https://huggingface.co/datasets/chainyo/rvl-cdip/resolve/main/data/test-00007-of-00015.parquet
+  downloading https://huggingface.co/datasets/chainyo/rvl-cdip/resolve/main/data/test-00008-of-00015.parquet
+  downloading https://huggingface.co/datasets/chainyo/rvl-cdip/resolve/main/data/test-00009-of-00015.parquet
+  downloading https://huggingface.co/datasets/chainyo/rvl-cdip/resolve/main/data/test-00010-of-00015.parquet
+  downloading https://huggingface.co/datasets/chainyo/rvl-cdip/resolve/main/data/test-00011-of-00015.parquet
+  downloading https://huggingface.co/datasets/chainyo/rvl-cdip/resolve/main/data/test-00012-of-00015.parquet
+  downloading https://huggingface.co/datasets/chainyo/rvl-cdip/resolve/main/data/test-00013-of-00015.parquet
+  downloading https://huggingface.co/datasets/chainyo/rvl-cdip/resolve/main/data/test-00014-of-00015.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 2667 examples [00:01, 2564.11 examples/s]Generating train split: 5334 examples [00:01, 3494.00 examples/s]Generating train split: 8001 examples [00:02, 4480.38 examples/s]Generating train split: 10668 examples [00:02, 4739.84 examples/s]Generating train split: 13335 examples [00:03, 4299.83 examples/s]Generating train split: 16002 examples [00:03, 4114.15 examples/s]Generating train split: 18669 examples [00:04, 4031.09 examples/s]Generating train split: 21336 examples [00:05, 4142.57 examples/s]Generating train split: 24003 examples [00:06, 3870.87 examples/s]Generating train split: 26670 examples [00:06, 3939.64 examples/s]Generating train split: 29336 examples [00:07, 4009.48 examples/s]Generating train split: 32002 examples [00:08, 3962.40 examples/s]Generating train split: 34668 examples [00:08, 3539.25 examples/s]Generating train split: 37334 examples [00:09, 3731.35 examples/s]Generating train split: 40000 examples [00:10, 3758.68 examples/s]Generating train split: 40000 examples [00:10, 3896.39 examples/s]
+  chainyo/rvl-cdip: 40000 rows from 15 parquet files downloaded directly (main), columns ['image', 'label']
+  labels kept: 40000 of 40000 rows, 16 groups [('13', 2572), ('12', 2537), ('5', 2532), ('3', 2527), ('2', 2516), ('0', 2515), ('4', 2506), ('1', 2505), ('14', 2498), ('8', 2492), ('10', 2489), ('6', 2477), ('15', 2472), ('7', 2464), ('9', 2463), ('11', 2435)]
+/opt/conda/lib/python3.11/site-packages/PIL/TiffImagePlugin.py:870: UserWarning: Corrupt EXIF data.  Expecting to read 2 bytes but only got 0. 
+  warnings.warn(str(msg))
+  rvl_cdip: 30000 rows, 0 without an image, 1 undecodable -> dropped
+  rvl_cdip: 29999 images, 47 exact duplicates removed
+  near-copy check rvl_cdip: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK rvl_cdip: 20000 points, 16 features, 16 groups (image (clipL))
+REBUILT rvl_cdip: {'name': 'rvl_cdip', 'kind': 'image (clipL)', 'n': 20000, 'd': 16, 'K': 16, 'family': 'iit_cdip'}
+== rebuild cnmc_leukemia
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00000-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00001-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00002-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00003-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00004-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00005-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00006-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00007-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00008-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00009-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00010-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00011-of-00013.parquet
+  downloading https://huggingface.co/datasets/dwb2023/cnmc-leukemia-2019/resolve/main/data/train-00012-of-00013.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 100 examples [00:00, 392.57 examples/s]Generating train split: 200 examples [00:00, 593.16 examples/s]Generating train split: 300 examples [00:00, 633.35 examples/s]Generating train split: 500 examples [00:00, 800.37 examples/s]Generating train split: 600 examples [00:00, 814.66 examples/s]Generating train split: 700 examples [00:00, 785.60 examples/s]Generating train split: 921 examples [00:01, 743.86 examples/s]Generating train split: 1021 examples [00:01, 741.61 examples/s]Generating train split: 1121 examples [00:01, 753.73 examples/s]Generating train split: 1221 examples [00:01, 746.27 examples/s]Generating train split: 1421 examples [00:01, 809.16 examples/s]Generating train split: 1521 examples [00:02, 795.70 examples/s]Generating train split: 1741 examples [00:02, 752.28 examples/s]Generating train split: 1841 examples [00:02, 769.88 examples/s]Generating train split: 1941 examples [00:02, 776.21 examples/s]Generating train split: 2041 examples [00:02, 793.22 examples/s]Generating train split: 2141 examples [00:02, 815.89 examples/s]Generating train split: 2241 examples [00:02, 777.18 examples/s]Generating train split: 2561 examples [00:03, 778.43 examples/s]Generating train split: 2661 examples [00:03, 791.26 examples/s]Generating train split: 2761 examples [00:03, 799.26 examples/s]Generating train split: 2861 examples [00:03, 808.47 examples/s]Generating train split: 2961 examples [00:03, 828.47 examples/s]Generating train split: 3061 examples [00:03, 801.18 examples/s]Generating train split: 3381 examples [00:04, 775.44 examples/s]Generating train split: 3481 examples [00:04, 784.38 examples/s]Generating train split: 3581 examples [00:04, 742.17 examples/s]Generating train split: 3781 examples [00:04, 794.38 examples/s]Generating train split: 3981 examples [00:05, 843.87 examples/s]Generating train split: 4201 examples [00:05, 748.55 examples/s]Generating train split: 4301 examples [00:05, 731.42 examples/s]Generating train split: 4401 examples [00:05, 758.70 examples/s]Generating train split: 4501 examples [00:05, 775.70 examples/s]Generating train split: 4601 examples [00:05, 754.64 examples/s]Generating train split: 4701 examples [00:06, 805.01 examples/s]Generating train split: 4801 examples [00:06, 828.60 examples/s]Generating train split: 5021 examples [00:06, 734.66 examples/s]Generating train split: 5121 examples [00:06, 731.80 examples/s]Generating train split: 5221 examples [00:06, 763.67 examples/s]Generating train split: 5321 examples [00:06, 768.92 examples/s]Generating train split: 5421 examples [00:07, 794.91 examples/s]Generating train split: 5521 examples [00:07, 766.54 examples/s]Generating train split: 5841 examples [00:07, 728.75 examples/s]Generating train split: 5941 examples [00:07, 733.20 examples/s]Generating train split: 6141 examples [00:07, 816.77 examples/s]Generating train split: 6241 examples [00:08, 790.61 examples/s]Generating train split: 6341 examples [00:08, 780.36 examples/s]Generating train split: 6661 examples [00:08, 767.55 examples/s]Generating train split: 6761 examples [00:08, 773.62 examples/s]Generating train split: 6861 examples [00:08, 756.05 examples/s]Generating train split: 6961 examples [00:09, 783.89 examples/s]Generating train split: 7061 examples [00:09, 797.90 examples/s]Generating train split: 7261 examples [00:09, 878.64 examples/s]Generating train split: 7481 examples [00:09, 837.32 examples/s]Generating train split: 7581 examples [00:09, 838.20 examples/s]Generating train split: 7681 examples [00:09, 836.59 examples/s]Generating train split: 7781 examples [00:10, 820.48 examples/s]Generating train split: 7881 examples [00:10, 794.61 examples/s]Generating train split: 7981 examples [00:10, 837.72 examples/s]Generating train split: 8081 examples [00:10, 815.89 examples/s]Generating train split: 8301 examples [00:10, 752.31 examples/s]Generating train split: 8401 examples [00:10, 738.66 examples/s]Generating train split: 8501 examples [00:10, 763.93 examples/s]Generating train split: 8801 examples [00:11, 1105.68 examples/s]Generating train split: 9121 examples [00:11, 966.53 examples/s] Generating train split: 9321 examples [00:11, 939.58 examples/s]Generating train split: 9421 examples [00:11, 914.68 examples/s]Generating train split: 9521 examples [00:11, 904.90 examples/s]Generating train split: 9621 examples [00:12, 840.66 examples/s]Generating train split: 9941 examples [00:12, 816.22 examples/s]Generating train split: 10041 examples [00:12, 823.73 examples/s]Generating train split: 10141 examples [00:12, 828.38 examples/s]Generating train split: 10341 examples [00:12, 876.18 examples/s]Generating train split: 10441 examples [00:13, 864.24 examples/s]Generating train split: 10541 examples [00:13, 827.90 examples/s]Generating train split: 10661 examples [00:13, 803.23 examples/s]
+  dwb2023/cnmc-leukemia-2019: 10661 rows from 13 parquet files downloaded directly (main), columns ['subject_id', 'image_number', 'cell_count', 'image', 'label', 'class_label', 'fold', 'original_image_name', 'relative_file_path']
+  labels kept: 10661 of 10661 rows, 2 groups [('all', 7272), ('hem', 3389)]
+  cnmc_leukemia: 10661 rows, 0 without an image, 350 undecodable -> dropped
+  cnmc_leukemia: 10311 images, 104 exact duplicates removed
+  near-copy check cnmc_leukemia: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK cnmc_leukemia: 10207 points, 16 features, 2 groups (image (clipL))
+REBUILT cnmc_leukemia: {'name': 'cnmc_leukemia', 'kind': 'image (clipL)', 'n': 10207, 'd': 16, 'K': 2, 'family': 'cnmc_2019'}
+FINAL 32 sets: ['pamap2_activity', 'person_localization', 'uji_indoor_building', 'gas_home_activity', 'arem_activity', 'mocap_hand_postures', 'humaid_category', 'competition_math_type', 'atis_intent', 'medquad_question_type', 'biorxiv_subject', 'wine_variety', 'guardian_section', 'nsf_directorate', 'clothing_review_department', 'play_store_genre', 'djinni_job_category', 'news_aggregator_uci', 'ccmt_crop_pest', 'fruitnet', 'rice_leaf_disease', 'nasc_tg2', 'sat6', 'cretan_pollen', 'large_scale_fish', 'rvl_cdip', 'alzheimer_mri', 'smallnorb', 'airbus_wind_turbines', 'human_action_images', 'mh_weed16', 'cnmc_leukemia'] | moved to unused/: ['mhealth_activity', 'sorghum_weeds', 'malaria_cells', 'hurricane_damage']
+RESCUE DONE

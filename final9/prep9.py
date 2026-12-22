@@ -68,6 +68,79 @@ def write9(emb, X, y, kind):
 
 Q._write = write9
 
+_hf_load = P.hf_load
+
+
+def hf_load_split(repo, config=None, split=None):
+    """Dec 22 (box 3): load only the parquet files of the split the frozen list names when the repo stores files per
+    split (data/<split>-*.parquet); rvl_cdip otherwise downloaded all 149 files (45.7 GB) for its 15-file test split.
+    Same rows as before; anything else falls back to test 8's hf_load."""
+    import time as _t
+
+    from datasets import load_dataset
+    from huggingface_hub import HfApi
+
+    for k in range(30):   # Dec 22: Hugging Face rate-limited the box (HTTP 429): wait it out instead of failing the set
+        try:
+            HfApi().dataset_info(repo)
+            break
+        except Exception as e:  # noqa: BLE001
+            if "429" not in repr(e):
+                break
+            log(f"  {repo}: rate limited (429); waiting 60 s ({k + 1}/30)")
+            _t.sleep(60)
+    if split and config in (None, "default"):
+        try:
+            files = [f for f in HfApi().list_repo_files(repo, repo_type="dataset") if f.endswith(".parquet")]
+            mine = [f for f in files if f.split("/")[-1].startswith(split + "-")]
+            if mine:
+                d = load_dataset("parquet", data_files={split: [f"hf://datasets/{repo}/{f}" for f in mine]}, split=split)
+                from datasets import Image as HFImage
+
+                for col, ft in d.features.items():   # image columns come back as {bytes, path} structs: mark them as images
+                    if isinstance(ft, dict) and set(ft) >= {"bytes", "path"}:
+                        d = d.cast_column(col, HFImage(decode=False))
+                log(f"  {repo}: {len(d)} rows from {len(mine)} '{split}' parquet files only, columns {d.column_names}")
+                return d
+        except Exception as e:  # noqa: BLE001
+            log(f"  split-only load failed ({e!r}); falling back")
+    return _hf_load(repo, config, split)
+
+
+P.hf_load = hf_load_split
+
+HF_FILES = json.load(open(os.path.join(HERE, "hf_files.json"))) if os.path.exists(os.path.join(HERE, "hf_files.json")) else {}
+
+
+def hf_load_direct(repo, config=None, split=None):
+    """Dec 22 (box 3): Hugging Face rate-limited the box's API calls (429) while plain file downloads still worked. The
+    exact parquet files of the frozen split were listed from the Mac (final9/hf_files.json); the box downloads only
+    those files and reads them locally. Same files, same rows; repos not listed fall back to the API route."""
+    import urllib.parse
+
+    from datasets import Image as HFImage
+    from datasets import load_dataset
+
+    hit = next((v for v in HF_FILES.values() if v["repo"] == repo), None)
+    if hit is None:
+        return hf_load_split(repo, config, split)
+    local = []
+    for f in hit["files"]:
+        dst = os.path.join(P.DL, "hf", repo.replace("/", "__"), f.replace("/", "__"))
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        url = f"https://huggingface.co/datasets/{repo}/resolve/{urllib.parse.quote(hit['rev'], safe='')}/{f}"
+        P.fetch(url, os.path.relpath(dst, P.DL))
+        local.append(dst)
+    d = load_dataset("parquet", data_files={"train": local}, split="train")
+    for col, ft in d.features.items():
+        if isinstance(ft, dict) and set(ft) >= {"bytes", "path"}:
+            d = d.cast_column(col, HFImage(decode=False))
+    log(f"  {repo}: {len(d)} rows from {len(local)} parquet files downloaded directly ({hit['rev']}), columns {d.column_names}")
+    return d
+
+
+P.hf_load = hf_load_direct
+
 
 # ------------------------------------------------------------------ tables (loaders written before any download)
 def _df_table(name, df, label, drop=()):
@@ -168,9 +241,10 @@ def gas_home_activity():
     import pandas as pd
 
     z = P.uci_zip(362, "gas+sensors+for+home+activity+monitoring")
-    dat = next(n for n in z.namelist() if n.endswith("HT_Sensor_dataset.dat"))
-    meta = next(n for n in z.namelist() if n.endswith("HT_Sensor_metadata.dat"))
-    df = pd.read_csv(io.BytesIO(z.read(dat)), sep=r"\s+")
+    # Dec 21 (box 3): the sensor readings sit in a zip inside the UCI zip; the metadata file is at the top level
+    meta = next(n for n in z.namelist() if n.endswith("HT_Sensor_metadata.dat") and "__MACOSX" not in n)
+    inner = zipfile.ZipFile(io.BytesIO(z.read(next(n for n in z.namelist() if n.endswith("HT_Sensor_dataset.zip") and "__MACOSX" not in n))))
+    df = pd.read_csv(io.BytesIO(inner.read(next(n for n in inner.namelist() if n.endswith("HT_Sensor_dataset.dat")))), sep=r"\s+")
     md = pd.read_csv(io.BytesIO(z.read(meta)), sep=r"\s+")
     lab = dict(zip(md.iloc[:, 0], md.iloc[:, 2]))
     df["stimulus"] = df.iloc[:, 0].map(lab)
@@ -242,7 +316,8 @@ def main(only_kind=None):
             continue
         queue = [n for n in split["test9"] if cands[n]["kind"] == kind] + [n for n in split["reserves"] if cands[n]["kind"] == kind]
         got = [m for m in man if m["kind"].startswith(kind)]
-        tried = {m["name"] for m in man} | {f.split(":")[0] for f in FAILED}
+        prior = open(os.path.join(OUT, "failed.txt")).read().split("\n") if os.path.exists(os.path.join(OUT, "failed.txt")) else []
+        tried = {m["name"] for m in man} | {f.split(":")[0] for f in FAILED + prior if f}   # a restart never retries a failed set
         for name in queue:
             if len(got) >= NEED[kind]:
                 break

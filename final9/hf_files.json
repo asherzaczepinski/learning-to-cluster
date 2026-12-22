@@ -1,0 +1,103 @@
+{
+ "bdd100k_scene": {
+  "repo": "dronefreak/BDD100K-Scenario-Classification",
+  "rev": "refs/convert/parquet",
+  "files": [
+   "default/train/0000.parquet"
+  ]
+ },
+ "human_action_images": {
+  "repo": "Bingsu/Human_Action_Recognition",
+  "rev": "main",
+  "files": [
+   "data/train-00000-of-00001.parquet"
+  ]
+ },
+ "mh_weed16": {
+  "repo": "Project-AgML/MH_Weed16_weed_variety_classification",
+  "rev": "main",
+  "files": [
+   "data/train-00000-of-00004.parquet",
+   "data/train-00001-of-00004.parquet",
+   "data/train-00002-of-00004.parquet",
+   "data/train-00003-of-00004.parquet"
+  ]
+ },
+ "cnmc_leukemia": {
+  "repo": "dwb2023/cnmc-leukemia-2019",
+  "rev": "main",
+  "files": [
+   "data/train-00000-of-00013.parquet",
+   "data/train-00001-of-00013.parquet",
+   "data/train-00002-of-00013.parquet",
+   "data/train-00003-of-00013.parquet",
+   "data/train-00004-of-00013.parquet",
+   "data/train-00005-of-00013.parquet",
+   "data/train-00006-of-00013.parquet",
+   "data/train-00007-of-00013.parquet",
+   "data/train-00008-of-00013.parquet",
+   "data/train-00009-of-00013.parquet",
+   "data/train-00010-of-00013.parquet",
+   "data/train-00011-of-00013.parquet",
+   "data/train-00012-of-00013.parquet"
+  ]
+ },
+ "sorghum_weeds": {
+  "repo": "Project-AgML/sorghum_weed_classification",
+  "rev": "main",
+  "files": [
+   "data/train-00000-of-00001.parquet"
+  ]
+ },
+ "malaria_cells": {
+  "repo": "dpdl-benchmark/malaria",
+  "rev": "main",
+  "files": [
+   "data/train-00000-of-00001.parquet"
+  ]
+ },
+ "hurricane_damage": {
+  "repo": "jonathan-roberts1/Satellite-Images-of-Hurricane-Damage",
+  "rev": "main",
+  "files": [
+   "data/train-00000-of-00001-662258fe8a4f018c.parquet"
+  ]
+ },
+ "ccmt_crop_pest": {
+  "repo": "Project-AgML/crop_pest_disease_classification",
+  "rev": "main",
+  "files": [
+   "raw/train-00000-of-00003.parquet",
+   "raw/train-00001-of-00003.parquet",
+   "raw/train-00002-of-00003.parquet"
+  ]
+ },
+ "cretan_pollen": {
+  "repo": "dronefreak/Cretan-Pollen-CPD-1",
+  "rev": "main",
+  "files": [
+   "data/train-00.parquet"
+  ]
+ },
+ "rvl_cdip": {
+  "repo": "chainyo/rvl-cdip",
+  "rev": "main",
+  "files": [
+   "data/test-00000-of-00015.parquet",
+   "data/test-00001-of-00015.parquet",
+   "data/test-00002-of-00015.parquet",
+   "data/test-00003-of-00015.parquet",
+   "data/test-00004-of-00015.parquet",
+   "data/test-00005-of-00015.parquet",
+   "data/test-00006-of-00015.parquet",
+   "data/test-00007-of-00015.parquet",
+   "data/test-00008-of-00015.parquet",
+   "data/test-00009-of-00015.parquet",
+   "data/test-00010-of-00015.parquet",
+   "data/test-00011-of-00015.parquet",
+   "data/test-00012-of-00015.parquet",
+   "data/test-00013-of-00015.parquet",
+   "data/test-00014-of-00015.parquet"
+  ]
+ }
+}

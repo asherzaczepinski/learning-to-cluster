@@ -1,0 +1,258 @@
+[
+ {
+  "name": "pamap2_activity",
+  "kind": "table",
+  "n": 20000,
+  "d": 16,
+  "K": 12,
+  "family": "pamap2"
+ },
+ {
+  "name": "person_localization",
+  "kind": "table",
+  "n": 20000,
+  "d": 3,
+  "K": 11,
+  "family": "jsi_localization"
+ },
+ {
+  "name": "uji_indoor_building",
+  "kind": "table",
+  "n": 20000,
+  "d": 16,
+  "K": 3,
+  "family": "ujiindoorloc"
+ },
+ {
+  "name": "gas_home_activity",
+  "kind": "table",
+  "n": 20000,
+  "d": 10,
+  "K": 3,
+  "family": "ucsd_gas_sensors"
+ },
+ {
+  "name": "arem_activity",
+  "kind": "table",
+  "n": 20000,
+  "d": 6,
+  "K": 7,
+  "family": "arem"
+ },
+ {
+  "name": "mocap_hand_postures",
+  "kind": "table",
+  "n": 20000,
+  "d": 16,
+  "K": 5,
+  "family": "mocap_hand"
+ },
+ {
+  "name": "humaid_category",
+  "kind": "text (mpnet)",
+  "n": 20000,
+  "d": 16,
+  "K": 9,
+  "family": "humaid"
+ },
+ {
+  "name": "competition_math_type",
+  "kind": "text (mpnet)",
+  "n": 12499,
+  "d": 16,
+  "K": 7,
+  "family": "hendrycks_math"
+ },
+ {
+  "name": "atis_intent",
+  "kind": "text (mpnet)",
+  "n": 5060,
+  "d": 16,
+  "K": 5,
+  "family": "atis"
+ },
+ {
+  "name": "medquad_question_type",
+  "kind": "text (mpnet)",
+  "n": 20000,
+  "d": 16,
+  "K": 15,
+  "family": "medquad"
+ },
+ {
+  "name": "biorxiv_subject",
+  "kind": "text (mpnet)",
+  "n": 20000,
+  "d": 16,
+  "K": 17,
+  "family": "openrxiv"
+ },
+ {
+  "name": "wine_variety",
+  "kind": "text (mpnet)",
+  "n": 20000,
+  "d": 16,
+  "K": 10,
+  "family": "wine_enthusiast"
+ },
+ {
+  "name": "guardian_section",
+  "kind": "text (mpnet)",
+  "n": 14813,
+  "d": 16,
+  "K": 10,
+  "family": "guardian"
+ },
+ {
+  "name": "nsf_directorate",
+  "kind": "text (mpnet)",
+  "n": 20000,
+  "d": 16,
+  "K": 8,
+  "family": "nsf_awards"
+ },
+ {
+  "name": "clothing_review_department",
+  "kind": "text (mpnet)",
+  "n": 20000,
+  "d": 16,
+  "K": 5,
+  "family": "womens_clothing"
+ },
+ {
+  "name": "play_store_genre",
+  "kind": "text (mpnet)",
+  "n": 20000,
+  "d": 16,
+  "K": 13,
+  "family": "gp_apps"
+ },
+ {
+  "name": "djinni_job_category",
+  "kind": "text (mpnet)",
+  "n": 20000,
+  "d": 16,
+  "K": 14,
+  "family": "djinni"
+ },
+ {
+  "name": "news_aggregator_uci",
+  "kind": "text (mpnet)",
+  "n": 20000,
+  "d": 16,
+  "K": 4,
+  "family": "uci_news_aggregator"
+ },
+ {
+  "name": "ccmt_crop_pest",
+  "kind": "image (clipL)",
+  "n": 20000,
+  "d": 16,
+  "K": 18,
+  "family": "ccmt_ghana"
+ },
+ {
+  "name": "fruitnet",
+  "kind": "image (clipL)",
+  "n": 19526,
+  "d": 16,
+  "K": 7,
+  "family": "fruitnet"
+ },
+ {
+  "name": "rice_leaf_disease",
+  "kind": "image (clipL)",
+  "n": 3798,
+  "d": 16,
+  "K": 6,
+  "family": "agml_rice_leaf"
+ },
+ {
+  "name": "nasc_tg2",
+  "kind": "image (clipL)",
+  "n": 19995,
+  "d": 16,
+  "K": 10,
+  "family": "nasc_tg2"
+ },
+ {
+  "name": "sat6",
+  "kind": "image (clipL)",
+  "n": 20000,
+  "d": 16,
+  "K": 6,
+  "family": "deepsat"
+ },
+ {
+  "name": "cretan_pollen",
+  "kind": "image (clipL)",
+  "n": 4025,
+  "d": 16,
+  "K": 20,
+  "family": "cretan_pollen"
+ },
+ {
+  "name": "large_scale_fish",
+  "kind": "image (clipL)",
+  "n": 9000,
+  "d": 16,
+  "K": 9,
+  "family": "izmir_fish"
+ },
+ {
+  "name": "rvl_cdip",
+  "kind": "image (clipL)",
+  "n": 20000,
+  "d": 16,
+  "K": 16,
+  "family": "iit_cdip"
+ },
+ {
+  "name": "alzheimer_mri",
+  "kind": "image (clipL)",
+  "n": 6400,
+  "d": 16,
+  "K": 4,
+  "family": "alzheimer_mri_kaggle"
+ },
+ {
+  "name": "smallnorb",
+  "kind": "image (clipL)",
+  "n": 20000,
+  "d": 16,
+  "K": 5,
+  "family": "norb"
+ },
+ {
+  "name": "airbus_wind_turbines",
+  "kind": "image (clipL)",
+  "n": 20000,
+  "d": 16,
+  "K": 2,
+  "family": "airbus_turbines"
+ },
+ {
+  "name": "human_action_images",
+  "kind": "image (clipL)",
+  "n": 12489,
+  "d": 16,
+  "K": 15,
+  "family": "har_images_kaggle"
+ },
+ {
+  "name": "mh_weed16",
+  "kind": "image (clipL)",
+  "n": 18844,
+  "d": 16,
+  "K": 16,
+  "family": "mh_weed16"
+ },
+ {
+  "name": "cnmc_leukemia",
+  "kind": "image (clipL)",
+  "n": 10207,
+  "d": 16,
+  "K": 2,
+  "family": "cnmc_2019"
+ }
+]
