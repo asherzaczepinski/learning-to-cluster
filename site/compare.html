@@ -117,9 +117,10 @@
   <nav class="top"><a href="/">Learning to Cluster</a><a href="/map.html">Map of attempts</a><span class="here">Picker vs the field</span></nav>
 
   <header class="hero">
-    <div class="eyebrow">Pre-registered test 8 &middot; fresh data &middot; Dec 21, 2026</div>
+    <div class="controls" style="margin:0 0 14px"><span class="lab">Test</span><a class="chip" id="t9" href="?t=9">Test 9 &middot; picker v4 (Dec 22)</a><a class="chip" id="t8" href="?t=8">Test 8 &middot; picker v2 (Dec 21)</a></div>
+    <div class="eyebrow" id="eyebrow"></div>
     <h1>Your picker vs <em>the field</em></h1>
-    <p class="sub">Run five clustering methods, read the data and every method's answer, then keep <b>one</b> answer, with no blending. Tested on 29 real datasets and 40 shape datasets it had never seen, against the plain Gaussian mixture and the two newest published systems.</p>
+    <p class="sub" id="heroSub"></p>
     <div class="stats" id="stats"></div>
   </header>
 
@@ -127,7 +128,7 @@
     <h2>The leaderboard</h2>
     <p class="lede">Average agreement with the true groups (adjusted Rand index: 1 is perfect, 0 is chance), using the same 800-point samples for every method.</p>
     <div class="card">
-      <div class="controls"><span class="lab">Data</span><button class="chip on" data-set="real">29 real datasets</button><button class="chip" data-set="shapes">40 shape datasets</button></div>
+      <div class="controls"><span class="lab">Data</span><button class="chip on" data-set="real" id="nReal"></button><button class="chip" data-set="shapes">40 shape datasets</button></div>
       <div class="board" id="boardRows"></div>
       <p class="note">The perfect pick cheats: it looks at the true answer and takes the best of the five methods on each dataset. It's the ceiling a picker could reach.</p>
     </div>
@@ -180,27 +181,36 @@
   </section>
 
   <section id="next">
-    <h2>Next: v4, and a fresh test 9</h2>
+    <h2>What test 9 showed, and what's next</h2>
     <div class="next">
-      <h3>Bigger practice, more methods, the same single pick</h3>
-      <p class="lede" style="margin:0">v4 practices on about 7,000 problems (v2 had 2,900). These include 27 new datasets, each embedded by three different models, and it chooses among 11 methods (v2 had 5). The new methods are k-means, Ward, spectral, Leiden, UMAP&nbsp;+&nbsp;HDBSCAN and UMAP&nbsp;+&nbsp;GMM. Fresh test data was split off at random, and the split was committed before anything was downloaded.</p>
+      <h3>A clear, fresh-data win, and an honest catch</h3>
+      <p class="lede" style="margin:0">Picker v4 beat GMM on fresh real data by +0.056 (95% CI +0.019 to +0.094), where test 8's win only just cleared zero, and it beat test 8's picker by +0.050. The catch: <b>Leiden alone</b> scored 0.299 on test 9's real data, level with the picker, but only 0.406 on shapes (picker 0.890). In test 8 the best single method was GMM. The picker's value is getting the best single method without knowing in advance which one it is, and doing far better on shapes.</p>
       <div class="steps">
-        <div class="step"><b>1 &middot; Plan + split</b>94 candidate datasets, families dealt at random (seed 9); committed and pushed</div>
-        <div class="step now"><b>2 &middot; Embed practice</b>27 practice sets &times; 3 embedding models on a rented GPU</div>
-        <div class="step"><b>3 &middot; Train + gate</b>Versions A / B / C under leave-family-out CV, with a pass rule fixed in advance</div>
-        <div class="step"><b>4 &middot; Test 9</b>32 untouched sets: v4 vs GMM, ClustRecNet, TabClustPFN and v2</div>
+        <div class="step"><b>Done &middot; v4 + test 9</b>27 new practice sets, 11 methods, a random split; every hypothesis held</div>
+        <div class="step now"><b>Next &middot; close the gap</b>The perfect pick reached 0.369; the picker 0.300. Fix confident wrong picks (Wi-Fi buildings, land cover)</div>
+        <div class="step"><b>Next &middot; ML2DAC</b>Compare with AutoML for clustering, labelled exploratory</div>
+        <div class="step"><b>Next &middot; paper</b>Add test 9, then post to arXiv</div>
       </div>
     </div>
   </section>
 
-  <footer>Numbers from <code>final8/raw8.json</code> (pre-registration <code>final8/PREREGISTRATION.md</code>, code at <a href="https://github.com/asherzaczepinski/learning-to-cluster">github.com/asherzaczepinski/learning-to-cluster</a>). Intervals: paired bootstrap over datasets, 4,000 resamples, seed 0. The idea of choosing a clustering method per dataset is not new (De Souto 2008, ML2DAC 2023, ClustRecNet 2025); this page shows evidence that it works on fresh data.</footer>
+  <footer>Numbers from <code>final8/raw8.json</code> and <code>final9/raw9.json</code> (pre-registrations <code>final8/</code> and <code>final9/PREREGISTRATION.md</code>, code at <a href="https://github.com/asherzaczepinski/learning-to-cluster">github.com/asherzaczepinski/learning-to-cluster</a>). Intervals: paired bootstrap over datasets, 4,000 resamples, seed 0. The idea of choosing a clustering method per dataset is not new (De Souto 2008, ML2DAC 2023, ClustRecNet 2025); this page shows evidence that it works on fresh data.</footer>
 </div>
 <div class="tip" id="tip"></div>
 <script src="compare_data.js"></script>
 <script>
-const D = window.T8;
-const C = { GMM: "#5b6683", SPHERE: "#7b5cfa", HDBSCAN: "#e89a0c", SHAPES: "#0b9bbe", GRAPH: "#10a374" };
-const NAMES = { GMM: "GMM + BIC", SPHERE: "Sphere GMM", HDBSCAN: "HDBSCAN", SHAPES: "Shapes model", GRAPH: "kNN graph" };
+const T = new URLSearchParams(location.search).get("t") === "8" ? 8 : 9;
+const D = T === 8 ? window.T8 : window.T9;
+document.getElementById("t" + T).classList.add("on");
+const C = { GMM: "#5b6683", SPHERE: "#7b5cfa", HDBSCAN: "#e89a0c", SHAPES: "#0b9bbe", GRAPH: "#10a374", KMEANS: "#c2185b",
+  WARD: "#8d6e63", SPECTRAL: "#2e7d32", LEIDEN: "#2f6feb", "UMAP-HDBSCAN": "#f2661f", "UMAP-GMM": "#9e9d24" };
+const NAMES = { GMM: "GMM + BIC", SPHERE: "Sphere GMM", HDBSCAN: "HDBSCAN", SHAPES: "Shapes model", GRAPH: "kNN graph", KMEANS: "k-means",
+  WARD: "Ward", SPECTRAL: "Spectral", LEIDEN: "Leiden", "UMAP-HDBSCAN": "UMAP + HDBSCAN", "UMAP-GMM": "UMAP + GMM" };
+document.getElementById("eyebrow").textContent = T === 8 ? "Pre-registered test 8 · picker v2 · fresh data · Dec 21, 2026" : "Pre-registered test 9 · picker v4 · fresh data · Dec 22, 2026";
+document.getElementById("nReal").textContent = `${D.real.length} real datasets`;
+document.getElementById("heroSub").innerHTML = T === 8
+  ? "Run five clustering methods, read the data and every method's answer, then keep <b>one</b> answer, with no blending. Tested on 29 real datasets and 40 shape datasets it had never seen, against the plain Gaussian mixture and the two newest published systems."
+  : "Version 4 runs <b>eleven</b> clustering methods, reads the data and every answer, and keeps <b>one</b>. Tested on 32 real datasets and 40 shape datasets split off at random before anything was downloaded, against the Gaussian mixture, the two newest published systems, and test 8's picker.";
 const KC = { image: "#2f6feb", text: "#7b5cfa", table: "#e89a0c", shapes: "#10a374" };
 const NS = "http://www.w3.org/2000/svg";
 const f3 = (v) => (v == null ? "–" : v.toFixed(3));
@@ -222,7 +232,7 @@ function rowTip(r) {
   return `<b>${r.name}</b><br><span class="k">${r.kind} · ${r.n.toLocaleString()} points · ${r.k} groups</span>
   <table><tr><td>Your picker</td><td><b>${f3(r.picker)}</b></td></tr><tr><td>GMM + BIC</td><td>${f3(r.gmm)}</td></tr>
   <tr><td>ClustRecNet</td><td>${f3(r.crn)}</td></tr><tr><td>TabClustPFN</td><td>${f3(r.tab)}</td></tr><tr><td>Perfect pick</td><td>${f3(r.perfect)}</td></tr></table>
-  <span class="k">Picks (3 samples):</span><br>${picks}<br><span class="k">Best single method here: ${NAMES[r.best]}</span>`;
+  ${r.v2 != null ? `<span class="k">Picker v2 on the same samples: ${f3(r.v2)}</span><br>` : ""}<span class="k">Picks (3 samples):</span><br>${picks}<br><span class="k">Best single method here: ${NAMES[r.best]}</span>`;
 }
 
 /* stats */
@@ -230,8 +240,9 @@ const tt = D.tests, b = D.boot;
 document.getElementById("stats").innerHTML = [
   [`+${tt.H1.diff.toFixed(3)}`, `over GMM on real data, 95% CI [+${tt.H1.lo.toFixed(4)}, +${tt.H1.hi.toFixed(3)}]`, "var(--blue)"],
   [`${b.wins}–${b.losses}`, `datasets won vs lost against GMM (${b.ties} ties)`, "var(--mint)"],
-  [`~2×`, `ClustRecNet's score (0.418 vs 0.214), the 2025 published picker`, "var(--rose)"],
-  [`1st`, `win over GMM on fresh real data in 8 pre-registered tests`, "var(--violet)"],
+  [`${(tt.H3.diff / (D.board.find((b) => b.key === "crn").real) + 1).toFixed(1)}×`, `ClustRecNet's score (${D.board.find((b) => b.key === "picker").real.toFixed(3)} vs ${D.board.find((b) => b.key === "crn").real.toFixed(3)}), the 2025 published picker`, "var(--rose)"],
+  T === 8 ? [`1st`, `win over GMM on fresh real data in 8 pre-registered tests`, "var(--violet)"]
+          : [`+${tt.H5.diff.toFixed(3)}`, `over test 8's picker v2 on the same data, 95% CI [+${tt.H5.lo.toFixed(3)}, +${tt.H5.hi.toFixed(3)}]`, "var(--violet)"],
 ].map(([v, t, c]) => `<div><b style="color:${c}">${v}</b><span>${t}</span></div>`).join("");
 
 /* leaderboard */
@@ -241,8 +252,8 @@ function drawBoard(set) {
   const box = document.getElementById("boardRows");
   box.innerHTML = rows.map((r, i) => {
     const me = r.key === "picker", ceil = r.key === "perfect";
-    const color = me ? "linear-gradient(90deg,#2f6feb,#7b5cfa)" : r.key === "gmm" ? "#5b6683" : r.key === "crn" ? "#e5407a" : r.key === "tab" ? "#f2661f" : ceil ? "" : C[r.key.split(".")[1]] + "99";
-    return `<div class="brow ${me ? "me" : ""} ${i === 5 ? "sep" : ""}"><div class="nm">${r.label}</div><div class="track"><div class="bar ${ceil ? "ceil" : ""}" data-w="${(r[set] / max) * 100}" style="background:${color}"></div></div><div class="val">${r[set].toFixed(3)}</div></div>`;
+    const color = me ? "linear-gradient(90deg,#2f6feb,#7b5cfa)" : r.key === "gmm" ? "#5b6683" : r.key === "crn" ? "#e5407a" : r.key === "tab" ? "#f2661f" : r.key === "v2" ? "#8a93ad" : ceil ? "" : C[r.key.split(".")[1]] + "99";
+    return `<div class="brow ${me ? "me" : ""} ${r.key.startsWith("opt.") && !rows[i - 1].key.startsWith("opt.") ? "sep" : ""}"><div class="nm">${r.label}</div><div class="track"><div class="bar ${ceil ? "ceil" : ""}" data-w="${(r[set] / max) * 100}" style="background:${color}"></div></div><div class="val">${r[set].toFixed(3)}</div></div>`;
   }).join("");
   requestAnimationFrame(() => requestAnimationFrame(() => box.querySelectorAll(".bar").forEach((x) => (x.style.width = x.dataset.w + "%"))));
 }
@@ -329,9 +340,9 @@ function drawBoot() {
   el("text", { x: x(b.mean) + 4, y: 18, "font-size": 12, fill: "#2f6feb", "font-weight": 700 }, s).textContent = `mean ${sgn(b.mean)}`;
   const g = el("g", { class: "axis" }, s);
   for (const v of [-0.02, 0, 0.02, 0.04, 0.06, 0.08, 0.1].filter((v) => v >= lo && v <= hi)) el("text", { x: x(v), y: h - 12, "text-anchor": "middle" }, g).textContent = (v > 0 ? "+" : "") + v.toFixed(2);
-  document.getElementById("bootCap").innerHTML = `Resample the 29 datasets 4,000 times and recompute the gap. The picker stays ahead in <b>${(b.pos * 100).toFixed(1)}%</b> of them, just enough to clear the rule fixed before the test. A real edge, but a small one.`;
+  document.getElementById("bootCap").innerHTML = `Resample the ${D.real.length} datasets 4,000 times and recompute the gap. The picker stays ahead in <b>${(b.pos * 100).toFixed(1)}%</b> of them. ` + (T === 8 ? "Just enough to clear the rule fixed before the test: a real edge, but a small one." : "Clear of the line with room to spare, unlike test 8's borderline win.");
 
-  const fh = document.getElementById("forest"), FW = Math.max(fh.clientWidth, 280), rows = [["vs GMM, real", tt.H1], ["vs GMM, shapes", tt.H2], ["vs ClustRecNet", tt.H3]];
+  const fh = document.getElementById("forest"), FW = Math.max(fh.clientWidth, 280), rows = [["vs GMM, real", tt.H1], ["vs GMM, shapes", tt.H2], ["vs ClustRecNet", tt.H3]].concat(tt.H5 ? [["vs picker v2", tt.H5]] : []);
   const fx = (v) => 118 + ((v + 0.05) / 0.45) * (FW - 130);
   fh.innerHTML = "";
   const fs = el("svg", { viewBox: `0 0 ${FW} ${rows.length * 30 + 22}` }, fh);
@@ -351,8 +362,8 @@ function drawWaffle() {
   const cnt = {};
   D.real.forEach((r) => r.picks.forEach((p) => (cnt[p] = (cnt[p] || 0) + 1)));
   const hits = D.real.reduce((s, r) => s + r.picks.filter((p) => p === r.best).length, 0);
-  document.getElementById("pickLegend").innerHTML = Object.keys(C).map((k) => `<span><i style="background:${C[k]};border-radius:4px"></i>${NAMES[k]} <b>${cnt[k] || 0}</b></span>`).join("")
-    + `<span style="margin-left:auto">Chose the truly best method: <b>${hits} of ${D.real.length * 3}</b></span>`;
+  document.getElementById("pickLegend").innerHTML = D.opts.map((k) => `<span><i style="background:${C[k]};border-radius:4px"></i>${NAMES[k]} <b>${cnt[k] || 0}</b></span>`).join("")
+    + `<span style="margin-left:auto">Chose the truly best method: <b>${hits} of ${D.real.length * 3}</b> samples</span>`;
   const kinds = [["image", "Images"], ["text", "Text"], ["table", "Tables"]];
   document.getElementById("waffle").innerHTML = kinds.map(([k, lab]) => {
     const rows = D.real.filter((r) => r.kind === k);
