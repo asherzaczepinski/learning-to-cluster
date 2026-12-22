@@ -22,6 +22,7 @@ DETACH=${DETACH:-0}   # 1 = start the job and exit; the Mac can turn off. Bring 
 PULL=${PULL:-"clusterability/runs/*.pt clusterability/results/runs.*"}   # what to bring home
 MIN_TFLOPS=${MIN_TFLOPS:-60}  # GPU speed floor (RTX 4090 is about 80; 3090 about 35; 4060 Ti about 22)
 MIN_CORES=${MIN_CORES:-16}
+MAX_DOWN_TB=${MAX_DOWN_TB:-10}   # $ per TB downloaded (Dec 22: a $0.37/hr box charged $50/TB; test 9 paid ~$1.7 in bandwidth)
 DISK=${DISK:-30}   # GB (Dec 21: 30 filled up with Hugging Face caches during test-8 prep)    # CPU cores floor (puzzle generation runs on the CPU)
 GO=0; [ "${1:-}" = "--go" ] && GO=1
 HERE="${LTC_HERE:-$(cd "$(dirname "$0")/.." && pwd)}"
@@ -33,7 +34,7 @@ el(){ echo "[$(date '+%H:%M:%S')] $*" | tee -a "$LOG"; }
 vast(){ curl -s --retry 3 --max-time 40 -H "Authorization: Bearer $K" "$@"; }
 
 AVOID=""; [ -f "$HERE/cloud/avoid_machines.txt" ] && for m in $(cat "$HERE/cloud/avoid_machines.txt"); do AVOID="$AVOID\"machine_id\":{\"neq\":$m},"; done
-Q='{"rentable":{"eq":true},"rented":{"eq":false},"num_gpus":{"eq":1},"verified":{"eq":true},"gpu_ram":{"gte":16000},"total_flops":{"gte":'"$MIN_TFLOPS"'},"cpu_cores_effective":{"gte":'"$MIN_CORES"'},"inet_down":{"gte":200},"reliability2":{"gte":0.97},"disk_space":{"gte":'"$DISK"'},"dph_total":{"lte":'"$MAX_DPH"'},'"$AVOID"'"cuda_max_good":{"gte":12.4},"type":"on-demand","order":[["dph_total","asc"]],"limit":40}'
+Q='{"rentable":{"eq":true},"rented":{"eq":false},"num_gpus":{"eq":1},"verified":{"eq":true},"gpu_ram":{"gte":16000},"total_flops":{"gte":'"$MIN_TFLOPS"'},"cpu_cores_effective":{"gte":'"$MIN_CORES"'},"inet_down":{"gte":200},"reliability2":{"gte":0.97},"disk_space":{"gte":'"$DISK"'},"dph_total":{"lte":'"$MAX_DPH"'},"inet_down_cost":{"lte":'"$(python3 -c "print($MAX_DOWN_TB/1024)")"'},'"$AVOID"'"cuda_max_good":{"gte":12.4},"type":"on-demand","order":[["dph_total","asc"]],"limit":40}'
 export AVOID_IPS="$HERE/cloud/avoid_ips.txt"
 read -r OID GPU PRICE CORES LOC < <(vast -G "https://console.vast.ai/api/v0/bundles/" --data-urlencode "q=$Q" | python3 -c "
 import json,sys
