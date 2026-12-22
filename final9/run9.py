@@ -42,8 +42,8 @@ def datasets(smoke=False):
 def run(smoke=False):
     import joblib
 
+    import pick4  # first: it puts picker/ and proto/ on the path
     import pick
-    import pick4
     from hybrid import ari, spread
 
     V4 = joblib.load(os.path.join(ROOT, "picker4", "results", "picker_v4.joblib"))

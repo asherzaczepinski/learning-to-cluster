@@ -253,6 +253,9 @@ def main(only_kind=None):
             log(f"== {name} ({kind}, family {c['family']})")
             try:
                 m = build(c)
+                if not 2 <= m["K"] <= 20:   # scope fixed in PREREGISTRATION.md: 2-20 groups after the filters
+                    os.remove(os.path.join(OUT, name + ".npz"))
+                    raise RuntimeError(f"{name}: {m['K']} groups, outside 2-20")
                 man.append(m), got.append(m)
                 json.dump(man, open(man_f, "w"), indent=1)
             except Exception as e:  # noqa: BLE001

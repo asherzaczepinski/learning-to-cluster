@@ -1,0 +1,6 @@
+# Frozen before any test-9 download (Dec 21). ClustRecNet: github.com/mrbakhtyari/ClustRecNet commit 2a0149f536e662ba594b86306f6e064209741cab
+332609df2a1ff0459f6cbebb2a72e6802ad0bf019abd2646a068ab52ab1dcf9b  ../picker4/results/picker_v4.joblib
+ac56a62b3cc77245e2deaceed1af0043a5965ee630967e2724994a5c647dbadf  ../picker/results/picker_v2.joblib
+0f058a526b1a7bbde576b07be7d8174e4e606363d2196eb6e602a99c2330ed9f  ../proto/ckpt_vbig_control_q2.pt
+2468364de0dbfd285e3f99074983ee67bea6a96ae3f717c38b6a0da17153e1ef  ../baselines/ClustRecNet_ref/resnet.pth
+52019099b8dc57f4352eedff0dd36f4dba60ec96f10f42e1008878624050e212  ../picker4/requirements.txt
