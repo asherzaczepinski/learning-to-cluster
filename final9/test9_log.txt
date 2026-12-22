@@ -1,0 +1,311 @@
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+baselines/TabClustPFN/checkpoints/step-10000.ckpt: OK
+../picker4/results/picker_v4.joblib: OK
+../picker/results/picker_v2.joblib: OK
+../proto/ckpt_vbig_control_q2.pt: OK
+../baselines/ClustRecNet/models/resnet.pth: OK
+../picker4/requirements.txt: OK
+data/airbus_wind_turbines.npz: OK
+data/alzheimer_mri.npz: OK
+data/arem_activity.npz: OK
+data/atis_intent.npz: OK
+data/biorxiv_subject.npz: OK
+data/ccmt_crop_pest.npz: OK
+data/clothing_review_department.npz: OK
+data/cnmc_leukemia.npz: OK
+data/competition_math_type.npz: OK
+data/cretan_pollen.npz: OK
+data/djinni_job_category.npz: OK
+data/fruitnet.npz: OK
+data/gas_home_activity.npz: OK
+data/guardian_section.npz: OK
+data/humaid_category.npz: OK
+data/human_action_images.npz: OK
+data/large_scale_fish.npz: OK
+data/medquad_question_type.npz: OK
+data/mh_weed16.npz: OK
+data/mocap_hand_postures.npz: OK
+data/nasc_tg2.npz: OK
+data/news_aggregator_uci.npz: OK
+data/nsf_directorate.npz: OK
+data/pamap2_activity.npz: OK
+data/person_localization.npz: OK
+data/play_store_genre.npz: OK
+data/rice_leaf_disease.npz: OK
+data/rvl_cdip.npz: OK
+data/sat6.npz: OK
+data/smallnorb.npz: OK
+data/synth9000.npz: OK
+data/synth9001.npz: OK
+data/synth9002.npz: OK
+data/synth9003.npz: OK
+data/synth9004.npz: OK
+data/synth9005.npz: OK
+data/synth9006.npz: OK
+data/synth9007.npz: OK
+data/synth9008.npz: OK
+data/synth9009.npz: OK
+data/synth9010.npz: OK
+data/synth9011.npz: OK
+data/synth9012.npz: OK
+data/synth9013.npz: OK
+data/synth9014.npz: OK
+data/synth9015.npz: OK
+data/synth9016.npz: OK
+data/synth9017.npz: OK
+data/synth9018.npz: OK
+data/synth9019.npz: OK
+data/synth9020.npz: OK
+data/synth9021.npz: OK
+data/synth9022.npz: OK
+data/synth9023.npz: OK
+data/synth9024.npz: OK
+data/synth9026.npz: OK
+data/synth9027.npz: OK
+data/synth9028.npz: OK
+data/synth9029.npz: OK
+data/synth9030.npz: OK
+data/synth9031.npz: OK
+data/synth9032.npz: OK
+data/synth9033.npz: OK
+data/synth9035.npz: OK
+data/synth9037.npz: OK
+data/synth9038.npz: OK
+data/synth9039.npz: OK
+data/synth9040.npz: OK
+data/synth9041.npz: OK
+data/synth9042.npz: OK
+data/uji_indoor_building.npz: OK
+data/wine_variety.npz: OK
+data/manifest.json: OK
+data/manifest_synth.json: OK
+
+📥 Loading model from: /root/ltc/final9/../baselines/ClustRecNet/models/resnet.pth
+✅ Model loaded and set to eval mode.
+s0: gaussian, 7 groups
+s1: gaussian, 7 groups
+s2: gaussian, 7 groups
+s3: dbscan, 1 groups
+s4: dbscan, 1 groups
+s5: dbscan, 1 groups
+ 
+ Traceback (most recent call last):
+  File "/root/ltc/final9/../final4/run4.py", line 255, in <module>
+    tabclust_process(sys.argv[2], sys.argv[3])
+  File "/root/ltc/final9/../final4/run4.py", line 238, in tabclust_process
+    tab = TabClust()
+          ^^^^^^^^^^
+  File "/root/ltc/final9/../final4/run4.py", line 109, in __init__
+    from cluster import load_model
+ModuleNotFoundError: No module named 'cluster'
+
+!! TabClustPFN failed: its column is empty (deviation)
+    33s fcps/hepta (3-D)           dev       v4 LEIDEN LEIDEN UMAP-HDBSCAN           PICKER v4: 1.000  GMM + BIC: 1.000  ClustRecNet: 1.000  PICKER v2: 1.000
+    39s uci/wine (13-D)            dev       v4 KMEANS SPECTRAL SPECTRAL             PICKER v4: 0.850  GMM + BIC: 0.436  ClustRecNet: 0.000  PICKER v2: 0.749
+ering, 2 groups
+s56: gaussian, 14 groups
+s57: spectral_clustering, 2 groups
+s58: gaussian, 12 groups
+s59: spectral_clustering, 12 groups
+s6: gaussian, 15 groups
+s60: spectral_clustering, 3 groups
+s61: gaussian, 15 groups
+s62: gaussian, 15 groups
+s63: gaussian, 12 groups
+s64: gaussian, 10 groups
+s65: spectral_clustering, 2 groups
+s66: spectral_clustering, 2 groups
+s67: spectral_clustering, 2 groups
+s68: spectral_clustering, 14 groups
+s69: spectral_clustering, 2 groups
+s7: gaussian, 13 groups
+s70: spectral_clustering, 2 groups
+s71: spectral_clustering, 2 groups
+s72: gaussian, 15 groups
+s73: spectral_clustering, 11 groups
+s74: spectral_clustering, 8 groups
+s75: spectral_clustering, 2 groups
+s76: gaussian, 14 groups
+s77: spectral_clustering, 2 groups
+s78: spectral_clustering, 2 groups
+s79: spectral_clustering, 2 groups
+s8: spectral_clustering, 15 groups
+s80: gaussian, 2 groups
+s81: spectral_clustering, 2 groups
+s82: spectral_clustering, 2 groups
+s83: spectral_clustering, 2 groups
+s84: spectral_clustering, 2 groups
+s85: gaussian, 12 groups
+s86: spectral_clustering, 2 groups
+s87: spectral_clustering, 14 groups
+s88: spectral_clustering, 9 groups
+s89: spectral_clustering, 12 groups
+s9: dbscan, 37 groups
+s90: gaussian, 12 groups
+s91: spectral_clustering, 2 groups
+s92: spectral_clustering, 2 groups
+s93: gaussian, 2 groups
+s94: spectral_clustering, 2 groups
+s95: spectral_clustering, 2 groups
+s96: gaussian, 7 groups
+s97: gaussian, 2 groups
+s98: gaussian, 5 groups
+s99: gaussian, 7 groups
+ 
+ Traceback (most recent call last):
+  File "/root/ltc/final9/../final4/run4.py", line 255, in <module>
+    tabclust_process(sys.argv[2], sys.argv[3])
+  File "/root/ltc/final9/../final4/run4.py", line 238, in tabclust_process
+    tab = TabClust()
+          ^^^^^^^^^^
+  File "/root/ltc/final9/../final4/run4.py", line 109, in __init__
+    from cluster import load_model
+ModuleNotFoundError: No module named 'cluster'
+
+!! TabClustPFN failed: its column is empty (deviation)
+    48s pamap2_activity            real      v4 UMAP-GMM SPHERE KMEANS               PICKER v4: 0.177  GMM + BIC: 0.190  ClustRecNet: 0.018  PICKER v2: 0.157
+    57s person_localization        real      v4 SHAPES SHAPES GMM                    PICKER v4: 0.040  GMM + BIC: 0.074  ClustRecNet: 0.070  PICKER v2: 0.026
+    68s uji_indoor_building        real      v4 WARD HDBSCAN GMM                     PICKER v4: 0.329  GMM + BIC: 0.502  ClustRecNet: 0.325  PICKER v2: 0.333
+    80s gas_home_activity          real      v4 SPHERE SPHERE HDBSCAN                PICKER v4: 0.072  GMM + BIC: 0.056  ClustRecNet: 0.034  PICKER v2: 0.048
+    90s arem_activity              real      v4 SHAPES GMM HDBSCAN                   PICKER v4: 0.299  GMM + BIC: 0.295  ClustRecNet: 0.230  PICKER v2: 0.340
+   103s mocap_hand_postures        real      v4 LEIDEN SPHERE SPHERE                 PICKER v4: 0.096  GMM + BIC: 0.120  ClustRecNet: -0.000  PICKER v2: 0.120
+   114s humaid_category            real      v4 LEIDEN SPHERE GMM                    PICKER v4: 0.046  GMM + BIC: 0.048  ClustRecNet: 0.018  PICKER v2: 0.014
+   124s competition_math_type      real      v4 LEIDEN GMM SPECTRAL                  PICKER v4: 0.172  GMM + BIC: 0.135  ClustRecNet: 0.001  PICKER v2: 0.138
+   135s atis_intent                real      v4 LEIDEN LEIDEN LEIDEN                 PICKER v4: 0.037  GMM + BIC: 0.024  ClustRecNet: 0.032  PICKER v2: 0.037
+   145s medquad_question_type      real      v4 SPECTRAL SPECTRAL SPHERE             PICKER v4: 0.538  GMM + BIC: 0.460  ClustRecNet: 0.188  PICKER v2: 0.510
+   156s biorxiv_subject            real      v4 GMM GMM LEIDEN                       PICKER v4: 0.228  GMM + BIC: 0.198  ClustRecNet: 0.197  PICKER v2: 0.198
+   167s wine_variety               real      v4 UMAP-GMM GRAPH LEIDEN                PICKER v4: 0.074  GMM + BIC: 0.039  ClustRecNet: 0.037  PICKER v2: 0.044
+   177s guardian_section           real      v4 LEIDEN SPECTRAL LEIDEN               PICKER v4: 0.619  GMM + BIC: 0.337  ClustRecNet: 0.488  PICKER v2: 0.423
+   188s nsf_directorate            real      v4 SPHERE SPHERE LEIDEN                 PICKER v4: 0.249  GMM + BIC: 0.258  ClustRecNet: 0.214  PICKER v2: 0.257
+   199s clothing_review_department real      v4 KMEANS KMEANS GMM                    PICKER v4: 0.250  GMM + BIC: 0.161  ClustRecNet: 0.085  PICKER v2: 0.291
+   210s play_store_genre           real      v4 GMM LEIDEN UMAP-HDBSCAN              PICKER v4: 0.200  GMM + BIC: 0.092  ClustRecNet: 0.001  PICKER v2: 0.114
+   221s djinni_job_category        real      v4 LEIDEN LEIDEN LEIDEN                 PICKER v4: 0.290  GMM + BIC: 0.091  ClustRecNet: 0.178  PICKER v2: 0.117
+   232s news_aggregator_uci        real      v4 LEIDEN SPHERE UMAP-HDBSCAN           PICKER v4: 0.401  GMM + BIC: 0.428  ClustRecNet: 0.000  PICKER v2: 0.455
+   243s ccmt_crop_pest             real      v4 GMM UMAP-GMM UMAP-GMM                PICKER v4: 0.268  GMM + BIC: 0.225  ClustRecNet: 0.111  PICKER v2: 0.227
+   254s fruitnet                   real      v4 UMAP-GMM LEIDEN LEIDEN               PICKER v4: 0.490  GMM + BIC: 0.387  ClustRecNet: 0.324  PICKER v2: 0.527
+   265s rice_leaf_disease          real      v4 GMM GMM GMM                          PICKER v4: 0.144  GMM + BIC: 0.144  ClustRecNet: 0.076  PICKER v2: 0.144
+   275s nasc_tg2                   real      v4 KMEANS LEIDEN SPECTRAL               PICKER v4: 0.579  GMM + BIC: 0.320  ClustRecNet: 0.381  PICKER v2: 0.333
+   286s sat6                       real      v4 SPHERE LEIDEN SPHERE                 PICKER v4: 0.614  GMM + BIC: 0.734  ClustRecNet: 0.283  PICKER v2: 0.622
+   295s cretan_pollen              real      v4 UMAP-HDBSCAN LEIDEN SPHERE           PICKER v4: 0.435  GMM + BIC: 0.220  ClustRecNet: 0.002  PICKER v2: 0.167
+   304s large_scale_fish           real      v4 SPHERE LEIDEN LEIDEN                 PICKER v4: 0.829  GMM + BIC: 0.671  ClustRecNet: 0.642  PICKER v2: 0.745
+   315s rvl_cdip                   real      v4 LEIDEN LEIDEN LEIDEN                 PICKER v4: 0.305  GMM + BIC: 0.143  ClustRecNet: 0.110  PICKER v2: 0.136
+   324s alzheimer_mri              real      v4 SPHERE GMM SPHERE                    PICKER v4: 0.006  GMM + BIC: 0.006  ClustRecNet: 0.001  PICKER v2: 0.006
+   335s smallnorb                  real      v4 UMAP-HDBSCAN SPHERE GMM              PICKER v4: 0.687  GMM + BIC: 0.664  ClustRecNet: 0.002  PICKER v2: 0.644
+   346s airbus_wind_turbines       real      v4 KMEANS UMAP-HDBSCAN SPHERE           PICKER v4: 0.310  GMM + BIC: 0.406  ClustRecNet: 0.047  PICKER v2: 0.470
+   356s human_action_images        real      v4 KMEANS KMEANS UMAP-HDBSCAN           PICKER v4: 0.530  GMM + BIC: 0.261  ClustRecNet: 0.351  PICKER v2: 0.245
+   368s mh_weed16                  real      v4 UMAP-HDBSCAN LEIDEN UMAP-GMM         PICKER v4: 0.242  GMM + BIC: 0.107  ClustRecNet: 0.079  PICKER v2: 0.115
+   378s cnmc_leukemia              real      v4 LEIDEN LEIDEN LEIDEN                 PICKER v4: 0.033  GMM + BIC: 0.001  ClustRecNet: -0.005  PICKER v2: -0.001
+   385s synth9000                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 1.000  GMM + BIC: 0.031  ClustRecNet: 0.350  PICKER v2: 1.000
+   393s synth9001                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 0.979  GMM + BIC: 0.118  ClustRecNet: 0.113  PICKER v2: 0.979
+   400s synth9002                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 0.757  GMM + BIC: 0.567  ClustRecNet: 0.560  PICKER v2: 0.757
+   408s synth9003                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 0.771  GMM + BIC: 0.299  ClustRecNet: 0.528  PICKER v2: 0.771
+   415s synth9004                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 0.875  GMM + BIC: 0.261  ClustRecNet: 0.360  PICKER v2: 0.875
+   422s synth9005                  synthetic v4 KMEANS SHAPES GMM                    PICKER v4: 1.000  GMM + BIC: 1.000  ClustRecNet: 1.000  PICKER v2: 1.000
+   430s synth9006                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 0.993  GMM + BIC: 0.373  ClustRecNet: 0.570  PICKER v2: 0.993
+   436s synth9007                  synthetic v4 SPHERE HDBSCAN HDBSCAN               PICKER v4: 0.991  GMM + BIC: 0.991  ClustRecNet: 1.000  PICKER v2: 1.000
+   443s synth9008                  synthetic v4 SHAPES SHAPES HDBSCAN                PICKER v4: 0.967  GMM + BIC: 0.454  ClustRecNet: 0.547  PICKER v2: 1.000
+   451s synth9009                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 1.000  GMM + BIC: 0.073  ClustRecNet: 0.054  PICKER v2: 1.000
+   458s synth9010                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 0.966  GMM + BIC: 0.828  ClustRecNet: 0.959  PICKER v2: 0.966
+   465s synth9011                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 0.926  GMM + BIC: 0.146  ClustRecNet: 0.839  PICKER v2: 0.926
+   472s synth9012                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 0.985  GMM + BIC: 0.563  ClustRecNet: 0.715  PICKER v2: 0.985
+   479s synth9013                  synthetic v4 KMEANS SHAPES SHAPES                 PICKER v4: 0.988  GMM + BIC: 0.780  ClustRecNet: 0.965  PICKER v2: 1.000
+   485s synth9014                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 0.981  GMM + BIC: 0.960  ClustRecNet: 0.977  PICKER v2: 0.981
+   492s synth9015                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 0.623  GMM + BIC: 0.519  ClustRecNet: 0.607  PICKER v2: 0.623
+   499s synth9016                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 0.922  GMM + BIC: 0.922  ClustRecNet: 0.580  PICKER v2: 0.922
+   507s synth9017                  synthetic v4 SHAPES SHAPES WARD                   PICKER v4: 1.000  GMM + BIC: 1.000  ClustRecNet: 1.000  PICKER v2: 1.000
+   514s synth9018                  synthetic v4 WARD SHAPES SHAPES                   PICKER v4: 0.827  GMM + BIC: 0.533  ClustRecNet: 0.530  PICKER v2: 0.833
+   521s synth9019                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 0.783  GMM + BIC: 0.509  ClustRecNet: 0.509  PICKER v2: 0.783
+   528s synth9020                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 0.855  GMM + BIC: 0.367  ClustRecNet: 0.244  PICKER v2: 0.807
+   534s synth9021                  synthetic v4 HDBSCAN SHAPES KMEANS                PICKER v4: 0.998  GMM + BIC: 0.999  ClustRecNet: 0.998  PICKER v2: 0.999
+   541s synth9022                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 0.652  GMM + BIC: 0.174  ClustRecNet: 0.041  PICKER v2: 0.652
+   549s synth9023                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 0.573  GMM + BIC: 0.154  ClustRecNet: 0.140  PICKER v2: 0.573
+   556s synth9024                  synthetic v4 GMM GMM GMM                          PICKER v4: 0.772  GMM + BIC: 0.772  ClustRecNet: 0.436  PICKER v2: 0.772
+   563s synth9026                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 0.965  GMM + BIC: 0.383  ClustRecNet: 0.915  PICKER v2: 0.965
+   570s synth9027                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 0.985  GMM + BIC: 0.945  ClustRecNet: 0.929  PICKER v2: 0.991
+   576s synth9028                  synthetic v4 SHAPES HDBSCAN GMM                   PICKER v4: 0.904  GMM + BIC: 0.953  ClustRecNet: 0.397  PICKER v2: 0.926
+   584s synth9029                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 0.443  GMM + BIC: 0.104  ClustRecNet: 0.108  PICKER v2: 0.443
+   591s synth9030                  synthetic v4 WARD KMEANS KMEANS                   PICKER v4: 1.000  GMM + BIC: 1.000  ClustRecNet: 1.000  PICKER v2: 1.000
+   597s synth9031                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 0.982  GMM + BIC: 0.171  ClustRecNet: 0.661  PICKER v2: 0.982
+   604s synth9032                  synthetic v4 SHAPES GMM SHAPES                    PICKER v4: 0.987  GMM + BIC: 0.835  ClustRecNet: 0.945  PICKER v2: 0.978
+   610s synth9033                  synthetic v4 SHAPES SHAPES GMM                    PICKER v4: 0.983  GMM + BIC: 0.985  ClustRecNet: 0.704  PICKER v2: 0.984
+   617s synth9035                  synthetic v4 UMAP-HDBSCAN UMAP-HDBSCAN UMAP-HDBSCAN PICKER v4: 0.997  GMM + BIC: 0.997  ClustRecNet: 0.697  PICKER v2: 0.997
+   625s synth9037                  synthetic v4 GRAPH GRAPH UMAP-HDBSCAN             PICKER v4: 0.692  GMM + BIC: 0.692  ClustRecNet: 0.690  PICKER v2: 0.692
+   632s synth9038                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 1.000  GMM + BIC: 0.131  ClustRecNet: 0.116  PICKER v2: 1.000
+   639s synth9039                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 1.000  GMM + BIC: 0.104  ClustRecNet: 0.103  PICKER v2: 1.000
+   645s synth9040                  synthetic v4 SHAPES GRAPH SHAPES                  PICKER v4: 0.924  GMM + BIC: 0.490  ClustRecNet: 0.707  PICKER v2: 0.922
+   652s synth9041                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 0.668  GMM + BIC: 0.543  ClustRecNet: 0.527  PICKER v2: 0.628
+   659s synth9042                  synthetic v4 SHAPES SHAPES SHAPES                 PICKER v4: 0.900  GMM + BIC: 0.902  ClustRecNet: 0.787  PICKER v2: 0.900
+# Test 9 results (plan in PREREGISTRATION.md, committed and pushed before any test-9 download)
+
+32 fresh real datasets, 40 fresh synthetic shape datasets; ARI on all points, mean of 3 samples of 800.
+
+| | Question | Picker v4 | Other | Difference [95% CI] | Verdict |
+|---|---|---:|---:|---:|---|
+| H1 | better than GMM on real data | 0.300 | 0.244 | +0.056 [+0.019, +0.094] | **better** |
+| H2 | better than GMM on fresh shapes | 0.890 | 0.566 | +0.325 [+0.224, +0.430] | **better** |
+| H3 | better than ClustRecNet on real data | 0.300 | 0.141 | +0.158 [+0.111, +0.213] | **better** |
+| H5 | better than picker v2 on real data (secondary) | 0.300 | 0.250 | +0.050 [+0.017, +0.085] | **better** |
+| H4 | not worse than GMM on real data (margin 0.05) | | | +0.056 [+0.019, +0.094] | **not worse** |
+
+**Claim met: picker v4 beats the Gaussian mixture on fresh real data with 2-20 groups and on shapes. Beats ClustRecNet.**
+
+## Every method (secondary)
+
+| Method | Real | Shapes |
+|---|---:|---:|
+| PICKER v4 | 0.300 | 0.890 |
+| GMM + BIC | 0.244 | 0.566 |
+| ClustRecNet | 0.141 | 0.598 |
+| PICKER v2 | 0.250 | 0.890 |
+| TabClustPFN | nan | nan |
+| alone: SPHERE | 0.246 | 0.403 |
+| alone: HDBSCAN | 0.106 | 0.667 |
+| alone: SHAPES | 0.085 | 0.893 |
+| alone: GRAPH | 0.177 | 0.407 |
+| alone: KMEANS | 0.249 | 0.606 |
+| alone: WARD | 0.210 | 0.599 |
+| alone: SPECTRAL | 0.253 | 0.388 |
+| alone: LEIDEN | 0.299 | 0.406 |
+| alone: UMAP-HDBSCAN | 0.261 | 0.491 |
+| alone: UMAP-GMM | 0.277 | 0.394 |
+| perfect pick | 0.369 | 0.897 |
+
+## Real datasets (ARI)
+
+| Dataset | n | groups | v4 | v4 picks | v2 | GMM + BIC | ClustRecNet | perfect |
+|---|---:|---:|---:|---|---:|---:|---:|---:|
+| pamap2_activity | 20,000 | 12 | 0.177 | UMAP-GMM SPHERE KMEANS | 0.157 | 0.190 | 0.018 | 0.216 |
+| person_localization | 20,000 | 11 | 0.040 | SHAPES SHAPES GMM | 0.026 | 0.074 | 0.070 | 0.100 |
+| uji_indoor_building | 20,000 | 3 | 0.329 | WARD HDBSCAN GMM | 0.333 | 0.502 | 0.325 | 0.558 |
+| gas_home_activity | 20,000 | 3 | 0.072 | SPHERE SPHERE HDBSCAN | 0.048 | 0.056 | 0.034 | 0.102 |
+| arem_activity | 20,000 | 7 | 0.299 | SHAPES GMM HDBSCAN | 0.340 | 0.295 | 0.230 | 0.381 |
+| mocap_hand_postures | 20,000 | 5 | 0.096 | LEIDEN SPHERE SPHERE | 0.120 | 0.120 | -0.000 | 0.122 |
+| humaid_category | 20,000 | 9 | 0.046 | LEIDEN SPHERE GMM | 0.014 | 0.048 | 0.018 | 0.122 |
+| competition_math_type | 12,499 | 7 | 0.172 | LEIDEN GMM SPECTRAL | 0.138 | 0.135 | 0.001 | 0.183 |
+| atis_intent | 5,060 | 5 | 0.037 | LEIDEN LEIDEN LEIDEN | 0.037 | 0.024 | 0.032 | 0.383 |
+| medquad_question_type | 20,000 | 15 | 0.538 | SPECTRAL SPECTRAL SPHERE | 0.510 | 0.460 | 0.188 | 0.657 |
+| biorxiv_subject | 20,000 | 17 | 0.228 | GMM GMM LEIDEN | 0.198 | 0.198 | 0.197 | 0.306 |
+| wine_variety | 20,000 | 10 | 0.074 | UMAP-GMM GRAPH LEIDEN | 0.044 | 0.039 | 0.037 | 0.120 |
+| guardian_section | 14,813 | 10 | 0.619 | LEIDEN SPECTRAL LEIDEN | 0.423 | 0.337 | 0.488 | 0.620 |
+| nsf_directorate | 20,000 | 8 | 0.249 | SPHERE SPHERE LEIDEN | 0.257 | 0.258 | 0.214 | 0.303 |
+| clothing_review_department | 20,000 | 5 | 0.250 | KMEANS KMEANS GMM | 0.291 | 0.161 | 0.085 | 0.291 |
+| play_store_genre | 20,000 | 13 | 0.200 | GMM LEIDEN UMAP-HDBSCAN | 0.114 | 0.092 | 0.001 | 0.267 |
+| djinni_job_category | 20,000 | 14 | 0.290 | LEIDEN LEIDEN LEIDEN | 0.117 | 0.091 | 0.178 | 0.300 |
+| news_aggregator_uci | 20,000 | 4 | 0.401 | LEIDEN SPHERE UMAP-HDBSCAN | 0.455 | 0.428 | 0.000 | 0.455 |
+| ccmt_crop_pest | 20,000 | 18 | 0.268 | GMM UMAP-GMM UMAP-GMM | 0.227 | 0.225 | 0.111 | 0.332 |
+| fruitnet | 19,526 | 7 | 0.490 | UMAP-GMM LEIDEN LEIDEN | 0.527 | 0.387 | 0.324 | 0.557 |
+| rice_leaf_disease | 3,798 | 6 | 0.144 | GMM GMM GMM | 0.144 | 0.144 | 0.076 | 0.155 |
+| nasc_tg2 | 19,995 | 10 | 0.579 | KMEANS LEIDEN SPECTRAL | 0.333 | 0.320 | 0.381 | 0.598 |
+| sat6 | 20,000 | 6 | 0.614 | SPHERE LEIDEN SPHERE | 0.622 | 0.734 | 0.283 | 0.751 |
+| cretan_pollen | 4,025 | 20 | 0.435 | UMAP-HDBSCAN LEIDEN SPHERE | 0.167 | 0.220 | 0.002 | 0.562 |
+| large_scale_fish | 9,000 | 9 | 0.829 | SPHERE LEIDEN LEIDEN | 0.745 | 0.671 | 0.642 | 0.829 |
+| rvl_cdip | 20,000 | 16 | 0.305 | LEIDEN LEIDEN LEIDEN | 0.136 | 0.143 | 0.110 | 0.351 |
+| alzheimer_mri | 6,400 | 4 | 0.006 | SPHERE GMM SPHERE | 0.006 | 0.006 | 0.001 | 0.015 |
+| smallnorb | 20,000 | 5 | 0.687 | UMAP-HDBSCAN SPHERE GMM | 0.644 | 0.664 | 0.002 | 0.748 |
+| airbus_wind_turbines | 20,000 | 2 | 0.310 | KMEANS UMAP-HDBSCAN SPHERE | 0.470 | 0.406 | 0.047 | 0.549 |
+| human_action_images | 12,489 | 15 | 0.530 | KMEANS KMEANS UMAP-HDBSCAN | 0.245 | 0.261 | 0.351 | 0.549 |
+| mh_weed16 | 18,844 | 16 | 0.242 | UMAP-HDBSCAN LEIDEN UMAP-GMM | 0.115 | 0.107 | 0.079 | 0.249 |
+| cnmc_leukemia | 10,207 | 2 | 0.033 | LEIDEN LEIDEN LEIDEN | -0.001 | 0.001 | -0.005 | 0.064 |

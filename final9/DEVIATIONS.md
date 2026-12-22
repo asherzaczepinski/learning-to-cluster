@@ -32,3 +32,9 @@
    mhealth_activity, sorghum_weeds, malaria_cells, hurricane_damage. Plus 40 synthetic shape sets (seeds
    9000-9042; 9025, 9034, 9036 had one group and were skipped by the rule). Near-copy check: every image and text set
    passed (largest: competition_math_type 0.13% vs mmlu_pro_category, under the 1% rule).
+
+## After the run (no hypothesis affected)
+9. **TabClustPFN (secondary, no hypothesis) ran afterwards.** Its code was not uploaded with the run (the launcher
+   skips baselines/; test9.sh only fetched its checkpoint), so its column was empty in the first analysis. Its code was
+   then uploaded and it was run by final9/tab9.py on the SAME saved 800-point samples (crn_in.npz), scored exactly as
+   run9.py does, and analyze re-run. H1-H5 do not involve it and did not change.

@@ -1,0 +1,76 @@
+{
+ "fcps/hepta (3-D)": {
+  "PICKER v4": 1.0,
+  "GMM + BIC": 1.0,
+  "ClustRecNet": 1.0,
+  "PICKER v2": 1.0,
+  "TabClustPFN": null,
+  "alone: SPHERE": 0.7975065950225123,
+  "alone: HDBSCAN": 1.0,
+  "alone: SHAPES": 1.0,
+  "alone: GRAPH": 1.0,
+  "alone: KMEANS": 1.0,
+  "alone: WARD": 1.0,
+  "alone: SPECTRAL": 1.0,
+  "alone: LEIDEN": 1.0,
+  "alone: UMAP-HDBSCAN": 1.0,
+  "alone: UMAP-GMM": 0.9091896098975166,
+  "perfect pick": 1.0,
+  "group": "dev",
+  "n": 212,
+  "true groups": 7,
+  "picks": [
+   "LEIDEN",
+   "LEIDEN",
+   "UMAP-HDBSCAN"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "uci/wine (13-D)": {
+  "PICKER v4": 0.8497695015684054,
+  "GMM + BIC": 0.43597274461630614,
+  "ClustRecNet": 0.0,
+  "PICKER v2": 0.748688026286108,
+  "TabClustPFN": null,
+  "alone: SPHERE": 0.1344032504129646,
+  "alone: HDBSCAN": 0.46867969972228013,
+  "alone: SHAPES": 0.748688026286108,
+  "alone: GRAPH": 0.45356971295106,
+  "alone: KMEANS": 0.8974949815093206,
+  "alone: WARD": 0.7899332213582837,
+  "alone: SPECTRAL": 0.8283681410876073,
+  "alone: LEIDEN": 0.8185002617773525,
+  "alone: UMAP-HDBSCAN": 0.7741763976704018,
+  "alone: UMAP-GMM": 0.3722885841893094,
+  "perfect pick": 0.8974949815093206,
+  "group": "dev",
+  "n": 178,
+  "true groups": 3,
+  "picks": [
+   "KMEANS",
+   "SPECTRAL",
+   "SPECTRAL"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "dbscan",
+   "dbscan",
+   "dbscan"
+  ]
+ }
+}

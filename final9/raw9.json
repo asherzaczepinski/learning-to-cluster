@@ -1,0 +1,2666 @@
+{
+ "pamap2_activity": {
+  "PICKER v4": 0.1771032789675815,
+  "GMM + BIC": 0.19048947964720245,
+  "ClustRecNet": 0.01760465152602112,
+  "PICKER v2": 0.15651384342030916,
+  "TabClustPFN": 0.07358564425514486,
+  "alone: SPHERE": 0.17842107936971666,
+  "alone: HDBSCAN": 0.043645039615709806,
+  "alone: SHAPES": 0.030370877528933884,
+  "alone: GRAPH": 0.02495810436762988,
+  "alone: KMEANS": 0.19445702921815808,
+  "alone: WARD": 0.13236293724684225,
+  "alone: SPECTRAL": 0.023186753287114916,
+  "alone: LEIDEN": 0.19988590027993522,
+  "alone: UMAP-HDBSCAN": 0.12126612274410449,
+  "alone: UMAP-GMM": 0.15876443042758273,
+  "perfect pick": 0.2160430179335292,
+  "group": "real",
+  "n": 20000,
+  "true groups": 12,
+  "picks": [
+   "UMAP-GMM",
+   "SPHERE",
+   "KMEANS"
+  ],
+  "picks v2": [
+   "SPHERE",
+   "SPHERE",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "spectral_clustering",
+   "spectral_clustering"
+  ]
+ },
+ "person_localization": {
+  "PICKER v4": 0.04037879927318771,
+  "GMM + BIC": 0.07371547623992956,
+  "ClustRecNet": 0.06968748648365473,
+  "PICKER v2": 0.02617271742077829,
+  "TabClustPFN": 0.11461240993099027,
+  "alone: SPHERE": 0.0957507699516993,
+  "alone: HDBSCAN": 0.024631623698645314,
+  "alone: SHAPES": 0.042169482981998,
+  "alone: GRAPH": 0.08764089641997379,
+  "alone: KMEANS": 0.09052484816711574,
+  "alone: WARD": 0.05696571452007784,
+  "alone: SPECTRAL": 0.08458937161347573,
+  "alone: LEIDEN": 0.08590785384151911,
+  "alone: UMAP-HDBSCAN": 0.08111190304494421,
+  "alone: UMAP-GMM": 0.0884227854314259,
+  "perfect pick": 0.09967643433390931,
+  "group": "real",
+  "n": 20000,
+  "true groups": 11,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "GMM"
+  ],
+  "picks v2": [
+   "HDBSCAN",
+   "SHAPES",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "uji_indoor_building": {
+  "PICKER v4": 0.3288985040454967,
+  "GMM + BIC": 0.5024025457145846,
+  "ClustRecNet": 0.32537134671460916,
+  "PICKER v2": 0.33266188770423344,
+  "TabClustPFN": 0.31905990091772546,
+  "alone: SPHERE": 0.5070744368856511,
+  "alone: HDBSCAN": 0.20395834880853106,
+  "alone: SHAPES": 0.09635567135438033,
+  "alone: GRAPH": 0.27990158757859557,
+  "alone: KMEANS": 0.20343957152337533,
+  "alone: WARD": 0.21186955726228898,
+  "alone: SPECTRAL": 0.2116821133591106,
+  "alone: LEIDEN": 0.26985747428954276,
+  "alone: UMAP-HDBSCAN": 0.18755594588560875,
+  "alone: UMAP-GMM": 0.37173382088376733,
+  "perfect pick": 0.5583528250284068,
+  "group": "real",
+  "n": 20000,
+  "true groups": 3,
+  "picks": [
+   "WARD",
+   "HDBSCAN",
+   "GMM"
+  ],
+  "picks v2": [
+   "GRAPH",
+   "GRAPH",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "spectral_clustering"
+  ]
+ },
+ "gas_home_activity": {
+  "PICKER v4": 0.07169047059138199,
+  "GMM + BIC": 0.056247810419946635,
+  "ClustRecNet": 0.03435133524548515,
+  "PICKER v2": 0.04797590155923817,
+  "TabClustPFN": 0.04822187669590584,
+  "alone: SPHERE": 0.09389858709994736,
+  "alone: HDBSCAN": 0.034776032715659135,
+  "alone: SHAPES": -0.000209692027025583,
+  "alone: GRAPH": 0.07930604173675841,
+  "alone: KMEANS": 0.03023790622491287,
+  "alone: WARD": 0.013291668801846295,
+  "alone: SPECTRAL": 0.06637951685312722,
+  "alone: LEIDEN": 0.07114711288060803,
+  "alone: UMAP-HDBSCAN": 0.04466955929338302,
+  "alone: UMAP-GMM": 0.08740371888555824,
+  "perfect pick": 0.10203120914295195,
+  "group": "real",
+  "n": 20000,
+  "true groups": 3,
+  "picks": [
+   "SPHERE",
+   "SPHERE",
+   "HDBSCAN"
+  ],
+  "picks v2": [
+   "GRAPH",
+   "GMM",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "dbscan",
+   "gaussian",
+   "dbscan"
+  ]
+ },
+ "arem_activity": {
+  "PICKER v4": 0.29851317598882865,
+  "GMM + BIC": 0.29516664763287176,
+  "ClustRecNet": 0.2296353987473487,
+  "PICKER v2": 0.34004598490268306,
+  "TabClustPFN": 0.23339620636935057,
+  "alone: SPHERE": 0.31814250898318525,
+  "alone: HDBSCAN": 0.14795667143751395,
+  "alone: SHAPES": 0.34004598490268306,
+  "alone: GRAPH": 0.37841135731370423,
+  "alone: KMEANS": 0.182883507705378,
+  "alone: WARD": 0.20699455362615934,
+  "alone: SPECTRAL": 0.28928434073923426,
+  "alone: LEIDEN": 0.2662703356331501,
+  "alone: UMAP-HDBSCAN": 0.2827776838900194,
+  "alone: UMAP-GMM": 0.2927169724756205,
+  "perfect pick": 0.3805022997113647,
+  "group": "real",
+  "n": 20000,
+  "true groups": 7,
+  "picks": [
+   "SHAPES",
+   "GMM",
+   "HDBSCAN"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "mocap_hand_postures": {
+  "PICKER v4": 0.09579647669938651,
+  "GMM + BIC": 0.11974075488727266,
+  "ClustRecNet": -7.429577911591684e-05,
+  "PICKER v2": 0.11974075488727266,
+  "TabClustPFN": 0.08407724044943625,
+  "alone: SPHERE": 0.12010773022245447,
+  "alone: HDBSCAN": 0.0,
+  "alone: SHAPES": 0.09004954714014536,
+  "alone: GRAPH": 0.0,
+  "alone: KMEANS": 0.05925898353786971,
+  "alone: WARD": 0.05199544689971355,
+  "alone: SPECTRAL": 0.047329640632012004,
+  "alone: LEIDEN": 0.04714989110745383,
+  "alone: UMAP-HDBSCAN": 0.061790939435712566,
+  "alone: UMAP-GMM": 0.05806075011232407,
+  "perfect pick": 0.12207133281717526,
+  "group": "real",
+  "n": 20000,
+  "true groups": 5,
+  "picks": [
+   "LEIDEN",
+   "SPHERE",
+   "SPHERE"
+  ],
+  "picks v2": [
+   "GMM",
+   "GMM",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "spectral_clustering",
+   "spectral_clustering"
+  ]
+ },
+ "humaid_category": {
+  "PICKER v4": 0.04638378579995087,
+  "GMM + BIC": 0.0482999932190922,
+  "ClustRecNet": 0.017584436128133544,
+  "PICKER v2": 0.0144210175916529,
+  "TabClustPFN": 0.0861477143992403,
+  "alone: SPHERE": 0.0144210175916529,
+  "alone: HDBSCAN": 0.01577745174758533,
+  "alone: SHAPES": 0.034223197138489224,
+  "alone: GRAPH": -0.019484775538104473,
+  "alone: KMEANS": 0.11221561235980969,
+  "alone: WARD": 0.10851854793540955,
+  "alone: SPECTRAL": -0.009394042259292502,
+  "alone: LEIDEN": 0.10384485905526193,
+  "alone: UMAP-HDBSCAN": 0.10767153386393741,
+  "alone: UMAP-GMM": 0.08259425832079008,
+  "perfect pick": 0.12213145044598739,
+  "group": "real",
+  "n": 20000,
+  "true groups": 9,
+  "picks": [
+   "LEIDEN",
+   "SPHERE",
+   "GMM"
+  ],
+  "picks v2": [
+   "SPHERE",
+   "SPHERE",
+   "SPHERE"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "gaussian",
+   "spectral_clustering"
+  ]
+ },
+ "competition_math_type": {
+  "PICKER v4": 0.17229400707552553,
+  "GMM + BIC": 0.13470930607808754,
+  "ClustRecNet": 0.0007730866665303345,
+  "PICKER v2": 0.13795192689370675,
+  "TabClustPFN": 0.09432976280862966,
+  "alone: SPHERE": 0.11611289376039546,
+  "alone: HDBSCAN": 0.04925855131513531,
+  "alone: SHAPES": 0.025360330502367776,
+  "alone: GRAPH": 0.0,
+  "alone: KMEANS": 0.12040678658789589,
+  "alone: WARD": 0.12380821476846339,
+  "alone: SPECTRAL": 0.16451193710550094,
+  "alone: LEIDEN": 0.1713069986738052,
+  "alone: UMAP-HDBSCAN": 0.13221500668042507,
+  "alone: UMAP-GMM": 0.15494095007854994,
+  "perfect pick": 0.18320242921088914,
+  "group": "real",
+  "n": 12499,
+  "true groups": 7,
+  "picks": [
+   "LEIDEN",
+   "GMM",
+   "SPECTRAL"
+  ],
+  "picks v2": [
+   "SPHERE",
+   "GMM",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "spectral_clustering",
+   "spectral_clustering"
+  ]
+ },
+ "atis_intent": {
+  "PICKER v4": 0.03670303414967643,
+  "GMM + BIC": 0.0237593132476188,
+  "ClustRecNet": 0.03205380327688254,
+  "PICKER v2": 0.03687205622800197,
+  "TabClustPFN": 0.04498799068179932,
+  "alone: SPHERE": 0.05674321777563087,
+  "alone: HDBSCAN": 0.17064114997886506,
+  "alone: SHAPES": 0.3827535960236137,
+  "alone: GRAPH": 0.18544160876657523,
+  "alone: KMEANS": 0.03047067388049157,
+  "alone: WARD": 0.03924712967901639,
+  "alone: SPECTRAL": 0.2126892312460316,
+  "alone: LEIDEN": 0.03670303414967643,
+  "alone: UMAP-HDBSCAN": 0.030021349158291855,
+  "alone: UMAP-GMM": 0.04256637922373143,
+  "perfect pick": 0.3827535960236137,
+  "group": "real",
+  "n": 5060,
+  "true groups": 5,
+  "picks": [
+   "LEIDEN",
+   "LEIDEN",
+   "LEIDEN"
+  ],
+  "picks v2": [
+   "GMM",
+   "SPHERE",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "spectral_clustering",
+   "gaussian"
+  ]
+ },
+ "medquad_question_type": {
+  "PICKER v4": 0.5377745804341757,
+  "GMM + BIC": 0.4603122641142499,
+  "ClustRecNet": 0.18813277695263342,
+  "PICKER v2": 0.5100510560178713,
+  "TabClustPFN": 0.4863896665643855,
+  "alone: SPHERE": 0.4599308224897843,
+  "alone: HDBSCAN": 0.044474090940638505,
+  "alone: SHAPES": 0.01721050250684273,
+  "alone: GRAPH": 0.5830886398607107,
+  "alone: KMEANS": 0.5974359825001578,
+  "alone: WARD": 0.2046068972238184,
+  "alone: SPECTRAL": 0.6057692977857086,
+  "alone: LEIDEN": 0.6574152335980582,
+  "alone: UMAP-HDBSCAN": 0.6061824646047325,
+  "alone: UMAP-GMM": 0.5492116637450509,
+  "perfect pick": 0.6574152335980582,
+  "group": "real",
+  "n": 20000,
+  "true groups": 15,
+  "picks": [
+   "SPECTRAL",
+   "SPECTRAL",
+   "SPHERE"
+  ],
+  "picks v2": [
+   "GRAPH",
+   "SPHERE",
+   "SPHERE"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "gaussian",
+   "spectral_clustering"
+  ]
+ },
+ "biorxiv_subject": {
+  "PICKER v4": 0.22789933490833905,
+  "GMM + BIC": 0.19797289443733126,
+  "ClustRecNet": 0.19707559856138004,
+  "PICKER v2": 0.19797289443733126,
+  "TabClustPFN": 0.22459281987602334,
+  "alone: SPHERE": 0.15773308058478602,
+  "alone: HDBSCAN": 0.011080594074178093,
+  "alone: SHAPES": 0.04217598919721435,
+  "alone: GRAPH": 0.09256700271916614,
+  "alone: KMEANS": 0.2534086555577671,
+  "alone: WARD": 0.22051885418080905,
+  "alone: SPECTRAL": 0.1908272800864249,
+  "alone: LEIDEN": 0.30564056154139824,
+  "alone: UMAP-HDBSCAN": 0.1301043822809518,
+  "alone: UMAP-GMM": 0.24157919025344962,
+  "perfect pick": 0.30564056154139824,
+  "group": "real",
+  "n": 20000,
+  "true groups": 17,
+  "picks": [
+   "GMM",
+   "GMM",
+   "LEIDEN"
+  ],
+  "picks v2": [
+   "GMM",
+   "GMM",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "wine_variety": {
+  "PICKER v4": 0.0744744834900783,
+  "GMM + BIC": 0.039164696738177456,
+  "ClustRecNet": 0.03704595026316813,
+  "PICKER v2": 0.04361920281112197,
+  "TabClustPFN": 0.060588042243816066,
+  "alone: SPHERE": 0.043782592454918806,
+  "alone: HDBSCAN": 0.007514547546864688,
+  "alone: SHAPES": 0.022224163904719502,
+  "alone: GRAPH": 0.018397641944596452,
+  "alone: KMEANS": 0.07930845992583467,
+  "alone: WARD": 0.014661952583398079,
+  "alone: SPECTRAL": 0.015205676475108537,
+  "alone: LEIDEN": 0.11362590020011214,
+  "alone: UMAP-HDBSCAN": 0.027139890749134744,
+  "alone: UMAP-GMM": 0.10530935539729885,
+  "perfect pick": 0.12030704101927973,
+  "group": "real",
+  "n": 20000,
+  "true groups": 10,
+  "picks": [
+   "UMAP-GMM",
+   "GRAPH",
+   "LEIDEN"
+  ],
+  "picks v2": [
+   "SPHERE",
+   "GRAPH",
+   "SPHERE"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "spectral_clustering",
+   "gaussian"
+  ]
+ },
+ "guardian_section": {
+  "PICKER v4": 0.6185619922390947,
+  "GMM + BIC": 0.3366026665404879,
+  "ClustRecNet": 0.4883257855896413,
+  "PICKER v2": 0.4231062776184438,
+  "TabClustPFN": 0.24355065595289696,
+  "alone: SPHERE": 0.25849697109531045,
+  "alone: HDBSCAN": 0.365995353105179,
+  "alone: SHAPES": 0.09688690018084446,
+  "alone: GRAPH": 0.4231062776184438,
+  "alone: KMEANS": 0.5558368060663231,
+  "alone: WARD": 0.49117201636598934,
+  "alone: SPECTRAL": 0.5875428972423853,
+  "alone: LEIDEN": 0.6197399273926671,
+  "alone: UMAP-HDBSCAN": 0.572100538037515,
+  "alone: UMAP-GMM": 0.5731298286186931,
+  "perfect pick": 0.6197399273926671,
+  "group": "real",
+  "n": 14813,
+  "true groups": 10,
+  "picks": [
+   "LEIDEN",
+   "SPECTRAL",
+   "LEIDEN"
+  ],
+  "picks v2": [
+   "GRAPH",
+   "GRAPH",
+   "GRAPH"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "spectral_clustering",
+   "spectral_clustering"
+  ]
+ },
+ "nsf_directorate": {
+  "PICKER v4": 0.24904507044453728,
+  "GMM + BIC": 0.25779028565848855,
+  "ClustRecNet": 0.21355147298209462,
+  "PICKER v2": 0.25670138669272297,
+  "TabClustPFN": 0.22126234057220273,
+  "alone: SPHERE": 0.22325748690097466,
+  "alone: HDBSCAN": 0.10444734205756805,
+  "alone: SHAPES": 0.027074783161467223,
+  "alone: GRAPH": 0.2307805690562635,
+  "alone: KMEANS": 0.23539368158317417,
+  "alone: WARD": 0.21330894309267742,
+  "alone: SPECTRAL": 0.2889665926385107,
+  "alone: LEIDEN": 0.28461137516102664,
+  "alone: UMAP-HDBSCAN": 0.2507946352663935,
+  "alone: UMAP-GMM": 0.2811769253266769,
+  "perfect pick": 0.3026631301060196,
+  "group": "real",
+  "n": 20000,
+  "true groups": 8,
+  "picks": [
+   "SPHERE",
+   "SPHERE",
+   "LEIDEN"
+  ],
+  "picks v2": [
+   "GMM",
+   "GRAPH",
+   "GRAPH"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "spectral_clustering",
+   "spectral_clustering"
+  ]
+ },
+ "clothing_review_department": {
+  "PICKER v4": 0.24951684833106355,
+  "GMM + BIC": 0.16121809325194847,
+  "ClustRecNet": 0.08473672731501332,
+  "PICKER v2": 0.290578338197377,
+  "TabClustPFN": 0.2507728195579834,
+  "alone: SPHERE": 0.24444057576658917,
+  "alone: HDBSCAN": 0.035136557449659815,
+  "alone: SHAPES": 0.124907217817251,
+  "alone: GRAPH": 0.0,
+  "alone: KMEANS": 0.21736756537896965,
+  "alone: WARD": 0.0801932887333082,
+  "alone: SPECTRAL": 0.19296226873489064,
+  "alone: LEIDEN": 0.17976201261740546,
+  "alone: UMAP-HDBSCAN": 0.18153382024399597,
+  "alone: UMAP-GMM": 0.1752188969373989,
+  "perfect pick": 0.290578338197377,
+  "group": "real",
+  "n": 20000,
+  "true groups": 5,
+  "picks": [
+   "KMEANS",
+   "KMEANS",
+   "GMM"
+  ],
+  "picks v2": [
+   "SPHERE",
+   "SPHERE",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "spectral_clustering",
+   "spectral_clustering"
+  ]
+ },
+ "play_store_genre": {
+  "PICKER v4": 0.20024302746091038,
+  "GMM + BIC": 0.09228956116013565,
+  "ClustRecNet": 0.0008210732366691588,
+  "PICKER v2": 0.1138731990449347,
+  "TabClustPFN": 0.1421640817871479,
+  "alone: SPHERE": 0.09923027327177902,
+  "alone: HDBSCAN": 0.000809436791981068,
+  "alone: SHAPES": 0.0038157935236471444,
+  "alone: GRAPH": 0.0722481757207817,
+  "alone: KMEANS": 0.2353101777082032,
+  "alone: WARD": 0.20488139812054765,
+  "alone: SPECTRAL": 0.16052055406508098,
+  "alone: LEIDEN": 0.2607766376378991,
+  "alone: UMAP-HDBSCAN": 0.2393277578570002,
+  "alone: UMAP-GMM": 0.2361106435859188,
+  "perfect pick": 0.26712987729348503,
+  "group": "real",
+  "n": 20000,
+  "true groups": 13,
+  "picks": [
+   "GMM",
+   "LEIDEN",
+   "UMAP-HDBSCAN"
+  ],
+  "picks v2": [
+   "GMM",
+   "SPHERE",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "spectral_clustering",
+   "spectral_clustering"
+  ]
+ },
+ "djinni_job_category": {
+  "PICKER v4": 0.2899341904811233,
+  "GMM + BIC": 0.09070440651941027,
+  "ClustRecNet": 0.17798100228137517,
+  "PICKER v2": 0.11650132044452481,
+  "TabClustPFN": 0.2649730805333283,
+  "alone: SPHERE": 0.10395067053636782,
+  "alone: HDBSCAN": 0.019021872168729744,
+  "alone: SHAPES": 0.02699306591661856,
+  "alone: GRAPH": 0.0,
+  "alone: KMEANS": 0.2872595085106691,
+  "alone: WARD": 0.23923827610247958,
+  "alone: SPECTRAL": 0.1600627726413329,
+  "alone: LEIDEN": 0.2899341904811233,
+  "alone: UMAP-HDBSCAN": 0.11878287574331829,
+  "alone: UMAP-GMM": 0.27131706926980953,
+  "perfect pick": 0.29976463645469814,
+  "group": "real",
+  "n": 20000,
+  "true groups": 14,
+  "picks": [
+   "LEIDEN",
+   "LEIDEN",
+   "LEIDEN"
+  ],
+  "picks v2": [
+   "SPHERE",
+   "GMM",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "spectral_clustering",
+   "gaussian"
+  ]
+ },
+ "news_aggregator_uci": {
+  "PICKER v4": 0.4009805899545709,
+  "GMM + BIC": 0.42802031093365406,
+  "ClustRecNet": 0.00039276912671310703,
+  "PICKER v2": 0.4554861487971164,
+  "TabClustPFN": 0.2616843603831506,
+  "alone: SPHERE": 0.4042349518930158,
+  "alone: HDBSCAN": 0.051933123103859696,
+  "alone: SHAPES": 0.023783537166079834,
+  "alone: GRAPH": 0.023931613239122244,
+  "alone: KMEANS": 0.15169315402208852,
+  "alone: WARD": 0.15436913859608184,
+  "alone: SPECTRAL": 0.28976314523138647,
+  "alone: LEIDEN": 0.2893154063967976,
+  "alone: UMAP-HDBSCAN": 0.292866251263696,
+  "alone: UMAP-GMM": 0.24393537071815033,
+  "perfect pick": 0.4554861487971164,
+  "group": "real",
+  "n": 20000,
+  "true groups": 4,
+  "picks": [
+   "LEIDEN",
+   "SPHERE",
+   "UMAP-HDBSCAN"
+  ],
+  "picks v2": [
+   "GMM",
+   "SPHERE",
+   "SPHERE"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "spectral_clustering",
+   "spectral_clustering"
+  ]
+ },
+ "ccmt_crop_pest": {
+  "PICKER v4": 0.26849892653255847,
+  "GMM + BIC": 0.22513482116426642,
+  "ClustRecNet": 0.11068063335964473,
+  "PICKER v2": 0.22669311315143123,
+  "TabClustPFN": 0.31313142669989563,
+  "alone: SPHERE": 0.23644272135764155,
+  "alone: HDBSCAN": 0.009401172316355165,
+  "alone: SHAPES": 0.04400234216465896,
+  "alone: GRAPH": 0.13386518275064008,
+  "alone: KMEANS": 0.21092191442933902,
+  "alone: WARD": 0.12182894796920912,
+  "alone: SPECTRAL": 0.29034079257021284,
+  "alone: LEIDEN": 0.3158272400667452,
+  "alone: UMAP-HDBSCAN": 0.3118986900210729,
+  "alone: UMAP-GMM": 0.2912748671444166,
+  "perfect pick": 0.33244944412685856,
+  "group": "real",
+  "n": 20000,
+  "true groups": 18,
+  "picks": [
+   "GMM",
+   "UMAP-GMM",
+   "UMAP-GMM"
+  ],
+  "picks v2": [
+   "SPHERE",
+   "GMM",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "spectral_clustering",
+   "gaussian"
+  ]
+ },
+ "fruitnet": {
+  "PICKER v4": 0.4903030786452816,
+  "GMM + BIC": 0.3872118351671248,
+  "ClustRecNet": 0.3239540488733402,
+  "PICKER v2": 0.5267090794054946,
+  "TabClustPFN": -0.022004603010461615,
+  "alone: SPHERE": 0.4666583553458228,
+  "alone: HDBSCAN": 0.5281394923803368,
+  "alone: SHAPES": 0.08720569811432215,
+  "alone: GRAPH": 0.5267090794054946,
+  "alone: KMEANS": 0.4059268473153616,
+  "alone: WARD": 0.4115554785110042,
+  "alone: SPECTRAL": 0.42986790191450575,
+  "alone: LEIDEN": 0.4794912217016682,
+  "alone: UMAP-HDBSCAN": 0.4582933846196655,
+  "alone: UMAP-GMM": 0.4437005312356718,
+  "perfect pick": 0.5566198857262888,
+  "group": "real",
+  "n": 19526,
+  "true groups": 7,
+  "picks": [
+   "UMAP-GMM",
+   "LEIDEN",
+   "LEIDEN"
+  ],
+  "picks v2": [
+   "GRAPH",
+   "GRAPH",
+   "GRAPH"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "gaussian",
+   "spectral_clustering"
+  ]
+ },
+ "rice_leaf_disease": {
+  "PICKER v4": 0.14364363073202063,
+  "GMM + BIC": 0.14364363073202063,
+  "ClustRecNet": 0.0764408440106779,
+  "PICKER v2": 0.14364363073202063,
+  "TabClustPFN": 0.07552850797481687,
+  "alone: SPHERE": 0.1282808846079075,
+  "alone: HDBSCAN": 0.0077151425320470994,
+  "alone: SHAPES": 0.013635572512026557,
+  "alone: GRAPH": 0.009362643210495911,
+  "alone: KMEANS": 0.0906438030215916,
+  "alone: WARD": 0.08154159956248068,
+  "alone: SPECTRAL": 0.10785953518269638,
+  "alone: LEIDEN": 0.13109882875742654,
+  "alone: UMAP-HDBSCAN": 0.042047541273411974,
+  "alone: UMAP-GMM": 0.11931808181490773,
+  "perfect pick": 0.15549952542269152,
+  "group": "real",
+  "n": 3798,
+  "true groups": 6,
+  "picks": [
+   "GMM",
+   "GMM",
+   "GMM"
+  ],
+  "picks v2": [
+   "GMM",
+   "GMM",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "nasc_tg2": {
+  "PICKER v4": 0.5786720577911656,
+  "GMM + BIC": 0.31956735073636167,
+  "ClustRecNet": 0.38087971388167796,
+  "PICKER v2": 0.33323312610217487,
+  "TabClustPFN": 0.39210452705998494,
+  "alone: SPHERE": 0.3454399776584578,
+  "alone: HDBSCAN": 0.06378274710820436,
+  "alone: SHAPES": 0.027145263971319476,
+  "alone: GRAPH": 0.1106378616340099,
+  "alone: KMEANS": 0.5565230476463038,
+  "alone: WARD": 0.30916657221296395,
+  "alone: SPECTRAL": 0.5736346363008944,
+  "alone: LEIDEN": 0.5979861099385447,
+  "alone: UMAP-HDBSCAN": 0.5301718377458654,
+  "alone: UMAP-GMM": 0.5360745908766756,
+  "perfect pick": 0.5979861099385447,
+  "group": "real",
+  "n": 19995,
+  "true groups": 10,
+  "picks": [
+   "KMEANS",
+   "LEIDEN",
+   "SPECTRAL"
+  ],
+  "picks v2": [
+   "GMM",
+   "SPHERE",
+   "SPHERE"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "spectral_clustering"
+  ]
+ },
+ "sat6": {
+  "PICKER v4": 0.614126049542634,
+  "GMM + BIC": 0.7341939361630244,
+  "ClustRecNet": 0.28325843234889986,
+  "PICKER v2": 0.6223472836649879,
+  "TabClustPFN": 0.5167673330369432,
+  "alone: SPHERE": 0.6223472836649879,
+  "alone: HDBSCAN": 0.7244353101383014,
+  "alone: SHAPES": 0.6068526541866219,
+  "alone: GRAPH": 0.6393505850474609,
+  "alone: KMEANS": 0.402457090321759,
+  "alone: WARD": 0.572393441315093,
+  "alone: SPECTRAL": 0.5936523374025581,
+  "alone: LEIDEN": 0.5273046833756635,
+  "alone: UMAP-HDBSCAN": 0.6242616172291511,
+  "alone: UMAP-GMM": 0.47083031217968085,
+  "perfect pick": 0.751267394587801,
+  "group": "real",
+  "n": 20000,
+  "true groups": 6,
+  "picks": [
+   "SPHERE",
+   "LEIDEN",
+   "SPHERE"
+  ],
+  "picks v2": [
+   "SPHERE",
+   "SPHERE",
+   "SPHERE"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "spectral_clustering",
+   "spectral_clustering"
+  ]
+ },
+ "cretan_pollen": {
+  "PICKER v4": 0.4347468388268682,
+  "GMM + BIC": 0.22042398521983506,
+  "ClustRecNet": 0.0017687922115996507,
+  "PICKER v2": 0.16668122828416862,
+  "TabClustPFN": 0.4328083595008727,
+  "alone: SPHERE": 0.1530225305465114,
+  "alone: HDBSCAN": 0.11500450821829399,
+  "alone: SHAPES": 0.07506325449098435,
+  "alone: GRAPH": 0.034236535357156477,
+  "alone: KMEANS": 0.2201761797846682,
+  "alone: WARD": 0.38345626715850495,
+  "alone: SPECTRAL": 0.1076560445234311,
+  "alone: LEIDEN": 0.496203124584911,
+  "alone: UMAP-HDBSCAN": 0.5623146071664369,
+  "alone: UMAP-GMM": 0.47652146194616113,
+  "perfect pick": 0.5623146071664369,
+  "group": "real",
+  "n": 4025,
+  "true groups": 20,
+  "picks": [
+   "UMAP-HDBSCAN",
+   "LEIDEN",
+   "SPHERE"
+  ],
+  "picks v2": [
+   "GMM",
+   "SPHERE",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "spectral_clustering",
+   "spectral_clustering"
+  ]
+ },
+ "large_scale_fish": {
+  "PICKER v4": 0.8290357029659129,
+  "GMM + BIC": 0.6713418954652935,
+  "ClustRecNet": 0.6424200993311795,
+  "PICKER v2": 0.7451769718010922,
+  "TabClustPFN": 0.25866943391881203,
+  "alone: SPHERE": 0.6382084387388655,
+  "alone: HDBSCAN": 0.2629109949004233,
+  "alone: SHAPES": 0.10177103040465839,
+  "alone: GRAPH": 0.7451769718010922,
+  "alone: KMEANS": 0.7242521846055424,
+  "alone: WARD": 0.6918139697504615,
+  "alone: SPECTRAL": 0.7267888087753814,
+  "alone: LEIDEN": 0.8269295558489214,
+  "alone: UMAP-HDBSCAN": 0.7049697169143553,
+  "alone: UMAP-GMM": 0.7085237986639786,
+  "perfect pick": 0.8290357029659129,
+  "group": "real",
+  "n": 9000,
+  "true groups": 9,
+  "picks": [
+   "SPHERE",
+   "LEIDEN",
+   "LEIDEN"
+  ],
+  "picks v2": [
+   "GRAPH",
+   "GRAPH",
+   "GRAPH"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "spectral_clustering",
+   "spectral_clustering"
+  ]
+ },
+ "rvl_cdip": {
+  "PICKER v4": 0.30544206212828606,
+  "GMM + BIC": 0.14315777368606739,
+  "ClustRecNet": 0.10969932550337907,
+  "PICKER v2": 0.13564483187877294,
+  "TabClustPFN": 0.14078510174555237,
+  "alone: SPHERE": 0.10704328539622011,
+  "alone: HDBSCAN": 0.04793442584234212,
+  "alone: SHAPES": 0.04026976220141477,
+  "alone: GRAPH": 0.1067733981271753,
+  "alone: KMEANS": 0.32263571148614084,
+  "alone: WARD": 0.2973351968271148,
+  "alone: SPECTRAL": 0.20149573501801735,
+  "alone: LEIDEN": 0.30544206212828606,
+  "alone: UMAP-HDBSCAN": 0.3488897578305181,
+  "alone: UMAP-GMM": 0.2837846816017102,
+  "perfect pick": 0.35104505648110856,
+  "group": "real",
+  "n": 20000,
+  "true groups": 16,
+  "picks": [
+   "LEIDEN",
+   "LEIDEN",
+   "LEIDEN"
+  ],
+  "picks v2": [
+   "GMM",
+   "GMM",
+   "SPHERE"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "gaussian",
+   "spectral_clustering"
+  ]
+ },
+ "alzheimer_mri": {
+  "PICKER v4": 0.006358768278572488,
+  "GMM + BIC": 0.006189235266326931,
+  "ClustRecNet": 0.0012204076119294264,
+  "PICKER v2": 0.005662291993704163,
+  "TabClustPFN": 0.011629556196159747,
+  "alone: SPHERE": 0.005831825005949719,
+  "alone: HDBSCAN": 0.0,
+  "alone: SHAPES": 0.0018356860483967356,
+  "alone: GRAPH": 0.0032940566141787843,
+  "alone: KMEANS": 0.011483444784451053,
+  "alone: WARD": 0.005033209657746355,
+  "alone: SPECTRAL": 0.0057666398913210105,
+  "alone: LEIDEN": 0.005803580650471104,
+  "alone: UMAP-HDBSCAN": 0.00735077882393908,
+  "alone: UMAP-GMM": 0.00831439603157878,
+  "perfect pick": 0.014563323013596566,
+  "group": "real",
+  "n": 6400,
+  "true groups": 4,
+  "picks": [
+   "SPHERE",
+   "GMM",
+   "SPHERE"
+  ],
+  "picks v2": [
+   "GMM",
+   "SPHERE",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "spectral_clustering",
+   "gaussian"
+  ]
+ },
+ "smallnorb": {
+  "PICKER v4": 0.6865648012860679,
+  "GMM + BIC": 0.6637604532790014,
+  "ClustRecNet": 0.0016797608980327857,
+  "PICKER v2": 0.6442776054046435,
+  "TabClustPFN": 0.5624272485945786,
+  "alone: SPHERE": 0.7414788821865219,
+  "alone: HDBSCAN": 0.16847565302210787,
+  "alone: SHAPES": 0.13058477920806955,
+  "alone: GRAPH": 0.6442776054046435,
+  "alone: KMEANS": 0.5283551761454547,
+  "alone: WARD": 0.37198275972139433,
+  "alone: SPECTRAL": 0.5884572183739669,
+  "alone: LEIDEN": 0.656669244285613,
+  "alone: UMAP-HDBSCAN": 0.5817987207931614,
+  "alone: UMAP-GMM": 0.6747175896273424,
+  "perfect pick": 0.7478132691413731,
+  "group": "real",
+  "n": 20000,
+  "true groups": 5,
+  "picks": [
+   "UMAP-HDBSCAN",
+   "SPHERE",
+   "GMM"
+  ],
+  "picks v2": [
+   "GRAPH",
+   "GRAPH",
+   "GRAPH"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "spectral_clustering",
+   "spectral_clustering"
+  ]
+ },
+ "airbus_wind_turbines": {
+  "PICKER v4": 0.30964748742360204,
+  "GMM + BIC": 0.40625098188098363,
+  "ClustRecNet": 0.04735655157425398,
+  "PICKER v2": 0.46971906135336045,
+  "TabClustPFN": 0.6624031511226605,
+  "alone: SPHERE": 0.5436176106490699,
+  "alone: HDBSCAN": -0.003810496473679384,
+  "alone: SHAPES": 0.13216217963279953,
+  "alone: GRAPH": -0.0065438608219859674,
+  "alone: KMEANS": 0.08786058245366012,
+  "alone: WARD": 0.20137777508270774,
+  "alone: SPECTRAL": 0.21372794285446273,
+  "alone: LEIDEN": 0.17031270134566112,
+  "alone: UMAP-HDBSCAN": 0.08880908423812621,
+  "alone: UMAP-GMM": 0.1600366722507807,
+  "perfect pick": 0.5485774222836742,
+  "group": "real",
+  "n": 20000,
+  "true groups": 2,
+  "picks": [
+   "KMEANS",
+   "UMAP-HDBSCAN",
+   "SPHERE"
+  ],
+  "picks v2": [
+   "GMM",
+   "GMM",
+   "SPHERE"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "gaussian",
+   "spectral_clustering"
+  ]
+ },
+ "human_action_images": {
+  "PICKER v4": 0.529658810634195,
+  "GMM + BIC": 0.26147846964908594,
+  "ClustRecNet": 0.35061084775164203,
+  "PICKER v2": 0.24505233381103045,
+  "TabClustPFN": 0.3068149883638407,
+  "alone: SPHERE": 0.2425591937286425,
+  "alone: HDBSCAN": 0.13577892838398276,
+  "alone: SHAPES": 0.0,
+  "alone: GRAPH": 0.22644083551133887,
+  "alone: KMEANS": 0.5457620181735986,
+  "alone: WARD": 0.4881644027244804,
+  "alone: SPECTRAL": 0.542480001863076,
+  "alone: LEIDEN": 0.5105929580296714,
+  "alone: UMAP-HDBSCAN": 0.5124047690240333,
+  "alone: UMAP-GMM": 0.43845866277329243,
+  "perfect pick": 0.5494913305751229,
+  "group": "real",
+  "n": 12489,
+  "true groups": 15,
+  "picks": [
+   "KMEANS",
+   "KMEANS",
+   "UMAP-HDBSCAN"
+  ],
+  "picks v2": [
+   "SPHERE",
+   "HDBSCAN",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "spectral_clustering",
+   "spectral_clustering"
+  ]
+ },
+ "mh_weed16": {
+  "PICKER v4": 0.24230509072505035,
+  "GMM + BIC": 0.10732938333124013,
+  "ClustRecNet": 0.07915602503606574,
+  "PICKER v2": 0.11454659464686003,
+  "TabClustPFN": 0.11144835457198098,
+  "alone: SPHERE": 0.11861979872837575,
+  "alone: HDBSCAN": 0.006770469174359135,
+  "alone: SHAPES": 0.04045960908669078,
+  "alone: GRAPH": 0.034960479284645914,
+  "alone: KMEANS": 0.2182862149714848,
+  "alone: WARD": 0.023536614189402224,
+  "alone: SPECTRAL": 0.07465952728155328,
+  "alone: LEIDEN": 0.24855621731568148,
+  "alone: UMAP-HDBSCAN": 0.10042063507545722,
+  "alone: UMAP-GMM": 0.22028682012951017,
+  "perfect pick": 0.24927524504690712,
+  "group": "real",
+  "n": 18844,
+  "true groups": 16,
+  "picks": [
+   "UMAP-HDBSCAN",
+   "LEIDEN",
+   "UMAP-GMM"
+  ],
+  "picks v2": [
+   "SPHERE",
+   "SPHERE",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "spectral_clustering",
+   "spectral_clustering"
+  ]
+ },
+ "cnmc_leukemia": {
+  "PICKER v4": 0.03341059426501663,
+  "GMM + BIC": 0.0008072003220268593,
+  "ClustRecNet": -0.0047261701042957075,
+  "PICKER v2": -0.0007143678372316361,
+  "TabClustPFN": -0.016662068605704454,
+  "alone: SPHERE": 0.014225366258234723,
+  "alone: HDBSCAN": 0.0,
+  "alone: SHAPES": -0.017050986393953298,
+  "alone: GRAPH": 0.0,
+  "alone: KMEANS": 0.018810850329313115,
+  "alone: WARD": -0.0001280265160351872,
+  "alone: SPECTRAL": 0.06364629514269388,
+  "alone: LEIDEN": 0.03341059426501663,
+  "alone: UMAP-HDBSCAN": 0.012002716646696901,
+  "alone: UMAP-GMM": 0.023921878387735813,
+  "perfect pick": 0.06364629514269388,
+  "group": "real",
+  "n": 10207,
+  "true groups": 2,
+  "picks": [
+   "LEIDEN",
+   "LEIDEN",
+   "LEIDEN"
+  ],
+  "picks v2": [
+   "SPHERE",
+   "GMM",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "spectral_clustering",
+   "spectral_clustering"
+  ]
+ },
+ "synth9000": {
+  "PICKER v4": 1.0,
+  "GMM + BIC": 0.03136256227215875,
+  "ClustRecNet": 0.3501701059550936,
+  "PICKER v2": 1.0,
+  "TabClustPFN": 0.02073428012576248,
+  "alone: SPHERE": 0.00258187963702432,
+  "alone: HDBSCAN": -0.0302438191324557,
+  "alone: SHAPES": 1.0,
+  "alone: GRAPH": 0.005666332277041902,
+  "alone: KMEANS": 0.015469382781080405,
+  "alone: WARD": 0.34805099706003406,
+  "alone: SPECTRAL": 0.00947445965996002,
+  "alone: LEIDEN": 0.0037224718008506048,
+  "alone: UMAP-HDBSCAN": 0.33896916644475333,
+  "alone: UMAP-GMM": 0.009677485012574668,
+  "perfect pick": 1.0,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 2,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9001": {
+  "PICKER v4": 0.9787041371639401,
+  "GMM + BIC": 0.11797971203926434,
+  "ClustRecNet": 0.11338596416170353,
+  "PICKER v2": 0.9787041371639401,
+  "TabClustPFN": 0.09140797880111685,
+  "alone: SPHERE": 0.04057529248861638,
+  "alone: HDBSCAN": 0.8425460046807568,
+  "alone: SHAPES": 0.9787041371639401,
+  "alone: GRAPH": 0.05020407817856854,
+  "alone: KMEANS": 0.15003653365209044,
+  "alone: WARD": 0.18640706936182813,
+  "alone: SPECTRAL": 0.040226396465113314,
+  "alone: LEIDEN": 0.06179000680673461,
+  "alone: UMAP-HDBSCAN": 0.03322880388564961,
+  "alone: UMAP-GMM": 0.06942945548277475,
+  "perfect pick": 0.9787041371639401,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 2,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "kmedians",
+   "gaussian"
+  ]
+ },
+ "synth9002": {
+  "PICKER v4": 0.7567012880763243,
+  "GMM + BIC": 0.5668357403407348,
+  "ClustRecNet": 0.5597315855205448,
+  "PICKER v2": 0.7567012880763243,
+  "TabClustPFN": 0.4114500048772565,
+  "alone: SPHERE": 0.3109281626600218,
+  "alone: HDBSCAN": 0.11045939842132567,
+  "alone: SHAPES": 0.7567012880763243,
+  "alone: GRAPH": 0.2284335901853837,
+  "alone: KMEANS": 0.5619438865730219,
+  "alone: WARD": 0.16061778781220995,
+  "alone: SPECTRAL": 0.1849809127712442,
+  "alone: LEIDEN": 0.26546024981724886,
+  "alone: UMAP-HDBSCAN": 0.22898035937738404,
+  "alone: UMAP-GMM": 0.3283368472782484,
+  "perfect pick": 0.7567012880763243,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 4,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9003": {
+  "PICKER v4": 0.7710454255432418,
+  "GMM + BIC": 0.2990692284748709,
+  "ClustRecNet": 0.5282325436442272,
+  "PICKER v2": 0.7710454255432418,
+  "TabClustPFN": 0.4402226954632196,
+  "alone: SPHERE": 0.3477662883924526,
+  "alone: HDBSCAN": 0.1604205729200094,
+  "alone: SHAPES": 0.7710454255432418,
+  "alone: GRAPH": 0.3164300119073706,
+  "alone: KMEANS": 0.3029550323019562,
+  "alone: WARD": 0.22166788355629705,
+  "alone: SPECTRAL": 0.17787145176506647,
+  "alone: LEIDEN": 0.31937529363641376,
+  "alone: UMAP-HDBSCAN": 0.27196237989546024,
+  "alone: UMAP-GMM": 0.31368676954329594,
+  "perfect pick": 0.7710454255432418,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 4,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "spectral_clustering"
+  ]
+ },
+ "synth9004": {
+  "PICKER v4": 0.8754595435160907,
+  "GMM + BIC": 0.26125403301279265,
+  "ClustRecNet": 0.35964342744680117,
+  "PICKER v2": 0.8754595435160907,
+  "TabClustPFN": 0.25941791889308913,
+  "alone: SPHERE": 0.24609912987610202,
+  "alone: HDBSCAN": 0.6260504152270339,
+  "alone: SHAPES": 0.8754595435160907,
+  "alone: GRAPH": 0.18387953289496584,
+  "alone: KMEANS": 0.19681083305561983,
+  "alone: WARD": 0.1952074455373983,
+  "alone: SPECTRAL": 0.20516603028628377,
+  "alone: LEIDEN": 0.21009903528509255,
+  "alone: UMAP-HDBSCAN": 0.14544472114469084,
+  "alone: UMAP-GMM": 0.30160687673701775,
+  "perfect pick": 0.8754595435160907,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 3,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "hdbscan",
+   "kmedians",
+   "gaussian"
+  ]
+ },
+ "synth9005": {
+  "PICKER v4": 1.0,
+  "GMM + BIC": 1.0,
+  "ClustRecNet": 1.0,
+  "PICKER v2": 1.0,
+  "TabClustPFN": 1.0,
+  "alone: SPHERE": 0.09122016225054597,
+  "alone: HDBSCAN": 1.0,
+  "alone: SHAPES": 1.0,
+  "alone: GRAPH": 0.09356754255547654,
+  "alone: KMEANS": 1.0,
+  "alone: WARD": 1.0,
+  "alone: SPECTRAL": 0.11730360519399226,
+  "alone: LEIDEN": 0.08311121657589135,
+  "alone: UMAP-HDBSCAN": 0.39146204651646327,
+  "alone: UMAP-GMM": 0.08324655920872172,
+  "perfect pick": 1.0,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 2,
+  "picks": [
+   "KMEANS",
+   "SHAPES",
+   "GMM"
+  ],
+  "picks v2": [
+   "HDBSCAN",
+   "SHAPES",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9006": {
+  "PICKER v4": 0.9931078005740357,
+  "GMM + BIC": 0.3725314783912206,
+  "ClustRecNet": 0.5703914364675854,
+  "PICKER v2": 0.9931078005740357,
+  "TabClustPFN": 0.20441217401307762,
+  "alone: SPHERE": 0.4249399548472152,
+  "alone: HDBSCAN": 0.9920375150529761,
+  "alone: SHAPES": 0.9931078005740357,
+  "alone: GRAPH": 0.9855957893351297,
+  "alone: KMEANS": 0.6975888838598178,
+  "alone: WARD": 0.7170184357278709,
+  "alone: SPECTRAL": 0.6019299261103996,
+  "alone: LEIDEN": 0.9677418625337258,
+  "alone: UMAP-HDBSCAN": 0.9946892394007557,
+  "alone: UMAP-GMM": 0.3830175691818743,
+  "perfect pick": 0.9946892394007557,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 31,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9007": {
+  "PICKER v4": 0.9912516515305594,
+  "GMM + BIC": 0.9912623052728943,
+  "ClustRecNet": 1.0,
+  "PICKER v2": 1.0,
+  "TabClustPFN": 0.9207800800428486,
+  "alone: SPHERE": 1.0,
+  "alone: HDBSCAN": 0.9912516515305594,
+  "alone: SHAPES": 1.0,
+  "alone: GRAPH": 0.986877477295839,
+  "alone: KMEANS": 1.0,
+  "alone: WARD": 1.0,
+  "alone: SPECTRAL": 0.986877477295839,
+  "alone: LEIDEN": 0.9294880391127526,
+  "alone: UMAP-HDBSCAN": 0.9956258257652797,
+  "alone: UMAP-GMM": 0.7469153291649221,
+  "perfect pick": 1.0,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 7,
+  "picks": [
+   "SPHERE",
+   "HDBSCAN",
+   "HDBSCAN"
+  ],
+  "picks v2": [
+   "SPHERE",
+   "SPHERE",
+   "SPHERE"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "spectral_clustering",
+   "spectral_clustering"
+  ]
+ },
+ "synth9008": {
+  "PICKER v4": 0.966937381876912,
+  "GMM + BIC": 0.45350476280363833,
+  "ClustRecNet": 0.547365394750887,
+  "PICKER v2": 1.0,
+  "TabClustPFN": 0.4619641961159746,
+  "alone: SPHERE": 0.7179226420711441,
+  "alone: HDBSCAN": 0.8447921082074302,
+  "alone: SHAPES": 1.0,
+  "alone: GRAPH": 0.3815148211520498,
+  "alone: KMEANS": 0.5341776090633146,
+  "alone: WARD": 0.5559699442167005,
+  "alone: SPECTRAL": 0.34459763630311085,
+  "alone: LEIDEN": 0.4497175897374192,
+  "alone: UMAP-HDBSCAN": 0.6352651135431994,
+  "alone: UMAP-GMM": 0.6075184382403661,
+  "perfect pick": 1.0,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 5,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "HDBSCAN"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9009": {
+  "PICKER v4": 1.0,
+  "GMM + BIC": 0.07325554570740568,
+  "ClustRecNet": 0.0537848251930449,
+  "PICKER v2": 1.0,
+  "TabClustPFN": 0.042846477111303787,
+  "alone: SPHERE": 0.025629136435019618,
+  "alone: HDBSCAN": 0.9277467603377428,
+  "alone: SHAPES": 1.0,
+  "alone: GRAPH": 0.0281851936659112,
+  "alone: KMEANS": 0.024386756916922516,
+  "alone: WARD": 0.028600899184091515,
+  "alone: SPECTRAL": 0.0271298327084723,
+  "alone: LEIDEN": 0.033852154008709265,
+  "alone: UMAP-HDBSCAN": 0.026528587361984154,
+  "alone: UMAP-GMM": 0.03506008650718931,
+  "perfect pick": 1.0,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 2,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "gaussian",
+   "spectral_clustering"
+  ]
+ },
+ "synth9010": {
+  "PICKER v4": 0.9657199073120625,
+  "GMM + BIC": 0.8283999468335003,
+  "ClustRecNet": 0.9587316368497878,
+  "PICKER v2": 0.9657199073120625,
+  "TabClustPFN": 0.6856528858369496,
+  "alone: SPHERE": 0.6699353406177101,
+  "alone: HDBSCAN": 0.9784576851140457,
+  "alone: SHAPES": 0.9657199073120625,
+  "alone: GRAPH": 0.8395370785288989,
+  "alone: KMEANS": 0.9330567417781616,
+  "alone: WARD": 0.9461492849994356,
+  "alone: SPECTRAL": 0.8635850156861488,
+  "alone: LEIDEN": 0.9033566250216523,
+  "alone: UMAP-HDBSCAN": 0.9349237296321217,
+  "alone: UMAP-GMM": 0.7896471287657327,
+  "perfect pick": 0.9785855765806292,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 15,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9011": {
+  "PICKER v4": 0.9259486955074129,
+  "GMM + BIC": 0.14566346432008379,
+  "ClustRecNet": 0.8392559621401882,
+  "PICKER v2": 0.9259486955074129,
+  "TabClustPFN": 0.7780728991978894,
+  "alone: SPHERE": 0.097501758955864,
+  "alone: HDBSCAN": 0.8100629157046342,
+  "alone: SHAPES": 0.9259486955074129,
+  "alone: GRAPH": 0.06788999516424125,
+  "alone: KMEANS": 0.8209513201079321,
+  "alone: WARD": 0.902672975057306,
+  "alone: SPECTRAL": 0.05802986210459494,
+  "alone: LEIDEN": 0.08448338502641667,
+  "alone: UMAP-HDBSCAN": 0.0874150921026308,
+  "alone: UMAP-GMM": 0.11818182846093739,
+  "perfect pick": 0.9259486955074129,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 2,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9012": {
+  "PICKER v4": 0.9846966003890641,
+  "GMM + BIC": 0.562568560584365,
+  "ClustRecNet": 0.7153845875986725,
+  "PICKER v2": 0.9846966003890641,
+  "TabClustPFN": 0.40556471719568304,
+  "alone: SPHERE": 0.575890764094058,
+  "alone: HDBSCAN": 0.9677134978998798,
+  "alone: SHAPES": 0.9846966003890641,
+  "alone: GRAPH": 0.9220993713545926,
+  "alone: KMEANS": 0.9217317025793307,
+  "alone: WARD": 0.9242923935507292,
+  "alone: SPECTRAL": 0.9204326485124262,
+  "alone: LEIDEN": 0.9429469548988797,
+  "alone: UMAP-HDBSCAN": 0.9078437093850403,
+  "alone: UMAP-GMM": 0.5651317663154195,
+  "perfect pick": 0.9846966003890641,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 24,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "kmedians",
+   "gaussian"
+  ]
+ },
+ "synth9013": {
+  "PICKER v4": 0.9882417018209164,
+  "GMM + BIC": 0.7804867241543096,
+  "ClustRecNet": 0.9647251054627491,
+  "PICKER v2": 1.0,
+  "TabClustPFN": 0.9400610700164096,
+  "alone: SPHERE": 0.6883177933371792,
+  "alone: HDBSCAN": 1.0,
+  "alone: SHAPES": 1.0,
+  "alone: GRAPH": 0.3078826790886189,
+  "alone: KMEANS": 0.9647251054627491,
+  "alone: WARD": 0.9647251054627491,
+  "alone: SPECTRAL": 0.4067447232526787,
+  "alone: LEIDEN": 0.41072163319127397,
+  "alone: UMAP-HDBSCAN": 0.2746310520305883,
+  "alone: UMAP-GMM": 0.6124307422065375,
+  "perfect pick": 1.0,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 7,
+  "picks": [
+   "KMEANS",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9014": {
+  "PICKER v4": 0.9810740351126812,
+  "GMM + BIC": 0.9595523585290943,
+  "ClustRecNet": 0.9767969762149784,
+  "PICKER v2": 0.9810740351126812,
+  "TabClustPFN": 0.6543261277403642,
+  "alone: SPHERE": 0.6202996143445895,
+  "alone: HDBSCAN": 0.9561545784428324,
+  "alone: SHAPES": 0.9810740351126812,
+  "alone: GRAPH": 0.633771795598717,
+  "alone: KMEANS": 0.9421511473157169,
+  "alone: WARD": 0.8648918703800191,
+  "alone: SPECTRAL": 0.7359001436720508,
+  "alone: LEIDEN": 0.6909459267566763,
+  "alone: UMAP-HDBSCAN": 0.7567719133923746,
+  "alone: UMAP-GMM": 0.8138562546867396,
+  "perfect pick": 0.9820947610829274,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 10,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "kmedians",
+   "gaussian",
+   "kmedians"
+  ]
+ },
+ "synth9015": {
+  "PICKER v4": 0.6227463494061228,
+  "GMM + BIC": 0.5186606776800265,
+  "ClustRecNet": 0.6066574352473361,
+  "PICKER v2": 0.6227463494061228,
+  "TabClustPFN": 0.1962242120746259,
+  "alone: SPHERE": 0.1728815517471877,
+  "alone: HDBSCAN": 0.1844760327974433,
+  "alone: SHAPES": 0.6227463494061228,
+  "alone: GRAPH": 0.1884622047432626,
+  "alone: KMEANS": 0.6129814695374783,
+  "alone: WARD": 0.43080531546346656,
+  "alone: SPECTRAL": 0.18258461155351638,
+  "alone: LEIDEN": 0.22896580159599944,
+  "alone: UMAP-HDBSCAN": 0.14317254841660337,
+  "alone: UMAP-GMM": 0.28123577227126195,
+  "perfect pick": 0.6318548346616129,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 4,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9016": {
+  "PICKER v4": 0.9221254471571454,
+  "GMM + BIC": 0.9215431430995477,
+  "ClustRecNet": 0.5801818378611695,
+  "PICKER v2": 0.9221254471571454,
+  "TabClustPFN": 0.7504106056409444,
+  "alone: SPHERE": 0.7292192939340257,
+  "alone: HDBSCAN": 0.8668510940839478,
+  "alone: SHAPES": 0.9221254471571454,
+  "alone: GRAPH": 0.5014148847391615,
+  "alone: KMEANS": 0.8490734910321268,
+  "alone: WARD": 0.840990765331085,
+  "alone: SPECTRAL": 0.4090708754373695,
+  "alone: LEIDEN": 0.5479320956535781,
+  "alone: UMAP-HDBSCAN": 0.6470129201430647,
+  "alone: UMAP-GMM": 0.6692292384559076,
+  "perfect pick": 0.9245989184341489,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 9,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9017": {
+  "PICKER v4": 0.999623193137669,
+  "GMM + BIC": 1.0,
+  "ClustRecNet": 0.999623193137669,
+  "PICKER v2": 0.999623193137669,
+  "TabClustPFN": 0.9791939565586355,
+  "alone: SPHERE": 0.982877355184915,
+  "alone: HDBSCAN": 1.0,
+  "alone: SHAPES": 0.999623193137669,
+  "alone: GRAPH": 1.0,
+  "alone: KMEANS": 0.9992457411755927,
+  "alone: WARD": 1.0,
+  "alone: SPECTRAL": 1.0,
+  "alone: LEIDEN": 0.6531698198453437,
+  "alone: UMAP-HDBSCAN": 1.0,
+  "alone: UMAP-GMM": 0.5086774587710677,
+  "perfect pick": 1.0,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 5,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "WARD"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "spectral_clustering",
+   "gaussian"
+  ]
+ },
+ "synth9018": {
+  "PICKER v4": 0.8271558608834183,
+  "GMM + BIC": 0.5334020481686832,
+  "ClustRecNet": 0.5304047239336289,
+  "PICKER v2": 0.8328967537946587,
+  "TabClustPFN": 0.4432857513966457,
+  "alone: SPHERE": 0.37275911268123024,
+  "alone: HDBSCAN": 0.4839352784478373,
+  "alone: SHAPES": 0.8328967537946587,
+  "alone: GRAPH": 0.2750803484445103,
+  "alone: KMEANS": 0.48813068070506277,
+  "alone: WARD": 0.6349871187976663,
+  "alone: SPECTRAL": 0.2502941070201368,
+  "alone: LEIDEN": 0.30965008522933074,
+  "alone: UMAP-HDBSCAN": 0.38098390007498645,
+  "alone: UMAP-GMM": 0.4022952350062587,
+  "perfect pick": 0.8328967537946587,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 4,
+  "picks": [
+   "WARD",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9019": {
+  "PICKER v4": 0.7827746999434618,
+  "GMM + BIC": 0.5093519124113287,
+  "ClustRecNet": 0.5093519124113287,
+  "PICKER v2": 0.7827746999434618,
+  "TabClustPFN": 0.5088475211730744,
+  "alone: SPHERE": 0.46414885976358117,
+  "alone: HDBSCAN": 0.5989828285242748,
+  "alone: SHAPES": 0.7827746999434618,
+  "alone: GRAPH": 0.5371392455142381,
+  "alone: KMEANS": 0.5000391004487829,
+  "alone: WARD": 0.5101031693348885,
+  "alone: SPECTRAL": 0.3410067816221889,
+  "alone: LEIDEN": 0.35383868323510903,
+  "alone: UMAP-HDBSCAN": 0.7033462313653076,
+  "alone: UMAP-GMM": 0.3381875231368659,
+  "perfect pick": 0.7827746999434618,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 4,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9020": {
+  "PICKER v4": 0.8548917327904212,
+  "GMM + BIC": 0.36696432578057037,
+  "ClustRecNet": 0.244063476645219,
+  "PICKER v2": 0.8072463303455536,
+  "TabClustPFN": 0.3348951789264263,
+  "alone: SPHERE": 0.38383147119980093,
+  "alone: HDBSCAN": 0.20577887974560047,
+  "alone: SHAPES": 0.8548917327904212,
+  "alone: GRAPH": 0.7246139311500185,
+  "alone: KMEANS": 0.5541898175359037,
+  "alone: WARD": 0.6103208995669679,
+  "alone: SPECTRAL": 0.45188313939657765,
+  "alone: LEIDEN": 0.6281874728452249,
+  "alone: UMAP-HDBSCAN": 0.8176727313917214,
+  "alone: UMAP-GMM": 0.4201200309075772,
+  "perfect pick": 0.8548917327904212,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 31,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "GRAPH",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9021": {
+  "PICKER v4": 0.9980786706635749,
+  "GMM + BIC": 0.9988257557621986,
+  "ClustRecNet": 0.99810307219671,
+  "PICKER v2": 0.9987967906200312,
+  "TabClustPFN": 0.9659000471451374,
+  "alone: SPHERE": 0.7437573728478212,
+  "alone: HDBSCAN": 0.998583704671287,
+  "alone: SHAPES": 0.9987967906200312,
+  "alone: GRAPH": 0.4386229856242467,
+  "alone: KMEANS": 0.9969039774002008,
+  "alone: WARD": 0.998583704671287,
+  "alone: SPECTRAL": 0.35615970843982653,
+  "alone: LEIDEN": 0.4920597987068703,
+  "alone: UMAP-HDBSCAN": 0.8930194221629416,
+  "alone: UMAP-GMM": 0.5869542166188887,
+  "perfect pick": 0.9988257557621986,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 5,
+  "picks": [
+   "HDBSCAN",
+   "SHAPES",
+   "KMEANS"
+  ],
+  "picks v2": [
+   "HDBSCAN",
+   "SHAPES",
+   "HDBSCAN"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "kmedians",
+   "hdbscan",
+   "gaussian"
+  ]
+ },
+ "synth9022": {
+  "PICKER v4": 0.6522448692278906,
+  "GMM + BIC": 0.17439301648453345,
+  "ClustRecNet": 0.041024306089066716,
+  "PICKER v2": 0.6522448692278906,
+  "TabClustPFN": 0.2084332115167977,
+  "alone: SPHERE": 0.24980820094733305,
+  "alone: HDBSCAN": 0.21806196993491644,
+  "alone: SHAPES": 0.6522448692278906,
+  "alone: GRAPH": 0.416699108424372,
+  "alone: KMEANS": 0.041679721983557856,
+  "alone: WARD": 0.1324382183031361,
+  "alone: SPECTRAL": 0.4156441069011167,
+  "alone: LEIDEN": 0.38816942999721044,
+  "alone: UMAP-HDBSCAN": 0.5563691009134016,
+  "alone: UMAP-GMM": 0.269976343638573,
+  "perfect pick": 0.6522448692278906,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 45,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9023": {
+  "PICKER v4": 0.5734572205514986,
+  "GMM + BIC": 0.1542437180300618,
+  "ClustRecNet": 0.14036351675423883,
+  "PICKER v2": 0.5734572205514986,
+  "TabClustPFN": 0.405649738266536,
+  "alone: SPHERE": 0.38406452199978564,
+  "alone: HDBSCAN": 0.1132537659685637,
+  "alone: SHAPES": 0.5734572205514986,
+  "alone: GRAPH": 0.2602813612668415,
+  "alone: KMEANS": 0.16121590521729454,
+  "alone: WARD": 0.13026182171389367,
+  "alone: SPECTRAL": 0.26373011303198063,
+  "alone: LEIDEN": 0.2957359493466936,
+  "alone: UMAP-HDBSCAN": 0.2264317906357963,
+  "alone: UMAP-GMM": 0.3721966738114099,
+  "perfect pick": 0.5734572205514986,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 4,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "spectral_clustering",
+   "dbscan",
+   "gaussian"
+  ]
+ },
+ "synth9024": {
+  "PICKER v4": 0.7717931239181516,
+  "GMM + BIC": 0.7717931239181516,
+  "ClustRecNet": 0.4361726360829381,
+  "PICKER v2": 0.7717931239181516,
+  "TabClustPFN": 0.5611486900243673,
+  "alone: SPHERE": 0.29997645747567353,
+  "alone: HDBSCAN": 0.4818297602881949,
+  "alone: SHAPES": 0.7315786698845352,
+  "alone: GRAPH": 0.3146828450312004,
+  "alone: KMEANS": 0.38967537797644153,
+  "alone: WARD": 0.39182947627867537,
+  "alone: SPECTRAL": 0.42149170149842535,
+  "alone: LEIDEN": 0.28133306084509024,
+  "alone: UMAP-HDBSCAN": 0.47592643408922414,
+  "alone: UMAP-GMM": 0.27751466796430235,
+  "perfect pick": 0.7717931239181516,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 6,
+  "picks": [
+   "GMM",
+   "GMM",
+   "GMM"
+  ],
+  "picks v2": [
+   "GMM",
+   "GMM",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9026": {
+  "PICKER v4": 0.9648352128491539,
+  "GMM + BIC": 0.3829791258728273,
+  "ClustRecNet": 0.9151660022132336,
+  "PICKER v2": 0.9648352128491539,
+  "TabClustPFN": 0.3279836955828523,
+  "alone: SPHERE": 0.18191956893461106,
+  "alone: HDBSCAN": 0.7167629090357986,
+  "alone: SHAPES": 0.9648352128491539,
+  "alone: GRAPH": 0.12302808646067875,
+  "alone: KMEANS": 0.6614519521212259,
+  "alone: WARD": 0.9015975708477725,
+  "alone: SPECTRAL": 0.11410147765762134,
+  "alone: LEIDEN": 0.14673901803993383,
+  "alone: UMAP-HDBSCAN": 0.19551907042960967,
+  "alone: UMAP-GMM": 0.20395040019978583,
+  "perfect pick": 0.9648352128491539,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 2,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9027": {
+  "PICKER v4": 0.9851237913258776,
+  "GMM + BIC": 0.9451779431500208,
+  "ClustRecNet": 0.9294981812175153,
+  "PICKER v2": 0.9905409813692283,
+  "TabClustPFN": 0.8450759972349126,
+  "alone: SPHERE": 0.8442279854021714,
+  "alone: HDBSCAN": 0.993509468292661,
+  "alone: SHAPES": 0.9851237913258776,
+  "alone: GRAPH": 0.6433435361134258,
+  "alone: KMEANS": 0.889720835119927,
+  "alone: WARD": 0.8646439400848805,
+  "alone: SPECTRAL": 0.6875933218906427,
+  "alone: LEIDEN": 0.7032237106298352,
+  "alone: UMAP-HDBSCAN": 0.719727387879218,
+  "alone: UMAP-GMM": 0.8782302023816152,
+  "perfect pick": 0.9936414595438615,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 13,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "HDBSCAN",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "kmedians",
+   "ward",
+   "gaussian"
+  ]
+ },
+ "synth9028": {
+  "PICKER v4": 0.9039658873054753,
+  "GMM + BIC": 0.9526227607792892,
+  "ClustRecNet": 0.39675885475386563,
+  "PICKER v2": 0.9262606249401216,
+  "TabClustPFN": 0.7962609374734507,
+  "alone: SPHERE": 0.6725530972614194,
+  "alone: HDBSCAN": 0.9291978318934646,
+  "alone: SHAPES": 0.9396052321282461,
+  "alone: GRAPH": 0.6387777561453899,
+  "alone: KMEANS": 0.7352937319160956,
+  "alone: WARD": 0.4000478510719876,
+  "alone: SPECTRAL": 0.6294492800743363,
+  "alone: LEIDEN": 0.6723013479547911,
+  "alone: UMAP-HDBSCAN": 0.6896276016259925,
+  "alone: UMAP-GMM": 0.7683004697045867,
+  "perfect pick": 0.9659673679674134,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 8,
+  "picks": [
+   "SHAPES",
+   "HDBSCAN",
+   "GMM"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "GMM",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "kmedians"
+  ]
+ },
+ "synth9029": {
+  "PICKER v4": 0.4425381622538969,
+  "GMM + BIC": 0.10378092310444705,
+  "ClustRecNet": 0.10792154456011273,
+  "PICKER v2": 0.4425381622538969,
+  "TabClustPFN": 0.18622461470934049,
+  "alone: SPHERE": 0.22293143603267476,
+  "alone: HDBSCAN": 0.08628922776144449,
+  "alone: SHAPES": 0.4425381622538969,
+  "alone: GRAPH": 0.3285595678931826,
+  "alone: KMEANS": 0.10884493112649618,
+  "alone: WARD": 0.11401476213314399,
+  "alone: SPECTRAL": 0.35569812976202736,
+  "alone: LEIDEN": 0.29885195730269337,
+  "alone: UMAP-HDBSCAN": 0.3696637751345824,
+  "alone: UMAP-GMM": 0.260852590251652,
+  "perfect pick": 0.4425381622538969,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 44,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9030": {
+  "PICKER v4": 1.0,
+  "GMM + BIC": 1.0,
+  "ClustRecNet": 1.0,
+  "PICKER v2": 1.0,
+  "TabClustPFN": 0.9719348676353895,
+  "alone: SPHERE": 0.26473014680298707,
+  "alone: HDBSCAN": 1.0,
+  "alone: SHAPES": 1.0,
+  "alone: GRAPH": 0.12242278737333705,
+  "alone: KMEANS": 1.0,
+  "alone: WARD": 1.0,
+  "alone: SPECTRAL": 0.21522806280263998,
+  "alone: LEIDEN": 0.14377176630834998,
+  "alone: UMAP-HDBSCAN": 0.11766534214448714,
+  "alone: UMAP-GMM": 0.18332339388801963,
+  "perfect pick": 1.0,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 3,
+  "picks": [
+   "WARD",
+   "KMEANS",
+   "KMEANS"
+  ],
+  "picks v2": [
+   "GMM",
+   "GMM",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "kmedians",
+   "kmedians",
+   "kmedians"
+  ]
+ },
+ "synth9031": {
+  "PICKER v4": 0.981758754504146,
+  "GMM + BIC": 0.17054628108282635,
+  "ClustRecNet": 0.6607606742712421,
+  "PICKER v2": 0.981758754504146,
+  "TabClustPFN": 0.8996481990889656,
+  "alone: SPHERE": 0.06664458250159393,
+  "alone: HDBSCAN": 0.6407885335227201,
+  "alone: SHAPES": 0.981758754504146,
+  "alone: GRAPH": 0.0511739765290218,
+  "alone: KMEANS": 0.8129380342489668,
+  "alone: WARD": 0.5407811668852336,
+  "alone: SPECTRAL": 0.04282393498368595,
+  "alone: LEIDEN": 0.06646590225590299,
+  "alone: UMAP-HDBSCAN": 0.05104182891902742,
+  "alone: UMAP-GMM": 0.09078123540665017,
+  "perfect pick": 0.981758754504146,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 2,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9032": {
+  "PICKER v4": 0.9867675458889974,
+  "GMM + BIC": 0.8346233915325844,
+  "ClustRecNet": 0.9446807394787072,
+  "PICKER v2": 0.9779362237835915,
+  "TabClustPFN": 0.9184679365660241,
+  "alone: SPHERE": 0.22369410181315683,
+  "alone: HDBSCAN": 0.48482692776636743,
+  "alone: SHAPES": 0.9779362237835915,
+  "alone: GRAPH": 0.2521720603144289,
+  "alone: KMEANS": 0.9255929851321434,
+  "alone: WARD": 0.9816072602280315,
+  "alone: SPECTRAL": 0.35476627182976256,
+  "alone: LEIDEN": 0.250819760486176,
+  "alone: UMAP-HDBSCAN": 0.7308339996193759,
+  "alone: UMAP-GMM": 0.25797320339858826,
+  "perfect pick": 0.9910893131916149,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 3,
+  "picks": [
+   "SHAPES",
+   "GMM",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9033": {
+  "PICKER v4": 0.9831798128522132,
+  "GMM + BIC": 0.9853380252227645,
+  "ClustRecNet": 0.7036548067540599,
+  "PICKER v2": 0.9839122778561862,
+  "TabClustPFN": 0.7173663183162756,
+  "alone: SPHERE": 0.47936845296905295,
+  "alone: HDBSCAN": 0.9720281423928241,
+  "alone: SHAPES": 0.9795226927766915,
+  "alone: GRAPH": 0.4402523639936506,
+  "alone: KMEANS": 0.9292044404828825,
+  "alone: WARD": 0.8465016981679437,
+  "alone: SPECTRAL": 0.39225377920997495,
+  "alone: LEIDEN": 0.48466011210083165,
+  "alone: UMAP-HDBSCAN": 0.6453529139426811,
+  "alone: UMAP-GMM": 0.572193043882201,
+  "perfect pick": 0.9853380252227645,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 6,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "GMM"
+  ],
+  "picks v2": [
+   "GMM",
+   "SHAPES",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9035": {
+  "PICKER v4": 0.99674468801825,
+  "GMM + BIC": 0.99674468801825,
+  "ClustRecNet": 0.6966405189345296,
+  "PICKER v2": 0.99674468801825,
+  "TabClustPFN": 0.9924157989575876,
+  "alone: SPHERE": 0.4601024605500408,
+  "alone: HDBSCAN": 0.4605126173155685,
+  "alone: SHAPES": 0.99674468801825,
+  "alone: GRAPH": 0.7290622413278797,
+  "alone: KMEANS": 0.725363828312271,
+  "alone: WARD": 0.7492870409439619,
+  "alone: SPECTRAL": 0.8299829061738424,
+  "alone: LEIDEN": 0.6145737530673278,
+  "alone: UMAP-HDBSCAN": 0.99674468801825,
+  "alone: UMAP-GMM": 0.46483853902535416,
+  "perfect pick": 0.99674468801825,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 4,
+  "picks": [
+   "UMAP-HDBSCAN",
+   "UMAP-HDBSCAN",
+   "UMAP-HDBSCAN"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "kmedians",
+   "hdbscan"
+  ]
+ },
+ "synth9037": {
+  "PICKER v4": 0.6922007930901075,
+  "GMM + BIC": 0.6921263450923716,
+  "ClustRecNet": 0.6902136553395142,
+  "PICKER v2": 0.6921263450923716,
+  "TabClustPFN": 0.6910554923789441,
+  "alone: SPHERE": 0.692499215508365,
+  "alone: HDBSCAN": 0.11191236910742748,
+  "alone: SHAPES": 0.7337067639368557,
+  "alone: GRAPH": 0.6916025382588044,
+  "alone: KMEANS": 0.6815517992316695,
+  "alone: WARD": 0.6867536471326733,
+  "alone: SPECTRAL": 0.6921638633415336,
+  "alone: LEIDEN": 0.6616162078537869,
+  "alone: UMAP-HDBSCAN": 0.6927617982687418,
+  "alone: UMAP-GMM": 0.5801313705703495,
+  "perfect pick": 0.7443975373654835,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 8,
+  "picks": [
+   "GRAPH",
+   "GRAPH",
+   "UMAP-HDBSCAN"
+  ],
+  "picks v2": [
+   "GMM",
+   "GMM",
+   "GMM"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "spectral_clustering"
+  ]
+ },
+ "synth9038": {
+  "PICKER v4": 1.0,
+  "GMM + BIC": 0.13066008845927304,
+  "ClustRecNet": 0.11572614698137157,
+  "PICKER v2": 1.0,
+  "TabClustPFN": 0.11570875908886265,
+  "alone: SPHERE": 0.08320376054302649,
+  "alone: HDBSCAN": 1.0,
+  "alone: SHAPES": 1.0,
+  "alone: GRAPH": 0.06558074065668044,
+  "alone: KMEANS": 0.10576898608582443,
+  "alone: WARD": 0.10584335386913285,
+  "alone: SPECTRAL": 0.07203548046939763,
+  "alone: LEIDEN": 0.08778455085045879,
+  "alone: UMAP-HDBSCAN": 0.05921669514988637,
+  "alone: UMAP-GMM": 0.112680287164733,
+  "perfect pick": 1.0,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 2,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "HDBSCAN",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9039": {
+  "PICKER v4": 1.0,
+  "GMM + BIC": 0.10380007358719538,
+  "ClustRecNet": 0.10343520170673808,
+  "PICKER v2": 1.0,
+  "TabClustPFN": 0.08174446537430512,
+  "alone: SPHERE": 0.06074477492109826,
+  "alone: HDBSCAN": 0.9835152377524353,
+  "alone: SHAPES": 1.0,
+  "alone: GRAPH": 0.06080742141928397,
+  "alone: KMEANS": 0.08244415976095316,
+  "alone: WARD": 0.09487491552607896,
+  "alone: SPECTRAL": 0.057781091308100586,
+  "alone: LEIDEN": 0.07549675089924678,
+  "alone: UMAP-HDBSCAN": 0.07073557936052831,
+  "alone: UMAP-GMM": 0.08476364702661032,
+  "perfect pick": 1.0,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 2,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9040": {
+  "PICKER v4": 0.9238536725963419,
+  "GMM + BIC": 0.49022381263927156,
+  "ClustRecNet": 0.7065174644319302,
+  "PICKER v2": 0.9215221773811791,
+  "TabClustPFN": 0.46653469170638817,
+  "alone: SPHERE": 0.45571065950000994,
+  "alone: HDBSCAN": 0.7997056421939522,
+  "alone: SHAPES": 0.931691527798716,
+  "alone: GRAPH": 0.8930759998032941,
+  "alone: KMEANS": 0.8380407594423479,
+  "alone: WARD": 0.8381407594653209,
+  "alone: SPECTRAL": 0.8072888226369717,
+  "alone: LEIDEN": 0.8239358894491069,
+  "alone: UMAP-HDBSCAN": 0.8675320580803129,
+  "alone: UMAP-GMM": 0.4923374859230729,
+  "perfect pick": 0.931691527798716,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 23,
+  "picks": [
+   "SHAPES",
+   "GRAPH",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "GRAPH",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9041": {
+  "PICKER v4": 0.6678771804765159,
+  "GMM + BIC": 0.5433826998111211,
+  "ClustRecNet": 0.5267064793948878,
+  "PICKER v2": 0.6282693028462849,
+  "TabClustPFN": 0.4788710560802585,
+  "alone: SPHERE": 0.30221235466050467,
+  "alone: HDBSCAN": 0.4119736604113484,
+  "alone: SHAPES": 0.6678771804765159,
+  "alone: GRAPH": 0.20263579569613063,
+  "alone: KMEANS": 0.4474476235680307,
+  "alone: WARD": 0.4770818261383171,
+  "alone: SPECTRAL": 0.1833596813927767,
+  "alone: LEIDEN": 0.27719560289452555,
+  "alone: UMAP-HDBSCAN": 0.20386709914099874,
+  "alone: UMAP-GMM": 0.356060831504019,
+  "perfect pick": 0.6678771804765159,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 4,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "HDBSCAN",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "synth9042": {
+  "PICKER v4": 0.8998136054051304,
+  "GMM + BIC": 0.9017586934755322,
+  "ClustRecNet": 0.7870074193052615,
+  "PICKER v2": 0.8998136054051304,
+  "TabClustPFN": 0.73487544883007,
+  "alone: SPHERE": 0.48238737547359106,
+  "alone: HDBSCAN": 0.7480199477934858,
+  "alone: SHAPES": 0.8998136054051304,
+  "alone: GRAPH": 0.3566336297301605,
+  "alone: KMEANS": 0.6324227166709906,
+  "alone: WARD": 0.6743410329464323,
+  "alone: SPECTRAL": 0.31245002848205505,
+  "alone: LEIDEN": 0.416032448498306,
+  "alone: UMAP-HDBSCAN": 0.34344080119257847,
+  "alone: UMAP-GMM": 0.5393753033780789,
+  "perfect pick": 0.935848182442751,
+  "group": "synthetic",
+  "n": 2000,
+  "true groups": 5,
+  "picks": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "picks v2": [
+   "SHAPES",
+   "SHAPES",
+   "SHAPES"
+  ],
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ }
+}

@@ -715,3 +715,14 @@ Leave-family-out CV, 106 held-out whole real sets: v4 (11 options, ~6,900 practi
 embeddings) 0.419 vs GMM 0.347 (+0.072 [+0.044, +0.100]) vs v2 recipe 0.379 (v4 - A +0.040 [+0.022, +0.056]).
 The gain comes from the six new options (Leiden, spectral, k-means, Ward, UMAP+HDBSCAN, UMAP+GMM); more data alone
 +0.009 (n.s.). Learning curve flat after 50% of families. Next: pre-registered test 9 on the frozen test-9 half.
+
+## Dec 22 ~03:30: TEST 9 (pre-registered, fresh data): picker v4 beats GMM clearly, beats v2 and ClustRecNet
+32 fresh real datasets (14 image, 12 text, 6 table; from a random family split made before any download) + 40 shapes.
+H1 v4 vs GMM real 0.300 vs 0.244, +0.056 [+0.019, +0.094] **better** (test 8 was borderline: lower end +0.0003).
+H2 shapes 0.890 vs 0.566 +0.325. H3 vs ClustRecNet 0.141, +0.158 [+0.111, +0.213]. H5 v4 vs v2 0.250, +0.050
+[+0.017, +0.085] **better**. TabClustPFN 0.219 / 0.547 (run afterwards, DEVIATIONS 9). Perfect pick 0.369.
+Caveat: Leiden alone 0.299 on real (ties the picker there) but 0.406 on shapes; in test 8 the best single method was
+GMM. The picker = the best single method on real data without knowing which in advance, and far better on shapes.
+Prep problems (all in DEVIATIONS.md, none touched labels/scores): HF rate limit (429) -> direct file downloads; loader
+bugs rebuilt in place (gas, ccmt, cretan, rvl_cdip, cnmc); bdd100k unobtainable (images missing in repo). Cost: box 1
+$1.31, box 2 $0.43, box 3 $3.93 (download trouble; ran 5.5 h).
