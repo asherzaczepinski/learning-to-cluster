@@ -66,14 +66,19 @@ def image_feats(emb, blobs, idx):
     import torch
     from PIL import Image
 
+    from concurrent.futures import ThreadPoolExecutor
+
     enc, pre = _image_model(emb)
+
+    def one(i):
+        im = Image.open(io.BytesIO(blobs[i])) if isinstance(blobs[i], (bytes, bytearray)) else blobs[i]
+        return pre(im.convert("RGB"))
+
     feats = []
-    with torch.no_grad():
+    # Dec 21: decoding on one core took ~4 min per 20,000 images per model -> 16 threads (same results, same order)
+    with torch.no_grad(), ThreadPoolExecutor(16) as ex:
         for k in range(0, len(idx), 128):   # decode one batch at a time (test 8: all at once ran out of memory)
-            batch = []
-            for i in idx[k:k + 128]:
-                im = Image.open(io.BytesIO(blobs[i])) if isinstance(blobs[i], (bytes, bytearray)) else blobs[i]
-                batch.append(pre(im.convert("RGB")))
+            batch = list(ex.map(one, idx[k:k + 128]))
             f = enc(torch.stack(batch))
             feats.append((f / f.norm(dim=-1, keepdim=True)).cpu().numpy())
     return np.concatenate(feats)
