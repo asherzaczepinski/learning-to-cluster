@@ -29,14 +29,12 @@ fresh synthetic shapes. In three such tests (29, 32 and 40 real datasets) the pi
 BIC on real data twice (ARI $+0.042$, 95\% CI $[+0.0003, +0.088]$; $+0.056$ $[+0.019, +0.094]$) and was level with it
 in the third ($+0.022$ $[-0.004, +0.051]$), and beat it on shapes every time (by $+0.26$ to $+0.33$). It beat two
 published learned pickers, ClustRecNet (by $+0.16$ to $+0.20$) and TabClustPFN, and in the third test it beat choosing
-by silhouette (0.308 vs 0.152), Calinski--Harabasz, Davies--Bouldin and stability; only choosing by agreement between
-methods came close on real data. It did not beat the best single method on real data (Leiden communities, $+0.021$
+by silhouette (0.308 vs 0.152), Calinski--Harabasz, Davies--Bouldin and stability. It did not beat the best single method on real data (Leiden communities, $+0.021$
 $[-0.013, +0.060]$) and only matches the best single method on shapes (an amortized shape clusterer of our own). Its
 value is that no single method is near the top on both: averaged over real data and shapes, the picker scored 0.60 in
 the third test and no single method more than 0.49. An exploratory run of the AutoML system ML2DAC on the third test's samples scored 0.144 on real data. Two later attempts to beat Leiden on
 real data, one punishing costly wrong picks and one an attention model with a ``goes bad'' head per method, failed a
-gate fixed in advance. The seven earlier pre-registered tests of the shape clusterer, including the negative ones,
-are reported in full in the appendices.
+gate fixed in advance. Seven earlier tests of the shape clusterer are in the appendices.
 \end{abstract}
 
 \section{Introduction}
