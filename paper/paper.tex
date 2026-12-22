@@ -10,7 +10,7 @@
 \captionsetup{font=small}
 \emergencystretch=2em
 
-\title{Learning What a Cluster Is:\\Eight Pre-Registered Evaluations of Amortized Clustering\\and of Picking One Method per Dataset}
+\title{Learning What a Cluster Is:\\Nine Pre-Registered Evaluations of Amortized Clustering\\and of Picking One Method per Dataset}
 \author{Asher Zaczepinski\\\small{(affiliation)}}
 \date{December 2026}
 
@@ -21,7 +21,7 @@
 Amortized clusterers, networks trained on synthetic datasets that cluster new data in one forward pass, are usually
 evaluated on benchmarks their authors have already seen. We train transformers that predict same-cluster probabilities
 for every pair of points in 2 to 16 dimensions, add a one-bit definition switch (whether touching regions count as one
-cluster or several), and evaluate them in eight pre-registered tests, each freezing the model, its decoding, untouched
+cluster or several), and evaluate them in nine pre-registered tests, each freezing the model, its decoding, untouched
 test data and the hypotheses before any run. In the first (primary group: 47 real datasets), a 6.5M-parameter model
 beat HDBSCAN (adjusted Rand index 0.416 vs 0.331; difference $+0.084$, 95\% CI $[+0.010, +0.162]$) and Cluster-PFN,
 and tied TabClustPFN and a Gaussian mixture chosen by BIC. In the second (99 new datasets in 66 families), an ensemble
@@ -40,8 +40,12 @@ opposite design, a \emph{hard picker} that runs five methods, reads label-free c
 method's answer, and keeps exactly one answer. On 29 fresh real datasets (image, text and tables, 2 to 20 groups) it
 beat the Gaussian mixture ($0.418$ vs $0.376$; $+0.042$ $[+0.0003, +0.088]$, borderline), on 40 fresh shape datasets
 far more ($+0.270$ $[+0.178, +0.371]$), and it beat ClustRecNet, a published learned algorithm recommender, run by its
-own recipe ($0.418$ vs $0.214$; $+0.203$ $[+0.144, +0.263]$). Choosing a clustering algorithm per dataset is an old
-idea; the contribution is a pre-registered test on data its designers never saw.
+own recipe ($0.418$ vs $0.214$; $+0.203$ $[+0.144, +0.263]$). A ninth test, on 32 further real datasets split off at
+random before any download, evaluated a version with eleven methods and more varied practice: it beat the mixture
+clearly ($0.300$ vs $0.244$; $+0.056$ $[+0.019, +0.094]$), the earlier picker ($+0.050$ $[+0.017, +0.085]$) and ClustRecNet
+($+0.158$ $[+0.111, +0.213]$). A single method (Leiden communities) matched it on that real data but not on shapes.
+Choosing a clustering algorithm per dataset is an old idea; the contribution is two pre-registered tests on data its
+designers never saw.
 \end{abstract}
 
 \section{Introduction}
@@ -59,7 +63,7 @@ at? Clustering papers usually tune on the same public benchmarks they report, an
 design choices made after looking at results can decide the comparison.
 
 We address the first question with a \emph{definition switch}, one input bit that selects between two labelling
-conventions, and the second with eight \emph{pre-registered} evaluations: each time, the model, its decoding, the test
+conventions, and the second with nine \emph{pre-registered} evaluations: each time, the model, its decoding, the test
 datasets and the hypotheses were frozen and committed to a public repository before any model or baseline was run on
 the test data, and every competitor was run on identical subsamples. The second test, on 99 datasets gathered after
 the first, checks whether the first result holds up and whether the improvements we made in between are real. The third
@@ -67,13 +71,13 @@ runs the methods on full datasets of 4{,}000 to 1{,}000{,}000 points instead of 
 on real data only, from four fields none of the methods had been evaluated on. The later tests follow what the
 first four taught: no single method, ours included, wins on every kind of data, so the last tests ask whether a
 system can combine methods per dataset. Blending them (the seventh test) did not beat the Gaussian mixture on real
-data; picking exactly one of them per dataset (the eighth) did.
+data; picking exactly one of them per dataset (the eighth) did, and a larger picker (the ninth) did so clearly.
 
 \paragraph{Contributions.}
 \begin{enumerate}
 \item \textbf{A universal pairwise clusterer with a definition switch} for 2--16 features
 (Section~\ref{sec:method}), trained only on synthetic problems.
-\item \textbf{Eight pre-registered evaluations} against HDBSCAN, a Gaussian mixture with BIC, given-$K$ methods and
+\item \textbf{Nine pre-registered evaluations} against HDBSCAN, a Gaussian mixture with BIC, given-$K$ methods and
 published learned clusterers. In the first (193 datasets, Section~\ref{sec:prereg}) the model significantly beats
 HDBSCAN and Cluster-PFN and ties TabClustPFN; in the second (99 new datasets, Section~\ref{sec:prereg2}) an ensemble
 significantly beats HDBSCAN, the Gaussian mixture and TabClustPFN, but not the first model. We report where each
@@ -86,7 +90,8 @@ on new real data, and the sixth, a replication, finds it significantly worse the
 \item \textbf{A hard picker that beats the Gaussian mixture and a published algorithm recommender on fresh real data}
 (Section~\ref{sec:prereg8}): five methods, label-free clues about the data and each method's answer, one
 gradient-boosted predictor per method, and the single answer predicted best. Blending the same kind of methods per
-pair of points (seventh test) only tied the mixture.
+pair of points (seventh test) only tied the mixture. A version with eleven methods (ninth test) beat the mixture
+clearly and the first picker significantly (Section~\ref{sec:prereg9}).
 \item \textbf{A capability the learned competitors lack}: answering ``there is only one cluster
 (Section~\ref{sec:onecluster}).
 \end{enumerate}
@@ -650,6 +655,57 @@ Picking succeeded where blending (seventh test) and a mixture-first switch (fift
 can only be as good as its best option on each dataset and never produces an answer worse than all of them, whereas
 blending can, and a binary switch between two methods offers too few choices to recover from a poor default.
 
+\section{Ninth pre-registered test: a larger picker}\label{sec:prereg9}
+
+\paragraph{Picker v4.} The same hard pick with more options and more varied practice. Six options were added, with
+settings fixed in advance: $k$-means and Ward linkage (number of groups 2--20 by silhouette), spectral clustering on
+the 15-nearest-neighbour graph (number of groups by the largest eigengap), Leiden communities on the same graph, and
+UMAP (five dimensions) followed by HDBSCAN or by GMM + BIC. Practice data grew to 6{,}908 problems in 2{,}706 families:
+the spent data of tests 4--8 and 27 new datasets, each embedded by three different models (images: CLIP ViT-L/14,
+CLIP ViT-B/32, DINOv2; text: all-mpnet-base-v2, all-MiniLM-L6-v2, e5-base-v2), with all embeddings of one dataset in
+one family. New datasets came from a list of 94 candidates whose families were dealt at random (seed 9) into practice
+and test before anything was downloaded. Under leave-family-out cross-validation on 106 held-out whole real datasets,
+three versions were compared under a rule fixed in advance: the old recipe 0.379, five options with the new data
+0.388, eleven options 0.419 (GMM 0.347); the eleven-option version was adopted (+0.040 [+0.022, +0.056] over the old
+recipe). Performance stopped improving after half of the practice families.
+
+\paragraph{Protocol.} The test half of the random split: 14 image, 12 text and 6 table datasets (2 to 20 groups), with
+reserves in a fixed order, plus 40 fresh shape datasets. Rules as in the eighth test, plus a near-copy check against
+the practice data (a set is dropped if more than 1\% of its points have a practice point at cosine similarity above
+0.99; none was). Deviations, recorded before any model ran: one table matched the training pool and two could not be
+downloaded; one image set was broken at its source; five sets that failed on our side (loader bugs) were fixed and
+rebuilt in place rather than replaced. \textbf{H1}: v4 beats GMM + BIC on real data; \textbf{H2}: on shapes;
+\textbf{H3}: it beats ClustRecNet; H4: not worse than GMM (margin 0.05); H5 (secondary): it beats the eighth test's
+picker.
+
+\begin{table}[htbp]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrl}\toprule
+ & Question & v4 vs other & Difference [95\% CI] & Verdict \\\midrule
+H1 & better than GMM + BIC, real data (32) & 0.300 vs 0.244 & $+0.056$ $[+0.019, +0.094]$ & \textbf{better} \\
+H2 & better than GMM + BIC, fresh shapes (40) & 0.890 vs 0.566 & $+0.325$ $[+0.224, +0.430]$ & \textbf{better} \\
+H3 & better than ClustRecNet, real data & 0.300 vs 0.141 & $+0.158$ $[+0.111, +0.213]$ & \textbf{better} \\
+H4 & not worse than GMM + BIC (margin 0.05) & & $+0.056$ $[+0.019, +0.094]$ & \textbf{not worse} \\
+H5 & better than the eighth test's picker & 0.300 vs 0.250 & $+0.050$ $[+0.017, +0.085]$ & \textbf{better} \\\bottomrule
+\end{tabular}
+\caption{Ninth test. Secondary, mean ARI on real data / shapes: TabClustPFN 0.219 / 0.547 (run after the main
+analysis on the same samples, its code having been left out of the upload); options alone: Leiden 0.299 / 0.406,
+UMAP + GMM 0.277 / 0.394, UMAP + HDBSCAN 0.261 / 0.491, spectral 0.253 / 0.388, $k$-means 0.249 / 0.606, sphere
+mixture 0.246 / 0.403, Ward 0.210 / 0.599, graph communities 0.177 / 0.407, HDBSCAN 0.106 / 0.667, shape transformer
+0.085 / 0.893; perfect pick among the eleven 0.369 / 0.897.}\label{tab:hyp9}
+\end{table}
+
+\paragraph{Results.} All five hypotheses hold (Table~\ref{tab:hyp9}). Unlike the eighth test, the real-data margin
+over the mixture is clear (lower end $+0.019$; the picker stays ahead in 99.8\% of bootstrap resamples; 20 datasets
+won, 8 lost, 4 tied), and v4 improves on the earlier picker on the same fresh data. The largest gains came on
+human-action photographs (0.53 vs 0.26), job advertisements (0.29 vs 0.09), document scans (0.31 vs 0.14) and
+newspaper sections (0.62 vs 0.34); the largest losses on satellite land cover (0.61 vs 0.73), Wi-Fi building
+fingerprints (0.33 vs 0.50) and wind-turbine patches (0.31 vs 0.41). One caveat matters for interpretation: Leiden
+communities alone scored 0.299 on these real datasets, level with the picker, but 0.406 on shapes, and in the eighth
+test the best single option was the mixture. The picker's value is to match the best single method without knowing
+in advance which one it will be, while keeping a large advantage on shapes; it does not beat the best single method
+chosen with hindsight. It recovered 0.056 of the 0.125 gap between the mixture and the perfect pick.
+
 \section{Limitations}
 Synthetic priors encode a definition of ``cluster''; benchmarks disagree on whether overlapping Gaussians are one
 cluster or several, and our results depend on that choice (the switch makes it explicit but does not remove it). The
@@ -665,8 +721,9 @@ to scale, a 400-point sample with nearest-neighbour labelling, only ties HDBSCAN
 clusters, and the grid model built for large data is worse and cannot run on large data with 16 features; that test
 has only 12 families. All inputs have at most 16 features after PCA. Calibration of the learned clusterability test on truly novel
 shapes is not exact and depends on the training recipe. Attention cost grows quadratically with the number of points. The picker's win over the Gaussian mixture on real
-data (eighth test) is borderline (interval from $+0.0003$) and rests on 29 datasets; its worst errors are confident
-wrong picks, and per-dataset algorithm selection itself is not new \cite{desouto2008,ml2dac2023,clustrecnet2025}.
+data was borderline in the eighth test (interval from $+0.0003$) and clear in the ninth (from $+0.019$), each on about
+30 datasets; in the ninth a single method chosen with hindsight (Leiden) matched it on real data; its worst errors are
+confident wrong picks, and per-dataset algorithm selection itself is not new \cite{desouto2008,ml2dac2023,clustrecnet2025}.
 
 \section{Conclusion}
 Transformers trained only on synthetic problems, told which of two definitions of a cluster to use, beat HDBSCAN on
@@ -683,7 +740,8 @@ the better default. The models can also report that data contain a single cluste
 competitors cannot. The one design that finally beat the mixture on fresh real data did not replace it but kept it as
 one option: a picker that runs five methods, reads label-free clues about the data and each method's answer, and keeps
 a single answer beat the mixture on 29 new real datasets (narrowly) and on shapes (by a wide margin), and beat a
-published algorithm recommender by a large margin. Pre-registration made each of these conclusions, including the
+published algorithm recommender by a large margin; a larger version with eleven methods then beat the mixture clearly
+on 32 further real datasets and beat the first picker. Pre-registration made each of these conclusions, including the
 unfavourable ones, possible to state with confidence.
 
 \paragraph{Code and data.} All code, trained models, the pre-registration commits and result tables:
