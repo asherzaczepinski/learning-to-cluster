@@ -1,0 +1,586 @@
+== hipparcos_spectral_class (table, family hipparcos_esa, route table)
+  downloading https://huggingface.co/datasets/juliensimon/hipparcos-catalog/resolve/cfb4c113d3fe2bfd3c38dc9b30ff370b272c31ca/data/hipparcos.parquet
+  hipparcos_spectral_class: (118218, 8) from 1 parquet files
+  labels kept: 110168 of 112823 rows, 6 groups [('K', 30791), ('F', 25036), ('G', 22168), ('A', 18182), ('B', 9546), ('M', 4445)]
+  hipparcos_spectral_class: (110168, 7), label 'cls', 0 exact duplicate rows removed, groups ['A', 'B', 'F', 'G', 'K', 'M']
+  leak check hipparcos_spectral_class: 0 hits
+OK hipparcos_spectral_class: 20000 points, 7 features, 6 groups (table)
+== mhealth_activity (table, family mhealth, route table)
+  downloading https://archive.ics.uci.edu/static/public/319/mhealth+dataset.zip
+  mhealth_activity: (200000, 23), label 'activity', 0 exact duplicate rows removed, groups ['1', '10', '11', '12', '2', '3', '4', '5', '6', '7', '8', '9']
+  leak check mhealth_activity: 0 hits
+OK mhealth_activity: 20000 points, 16 features, 12 groups (table)
+== harth_activity (table, family ntnu_harth, route table)
+  downloading https://archive.ics.uci.edu/static/public/779/harth.zip
+  harth: 6461328 rows; label counts {7: 2902703, 1: 1197155, 6: 743480, 8: 428898, 13: 393963, 2: 291356, 3: 254839, 4: 76217, 5: 67253, 14: 55814, 130: 41785, 140: 7865}
+  labels kept: 6461328 of 6461328 rows, 12 groups [('7', 2902703), ('1', 1197155), ('6', 743480), ('8', 428898), ('13', 393963), ('2', 291356), ('3', 254839), ('4', 76217), ('5', 67253), ('14', 55814), ('130', 41785), ('140', 7865)]
+  harth_activity: (200000, 6), label 'label', 242 exact duplicate rows removed, groups ['1', '13', '130', '14', '140', '2', '3', '4', '5', '6', '7', '8']
+  leak check harth_activity: 0 hits
+OK harth_activity: 20000 points, 6 features, 12 groups (table)
+== pucrio_postures (table, family puc_rio_wearable, route table)
+  downloading https://archive.ics.uci.edu/static/public/250/wearable+computing+classification+of+body+postures+and+movements+puc+rio.zip
+FAILED pucrio_postures: RuntimeError("pucrio_postures: unobtainable: the UCI zip holds only ['example-data.dat'] (example rows)")
+Traceback (most recent call last):
+  File "/root/ltc/final10/prep10.py", line 840, in main
+    m = build(c)
+        ^^^^^^^^
+  File "/root/ltc/final10/prep10.py", line 792, in build
+    m = TABLES[c["name"]]()
+        ^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final10/prep10.py", line 616, in pucrio_postures
+    raise RuntimeError(f"pucrio_postures: unobtainable: the UCI zip holds only {z.namelist()} (example rows)")
+RuntimeError: pucrio_postures: unobtainable: the UCI zip holds only ['example-data.dat'] (example rows)
+== tiselac_landcover (table, family tiselac, route table)
+  downloading https://huggingface.co/datasets/monster-monash/Tiselac/resolve/9f65ba4302c0f763a88da3ed1af533f699f2fc94/Tiselac_X.npy
+  downloading https://huggingface.co/datasets/monster-monash/Tiselac/resolve/9f65ba4302c0f763a88da3ed1af533f699f2fc94/Tiselac_y.npy
+  labels kept: 99687 of 99687 rows, 9 groups [('0', 20000), ('2', 20000), ('3', 19398), ('4', 15530), ('6', 9187), ('5', 6817), ('1', 3883), ('8', 3118), ('7', 1754)]
+  tiselac_landcover: (99687, 230), label 'landcover', 494 exact duplicate rows removed, groups ['0', '1', '2', '3', '4', '5', '6', '7', '8']
+  leak check tiselac_landcover: 0 hits
+OK tiselac_landcover: 20000 points, 16 features, 9 groups (table)
+== selfback_activity (table, family rgu_selfback, route table)
+  downloading https://archive.ics.uci.edu/static/public/521/selfback.zip
+  selfback: 297 files
+  labels kept: 4616613 of 4616613 rows, 9 groups [('jogging', 750839), ('standing', 575106), ('walkslow', 570130), ('lying', 565879), ('walkfast', 564997), ('walkmod', 558576), ('sitting', 556134), ('upstairs', 247619), ('downstairs', 227333)]
+  selfback_activity: (200000, 6), label 'activity', 31696 exact duplicate rows removed, groups ['downstairs', 'jogging', 'lying', 'sitting', 'standing', 'upstairs', 'walkfast', 'walkmod', 'walkslow']
+  leak check selfback_activity: 0 hits
+OK selfback_activity: 20000 points, 6 features, 9 groups (table)
+== botswana_hyperspectral (table, family eo1_hyperion_botswana, route table)
+  downloading https://huggingface.co/datasets/danaroth/botswana/resolve/eef966899e92da5eef2302282dcefd195ee4055d/Botswana.mat
+  downloading https://huggingface.co/datasets/danaroth/botswana/resolve/eef966899e92da5eef2302282dcefd195ee4055d/Botswana_gt.mat
+  labels kept: 3248 of 3248 rows, 14 groups [('9', 314), ('11', 305), ('1', 270), ('5', 269), ('6', 269), ('13', 268), ('7', 259), ('3', 251), ('10', 248), ('4', 215), ('8', 203), ('12', 181), ('2', 101), ('14', 95)]
+  botswana_hyperspectral: (3248, 145), label 'landcover', 0 exact duplicate rows removed, groups ['1', '10', '11', '12', '13', '14', '2', '3', '4', '5', '6', '7', '8', '9']
+  leak check botswana_hyperspectral: 0 hits
+OK botswana_hyperspectral: 3248 points, 16 features, 14 groups (table)
+== cic_ids2017_attack (table, family cic_unb, route table)
+  downloading https://huggingface.co/datasets/bvsam/cic-ids-2017/resolve/70bac6246d99cf046186a02e1cce6883e2ffe7ea/machine_learning/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv.parquet
+  downloading https://huggingface.co/datasets/bvsam/cic-ids-2017/resolve/70bac6246d99cf046186a02e1cce6883e2ffe7ea/machine_learning/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv.parquet
+  downloading https://huggingface.co/datasets/bvsam/cic-ids-2017/resolve/70bac6246d99cf046186a02e1cce6883e2ffe7ea/machine_learning/Friday-WorkingHours-Morning.pcap_ISCX.csv.parquet
+  downloading https://huggingface.co/datasets/bvsam/cic-ids-2017/resolve/70bac6246d99cf046186a02e1cce6883e2ffe7ea/machine_learning/Monday-WorkingHours.pcap_ISCX.csv.parquet
+  downloading https://huggingface.co/datasets/bvsam/cic-ids-2017/resolve/70bac6246d99cf046186a02e1cce6883e2ffe7ea/machine_learning/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv.parquet
+  downloading https://huggingface.co/datasets/bvsam/cic-ids-2017/resolve/70bac6246d99cf046186a02e1cce6883e2ffe7ea/machine_learning/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv.parquet
+  downloading https://huggingface.co/datasets/bvsam/cic-ids-2017/resolve/70bac6246d99cf046186a02e1cce6883e2ffe7ea/machine_learning/Tuesday-WorkingHours.pcap_ISCX.csv.parquet
+  downloading https://huggingface.co/datasets/bvsam/cic-ids-2017/resolve/70bac6246d99cf046186a02e1cce6883e2ffe7ea/machine_learning/Wednesday-workingHours.pcap_ISCX.csv.parquet
+  cic_ids2017_attack: 2830743 flows, 2867 with inf / NaN dropped
+  labels kept: 2823693 of 2827876 rows, 9 groups [('BENIGN', 2271320), ('DoS Hulk', 230124), ('PortScan', 158804), ('DDoS', 128025), ('DoS GoldenEye', 10293), ('FTP-Patator', 7935), ('SSH-Patator', 5897), ('DoS slowloris', 5796), ('DoS Slowhttptest', 5499)]
+  cic_ids2017_attack: (200000, 78), label 'Label', 8667 exact duplicate rows removed, groups ['BENIGN', 'DDoS', 'DoS GoldenEye', 'DoS Hulk', 'DoS Slowhttptest', 'DoS slowloris', 'FTP-Patator', 'PortScan', 'SSH-Patator']
+  leak check cic_ids2017_attack: 39 hits
+    14.npz (mfeat-fourier): 76/76 matching columns
+    1508.npz (user-knowledge): 2/2 matching columns
+    1527.npz (volcanoes-a1): 1/1 matching columns
+    1528.npz (volcanoes-a2): 1/1 matching columns
+    1529.npz (volcanoes-a3): 1/1 matching columns
+    1530.npz (volcanoes-a4): 1/1 matching columns
+    1531.npz (volcanoes-b1): 1/1 matching columns
+    1532.npz (volcanoes-b2): 1/1 matching columns
+    1533.npz (volcanoes-b3): 1/1 matching columns
+    1534.npz (volcanoes-b4): 1/1 matching columns
+    1535.npz (volcanoes-b5): 1/1 matching columns
+    1536.npz (volcanoes-b6): 1/1 matching columns
+    1537.npz (volcanoes-c1): 1/1 matching columns
+    1538.npz (volcanoes-d1): 1/1 matching columns
+    1539.npz (volcanoes-d2): 1/1 matching columns
+    1540.npz (volcanoes-d3): 1/1 matching columns
+    1541.npz (volcanoes-d4): 1/1 matching columns
+    1542.npz (volcanoes-e1): 1/1 matching columns
+    1543.npz (volcanoes-e2): 1/1 matching columns
+    1544.npz (volcanoes-e3): 1/1 matching columns
+    1545.npz (volcanoes-e4): 1/1 matching columns
+    1546.npz (volcanoes-e5): 1/1 matching columns
+    40497.npz (thyroid-ann): 3/5 matching columns
+    44513.npz (dilbert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 75/100 matching columns
+    44514.npz (dilbert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 77/100 matching columns
+    44515.npz (dilbert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 74/100 matching columns
+    44516.npz (dilbert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 71/100 matching columns
+    44517.npz (dilbert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 82/100 matching columns
+    44518.npz (fabert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 33/34 matching columns
+    44519.npz (fabert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 34/34 matching columns
+    44520.npz (fabert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 31/32 matching columns
+    44521.npz (fabert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 26/26 matching columns
+    44522.npz (fabert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 22/25 matching columns
+    44653.npz (Bioresponse_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 11/12 matching columns
+    44655.npz (Bioresponse_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 3/4 matching columns
+    44656.npz (Bioresponse_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/6 matching columns
+    44657.npz (Bioresponse_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/5 matching columns
+    45019.npz (Bioresponse): 99/174 matching columns
+    841.npz (stock): 5/9 matching columns
+FAILED cic_ids2017_attack: RuntimeError("leak check: cic_ids2017_attack matches the training pool: ['14.npz (mfeat-fourier): 76/76 matching columns', '1508.npz (user-knowledge): 2/2 matching columns', '1527.npz (volcanoes-a1): 1/1 matching columns', '1528.npz (volcanoes-a2): 1/1 matching columns', '1529.npz (volcanoes-a3): 1/1 matching columns', '1530.npz (volcanoes-a4): 1/1 matching columns', '1531.npz (volcanoes-b1): 1/1 matching columns', '1532.npz (volcanoes-b2): 1/1 matching columns', '1533.npz (volcanoes-b3): 1/1 matching columns', '1534.npz (volcanoes-b4): 1/1 matching columns', '1535.npz (volcanoes-b5): 1/1 matching columns', '1536.npz (volcanoes-b6): 1/1 matching columns', '1537.npz (volcanoes-c1): 1/1 matching columns', '1538.npz (volcanoes-d1): 1/1 matching columns', '1539.npz (volcanoes-d2): 1/1 matching columns', '1540.npz (volcanoes-d3): 1/1 matching columns', '1541.npz (volcanoes-d4): 1/1 matching columns', '1542.npz (volcanoes-e1): 1/1 matching columns', '1543.npz (volcanoes-e2): 1/1 matching columns', '1544.npz (volcanoes-e3): 1/1 matching columns', '1545.npz (volcanoes-e4): 1/1 matching columns', '1546.npz (volcanoes-e5): 1/1 matching columns', '40497.npz (thyroid-ann): 3/5 matching columns', '44513.npz (dilbert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 75/100 matching columns', '44514.npz (dilbert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 77/100 matching columns', '44515.npz (dilbert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 74/100 matching columns', '44516.npz (dilbert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 71/100 matching columns', '44517.npz (dilbert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 82/100 matching columns', '44518.npz (fabert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 33/34 matching columns', '44519.npz (fabert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 34/34 matching columns', '44520.npz (fabert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 31/32 matching columns', '44521.npz (fabert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 26/26 matching columns', '44522.npz (fabert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 22/25 matching columns', '44653.npz (Bioresponse_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 11/12 matching columns', '44655.npz (Bioresponse_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 3/4 matching columns', '44656.npz (Bioresponse_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/6 matching columns', '44657.npz (Bioresponse_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/5 matching columns', '45019.npz (Bioresponse): 99/174 matching columns', '841.npz (stock): 5/9 matching columns']")
+Traceback (most recent call last):
+  File "/root/ltc/final10/prep10.py", line 840, in main
+    m = build(c)
+        ^^^^^^^^
+  File "/root/ltc/final10/prep10.py", line 792, in build
+    m = TABLES[c["name"]]()
+        ^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final10/prep10.py", line 777, in <lambda>
+    "cic_ids2017_attack": lambda: cic_ids2017_attack(CANDS["cic_ids2017_attack"]),
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final10/prep10.py", line 560, in cic_ids2017_attack
+    return _df_table10(c["name"], df, "Label")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/final10/prep10.py", line 438, in _df_table10
+    return P.table(name, df, label, drop)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/ltc/picker4/../final8/prep8.py", line 369, in table
+    leak_check(name, X)
+  File "/root/ltc/final10/../final9/prep9.py", line 295, in table_leak
+    raise RuntimeError(f"leak check: {name} matches the training pool: {hits}")
+RuntimeError: leak check: cic_ids2017_attack matches the training pool: ['14.npz (mfeat-fourier): 76/76 matching columns', '1508.npz (user-knowledge): 2/2 matching columns', '1527.npz (volcanoes-a1): 1/1 matching columns', '1528.npz (volcanoes-a2): 1/1 matching columns', '1529.npz (volcanoes-a3): 1/1 matching columns', '1530.npz (volcanoes-a4): 1/1 matching columns', '1531.npz (volcanoes-b1): 1/1 matching columns', '1532.npz (volcanoes-b2): 1/1 matching columns', '1533.npz (volcanoes-b3): 1/1 matching columns', '1534.npz (volcanoes-b4): 1/1 matching columns', '1535.npz (volcanoes-b5): 1/1 matching columns', '1536.npz (volcanoes-b6): 1/1 matching columns', '1537.npz (volcanoes-c1): 1/1 matching columns', '1538.npz (volcanoes-d1): 1/1 matching columns', '1539.npz (volcanoes-d2): 1/1 matching columns', '1540.npz (volcanoes-d3): 1/1 matching columns', '1541.npz (volcanoes-d4): 1/1 matching columns', '1542.npz (volcanoes-e1): 1/1 matching columns', '1543.npz (volcanoes-e2): 1/1 matching columns', '1544.npz (volcanoes-e3): 1/1 matching columns', '1545.npz (volcanoes-e4): 1/1 matching columns', '1546.npz (volcanoes-e5): 1/1 matching columns', '40497.npz (thyroid-ann): 3/5 matching columns', '44513.npz (dilbert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 75/100 matching columns', '44514.npz (dilbert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 77/100 matching columns', '44515.npz (dilbert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 74/100 matching columns', '44516.npz (dilbert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 71/100 matching columns', '44517.npz (dilbert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 82/100 matching columns', '44518.npz (fabert_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 33/34 matching columns', '44519.npz (fabert_seed_1_nrows_2000_nclasses_10_ncols_100_stratify_True): 34/34 matching columns', '44520.npz (fabert_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 31/32 matching columns', '44521.npz (fabert_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 26/26 matching columns', '44522.npz (fabert_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 22/25 matching columns', '44653.npz (Bioresponse_seed_0_nrows_2000_nclasses_10_ncols_100_stratify_True): 11/12 matching columns', '44655.npz (Bioresponse_seed_2_nrows_2000_nclasses_10_ncols_100_stratify_True): 3/4 matching columns', '44656.npz (Bioresponse_seed_3_nrows_2000_nclasses_10_ncols_100_stratify_True): 5/6 matching columns', '44657.npz (Bioresponse_seed_4_nrows_2000_nclasses_10_ncols_100_stratify_True): 4/5 matching columns', '45019.npz (Bioresponse): 99/174 matching columns', '841.npz (stock): 5/9 matching columns']
+== fermi_4fgl_class (table, family fermi_lat, route table)
+  downloading https://huggingface.co/datasets/juliensimon/fermi-4fgl-dr4/resolve/dd12e8ad2c5a35fa8d6f34b641ae1c961aca7dcf/data/fermi_4fgl_dr4.parquet
+  fermi_4fgl_class: (7195, 10) from 1 parquet files
+  labels kept: 4253 of 7195 rows, 5 groups [('bcu', 1623), ('bll', 1490), ('fsrq', 820), ('msp', 179), ('psr', 141)]
+  fermi_4fgl_class: (4253, 9), label 'cls', 0 exact duplicate rows removed, groups ['bcu', 'bll', 'fsrq', 'msp', 'psr']
+  leak check fermi_4fgl_class: 0 hits
+OK fermi_4fgl_class: 4253 points, 9 features, 5 groups (table)
+== hyrank_dioni (table, family hyrank_ntua, route table)
+  downloading https://huggingface.co/datasets/danaroth/hyrank/resolve/20f167ac87032aa2cb32bdf10150f829d7411efd/TrainingSet/Dioni.tif
+  downloading https://huggingface.co/datasets/danaroth/hyrank/resolve/20f167ac87032aa2cb32bdf10150f829d7411efd/TrainingSet/Dioni_GT.tif
+  labels kept: 20024 of 20024 rows, 12 groups [('10', 6374), ('9', 5035), ('5', 1768), ('11', 1754), ('13', 1612), ('1', 1262), ('3', 614), ('12', 492), ('14', 398), ('7', 361), ('2', 204), ('4', 150)]
+  hyrank_dioni: (20024, 176), label 'landcover', 767 exact duplicate rows removed, groups ['1', '10', '11', '12', '13', '14', '2', '3', '4', '5', '7', '9']
+  leak check hyrank_dioni: 0 hits
+OK hyrank_dioni: 19257 points, 16 features, 12 groups (table)
+table: 8 of 8 built
+== osha_event_type (text, family osha_accidents, route hf_text)
+  downloading https://huggingface.co/datasets/multabench/extended-text-cls-osha-injury/resolve/9ccd5cef4f31764ecb7e550bf03a011279d2e226/data.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 4847 examples [00:00, 656413.79 examples/s]
+  multabench/extended-text-cls-osha-injury: 4847 rows from 1 parquet files (9ccd5cef4f31), columns ['Abstract Text', 'Event type']
+  labels kept: 4092 of 4847 rows, 7 groups [('Fall (from elevation)', 1179), ('Struck-by', 1138), ('Caught in or between', 1133), ('Shock', 194), ('Card-vascular/resp. fail.', 179), ('Struck against', 138), ('Fall (same level)', 131)]
+  osha_event_type: 4092 texts, 15 exact duplicates removed
+  near-copy check osha_event_type: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK osha_event_type: 4077 points, 16 features, 7 groups (text (mpnet))
+== nhtsa_component (text, family nhtsa_odi, route hf_text)
+  downloading https://huggingface.co/datasets/vic35get/nhtsa_complaints_dataset/resolve/943738a6baf3e04027da6c199605782342f819b3/data/train-00000-of-00001.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 8356 examples [00:00, 547524.71 examples/s]
+  vic35get/nhtsa_complaints_dataset: 8356 rows from 1 parquet files (943738a6baf3), columns ['summary', 'label']
+  labels kept: 6685 of 8356 rows, 4 groups [('ELECTRICAL SYSTEM', 1672), ('AIR BAGS', 1671), ('STRUCTURE', 1671), ('SERVICE BRAKES', 1671)]
+  nhtsa_component: 6685 texts, 0 exact duplicates removed
+  near-copy check nhtsa_component: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK nhtsa_component: 6685 points, 16 features, 4 groups (text (mpnet))
+== youtube_category (text, family youtube_trending, route hf_text)
+  downloading https://huggingface.co/datasets/astune/text_info_trending_youtube_videos_2019-04-15_to_2020-04-15/resolve/42df8950a3df64552825d46c65ff9ed7d90099c1/data.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 10577 examples [00:00, 1539425.13 examples/s]
+  astune/text_info_trending_youtube_videos_2019-04-15_to_2020-04-15: 10577 rows from 1 parquet files (42df8950a3df), columns ['title', 'category_id']
+  labels kept: 10454 of 10577 rows, 12 groups [('24', 2926), ('17', 1519), ('10', 1220), ('23', 981), ('25', 679), ('26', 645), ('22', 565), ('28', 540), ('20', 437), ('1', 365), ('27', 296), ('2', 281)]
+  youtube_category: 10454 texts, 26 exact duplicates removed
+  near-copy check youtube_category: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK youtube_category: 10428 points, 16 features, 12 groups (text (mpnet))
+== xglue_news_category (text, family msn_news, route hf_text)
+  downloading https://huggingface.co/datasets/SetFit/xglue_nc/resolve/64ae8316e45945c3f42510c063c992ed7a1a8240/default/train/0000.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 14953 examples [00:00, 138921.34 examples/s]Generating train split: 31148 examples [00:00, 146246.25 examples/s]Generating train split: 50429 examples [00:00, 162269.73 examples/s]Generating train split: 69953 examples [00:00, 172607.07 examples/s]Generating train split: 92955 examples [00:00, 189410.95 examples/s]Generating train split: 100000 examples [00:00, 179926.02 examples/s]
+  SetFit/xglue_nc: 100000 rows from 1 parquet files (64ae8316e459), columns ['text', 'label_text']
+  labels kept: 64680 of 100000 rows, 8 groups [('sports', 29232), ('finance', 12488), ('lifestyle', 6001), ('health', 5225), ('entertainment', 3391), ('autos', 3329), ('foodanddrink', 2544), ('travel', 2470)]
+  xglue_news_category: 64680 texts, 124 exact duplicates removed
+  near-copy check xglue_news_category: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK xglue_news_category: 20000 points, 16 features, 8 groups (text (mpnet))
+== no_robots_category (text, family no_robots, route hf_text)
+  downloading https://huggingface.co/datasets/HuggingFaceH4/no_robots/resolve/e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b/data/train-00000-of-00001.parquet
+  downloading https://huggingface.co/datasets/HuggingFaceH4/no_robots/resolve/e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b/data/test-00000-of-00001.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 10000 examples [00:00, 408893.22 examples/s]
+  HuggingFaceH4/no_robots: 10000 rows from 2 parquet files (e6f9a4ac5c37), columns ['prompt', 'category']
+  labels kept: 9810 of 10000 rows, 9 groups [('Generation', 4560), ('Open QA', 1240), ('Brainstorm', 1120), ('Chat', 850), ('Rewrite', 660), ('Summarize', 420), ('Coding', 350), ('Classify', 350), ('Closed QA', 260)]
+  no_robots_category: 9809 texts, 1 exact duplicates removed
+  near-copy check no_robots_category: 0.01% of points at cosine > 0.99 (most: mmlu_pro_category.npy 0.01%)
+OK no_robots_category: 9808 points, 16 features, 9 groups (text (mpnet))
+== cve_cwe_type (text, family nvd_cve, route hf_text)
+  downloading https://huggingface.co/datasets/stasvinokur/cve-and-cwe-dataset-1999-2025/resolve/22c97a33264458647c7400389cbf8b68e5b96c9a/default/train/0000.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 147000 examples [00:00, 1457253.95 examples/s]Generating train split: 280694 examples [00:00, 1440730.48 examples/s]
+  stasvinokur/cve-and-cwe-dataset-1999-2025: 280694 rows from 1 parquet files (22c97a332644), columns ['DESCRIPTION', 'CWE-ID']
+  labels kept: 101742 of 280694 rows, 10 groups [('CWE-79', 35698), ('CWE-89', 13925), ('CWE-787', 9163), ('CWE-200', 8587), ('CWE-352', 7446), ('CWE-125', 6786), ('CWE-22', 6737), ('CWE-416', 5397), ('CWE-94', 4044), ('CWE-78', 3959)]
+  cve_cwe_type: 101742 texts, 4028 exact duplicates removed
+  near-copy check cve_cwe_type: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK cve_cwe_type: 20000 points, 16 features, 10 groups (text (mpnet))
+== opentrivia_category (text, family opentriviaqa, route hf_text)
+  downloading https://huggingface.co/datasets/kth8/OpenTriviaQA/resolve/5f856c93b8b9b14cd23ff3a8a9a683cca94b4f3f/data/train-00000-of-00001.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 49599 examples [00:00, 2593898.88 examples/s]
+  kth8/OpenTriviaQA: 49599 rows from 1 parquet files (5f856c93b8b9), columns ['category', 'question']
+  labels kept: 28000 of 49599 rows, 12 groups [('music', 5526), ('television', 5228), ('movies', 4311), ('sports', 2840), ('science-technology', 2485), ('history', 1645), ('animals', 1364), ('literature', 1282), ('hobbies', 1242), ('geography', 842), ('religion-faith', 637), ('video-games', 598)]
+  opentrivia_category: 28000 texts, 248 exact duplicates removed
+  near-copy check opentrivia_category: 0.01% of points at cosine > 0.99 (most: mmlu_pro_category.npy 0.01%)
+OK opentrivia_category: 20000 points, 16 features, 12 groups (text (mpnet))
+== yc_industry (text, family yc_companies, route hf_text)
+  downloading https://huggingface.co/datasets/jeffboudier/yc-companies-august-2025/resolve/3fae2ef1dd60cb3f01f3cb749f01d9ec373a5aa7/default/train/0000.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 5404 examples [00:00, 672901.64 examples/s]
+  jeffboudier/yc-companies-august-2025: 5404 rows from 1 parquet files (3fae2ef1dd60), columns ['long_description', 'industry']
+  labels kept: 5345 of 5404 rows, 7 groups [('B2B', 2682), ('Consumer', 838), ('Healthcare', 641), ('Fintech', 596), ('Industrials', 316), ('Real Estate and Construction', 146), ('Education', 126)]
+  yc_industry: 4992 texts, 0 exact duplicates removed
+  near-copy check yc_industry: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK yc_industry: 4992 points, 16 features, 7 groups (text (mpnet))
+== recipe_dish_type (text, family edamam_recipes, route hf_text)
+  downloading https://huggingface.co/datasets/datahiveai/recipes-with-nutrition/resolve/4e4a273605c7dac8edd55f7e5ba69cb1694406a8/default/train/0000.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 39447 examples [00:00, 2681002.54 examples/s]
+  datahiveai/recipes-with-nutrition: 39447 rows from 1 parquet files (4e4a273605c7), columns ['recipe_name', 'dish_type']
+  labels kept: 37575 of 39447 rows, 11 groups [('["main course"]', 15816), ('["desserts"]', 5998), ('["salad"]', 3002), ('["condiments and sauces"]', 2683), ('["starter"]', 2045), ('["soup"]', 1589), ('["drinks"]', 1522), ('["biscuits and cookies"]', 1483), ('["bread"]', 1438), ('["alcohol cocktail"]', 1310), ('["sandwiches"]', 689)]
+  recipe_dish_type: 37575 texts, 1136 exact duplicates removed
+  near-copy check recipe_dish_type: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK recipe_dish_type: 20000 points, 16 features, 11 groups (text (mpnet))
+== student_question_subject (text, family student_questions, route hf_text)
+  downloading https://huggingface.co/datasets/SetFit/student-question-categories/resolve/ec48b410fbe4297dfc501d791d1fa29c9db74f35/default/train/0000.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 117519 examples [00:00, 1408158.55 examples/s]
+  SetFit/student-question-categories: 117519 rows from 1 parquet files (ec48b410fbe4), columns ['text', 'label_text']
+  labels kept: 117519 of 117519 rows, 4 groups [('Physics', 36819), ('Chemistry', 36245), ('Maths', 31878), ('Biology', 12577)]
+  student_question_subject: 117519 texts, 761 exact duplicates removed
+  near-copy check student_question_subject: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK student_question_subject: 20000 points, 16 features, 4 groups (text (mpnet))
+== icd10_chapter (text, family icd10cm, route hf_text)
+  downloading https://huggingface.co/datasets/TachyHealth/International_Classification_Diseases_Clinical_Modification_icd10cm_order_April_2024/resolve/81f6d158ebd5803353ec39c93e16203e0d7fcc33/default/train/0000.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 97296 examples [00:00, 3212616.23 examples/s]
+  TachyHealth/International_Classification_Diseases_Clinical_Modification_icd10cm_order_April_2024: 97296 rows from 1 parquet files (81f6d158ebd5), columns ['Code', 'Long Description']
+  labels kept: 25672 of 97296 rows, 12 groups [('M', 8633), ('H', 4318), ('O', 3023), ('I', 1789), ('E', 1222), ('F', 1086), ('K', 1076), ('L', 1064), ('Q', 1051), ('N', 1037), ('G', 912), ('J', 461)]
+  icd10_chapter: 25672 texts, 254 exact duplicates removed
+  near-copy check icd10_chapter: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK icd10_chapter: 20000 points, 16 features, 12 groups (text (mpnet))
+== sib200_topic (text, family flores_sib200, route hf_text)
+  downloading https://huggingface.co/datasets/Davlan/sib200/resolve/7e0ce17e1d3f52067b5b2b50828345eb77e9f4f6/eng_Latn/train/0000.parquet
+  downloading https://huggingface.co/datasets/Davlan/sib200/resolve/7e0ce17e1d3f52067b5b2b50828345eb77e9f4f6/eng_Latn/validation/0000.parquet
+  downloading https://huggingface.co/datasets/Davlan/sib200/resolve/7e0ce17e1d3f52067b5b2b50828345eb77e9f4f6/eng_Latn/test/0000.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 1004 examples [00:00, 237847.00 examples/s]
+  Davlan/sib200: 1004 rows from 3 parquet files (7e0ce17e1d3f), columns ['category', 'text']
+  labels kept: 1004 of 1004 rows, 7 groups [('science/technology', 252), ('travel', 198), ('politics', 146), ('sports', 122), ('health', 110), ('entertainment', 93), ('geography', 83)]
+  sib200_topic: 1004 texts, 0 exact duplicates removed
+  near-copy check sib200_topic: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK sib200_topic: 1004 points, 16 features, 7 groups (text (mpnet))
+== osdg_sdg (text, family osdg, route hf_text)
+  downloading https://huggingface.co/datasets/albertmartinez/OSDG/resolve/b699ef42c59b8452598e37d69cbb50f586bfd6c0/2024-04-01/train-00000-of-00001.parquet
+  downloading https://huggingface.co/datasets/albertmartinez/OSDG/resolve/b699ef42c59b8452598e37d69cbb50f586bfd6c0/2024-04-01/test-00000-of-00001.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 43025 examples [00:00, 610082.39 examples/s]
+  albertmartinez/OSDG: 43025 rows from 2 parquet files (b699ef42c59b), columns ['text', 'label']
+  labels kept: 43025 of 43025 rows, 16 groups [('sdg16', 5451), ('sdg5', 4338), ('sdg4', 3740), ('sdg7', 3048), ('sdg6', 2815), ('sdg1', 2734), ('sdg9', 2697), ('sdg3', 2689), ('sdg15', 2601), ('sdg2', 2457), ('sdg10', 2318), ('sdg11', 2277), ('sdg13', 2102), ('sdg8', 1509), ('sdg14', 1141), ('sdg12', 1108)]
+  osdg_sdg: 43025 texts, 0 exact duplicates removed
+  near-copy check osdg_sdg: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK osdg_sdg: 20000 points, 16 features, 16 groups (text (mpnet))
+== shopify_category (text, family shopify_catalogue, route hf_text)
+  downloading https://huggingface.co/datasets/Shopify/product-catalogue/resolve/002ca15536bb015ebc47b99cc2d716d7040bb09e/data/train-00000-of-00015.parquet
+  downloading https://huggingface.co/datasets/Shopify/product-catalogue/resolve/002ca15536bb015ebc47b99cc2d716d7040bb09e/data/train-00001-of-00015.parquet
+  downloading https://huggingface.co/datasets/Shopify/product-catalogue/resolve/002ca15536bb015ebc47b99cc2d716d7040bb09e/data/train-00002-of-00015.parquet
+  downloading https://huggingface.co/datasets/Shopify/product-catalogue/resolve/002ca15536bb015ebc47b99cc2d716d7040bb09e/data/train-00003-of-00015.parquet
+  downloading https://huggingface.co/datasets/Shopify/product-catalogue/resolve/002ca15536bb015ebc47b99cc2d716d7040bb09e/data/train-00004-of-00015.parquet
+  downloading https://huggingface.co/datasets/Shopify/product-catalogue/resolve/002ca15536bb015ebc47b99cc2d716d7040bb09e/data/train-00005-of-00015.parquet
+  downloading https://huggingface.co/datasets/Shopify/product-catalogue/resolve/002ca15536bb015ebc47b99cc2d716d7040bb09e/data/train-00006-of-00015.parquet
+  downloading https://huggingface.co/datasets/Shopify/product-catalogue/resolve/002ca15536bb015ebc47b99cc2d716d7040bb09e/data/train-00007-of-00015.parquet
+  downloading https://huggingface.co/datasets/Shopify/product-catalogue/resolve/002ca15536bb015ebc47b99cc2d716d7040bb09e/data/train-00008-of-00015.parquet
+  downloading https://huggingface.co/datasets/Shopify/product-catalogue/resolve/002ca15536bb015ebc47b99cc2d716d7040bb09e/data/train-00009-of-00015.parquet
+  downloading https://huggingface.co/datasets/Shopify/product-catalogue/resolve/002ca15536bb015ebc47b99cc2d716d7040bb09e/data/train-00010-of-00015.parquet
+  downloading https://huggingface.co/datasets/Shopify/product-catalogue/resolve/002ca15536bb015ebc47b99cc2d716d7040bb09e/data/train-00011-of-00015.parquet
+  downloading https://huggingface.co/datasets/Shopify/product-catalogue/resolve/002ca15536bb015ebc47b99cc2d716d7040bb09e/data/train-00012-of-00015.parquet
+  downloading https://huggingface.co/datasets/Shopify/product-catalogue/resolve/002ca15536bb015ebc47b99cc2d716d7040bb09e/data/train-00013-of-00015.parquet
+  downloading https://huggingface.co/datasets/Shopify/product-catalogue/resolve/002ca15536bb015ebc47b99cc2d716d7040bb09e/data/train-00014-of-00015.parquet
+  downloading https://huggingface.co/datasets/Shopify/product-catalogue/resolve/002ca15536bb015ebc47b99cc2d716d7040bb09e/data/test-00000-of-00005.parquet
+  downloading https://huggingface.co/datasets/Shopify/product-catalogue/resolve/002ca15536bb015ebc47b99cc2d716d7040bb09e/data/test-00001-of-00005.parquet
+  downloading https://huggingface.co/datasets/Shopify/product-catalogue/resolve/002ca15536bb015ebc47b99cc2d716d7040bb09e/data/test-00002-of-00005.parquet
+  downloading https://huggingface.co/datasets/Shopify/product-catalogue/resolve/002ca15536bb015ebc47b99cc2d716d7040bb09e/data/test-00003-of-00005.parquet
+  downloading https://huggingface.co/datasets/Shopify/product-catalogue/resolve/002ca15536bb015ebc47b99cc2d716d7040bb09e/data/test-00004-of-00005.parquet
+Downloading data:   0%|          | 0/20 [00:00<?, ?files/s]Downloading data: 100%|██████████| 20/20 [00:00<00:00, 26999.06files/s]
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 48289 examples [00:00, 1254296.28 examples/s]
+  Shopify/product-catalogue: 48289 rows from 20 parquet files (002ca15536bb), columns ['product_title', 'ground_truth_category']
+  labels kept: 47384 of 48289 rows, 16 groups [('Home & Garden', 7912), ('Sporting Goods', 6968), ('Arts & Entertainment', 5558), ('Hardware', 5137), ('Vehicles & Parts', 2555), ('Business & Industrial', 2435), ('Electronics', 2344), ('Apparel & Accessories', 2173), ('Health & Beauty', 2162), ('Food, Beverages & Tobacco', 2036), ('Animals & Pet Supplies', 1922), ('Furniture', 1707), ('Baby & Toddler', 1226), ('Toys & Games', 1153), ('Office Supplies', 1129), ('Cameras & Optics', 967)]
+  shopify_category: 47384 texts, 120 exact duplicates removed
+  near-copy check shopify_category: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK shopify_category: 20000 points, 16 features, 16 groups (text (mpnet))
+== acm_ccs (text, family acm_dl, route hf_text)
+  downloading https://huggingface.co/datasets/waashk/acm/resolve/2b0bbbcaa526800f69ab8853b54f927a4d7ff900/test_fold_0.parquet
+  downloading https://huggingface.co/datasets/waashk/acm/resolve/2b0bbbcaa526800f69ab8853b54f927a4d7ff900/test_fold_1.parquet
+  downloading https://huggingface.co/datasets/waashk/acm/resolve/2b0bbbcaa526800f69ab8853b54f927a4d7ff900/test_fold_2.parquet
+  downloading https://huggingface.co/datasets/waashk/acm/resolve/2b0bbbcaa526800f69ab8853b54f927a4d7ff900/test_fold_3.parquet
+  downloading https://huggingface.co/datasets/waashk/acm/resolve/2b0bbbcaa526800f69ab8853b54f927a4d7ff900/test_fold_4.parquet
+  downloading https://huggingface.co/datasets/waashk/acm/resolve/2b0bbbcaa526800f69ab8853b54f927a4d7ff900/test_fold_5.parquet
+  downloading https://huggingface.co/datasets/waashk/acm/resolve/2b0bbbcaa526800f69ab8853b54f927a4d7ff900/test_fold_6.parquet
+  downloading https://huggingface.co/datasets/waashk/acm/resolve/2b0bbbcaa526800f69ab8853b54f927a4d7ff900/test_fold_7.parquet
+  downloading https://huggingface.co/datasets/waashk/acm/resolve/2b0bbbcaa526800f69ab8853b54f927a4d7ff900/test_fold_8.parquet
+  downloading https://huggingface.co/datasets/waashk/acm/resolve/2b0bbbcaa526800f69ab8853b54f927a4d7ff900/test_fold_9.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 24897 examples [00:00, 515857.68 examples/s]
+  waashk/acm: 24897 rows from 10 parquet files (2b0bbbcaa526), columns ['text', 'label']
+  labels kept: 24834 of 24897 rows, 10 groups [('3', 6562), ('7', 4715), ('8', 3544), ('10', 3013), ('2', 2139), ('1', 2041), ('6', 930), ('5', 907), ('0', 615), ('9', 368)]
+  acm_ccs: 24834 texts, 698 exact duplicates removed
+  near-copy check acm_ccs: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK acm_ccs: 20000 points, 16 features, 10 groups (text (mpnet))
+== resume_category (text, family livecareer_resumes, route hf_text)
+  downloading https://huggingface.co/datasets/opensporks/resumes/resolve/9c27f28f56c6f9f8aa69f56d30e155f99a75e2a9/default/train/0000.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 2484 examples [00:00, 65702.14 examples/s]
+  opensporks/resumes: 2484 rows from 1 parquet files (9c27f28f56c6), columns ['Resume_str', 'Category']
+  labels kept: 2170 of 2484 rows, 19 groups [('INFORMATION-TECHNOLOGY', 120), ('BUSINESS-DEVELOPMENT', 120), ('ADVOCATE', 118), ('CHEF', 118), ('FINANCE', 118), ('ENGINEERING', 118), ('ACCOUNTANT', 118), ('FITNESS', 117), ('AVIATION', 117), ('SALES', 116), ('HEALTHCARE', 115), ('CONSULTANT', 115), ('BANKING', 115), ('CONSTRUCTION', 112), ('PUBLIC-RELATIONS', 111), ('HR', 110), ('DESIGNER', 107), ('ARTS', 103), ('TEACHER', 102)]
+  resume_category: 2169 texts, 2 exact duplicates removed
+  near-copy check resume_category: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK resume_category: 2167 points, 16 features, 19 groups (text (mpnet))
+text: 16 of 16 built
+== ccsn_clouds (image, family ccsn, route hf_image)
+  downloading https://huggingface.co/datasets/aduuuuuu/CCSN/resolve/cc195cf92fbb4b668b7db0611db8c1015c7f5cd4/data/train-00000-of-00001.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 2300 examples [00:00, 20685.96 examples/s]Generating train split: 2543 examples [00:00, 21502.53 examples/s]
+  aduuuuuu/CCSN: 2543 rows from 1 parquet files (cc195cf92fbb), columns ['image', 'label']
+  labels kept: 2543 of 2543 rows, 11 groups [('Sc', 340), ('Cs', 287), ('Ns', 274), ('Cc', 268), ('Cb', 242), ('Ac', 221), ('St', 202), ('Ct', 200), ('As', 188), ('Cu', 182), ('Ci', 139)]
+  ccsn_clouds: 2543 rows, 0 without an image, 0 undecodable -> dropped
+  ccsn_clouds: 2543 images, 17 exact duplicates removed
+/opt/conda/lib/python3.11/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+  near-copy check ccsn_clouds: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK ccsn_clouds: 2526 points, 16 features, 11 groups (image (clipL))
+== pavement_surfaces (image, family deep_pavements, route hf_image)
+  downloading https://huggingface.co/datasets/kauevestena/deep_pavements_surface_patches/resolve/5e4f978c6cc1d75eb48d91ed8fea664b4abd6502/default/train/0000.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 1000 examples [00:00, 20986.11 examples/s]
+  kauevestena/deep_pavements_surface_patches: 1000 rows from 1 parquet files (5e4f978c6cc1), columns ['image', 'label']
+  labels kept: 1000 of 1000 rows, 10 groups [('asphalt', 100), ('cobblestone', 100), ('compacted', 100), ('concrete plates', 100), ('concrete', 100), ('grass', 100), ('gravel', 100), ('ground', 100), ('paving stones', 100), ('sett', 100)]
+  pavement_surfaces: 1000 rows, 0 without an image, 0 undecodable -> dropped
+  pavement_surfaces: 1000 images, 0 exact duplicates removed
+  near-copy check pavement_surfaces: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK pavement_surfaces: 1000 points, 16 features, 10 groups (image (clipL))
+== domars16k_landforms (image, family domars16k, route hf_image)
+  stream builder stores CLIP-cropped lossless PNGs
+  downloading https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/05ab656a791015567c643fb92c5cbabac632efc2/default/train/0000.parquet
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/c; waiting 37 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/c; waiting 37 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/c; waiting 37 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/c; waiting 37 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/c; waiting 37 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/c; waiting 37 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/c; waiting 37 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/c; waiting 37 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/c; waiting 36 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/c; waiting 36 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/c; waiting 36 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/c; waiting 36 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/c; waiting 36 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/c; waiting 36 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/c; waiting 36 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/c; waiting 36 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/m; waiting 165 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/m; waiting 165 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/m; waiting 165 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/m; waiting 165 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/m; waiting 165 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/m; waiting 165 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/m; waiting 165 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/m; waiting 165 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/m; waiting 165 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/m; waiting 165 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/m; waiting 165 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/m; waiting 164 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/m; waiting 164 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/m; waiting 164 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/m; waiting 164 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/m; waiting 164 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/r; waiting 176 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/r; waiting 175 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/r; waiting 175 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/r; waiting 175 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/r; waiting 175 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/r; waiting 175 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/r; waiting 175 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/r; waiting 175 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/r; waiting 175 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/r; waiting 175 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/r; waiting 175 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/r; waiting 175 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/r; waiting 175 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/r; waiting 175 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/r; waiting 175 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/train/r; waiting 175 s (1/40)
+  default/train/0000.parquet: 11298 rows so far, 11298 images kept on disk
+  downloading https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/05ab656a791015567c643fb92c5cbabac632efc2/default/validation/0000.parquet
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/val/mix; waiting 178 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/val/mix; waiting 178 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/val/mix; waiting 178 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/val/mix; waiting 178 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/val/mix; waiting 178 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/val/mix; waiting 178 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/val/mix; waiting 178 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/val/mix; waiting 178 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/val/mix; waiting 178 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/val/mix; waiting 178 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/val/mix; waiting 178 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/val/mix; waiting 178 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/val/mix; waiting 178 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/val/mix; waiting 178 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/val/mix; waiting 178 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/val/mix; waiting 178 s (1/40)
+  default/validation/0000.parquet: 12880 rows so far, 12880 images kept on disk
+  downloading https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/05ab656a791015567c643fb92c5cbabac632efc2/default/test/0000.parquet
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/test/mo; waiting 178 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/test/mi; waiting 178 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/test/mo; waiting 178 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/test/mo; waiting 177 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/test/mo; waiting 177 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/test/mo; waiting 177 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/test/mo; waiting 177 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/test/mo; waiting 177 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/test/mo; waiting 177 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/test/mo; waiting 177 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/test/mo; waiting 177 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/test/mo; waiting 177 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/test/mo; waiting 177 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/test/mo; waiting 177 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/test/mo; waiting 177 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mvdelibas/mars-domars16k-ctx-v1/resolve/e59481640111fc78ac2743da7ffd4fe42966579f/test/mo; waiting 177 s (1/40)
+  default/test/0000.parquet: 16150 rows so far, 16150 images kept on disk
+  labels kept: 16150 of 16150 rows, 15 groups [('crater_field', 1342), ('channel', 1172), ('crater', 1164), ('smooth_terrain', 1159), ('mass_wasting', 1074), ('slope_streak', 1073), ('aeolian_straight', 1058), ('textured_terrain', 1046), ('ridge', 1018), ('aeolian_curved', 1016), ('mixed_terrain', 1014), ('rough_terrain', 1007), ('mounds', 1005), ('gullies', 1002), ('cliff', 1000)]
+  domars16k_landforms: 16150 rows, 0 without an image, 0 undecodable -> dropped
+  domars16k_landforms: 16150 images, 0 exact duplicates removed
+  near-copy check domars16k_landforms: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK domars16k_landforms: 16150 points, 16 features, 15 groups (image (clipL))
+== damage_social (image, family aub_damage, route zip_image)
+  downloading https://archive.ics.uci.edu/static/public/456/multimodal+damage+identification+for+humanitarian+computing.zip
+  damage_social: 5879 image files in the zip
+  labels kept: 5879 of 5879 rows, 6 groups [('non_damage', 2972), ('damaged_infrastructure', 1418), ('damaged_nature', 515), ('flood', 385), ('fires', 349), ('human_damage', 240)]
+  damage_social: 5879 images, 1 undecodable -> dropped
+  damage_social: 5878 images, 31 exact duplicates removed
+  near-copy check damage_social: 0.03% of points at cosine > 0.99 (most: cerrado_scenes.npy 0.03%)
+OK damage_social: 5847 points, 16 features, 6 groups (image (clipL))
+FAILED mic21_domain: unobtainable for this test (70.4 GB of files, over the 20 GB limit)
+== recycling_ddg (image, family viola77_recycling, route hf_image)
+  downloading https://huggingface.co/datasets/viola77data/recycling-dataset/resolve/39a89bf524ce089ad893a174273c670a7a1641c5/default/train/0000.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 3107 examples [00:00, 37248.44 examples/s]
+  viola77data/recycling-dataset: 3107 rows from 1 parquet files (39a89bf524ce), columns ['image', 'label']
+  labels kept: 3107 of 3107 rows, 11 groups [('takeaway cups', 300), ('batteries', 297), ('glass', 294), ('paper towel', 291), ('polystyrene', 291), ('soft plastics', 283), ('hard plastic', 280), ('cardboard', 274), ('disposable plates', 273), ('aluminium', 269), ('paper', 255)]
+  recycling_ddg: 3107 rows, 0 without an image, 0 undecodable -> dropped
+  recycling_ddg: 3107 images, 150 exact duplicates removed
+  near-copy check recycling_ddg: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK recycling_ddg: 2957 points, 16 features, 11 groups (image (clipL))
+== nffa_sem (image, family nffa_europe, route hf_image)
+  downloading https://huggingface.co/datasets/l11p/nffa-europe-sem-dataset/resolve/887f3cb42e58bc59262eb686e6103cbd198989f1/data/train-00000-of-00010.parquet
+  data/train-00000-of-00010.parquet: 2554 rows so far, 2554 images kept on disk
+  downloading https://huggingface.co/datasets/l11p/nffa-europe-sem-dataset/resolve/887f3cb42e58bc59262eb686e6103cbd198989f1/data/train-00001-of-00010.parquet
+  data/train-00001-of-00010.parquet: 5108 rows so far, 5108 images kept on disk
+  downloading https://huggingface.co/datasets/l11p/nffa-europe-sem-dataset/resolve/887f3cb42e58bc59262eb686e6103cbd198989f1/data/train-00002-of-00010.parquet
+  data/train-00002-of-00010.parquet: 7662 rows so far, 7662 images kept on disk
+  downloading https://huggingface.co/datasets/l11p/nffa-europe-sem-dataset/resolve/887f3cb42e58bc59262eb686e6103cbd198989f1/data/train-00003-of-00010.parquet
+  data/train-00003-of-00010.parquet: 10216 rows so far, 10216 images kept on disk
+  downloading https://huggingface.co/datasets/l11p/nffa-europe-sem-dataset/resolve/887f3cb42e58bc59262eb686e6103cbd198989f1/data/train-00004-of-00010.parquet
+  data/train-00004-of-00010.parquet: 12770 rows so far, 12770 images kept on disk
+  downloading https://huggingface.co/datasets/l11p/nffa-europe-sem-dataset/resolve/887f3cb42e58bc59262eb686e6103cbd198989f1/data/train-00005-of-00010.parquet
+  data/train-00005-of-00010.parquet: 15324 rows so far, 15324 images kept on disk
+  downloading https://huggingface.co/datasets/l11p/nffa-europe-sem-dataset/resolve/887f3cb42e58bc59262eb686e6103cbd198989f1/data/train-00006-of-00010.parquet
+  data/train-00006-of-00010.parquet: 17878 rows so far, 17878 images kept on disk
+  downloading https://huggingface.co/datasets/l11p/nffa-europe-sem-dataset/resolve/887f3cb42e58bc59262eb686e6103cbd198989f1/data/train-00007-of-00010.parquet
+  data/train-00007-of-00010.parquet: 20431 rows so far, 20431 images kept on disk
+  downloading https://huggingface.co/datasets/l11p/nffa-europe-sem-dataset/resolve/887f3cb42e58bc59262eb686e6103cbd198989f1/data/train-00008-of-00010.parquet
+  data/train-00008-of-00010.parquet: 22984 rows so far, 22984 images kept on disk
+  downloading https://huggingface.co/datasets/l11p/nffa-europe-sem-dataset/resolve/887f3cb42e58bc59262eb686e6103cbd198989f1/data/train-00009-of-00010.parquet
+  data/train-00009-of-00010.parquet: 25537 rows so far, 25537 images kept on disk
+  labels kept: 25194 of 25537 rows, 8 groups [('Patterned_surface', 8922), ('MEMS_devices_and_electrodes', 4688), ('Particles', 3925), ('Nanowires', 3820), ('Tips', 1624), ('Biological', 972), ('Powder', 917), ('Films_Coated_Surface', 326)]
+  nffa_sem: 25194 rows, 0 without an image, 0 undecodable -> dropped
+  nffa_sem: 25194 images, 4598 exact duplicates removed
+  near-copy check nffa_sem: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK nffa_sem: 20000 points, 16 features, 8 groups (image (clipL))
+== phytoplankton (image, family bloombio_phyto, route hf_image)
+  downloading https://huggingface.co/datasets/bloombio/phytoplankton-microscopy/resolve/37d4c9ae30ba698c8edca4825409daa23586bd4b/classification/train-00000-of-00007.parquet
+  downloading https://huggingface.co/datasets/bloombio/phytoplankton-microscopy/resolve/37d4c9ae30ba698c8edca4825409daa23586bd4b/classification/train-00001-of-00007.parquet
+  downloading https://huggingface.co/datasets/bloombio/phytoplankton-microscopy/resolve/37d4c9ae30ba698c8edca4825409daa23586bd4b/classification/train-00002-of-00007.parquet
+  downloading https://huggingface.co/datasets/bloombio/phytoplankton-microscopy/resolve/37d4c9ae30ba698c8edca4825409daa23586bd4b/classification/train-00003-of-00007.parquet
+  downloading https://huggingface.co/datasets/bloombio/phytoplankton-microscopy/resolve/37d4c9ae30ba698c8edca4825409daa23586bd4b/classification/train-00004-of-00007.parquet
+  downloading https://huggingface.co/datasets/bloombio/phytoplankton-microscopy/resolve/37d4c9ae30ba698c8edca4825409daa23586bd4b/classification/train-00005-of-00007.parquet
+  downloading https://huggingface.co/datasets/bloombio/phytoplankton-microscopy/resolve/37d4c9ae30ba698c8edca4825409daa23586bd4b/classification/train-00006-of-00007.parquet
+  downloading https://huggingface.co/datasets/bloombio/phytoplankton-microscopy/resolve/37d4c9ae30ba698c8edca4825409daa23586bd4b/classification/validation-00000-of-00002.parquet
+  downloading https://huggingface.co/datasets/bloombio/phytoplankton-microscopy/resolve/37d4c9ae30ba698c8edca4825409daa23586bd4b/classification/validation-00001-of-00002.parquet
+  downloading https://huggingface.co/datasets/bloombio/phytoplankton-microscopy/resolve/37d4c9ae30ba698c8edca4825409daa23586bd4b/classification/test-00000-of-00002.parquet
+  downloading https://huggingface.co/datasets/bloombio/phytoplankton-microscopy/resolve/37d4c9ae30ba698c8edca4825409daa23586bd4b/classification/test-00001-of-00002.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 438 examples [00:00, 2367.75 examples/s]Generating train split: 1479 examples [00:00, 3476.61 examples/s]Generating train split: 2520 examples [00:00, 3993.18 examples/s]Generating train split: 3560 examples [00:00, 4109.15 examples/s]Generating train split: 4600 examples [00:01, 4069.88 examples/s]Generating train split: 5640 examples [00:01, 4017.43 examples/s]Generating train split: 6680 examples [00:01, 3693.28 examples/s]Generating train split: 7680 examples [00:01, 4025.89 examples/s]Generating train split: 8463 examples [00:02, 4008.13 examples/s]Generating train split: 9250 examples [00:02, 4065.44 examples/s]Generating train split: 10042 examples [00:02, 4020.71 examples/s]Generating train split: 10432 examples [00:02, 4064.90 examples/s]
+  bloombio/phytoplankton-microscopy: 10432 rows from 11 parquet files (37d4c9ae30ba), columns ['image', 'label']
+  labels kept: 6814 of 10432 rows, 12 groups [('Pediastrum', 920), ('Rhizosolenia', 863), ('Scenedesmus', 711), ('Aulacoseira', 657), ('Chaetoceros', 519), ('Navicula', 489), ('Cosmarium', 480), ('Arthrospira platensis', 467), ('Staurastrum', 446), ('Asterionellopsis glacialis', 441), ('Merismopedia', 419), ('Guinardia flaccida', 402)]
+  phytoplankton: 6814 rows, 0 without an image, 0 undecodable -> dropped
+  phytoplankton: 6814 images, 0 exact duplicates removed
+  near-copy check phytoplankton: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK phytoplankton: 6814 points, 16 features, 12 groups (image (clipL))
+== bd_herbal_plants (image, family agml_bd_herbal, route hf_image)
+  downloading https://huggingface.co/datasets/Project-AgML/BDHerbalPlants_variety_classification/resolve/e9c03cef7557a8ebb65a005211a2008f79713926/raw/train-00000-of-00001.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 1792 examples [00:00, 18265.80 examples/s]
+  Project-AgML/BDHerbalPlants_variety_classification: 1792 rows from 1 parquet files (e9c03cef7557), columns ['image', 'label']
+  labels kept: 1792 of 1792 rows, 8 groups [('Kalokeshi', 243), ('Datura (Datura stramonium)', 238), ('Thankuni (Centella asiatica)', 236), ('Tulsi (Ocimum tenuiflorum)', 227), ('Dhonya Pata ( Coriandrum Sativum)', 223), ('Pudina (Mentha Arvensis)', 222), ('Neem (Azadirachta indica)', 214), ('Pathor Kuchi (Kalanchoe pinnata)', 189)]
+  bd_herbal_plants: 1792 rows, 0 without an image, 0 undecodable -> dropped
+  bd_herbal_plants: 1792 images, 2 exact duplicates removed
+  near-copy check bd_herbal_plants: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK bd_herbal_plants: 1790 points, 16 features, 8 groups (image (clipL))
+== water_hyacinth (image, family agml_water_hyacinth, route hf_image)
+  downloading https://huggingface.co/datasets/Project-AgML/WaterHyacinth_variety_classification/resolve/77edfcf1f8abca679a041222d2fd7f18232adc36/raw/train-00000-of-00004.parquet
+  downloading https://huggingface.co/datasets/Project-AgML/WaterHyacinth_variety_classification/resolve/77edfcf1f8abca679a041222d2fd7f18232adc36/raw/train-00001-of-00004.parquet
+  downloading https://huggingface.co/datasets/Project-AgML/WaterHyacinth_variety_classification/resolve/77edfcf1f8abca679a041222d2fd7f18232adc36/raw/train-00002-of-00004.parquet
+  downloading https://huggingface.co/datasets/Project-AgML/WaterHyacinth_variety_classification/resolve/77edfcf1f8abca679a041222d2fd7f18232adc36/raw/train-00003-of-00004.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 97 examples [00:00, 689.79 examples/s]Generating train split: 291 examples [00:00, 1042.88 examples/s]Generating train split: 545 examples [00:00, 1102.84 examples/s]Generating train split: 739 examples [00:00, 1081.30 examples/s]Generating train split: 993 examples [00:00, 1175.44 examples/s]Generating train split: 1187 examples [00:01, 1209.78 examples/s]Generating train split: 1440 examples [00:01, 1226.26 examples/s]Generating train split: 1634 examples [00:01, 1296.43 examples/s]Generating train split: 1790 examples [00:01, 1267.89 examples/s]
+  Project-AgML/WaterHyacinth_variety_classification: 1790 rows from 4 parquet files (77edfcf1f8ab), columns ['image', 'label']
+  labels kept: 1790 of 1790 rows, 4 groups [('Water Lettuce (Pistia stratiotes)', 480), ('Common Water Hyacinth (Eichornia crassipes)', 470), ('Heartleaf False Pickerelweed (Monochoria korsakowii)', 450), ('Common Duckweeds (Lemna minor)', 390)]
+  water_hyacinth: 1790 rows, 0 without an image, 0 undecodable -> dropped
+  water_hyacinth: 1790 images, 3 exact duplicates removed
+  near-copy check water_hyacinth: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK water_hyacinth: 1787 points, 16 features, 4 groups (image (clipL))
+== ign_france_aerial (image, family ign_france, route hf_image)
+  downloading https://huggingface.co/datasets/hadrilec/satellite-pictures-classification-ign-france/resolve/d0e3bc5c724006680110770cdc4e8c6dd82ace58/data/train-00000-of-00001.parquet
+  downloading https://huggingface.co/datasets/hadrilec/satellite-pictures-classification-ign-france/resolve/d0e3bc5c724006680110770cdc4e8c6dd82ace58/data/val-00000-of-00001.parquet
+  downloading https://huggingface.co/datasets/hadrilec/satellite-pictures-classification-ign-france/resolve/d0e3bc5c724006680110770cdc4e8c6dd82ace58/data/test-00000-of-00001.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 7400 examples [00:00, 63622.49 examples/s]Generating train split: 16500 examples [00:00, 78288.27 examples/s]Generating train split: 28200 examples [00:00, 94951.21 examples/s]Generating train split: 40000 examples [00:00, 96066.77 examples/s]
+  hadrilec/satellite-pictures-classification-ign-france: 40000 rows from 3 parquet files (d0e3bc5c7240), columns ['image', 'label']
+  labels kept: 40000 of 40000 rows, 4 groups [('sea', 10000), ('forest', 10000), ('urban', 10000), ('field', 10000)]
+  ign_france_aerial: 30000 rows, 0 without an image, 0 undecodable -> dropped
+  ign_france_aerial: 30000 images, 0 exact duplicates removed
+  near-copy check ign_france_aerial: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK ign_france_aerial: 20000 points, 16 features, 4 groups (image (clipL))
+== mineral_species (image, family mineralimage5k, route hf_image)
+  downloading https://huggingface.co/datasets/Nech-C/mineralimage5K-98/resolve/36f71feae7778d32dd94b956bb4976420508cc95/data/train-00000-of-00006.parquet
+  downloading https://huggingface.co/datasets/Nech-C/mineralimage5K-98/resolve/36f71feae7778d32dd94b956bb4976420508cc95/data/train-00001-of-00006.parquet
+  downloading https://huggingface.co/datasets/Nech-C/mineralimage5K-98/resolve/36f71feae7778d32dd94b956bb4976420508cc95/data/train-00002-of-00006.parquet
+  downloading https://huggingface.co/datasets/Nech-C/mineralimage5K-98/resolve/36f71feae7778d32dd94b956bb4976420508cc95/data/train-00003-of-00006.parquet
+  downloading https://huggingface.co/datasets/Nech-C/mineralimage5K-98/resolve/36f71feae7778d32dd94b956bb4976420508cc95/data/train-00004-of-00006.parquet
+  downloading https://huggingface.co/datasets/Nech-C/mineralimage5K-98/resolve/36f71feae7778d32dd94b956bb4976420508cc95/data/train-00005-of-00006.parquet
+  downloading https://huggingface.co/datasets/Nech-C/mineralimage5K-98/resolve/36f71feae7778d32dd94b956bb4976420508cc95/data/validation-00000-of-00002.parquet
+  downloading https://huggingface.co/datasets/Nech-C/mineralimage5K-98/resolve/36f71feae7778d32dd94b956bb4976420508cc95/data/validation-00001-of-00002.parquet
+  downloading https://huggingface.co/datasets/Nech-C/mineralimage5K-98/resolve/36f71feae7778d32dd94b956bb4976420508cc95/data/test-00000-of-00002.parquet
+  downloading https://huggingface.co/datasets/Nech-C/mineralimage5K-98/resolve/36f71feae7778d32dd94b956bb4976420508cc95/data/test-00001-of-00002.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 400 examples [00:00, 3692.99 examples/s]Generating train split: 1200 examples [00:00, 5308.42 examples/s]Generating train split: 2000 examples [00:00, 6039.74 examples/s]Generating train split: 2638 examples [00:00, 5788.27 examples/s]Generating train split: 3238 examples [00:00, 5581.86 examples/s]Generating train split: 3838 examples [00:00, 5607.19 examples/s]Generating train split: 4476 examples [00:00, 5647.31 examples/s]Generating train split: 5276 examples [00:00, 5968.87 examples/s]Generating train split: 6076 examples [00:01, 6376.09 examples/s]Generating train split: 6814 examples [00:01, 5929.95 examples/s]Generating train split: 7614 examples [00:01, 6027.96 examples/s]Generating train split: 8414 examples [00:01, 6241.00 examples/s]Generating train split: 9152 examples [00:01, 6281.59 examples/s]Generating train split: 9952 examples [00:01, 6480.57 examples/s]Generating train split: 10790 examples [00:01, 6574.94 examples/s]Generating train split: 11590 examples [00:01, 6762.47 examples/s]Generating train split: 12390 examples [00:02, 6049.14 examples/s]Generating train split: 13028 examples [00:02, 2608.11 examples/s]Generating train split: 13828 examples [00:02, 3188.40 examples/s]Generating train split: 14503 examples [00:02, 3492.12 examples/s]Generating train split: 15003 examples [00:03, 2279.64 examples/s]Generating train split: 15403 examples [00:03, 2392.90 examples/s]Generating train split: 15977 examples [00:03, 2863.65 examples/s]Generating train split: 16677 examples [00:03, 3494.52 examples/s]Generating train split: 17352 examples [00:03, 4017.36 examples/s]Generating train split: 18052 examples [00:04, 4393.11 examples/s]Generating train split: 18326 examples [00:04, 4487.90 examples/s]
+  Nech-C/mineralimage5K-98: 18326 rows from 10 parquet files (36f71feae777), columns ['image', 'name']
+  labels kept: 7923 of 18326 rows, 12 groups [('quartz', 2023), ('topaz', 867), ('chalcedony', 708), ('cassiterite', 679), ('hematite', 670), ('magnetite', 543), ('beryl', 512), ('silver', 442), ('gold', 403), ('corundum', 373), ('microcline', 354), ('diopside', 349)]
+  mineral_species: 7923 rows, 0 without an image, 0 undecodable -> dropped
+  mineral_species: 7923 images, 3 exact duplicates removed
+  near-copy check mineral_species: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK mineral_species: 7920 points, 16 features, 12 groups (image (clipL))
+== defungi (image, family defungi, route zip_image)
+  downloading https://archive.ics.uci.edu/static/public/773/defungi.zip
+  defungi: 9114 image files in the zip
+  labels kept: 9114 of 9114 rows, 5 groups [('H1', 4404), ('H2', 2334), ('H3', 819), ('H5', 818), ('H6', 739)]
+  defungi: 9114 images, 0 undecodable -> dropped
+  defungi: 9114 images, 59 exact duplicates removed
+  near-copy check defungi: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK defungi: 9055 points, 16 features, 5 groups (image (clipL))
+== malaysian_fish (image, family turbid_fish_my, route hf_image)
+  downloading https://huggingface.co/datasets/mieraehh/5_Malaysian_Fish_Species_in_Turbid_Water/resolve/d3eb0bbd6d56256c0e5a27bd13079baa17558ce6/default/train/0000.parquet
+  HTTP 429 on https://huggingface.co/datasets/mieraehh/5_Malaysian_Fish_Species_in_Turbid_Water/resolve/afd065f203aca97f978663d09e9c05; waiting 36 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mieraehh/5_Malaysian_Fish_Species_in_Turbid_Water/resolve/afd065f203aca97f978663d09e9c05; waiting 36 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mieraehh/5_Malaysian_Fish_Species_in_Turbid_Water/resolve/afd065f203aca97f978663d09e9c05; waiting 36 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mieraehh/5_Malaysian_Fish_Species_in_Turbid_Water/resolve/afd065f203aca97f978663d09e9c05; waiting 36 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mieraehh/5_Malaysian_Fish_Species_in_Turbid_Water/resolve/afd065f203aca97f978663d09e9c05; waiting 36 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mieraehh/5_Malaysian_Fish_Species_in_Turbid_Water/resolve/afd065f203aca97f978663d09e9c05; waiting 36 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mieraehh/5_Malaysian_Fish_Species_in_Turbid_Water/resolve/afd065f203aca97f978663d09e9c05; waiting 36 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mieraehh/5_Malaysian_Fish_Species_in_Turbid_Water/resolve/afd065f203aca97f978663d09e9c05; waiting 36 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mieraehh/5_Malaysian_Fish_Species_in_Turbid_Water/resolve/afd065f203aca97f978663d09e9c05; waiting 36 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mieraehh/5_Malaysian_Fish_Species_in_Turbid_Water/resolve/afd065f203aca97f978663d09e9c05; waiting 36 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mieraehh/5_Malaysian_Fish_Species_in_Turbid_Water/resolve/afd065f203aca97f978663d09e9c05; waiting 36 s (1/40)
+  HTTP 429 on https://huggingface.co/datasets/mieraehh/5_Malaysian_Fish_Species_in_Turbid_Water/resolve/afd065f203aca97f978663d09e9c05; waiting 36 s (1/40)
+  default/train/0000.parquet: 5400 rows so far, 5400 images kept on disk
+  labels kept: 5400 of 5400 rows, 5 groups [('Catfish', 1080), ('Climbing perch', 1080), ('Giant gourami', 1080), ('Iridescent shark', 1080), ('Tinfoil barb', 1080)]
+  malaysian_fish: 5400 rows, 0 without an image, 0 undecodable -> dropped
+  malaysian_fish: 5400 images, 511 exact duplicates removed
+  near-copy check malaysian_fish: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK malaysian_fish: 4889 points, 16 features, 5 groups (image (clipL))
+== hurricane_damage (image, family hurricane_harvey, route hf_image)
+  downloading https://huggingface.co/datasets/jonathan-roberts1/Satellite-Images-of-Hurricane-Damage/resolve/4bb60de01b2d9e323d364d76d8b08c2eaeef1a64/data/train-00000-of-00001-662258fe8a4f018c.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 10000 examples [00:00, 293244.40 examples/s]
+  jonathan-roberts1/Satellite-Images-of-Hurricane-Damage: 10000 rows from 1 parquet files (4bb60de01b2d), columns ['image', 'label']
+  labels kept: 10000 of 10000 rows, 2 groups [('0', 5000), ('1', 5000)]
+  hurricane_damage: 10000 rows, 0 without an image, 0 undecodable -> dropped
+  hurricane_damage: 10000 images, 5 exact duplicates removed
+  near-copy check hurricane_damage: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK hurricane_damage: 9995 points, 16 features, 2 groups (image (clipL))
+== sorghum_weeds (image, family agml_sorghum_weed, route hf_image)
+  downloading https://huggingface.co/datasets/Project-AgML/sorghum_weed_classification/resolve/539677cb6a26f3d1d293e53e9ea7129a94d8f8df/data/train-00000-of-00001.parquet
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 4312 examples [00:00, 55997.30 examples/s]
+  Project-AgML/sorghum_weed_classification: 4312 rows from 1 parquet files (539677cb6a26), columns ['image', 'label']
+  labels kept: 4312 of 4312 rows, 3 groups [('Grass', 1467), ('BroadLeafWeed', 1441), ('Sorghum', 1404)]
+  sorghum_weeds: 4312 rows, 0 without an image, 0 undecodable -> dropped
+  sorghum_weeds: 4312 images, 0 exact duplicates removed
+  near-copy check sorghum_weeds: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK sorghum_weeds: 4312 points, 16 features, 3 groups (image (clipL))
+== jute_pest (image, family jute_pest_bd, route zip_image)
+  downloading https://archive.ics.uci.edu/static/public/920/jute+pest+dataset.zip
+  jute_pest: 7236 image files in the zip
+  labels kept: 7236 of 7236 rows, 17 groups [('Jute Stem Weevil', 771), ('Jute Aphid', 580), ('Jute Red Mite', 530), ('Mealybug', 525), ('Jute Hairy', 442), ('Cutworm', 437), ('Field Cricket', 426), ('Pod Borer', 411), ('Jute Semilooper', 398), ('Yellow Mite', 396), ('Termite odontotermes (Rambur)', 361), ('Black Hairy', 359), ('Scopula Emissaria', 350), ('Leaf Beetle', 343), ('Termite', 337), ('Jute Stem Girdler', 311), ('Beet Armyworm', 259)]
+  jute_pest: 7236 images, 0 undecodable -> dropped
+  jute_pest: 7236 images, 100 exact duplicates removed
+  near-copy check jute_pest: 0.00% of points at cosine > 0.99 (most:  0.00%)
+OK jute_pest: 7136 points, 16 features, 17 groups (image (clipL))
+image: 16 of 16 built
+DONE 40 sets
