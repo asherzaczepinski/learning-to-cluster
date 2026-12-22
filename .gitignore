@@ -30,3 +30,9 @@ picker4/results4.tgz
 picker4/results/*.npz
 picker5/results/*.joblib
 picker5/results5.tgz
+final10/data/*.npz
+final10/t10data.tgz
+final10/results10.tgz
+final10/stage/
+picker11/results11.tgz
+picker11/results/*.npz

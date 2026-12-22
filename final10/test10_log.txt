@@ -1,0 +1,383 @@
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+open-clip-torch 4.3.0 requires tiktoken, which is not installed.
+open-clip-torch 4.3.0 requires torch>=2.6, but you have torch 2.5.1+cu124 which is incompatible.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+debconf: delaying package configuration, since apt-utils is not installed
+Selecting previously unselected package libarchive13:amd64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 14747 files and directories currently installed.)
+Preparing to unpack .../libarchive13_3.6.0-1ubuntu1.10_amd64.deb ...
+Unpacking libarchive13:amd64 (3.6.0-1ubuntu1.10) ...
+Selecting previously unselected package libarchive-tools.
+Preparing to unpack .../libarchive-tools_3.6.0-1ubuntu1.10_amd64.deb ...
+Unpacking libarchive-tools (3.6.0-1ubuntu1.10) ...
+Selecting previously unselected package unrar-free.
+Preparing to unpack .../unrar-free_1%3a0.0.2-0.1_amd64.deb ...
+Unpacking unrar-free (1:0.0.2-0.1) ...
+Setting up libarchive13:amd64 (3.6.0-1ubuntu1.10) ...
+Setting up unrar-free (1:0.0.2-0.1) ...
+update-alternatives: using /usr/bin/unrar-free to provide /usr/bin/unrar (unrar) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/unrar.1.gz because associated file /usr/share/man/man1/unrar-free.1.gz (of link group unrar) doesn't exist
+Setting up libarchive-tools (3.6.0-1ubuntu1.10) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.8) ...
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+baselines/TabClustPFN/checkpoints/step-10000.ckpt: OK
+../picker5/results/picker_v5.joblib: OK
+../picker4/results/picker_v4.joblib: OK
+../proto/ckpt_vbig_control_q2.pt: OK
+../baselines/ClustRecNet/models/resnet.pth: OK
+../picker4/requirements.txt: OK
+../picker5/pick5.py: OK
+../picker4/pick4.py: OK
+data/acm_ccs.npz: OK
+data/bd_herbal_plants.npz: OK
+data/botswana_hyperspectral.npz: OK
+data/ccsn_clouds.npz: OK
+data/cve_cwe_type.npz: OK
+data/damage_social.npz: OK
+data/defungi.npz: OK
+data/domars16k_landforms.npz: OK
+data/fermi_4fgl_class.npz: OK
+data/harth_activity.npz: OK
+data/hipparcos_spectral_class.npz: OK
+data/hurricane_damage.npz: OK
+data/hyrank_dioni.npz: OK
+data/icd10_chapter.npz: OK
+data/ign_france_aerial.npz: OK
+data/jute_pest.npz: OK
+data/malaysian_fish.npz: OK
+data/mhealth_activity.npz: OK
+data/mineral_species.npz: OK
+data/nffa_sem.npz: OK
+data/nhtsa_component.npz: OK
+data/no_robots_category.npz: OK
+data/opentrivia_category.npz: OK
+data/osdg_sdg.npz: OK
+data/osha_event_type.npz: OK
+data/pavement_surfaces.npz: OK
+data/phytoplankton.npz: OK
+data/recipe_dish_type.npz: OK
+data/recycling_ddg.npz: OK
+data/resume_category.npz: OK
+data/selfback_activity.npz: OK
+data/shopify_category.npz: OK
+data/sib200_topic.npz: OK
+data/sorghum_weeds.npz: OK
+data/student_question_subject.npz: OK
+data/synth10000.npz: OK
+data/synth10001.npz: OK
+data/synth10002.npz: OK
+data/synth10004.npz: OK
+data/synth10006.npz: OK
+data/synth10007.npz: OK
+data/synth10008.npz: OK
+data/synth10009.npz: OK
+data/synth10010.npz: OK
+data/synth10011.npz: OK
+data/synth10012.npz: OK
+data/synth10013.npz: OK
+data/synth10014.npz: OK
+data/synth10015.npz: OK
+data/synth10016.npz: OK
+data/synth10017.npz: OK
+data/synth10018.npz: OK
+data/synth10019.npz: OK
+data/synth10020.npz: OK
+data/synth10021.npz: OK
+data/synth10022.npz: OK
+data/synth10023.npz: OK
+data/synth10024.npz: OK
+data/synth10025.npz: OK
+data/synth10026.npz: OK
+data/synth10027.npz: OK
+data/synth10028.npz: OK
+data/synth10029.npz: OK
+data/synth10030.npz: OK
+data/synth10031.npz: OK
+data/synth10032.npz: OK
+data/synth10033.npz: OK
+data/synth10034.npz: OK
+data/synth10035.npz: OK
+data/synth10036.npz: OK
+data/synth10037.npz: OK
+data/synth10038.npz: OK
+data/synth10039.npz: OK
+data/synth10040.npz: OK
+data/synth10041.npz: OK
+data/tiselac_landcover.npz: OK
+data/water_hyacinth.npz: OK
+data/xglue_news_category.npz: OK
+data/yc_industry.npz: OK
+data/youtube_category.npz: OK
+data/manifest.json: OK
+data/manifest_synth.json: OK
+
+📥 Loading model from: /root/ltc/final10/../baselines/ClustRecNet/models/resnet.pth
+✅ Model loaded and set to eval mode.
+s0: gaussian, 7 groups
+s1: gaussian, 7 groups
+s2: gaussian, 7 groups
+s3: dbscan, 1 groups
+s4: dbscan, 1 groups
+s5: dbscan, 1 groups
+ 
+Loading checkpoint from: /root/ltc/final4/../baselines/TabClustPFN/checkpoints/step-10000.ckpt
+Model (TabClusterIMAB) loaded successfully.
+TabClustPFN done: 6 samples
+ 
+    13s fcps/hepta (3-D)           dev       v5 LEIDEN        PICKER v5: 1.000  GMM + BIC: 1.000  alone: LEIDEN: 1.000  PICKER v4: 1.000  ClustRecNet: 1.000  TabClustPFN: 1.000
+    15s uci/wine (13-D)            dev       v5 KMEANS        PICKER v5: 0.897  GMM + BIC: 0.436  alone: LEIDEN: 0.819  PICKER v4: 0.850  ClustRecNet: 0.000  TabClustPFN: 0.808
+tering, 2 groups
+s58: spectral_clustering, 2 groups
+s59: spectral_clustering, 2 groups
+s6: spectral_clustering, 2 groups
+s60: spectral_clustering, 9 groups
+s61: spectral_clustering, 5 groups
+s62: spectral_clustering, 2 groups
+s63: spectral_clustering, 2 groups
+s64: spectral_clustering, 2 groups
+s65: gaussian, 15 groups
+s66: spectral_clustering, 2 groups
+s67: spectral_clustering, 12 groups
+s68: spectral_clustering, 2 groups
+s69: spectral_clustering, 15 groups
+s7: gaussian, 3 groups
+s70: spectral_clustering, 15 groups
+s71: spectral_clustering, 13 groups
+s72: spectral_clustering, 3 groups
+s73: spectral_clustering, 2 groups
+s74: spectral_clustering, 2 groups
+s75: gaussian, 13 groups
+s76: gaussian, 15 groups
+s77: gaussian, 15 groups
+s78: spectral_clustering, 2 groups
+s79: gaussian, 15 groups
+s8: spectral_clustering, 2 groups
+s80: spectral_clustering, 3 groups
+s81: spectral_clustering, 2 groups
+s82: gaussian, 15 groups
+s83: gaussian, 15 groups
+s84: spectral_clustering, 2 groups
+s85: gaussian, 11 groups
+s86: spectral_clustering, 2 groups
+s87: spectral_clustering, 2 groups
+s88: gaussian, 15 groups
+s89: spectral_clustering, 2 groups
+s9: spectral_clustering, 2 groups
+s90: spectral_clustering, 13 groups
+s91: spectral_clustering, 2 groups
+s92: spectral_clustering, 15 groups
+s93: gaussian, 15 groups
+s94: spectral_clustering, 14 groups
+s95: gaussian, 14 groups
+s96: gaussian, 15 groups
+s97: spectral_clustering, 14 groups
+s98: spectral_clustering, 9 groups
+s99: spectral_clustering, 3 groups
+ 
+Loading checkpoint from: /root/ltc/final4/../baselines/TabClustPFN/checkpoints/step-10000.ckpt
+Model (TabClusterIMAB) loaded successfully.
+TabClustPFN done: 240 samples
+ 
+    17s hipparcos_spectral_class   real      v5 UMAP-HDBSCAN  PICKER v5: 0.213  GMM + BIC: 0.179  alone: LEIDEN: 0.208  PICKER v4: 0.224  ClustRecNet: 0.146  TabClustPFN: 0.107
+    26s mhealth_activity           real      v5 GMM           PICKER v5: 0.279  GMM + BIC: 0.279  alone: LEIDEN: 0.284  PICKER v4: 0.259  ClustRecNet: 0.000  TabClustPFN: 0.054
+    33s harth_activity             real      v5 SHAPES        PICKER v5: 0.612  GMM + BIC: 0.440  alone: LEIDEN: 0.225  PICKER v4: 0.612  ClustRecNet: 0.174  TabClustPFN: 0.616
+    40s tiselac_landcover          real      v5 LEIDEN        PICKER v5: 0.321  GMM + BIC: 0.224  alone: LEIDEN: 0.321  PICKER v4: 0.321  ClustRecNet: 0.007  TabClustPFN: 0.130
+    47s selfback_activity          real      v5 SHAPES        PICKER v5: 0.110  GMM + BIC: 0.167  alone: LEIDEN: 0.145  PICKER v4: 0.112  ClustRecNet: 0.099  TabClustPFN: 0.108
+    53s botswana_hyperspectral     real      v5 SPHERE        PICKER v5: 0.290  GMM + BIC: 0.273  alone: LEIDEN: 0.469  PICKER v4: 0.264  ClustRecNet: 0.214  TabClustPFN: 0.143
+    59s fermi_4fgl_class           real      v5 KMEANS        PICKER v5: 0.093  GMM + BIC: 0.152  alone: LEIDEN: 0.081  PICKER v4: 0.036  ClustRecNet: -0.007  TabClustPFN: 0.106
+    66s hyrank_dioni               real      v5 GMM           PICKER v5: 0.342  GMM + BIC: 0.342  alone: LEIDEN: 0.229  PICKER v4: 0.279  ClustRecNet: 0.090  TabClustPFN: 0.193
+    72s osha_event_type            real      v5 GMM           PICKER v5: 0.225  GMM + BIC: 0.225  alone: LEIDEN: 0.196  PICKER v4: 0.246  ClustRecNet: 0.056  TabClustPFN: 0.136
+    77s nhtsa_component            real      v5 LEIDEN        PICKER v5: 0.442  GMM + BIC: 0.577  alone: LEIDEN: 0.442  PICKER v4: 0.505  ClustRecNet: 0.208  TabClustPFN: 0.455
+    84s youtube_category           real      v5 GMM           PICKER v5: 0.190  GMM + BIC: 0.190  alone: LEIDEN: 0.184  PICKER v4: 0.179  ClustRecNet: 0.010  TabClustPFN: 0.100
+    91s xglue_news_category        real      v5 LEIDEN        PICKER v5: 0.230  GMM + BIC: 0.295  alone: LEIDEN: 0.230  PICKER v4: 0.239  ClustRecNet: 0.052  TabClustPFN: 0.260
+    97s no_robots_category         real      v5 LEIDEN        PICKER v5: 0.236  GMM + BIC: 0.291  alone: LEIDEN: 0.236  PICKER v4: 0.238  ClustRecNet: 0.068  TabClustPFN: 0.193
+   104s cve_cwe_type               real      v5 GMM           PICKER v5: 0.466  GMM + BIC: 0.466  alone: LEIDEN: 0.336  PICKER v4: 0.430  ClustRecNet: 0.138  TabClustPFN: 0.223
+   111s opentrivia_category        real      v5 GMM           PICKER v5: 0.206  GMM + BIC: 0.206  alone: LEIDEN: 0.362  PICKER v4: 0.206  ClustRecNet: 0.174  TabClustPFN: 0.312
+   117s yc_industry                real      v5 LEIDEN        PICKER v5: 0.140  GMM + BIC: 0.195  alone: LEIDEN: 0.140  PICKER v4: 0.169  ClustRecNet: 0.067  TabClustPFN: 0.057
+   124s recipe_dish_type           real      v5 LEIDEN        PICKER v5: 0.141  GMM + BIC: 0.198  alone: LEIDEN: 0.141  PICKER v4: 0.162  ClustRecNet: 0.132  TabClustPFN: 0.136
+   131s student_question_subject   real      v5 GMM           PICKER v5: 0.485  GMM + BIC: 0.485  alone: LEIDEN: 0.263  PICKER v4: 0.374  ClustRecNet: 0.041  TabClustPFN: 0.235
+   138s icd10_chapter              real      v5 LEIDEN        PICKER v5: 0.368  GMM + BIC: 0.462  alone: LEIDEN: 0.368  PICKER v4: 0.386  ClustRecNet: -0.003  TabClustPFN: 0.422
+   144s sib200_topic               real      v5 LEIDEN        PICKER v5: 0.366  GMM + BIC: 0.277  alone: LEIDEN: 0.366  PICKER v4: 0.332  ClustRecNet: -0.002  TabClustPFN: 0.321
+   151s osdg_sdg                   real      v5 GMM           PICKER v5: 0.102  GMM + BIC: 0.102  alone: LEIDEN: 0.333  PICKER v4: 0.162  ClustRecNet: 0.125  TabClustPFN: 0.209
+   158s shopify_category           real      v5 UMAP-HDBSCAN  PICKER v5: 0.048  GMM + BIC: 0.015  alone: LEIDEN: 0.045  PICKER v4: 0.044  ClustRecNet: 0.016  TabClustPFN: 0.044
+   165s acm_ccs                    real      v5 LEIDEN        PICKER v5: 0.204  GMM + BIC: 0.139  alone: LEIDEN: 0.204  PICKER v4: 0.198  ClustRecNet: 0.033  TabClustPFN: 0.065
+   171s resume_category            real      v5 LEIDEN        PICKER v5: 0.358  GMM + BIC: 0.158  alone: LEIDEN: 0.358  PICKER v4: 0.362  ClustRecNet: 0.279  TabClustPFN: 0.022
+   176s ccsn_clouds                real      v5 LEIDEN        PICKER v5: 0.150  GMM + BIC: 0.105  alone: LEIDEN: 0.150  PICKER v4: 0.141  ClustRecNet: 0.009  TabClustPFN: 0.127
+   182s pavement_surfaces          real      v5 LEIDEN        PICKER v5: 0.374  GMM + BIC: 0.238  alone: LEIDEN: 0.374  PICKER v4: 0.305  ClustRecNet: 0.275  TabClustPFN: 0.182
+   189s domars16k_landforms        real      v5 LEIDEN        PICKER v5: 0.259  GMM + BIC: 0.109  alone: LEIDEN: 0.259  PICKER v4: 0.263  ClustRecNet: 0.103  TabClustPFN: 0.158
+   195s damage_social              real      v5 SPHERE        PICKER v5: 0.312  GMM + BIC: 0.367  alone: LEIDEN: 0.278  PICKER v4: 0.327  ClustRecNet: 0.137  TabClustPFN: 0.438
+   201s recycling_ddg              real      v5 LEIDEN        PICKER v5: 0.522  GMM + BIC: 0.237  alone: LEIDEN: 0.522  PICKER v4: 0.538  ClustRecNet: 0.196  TabClustPFN: 0.246
+   208s nffa_sem                   real      v5 LEIDEN        PICKER v5: 0.223  GMM + BIC: 0.177  alone: LEIDEN: 0.223  PICKER v4: 0.199  ClustRecNet: 0.057  TabClustPFN: 0.173
+   214s phytoplankton              real      v5 GMM           PICKER v5: 0.414  GMM + BIC: 0.414  alone: LEIDEN: 0.575  PICKER v4: 0.425  ClustRecNet: 0.172  TabClustPFN: 0.468
+   219s bd_herbal_plants           real      v5 LEIDEN        PICKER v5: 0.747  GMM + BIC: 0.639  alone: LEIDEN: 0.747  PICKER v4: 0.790  ClustRecNet: 0.687  TabClustPFN: 0.267
+   224s water_hyacinth             real      v5 UMAP-GMM      PICKER v5: 0.368  GMM + BIC: 0.385  alone: LEIDEN: 0.335  PICKER v4: 0.358  ClustRecNet: 0.411  TabClustPFN: 0.312
+   231s ign_france_aerial          real      v5 SPHERE        PICKER v5: 0.748  GMM + BIC: 0.688  alone: LEIDEN: 0.530  PICKER v4: 0.728  ClustRecNet: 0.364  TabClustPFN: 0.486
+   237s mineral_species            real      v5 LEIDEN        PICKER v5: 0.161  GMM + BIC: 0.105  alone: LEIDEN: 0.161  PICKER v4: 0.165  ClustRecNet: 0.042  TabClustPFN: 0.102
+   244s defungi                    real      v5 LEIDEN        PICKER v5: 0.081  GMM + BIC: 0.132  alone: LEIDEN: 0.081  PICKER v4: 0.127  ClustRecNet: 0.150  TabClustPFN: 0.219
+   250s malaysian_fish             real      v5 SPHERE        PICKER v5: 0.010  GMM + BIC: 0.007  alone: LEIDEN: 0.018  PICKER v4: 0.003  ClustRecNet: 0.000  TabClustPFN: 0.001
+   256s hurricane_damage           real      v5 UMAP-HDBSCAN  PICKER v5: 0.232  GMM + BIC: 0.399  alone: LEIDEN: 0.165  PICKER v4: 0.242  ClustRecNet: 0.134  TabClustPFN: 0.223
+   262s sorghum_weeds              real      v5 SPHERE        PICKER v5: 0.824  GMM + BIC: 0.778  alone: LEIDEN: 0.454  PICKER v4: 0.826  ClustRecNet: 0.079  TabClustPFN: 0.446
+   268s jute_pest                  real      v5 LEIDEN        PICKER v5: 0.412  GMM + BIC: 0.289  alone: LEIDEN: 0.412  PICKER v4: 0.425  ClustRecNet: 0.125  TabClustPFN: 0.259
+   272s synth10000                 synthetic v5 SHAPES        PICKER v5: 0.995  GMM + BIC: 0.552  alone: LEIDEN: 0.526  PICKER v4: 0.995  ClustRecNet: 0.511  TabClustPFN: 0.502
+   276s synth10001                 synthetic v5 SHAPES        PICKER v5: 0.991  GMM + BIC: 0.560  alone: LEIDEN: 0.951  PICKER v4: 0.991  ClustRecNet: 0.812  TabClustPFN: 0.243
+   281s synth10002                 synthetic v5 SHAPES        PICKER v5: 0.724  GMM + BIC: 0.573  alone: LEIDEN: 0.228  PICKER v4: 0.695  ClustRecNet: 0.342  TabClustPFN: 0.221
+   285s synth10004                 synthetic v5 SHAPES        PICKER v5: 0.988  GMM + BIC: 0.271  alone: LEIDEN: 0.731  PICKER v4: 0.989  ClustRecNet: 0.316  TabClustPFN: 0.163
+   290s synth10006                 synthetic v5 SHAPES        PICKER v5: 0.996  GMM + BIC: 0.642  alone: LEIDEN: 0.158  PICKER v4: 0.994  ClustRecNet: 0.912  TabClustPFN: 0.893
+   294s synth10007                 synthetic v5 SHAPES        PICKER v5: 0.762  GMM + BIC: 0.520  alone: LEIDEN: 0.236  PICKER v4: 0.762  ClustRecNet: 0.716  TabClustPFN: 0.536
+   298s synth10008                 synthetic v5 SHAPES        PICKER v5: 1.000  GMM + BIC: 1.000  alone: LEIDEN: 0.462  PICKER v4: 1.000  ClustRecNet: 0.994  TabClustPFN: 0.982
+   303s synth10009                 synthetic v5 SHAPES        PICKER v5: 0.884  GMM + BIC: 0.920  alone: LEIDEN: 0.542  PICKER v4: 0.892  ClustRecNet: 0.621  TabClustPFN: 0.736
+   307s synth10010                 synthetic v5 UMAP-HDBSCAN  PICKER v5: 0.937  GMM + BIC: 0.997  alone: LEIDEN: 0.192  PICKER v4: 0.845  ClustRecNet: 0.956  TabClustPFN: 0.515
+   312s synth10011                 synthetic v5 SHAPES        PICKER v5: 1.000  GMM + BIC: 1.000  alone: LEIDEN: 0.451  PICKER v4: 1.000  ClustRecNet: 1.000  TabClustPFN: 1.000
+   316s synth10012                 synthetic v5 SHAPES        PICKER v5: 0.930  GMM + BIC: 0.416  alone: LEIDEN: 0.112  PICKER v4: 0.930  ClustRecNet: 0.571  TabClustPFN: 0.191
+   320s synth10013                 synthetic v5 HDBSCAN       PICKER v5: 1.000  GMM + BIC: 1.000  alone: LEIDEN: 0.226  PICKER v4: 1.000  ClustRecNet: 1.000  TabClustPFN: 0.776
+   325s synth10014                 synthetic v5 WARD          PICKER v5: 0.910  GMM + BIC: 0.936  alone: LEIDEN: 0.662  PICKER v4: 0.907  ClustRecNet: 0.918  TabClustPFN: 0.651
+   330s synth10015                 synthetic v5 SHAPES        PICKER v5: 0.845  GMM + BIC: 0.715  alone: LEIDEN: 0.390  PICKER v4: 0.845  ClustRecNet: 0.628  TabClustPFN: 0.743
+   334s synth10016                 synthetic v5 SHAPES        PICKER v5: 0.916  GMM + BIC: 0.951  alone: LEIDEN: 0.179  PICKER v4: 0.917  ClustRecNet: 0.912  TabClustPFN: 0.461
+   339s synth10017                 synthetic v5 UMAP-HDBSCAN  PICKER v5: 0.980  GMM + BIC: 0.979  alone: LEIDEN: 0.156  PICKER v4: 0.980  ClustRecNet: 0.980  TabClustPFN: 0.218
+   344s synth10018                 synthetic v5 SHAPES        PICKER v5: 0.781  GMM + BIC: 0.447  alone: LEIDEN: 0.209  PICKER v4: 0.781  ClustRecNet: 0.639  TabClustPFN: 0.494
+   349s synth10019                 synthetic v5 SHAPES        PICKER v5: 1.000  GMM + BIC: 1.000  alone: LEIDEN: 0.410  PICKER v4: 1.000  ClustRecNet: 0.599  TabClustPFN: 0.995
+   353s synth10020                 synthetic v5 SHAPES        PICKER v5: 0.996  GMM + BIC: 0.979  alone: LEIDEN: 0.798  PICKER v4: 0.996  ClustRecNet: 0.974  TabClustPFN: 0.852
+   357s synth10021                 synthetic v5 GRAPH         PICKER v5: 0.995  GMM + BIC: 0.470  alone: LEIDEN: 0.984  PICKER v4: 0.997  ClustRecNet: 0.659  TabClustPFN: 0.281
+   362s synth10022                 synthetic v5 SHAPES        PICKER v5: 0.887  GMM + BIC: 0.269  alone: LEIDEN: 0.140  PICKER v4: 0.887  ClustRecNet: 0.272  TabClustPFN: 0.226
+   366s synth10023                 synthetic v5 SHAPES        PICKER v5: 1.000  GMM + BIC: 1.000  alone: LEIDEN: 0.137  PICKER v4: 0.998  ClustRecNet: 1.000  TabClustPFN: 0.605
+   371s synth10024                 synthetic v5 HDBSCAN       PICKER v5: 0.821  GMM + BIC: 0.847  alone: LEIDEN: 0.199  PICKER v4: 0.826  ClustRecNet: 0.817  TabClustPFN: 0.825
+   375s synth10025                 synthetic v5 GMM           PICKER v5: 0.548  GMM + BIC: 0.548  alone: LEIDEN: 0.296  PICKER v4: 0.548  ClustRecNet: 0.430  TabClustPFN: 0.403
+   380s synth10026                 synthetic v5 GMM           PICKER v5: 0.998  GMM + BIC: 0.998  alone: LEIDEN: 0.332  PICKER v4: 0.990  ClustRecNet: 0.881  TabClustPFN: 0.769
+   384s synth10027                 synthetic v5 SHAPES        PICKER v5: 0.971  GMM + BIC: 0.249  alone: LEIDEN: 0.081  PICKER v4: 0.971  ClustRecNet: 0.615  TabClustPFN: 0.528
+   389s synth10028                 synthetic v5 SHAPES        PICKER v5: 0.995  GMM + BIC: 0.170  alone: LEIDEN: 0.135  PICKER v4: 0.995  ClustRecNet: 0.136  TabClustPFN: 0.043
+   394s synth10029                 synthetic v5 SHAPES        PICKER v5: 0.753  GMM + BIC: 0.158  alone: LEIDEN: 0.123  PICKER v4: 0.753  ClustRecNet: 0.119  TabClustPFN: 0.005
+   398s synth10030                 synthetic v5 SHAPES        PICKER v5: 1.000  GMM + BIC: 0.331  alone: LEIDEN: 0.988  PICKER v4: 0.999  ClustRecNet: 0.566  TabClustPFN: 0.388
+   403s synth10031                 synthetic v5 SHAPES        PICKER v5: 1.000  GMM + BIC: 0.257  alone: LEIDEN: 0.157  PICKER v4: 1.000  ClustRecNet: 0.742  TabClustPFN: 0.624
+   407s synth10032                 synthetic v5 SHAPES        PICKER v5: 0.865  GMM + BIC: 0.119  alone: LEIDEN: 0.068  PICKER v4: 0.865  ClustRecNet: 0.078  TabClustPFN: 0.081
+   412s synth10033                 synthetic v5 SHAPES        PICKER v5: 0.930  GMM + BIC: 0.925  alone: LEIDEN: 0.785  PICKER v4: 0.935  ClustRecNet: 0.343  TabClustPFN: 0.593
+   416s synth10034                 synthetic v5 SHAPES        PICKER v5: 0.977  GMM + BIC: 0.984  alone: LEIDEN: 0.507  PICKER v4: 0.982  ClustRecNet: 0.984  TabClustPFN: 0.984
+   421s synth10035                 synthetic v5 GMM           PICKER v5: 0.719  GMM + BIC: 0.719  alone: LEIDEN: 0.137  PICKER v4: 0.719  ClustRecNet: 0.293  TabClustPFN: 0.357
+   425s synth10036                 synthetic v5 SHAPES        PICKER v5: 0.934  GMM + BIC: 0.548  alone: LEIDEN: 0.910  PICKER v4: 0.934  ClustRecNet: 0.775  TabClustPFN: 0.437
+   429s synth10037                 synthetic v5 GMM           PICKER v5: 0.174  GMM + BIC: 0.174  alone: LEIDEN: 0.110  PICKER v4: 0.177  ClustRecNet: 0.212  TabClustPFN: 0.172
+   434s synth10038                 synthetic v5 GMM           PICKER v5: 0.950  GMM + BIC: 0.950  alone: LEIDEN: 0.550  PICKER v4: 0.942  ClustRecNet: 0.794  TabClustPFN: 0.817
+   438s synth10039                 synthetic v5 SHAPES        PICKER v5: 0.946  GMM + BIC: 0.231  alone: LEIDEN: 0.082  PICKER v4: 0.946  ClustRecNet: 0.428  TabClustPFN: 0.158
+   442s synth10040                 synthetic v5 SHAPES        PICKER v5: 0.864  GMM + BIC: 0.951  alone: LEIDEN: 0.245  PICKER v4: 0.864  ClustRecNet: 0.698  TabClustPFN: 0.716
+   447s synth10041                 synthetic v5 SHAPES        PICKER v5: 0.941  GMM + BIC: 0.268  alone: LEIDEN: 0.206  PICKER v4: 0.941  ClustRecNet: 0.223  TabClustPFN: 0.205
+# Test 10 results (plan in PREREGISTRATION.md, committed and pushed before any test-10 download)
+
+40 fresh real datasets, 40 fresh synthetic shape datasets; ARI on all points, mean of 3 samples of 800.
+
+| | Question | Picker v5 | Other | Difference [95% CI] | wins / losses | Wilcoxon p | Verdict |
+|---|---|---:|---:|---:|---|---:|---|
+| H1 | better than GMM on real data | 0.308 | 0.285 | +0.022 [-0.004, +0.051] | 18 / 12 | 0.196 | not significant |
+| H2 | better than GMM on fresh shapes | 0.898 | 0.641 | +0.257 [+0.166, +0.358] | 22 / 7 | 0.000148 | **better** |
+| H3 | better than Leiden alone on real data | 0.308 | 0.286 | +0.021 [-0.013, +0.060] | 12 / 7 | 0.244 | not significant |
+| H5 | better than picker v4 on real data (secondary) | 0.308 | 0.305 | +0.003 [-0.007, +0.013] | 15 / 15 | 0.971 | not significant |
+| H4 | not worse than GMM on real data (margin 0.05) | | | +0.022 [-0.004, +0.051] | | | **not worse** |
+
+**H1 not shown; as good as the Gaussian mixture on real data (H4). It does NOT beat Leiden alone (H3 not shown).**
+
+## Every method (secondary)
+
+| Method | Real | Shapes |
+|---|---:|---:|
+| PICKER v5 | 0.308 | 0.898 |
+| GMM + BIC | 0.285 | 0.641 |
+| alone: LEIDEN | 0.286 | 0.370 |
+| PICKER v4 | 0.305 | 0.895 |
+| ClustRecNet | 0.126 | 0.637 |
+| TabClustPFN | 0.219 | 0.510 |
+| alone: SPHERE | 0.290 | 0.360 |
+| alone: HDBSCAN | 0.112 | 0.707 |
+| alone: SHAPES | 0.092 | 0.884 |
+| alone: GRAPH | 0.176 | 0.360 |
+| alone: KMEANS | 0.228 | 0.640 |
+| alone: WARD | 0.191 | 0.666 |
+| alone: SPECTRAL | 0.238 | 0.351 |
+| alone: UMAP-HDBSCAN | 0.251 | 0.530 |
+| alone: UMAP-GMM | 0.264 | 0.342 |
+| pick by silhouette | 0.152 | 0.672 |
+| pick by Calinski-Harabasz | 0.236 | 0.605 |
+| pick by Davies-Bouldin | 0.122 | 0.616 |
+| pick by stability | 0.251 | 0.802 |
+| pick by agreement | 0.286 | 0.654 |
+| perfect pick | 0.379 | 0.914 |
+
+## Picker v5 vs choosing by an internal index (secondary; Amendment 1)
+
+| Label-free way to choose among the 11 options | Real | v5 - it, real [95% CI] | Shapes | v5 - it, shapes [95% CI] |
+|---|---:|---:|---:|---:|
+| pick by silhouette | 0.152 | +0.156 [+0.111, +0.202] | 0.672 | +0.226 [+0.152, +0.306] |
+| pick by Calinski-Harabasz | 0.236 | +0.071 [+0.032, +0.110] | 0.605 | +0.292 [+0.192, +0.402] |
+| pick by Davies-Bouldin | 0.122 | +0.186 [+0.136, +0.238] | 0.616 | +0.282 [+0.199, +0.369] |
+| pick by stability | 0.251 | +0.057 [+0.020, +0.091] | 0.802 | +0.095 [+0.052, +0.143] |
+| pick by agreement | 0.286 | +0.022 [-0.010, +0.054] | 0.654 | +0.244 [+0.149, +0.346] |
+
+## Same comparison scored by AMI instead of ARI (secondary; Amendment 1)
+
+| Method | Real (AMI) | Shapes (AMI) |
+|---|---:|---:|
+| PICKER v5 | 0.409 | 0.885 |
+| PICKER v4 | 0.406 | 0.882 |
+| GMM + BIC | 0.371 | 0.749 |
+| alone: LEIDEN | 0.409 | 0.592 |
+| perfect pick (AMI) | 0.451 | 0.896 |
+| pick by silhouette | 0.253 | 0.728 |
+| pick by Calinski-Harabasz | 0.343 | 0.703 |
+| pick by Davies-Bouldin | 0.220 | 0.679 |
+| pick by stability | 0.349 | 0.815 |
+| pick by agreement | 0.400 | 0.743 |
+
+H1 by AMI: v5 - GMM + BIC = +0.038 [+0.019, +0.056] (real data)
+
+H3 by AMI: v5 - alone: LEIDEN = -0.000 [-0.021, +0.022] (real data)
+
+Cost: running all 11 options takes 4 CPU-seconds per 800-point sample (median; max 6), plus the shape model on the GPU; the picker itself adds well under a second.
+
+## Real datasets (ARI)
+
+| Dataset | n | groups | v5 | v5 pick | v4 | v4 picks | Leiden | GMM + BIC | perfect |
+|---|---:|---:|---:|---|---:|---|---:|---:|---:|
+| hipparcos_spectral_class | 20,000 | 6 | 0.213 | UMAP-HDBSCAN | 0.224 | HDBSCAN UMAP-HDBSCAN GMM | 0.208 | 0.179 | 0.274 |
+| mhealth_activity | 20,000 | 12 | 0.279 | GMM | 0.259 | SPHERE GMM GMM | 0.284 | 0.279 | 0.301 |
+| harth_activity | 20,000 | 12 | 0.612 | SHAPES | 0.612 | SHAPES SHAPES SHAPES | 0.225 | 0.440 | 0.612 |
+| tiselac_landcover | 20,000 | 9 | 0.321 | LEIDEN | 0.321 | LEIDEN LEIDEN LEIDEN | 0.321 | 0.224 | 0.393 |
+| selfback_activity | 20,000 | 9 | 0.110 | SHAPES | 0.112 | UMAP-HDBSCAN SHAPES SHAPES | 0.145 | 0.167 | 0.167 |
+| botswana_hyperspectral | 3,248 | 14 | 0.290 | SPHERE | 0.264 | GMM SPHERE SHAPES | 0.469 | 0.273 | 0.473 |
+| fermi_4fgl_class | 4,253 | 5 | 0.093 | KMEANS | 0.036 | WARD KMEANS KMEANS | 0.081 | 0.152 | 0.155 |
+| hyrank_dioni | 19,257 | 12 | 0.342 | GMM | 0.279 | GMM LEIDEN KMEANS | 0.229 | 0.342 | 0.363 |
+| osha_event_type | 4,077 | 7 | 0.225 | GMM | 0.246 | SPECTRAL GMM UMAP-HDBSCAN | 0.196 | 0.225 | 0.274 |
+| nhtsa_component | 6,685 | 4 | 0.442 | LEIDEN | 0.505 | LEIDEN GMM LEIDEN | 0.442 | 0.577 | 0.638 |
+| youtube_category | 10,428 | 12 | 0.190 | GMM | 0.179 | SPHERE GMM UMAP-HDBSCAN | 0.184 | 0.190 | 0.209 |
+| xglue_news_category | 20,000 | 8 | 0.230 | LEIDEN | 0.239 | LEIDEN UMAP-HDBSCAN LEIDEN | 0.230 | 0.295 | 0.481 |
+| no_robots_category | 9,808 | 9 | 0.236 | LEIDEN | 0.238 | LEIDEN LEIDEN GMM | 0.236 | 0.291 | 0.336 |
+| cve_cwe_type | 20,000 | 10 | 0.466 | GMM | 0.430 | GMM SPHERE UMAP-GMM | 0.336 | 0.466 | 0.499 |
+| opentrivia_category | 20,000 | 12 | 0.206 | GMM | 0.206 | SPECTRAL GMM GMM | 0.362 | 0.206 | 0.373 |
+| yc_industry | 4,992 | 7 | 0.140 | LEIDEN | 0.169 | LEIDEN LEIDEN GMM | 0.140 | 0.195 | 0.206 |
+| recipe_dish_type | 20,000 | 11 | 0.141 | LEIDEN | 0.162 | SPECTRAL LEIDEN SPECTRAL | 0.141 | 0.198 | 0.215 |
+| student_question_subject | 20,000 | 4 | 0.485 | GMM | 0.374 | LEIDEN GMM UMAP-HDBSCAN | 0.263 | 0.485 | 0.489 |
+| icd10_chapter | 20,000 | 12 | 0.368 | LEIDEN | 0.386 | SPECTRAL GMM UMAP-HDBSCAN | 0.368 | 0.462 | 0.470 |
+| sib200_topic | 1,004 | 7 | 0.366 | LEIDEN | 0.332 | LEIDEN GMM LEIDEN | 0.366 | 0.277 | 0.366 |
+| osdg_sdg | 20,000 | 16 | 0.102 | GMM | 0.162 | GMM UMAP-GMM GMM | 0.333 | 0.102 | 0.348 |
+| shopify_category | 20,000 | 16 | 0.048 | UMAP-HDBSCAN | 0.044 | UMAP-HDBSCAN LEIDEN LEIDEN | 0.045 | 0.015 | 0.059 |
+| acm_ccs | 20,000 | 10 | 0.204 | LEIDEN | 0.198 | LEIDEN LEIDEN SPHERE | 0.204 | 0.139 | 0.214 |
+| resume_category | 2,167 | 19 | 0.358 | LEIDEN | 0.362 | KMEANS LEIDEN LEIDEN | 0.358 | 0.158 | 0.410 |
+| ccsn_clouds | 2,526 | 11 | 0.150 | LEIDEN | 0.141 | UMAP-GMM SPHERE UMAP-GMM | 0.150 | 0.105 | 0.162 |
+| pavement_surfaces | 1,000 | 10 | 0.374 | LEIDEN | 0.305 | WARD LEIDEN LEIDEN | 0.374 | 0.238 | 0.374 |
+| domars16k_landforms | 16,150 | 15 | 0.259 | LEIDEN | 0.263 | UMAP-GMM LEIDEN LEIDEN | 0.259 | 0.109 | 0.287 |
+| damage_social | 5,847 | 6 | 0.312 | SPHERE | 0.327 | LEIDEN SPHERE GMM | 0.278 | 0.367 | 0.424 |
+| recycling_ddg | 2,957 | 11 | 0.522 | LEIDEN | 0.538 | LEIDEN KMEANS KMEANS | 0.522 | 0.237 | 0.538 |
+| nffa_sem | 20,000 | 8 | 0.223 | LEIDEN | 0.199 | GMM GMM LEIDEN | 0.223 | 0.177 | 0.223 |
+| phytoplankton | 6,814 | 12 | 0.414 | GMM | 0.425 | GMM SPHERE GMM | 0.575 | 0.414 | 0.575 |
+| bd_herbal_plants | 1,790 | 8 | 0.747 | LEIDEN | 0.790 | SPHERE UMAP-GMM LEIDEN | 0.747 | 0.639 | 0.803 |
+| water_hyacinth | 1,787 | 4 | 0.368 | UMAP-GMM | 0.358 | SPHERE LEIDEN GRAPH | 0.335 | 0.385 | 0.455 |
+| ign_france_aerial | 20,000 | 4 | 0.748 | SPHERE | 0.728 | SPHERE GMM SPECTRAL | 0.530 | 0.688 | 0.759 |
+| mineral_species | 7,920 | 12 | 0.161 | LEIDEN | 0.165 | LEIDEN LEIDEN KMEANS | 0.161 | 0.105 | 0.175 |
+| defungi | 9,055 | 5 | 0.081 | LEIDEN | 0.127 | SPECTRAL LEIDEN LEIDEN | 0.081 | 0.132 | 0.237 |
+| malaysian_fish | 4,889 | 5 | 0.010 | SPHERE | 0.003 | SPHERE WARD SPECTRAL | 0.018 | 0.007 | 0.019 |
+| hurricane_damage | 9,995 | 2 | 0.232 | UMAP-HDBSCAN | 0.242 | LEIDEN UMAP-HDBSCAN UMAP-HDBSCAN | 0.165 | 0.399 | 0.519 |
+| sorghum_weeds | 4,312 | 3 | 0.824 | SPHERE | 0.826 | GMM SPHERE SPHERE | 0.454 | 0.778 | 0.826 |
+| jute_pest | 7,136 | 17 | 0.412 | LEIDEN | 0.425 | UMAP-HDBSCAN LEIDEN UMAP-GMM | 0.412 | 0.289 | 0.465 |
+| data clues (size, dimension, spread, GMM fit signals, shape-model statistics) | 0.423 | -0.005 [-0.012, +0.001] | 0.910 | -0.001 |
+| internal indices (silhouette, Calinski-Harabasz, Davies-Bouldin) | 0.430 | +0.002 [-0.004, +0.007] | 0.911 | -0.000 |
+| stability over resamples | 0.426 | -0.002 [-0.008, +0.003] | 0.911 | -0.000 |
+/opt/conda/lib/python3.11/site-packages/joblib/externals/loky/backend/resource_tracker.py:444: UserWarning: resource_tracker: There appear to be 1 leaked file objects to clean up at shutdown: {'/dev/shm/joblib_memmapping_folder_6458_7ba8a078507c447193b8bc8fd5353cde_fd2b8501c8754f3493e3997067f04fe1/6458-136964617572560-2f9c0248422d4ff286ca7b63bc570703.pkl': 16}
+  warnings.warn(

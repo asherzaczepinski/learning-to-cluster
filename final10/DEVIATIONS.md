@@ -23,3 +23,9 @@ had to be fixed on the box this time, and no set was rebuilt.
    (15 planned + jute_pest). Every image and text set passed the near-copy check (largest: no_robots_category and
    opentrivia_category, 0.01% vs mmlu_pro_category; rule 1%). Every table passed the leak check except item 2. The 40
    shapes (seeds 10000-10041) match the checksums of the files built on the Mac.
+
+## After the run (no hypothesis affected)
+6. **The paper extras on development data (picker5/extras5.py) hit their 60-minute time limit** after 3 of the 5
+   clue-group ablations (data clues -0.005 [-0.012, +0.001], internal indices +0.002 [-0.004, +0.007], stability
+   -0.002 [-0.008, +0.003]; lines in test10_log.txt). The index-picker CV table and the last two ablations were lost
+   (written only at the end). Development data only; test 10's results are complete.

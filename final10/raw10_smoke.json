@@ -1,0 +1,150 @@
+{
+ "fcps/hepta (3-D)": {
+  "PICKER v5": 1.0,
+  "GMM + BIC": 1.0,
+  "alone: LEIDEN": 1.0,
+  "PICKER v4": 1.0,
+  "ClustRecNet": 1.0,
+  "TabClustPFN": 1.0,
+  "alone: SPHERE": 0.7975065950225123,
+  "alone: HDBSCAN": 1.0,
+  "alone: SHAPES": 1.0,
+  "alone: GRAPH": 1.0,
+  "alone: KMEANS": 1.0,
+  "alone: WARD": 1.0,
+  "alone: SPECTRAL": 1.0,
+  "alone: UMAP-HDBSCAN": 1.0,
+  "alone: UMAP-GMM": 0.9091896098975166,
+  "pick by silhouette": 1.0,
+  "pick by Calinski-Harabasz": 1.0,
+  "pick by Davies-Bouldin": 1.0,
+  "pick by stability": 1.0,
+  "pick by agreement": 1.0,
+  "perfect pick": 1.0,
+  "group": "dev",
+  "n": 212,
+  "true groups": 7,
+  "pick v5": "LEIDEN",
+  "picks v4": [
+   "LEIDEN",
+   "LEIDEN",
+   "UMAP-HDBSCAN"
+  ],
+  "AMI": {
+   "PICKER v5": 1.0,
+   "PICKER v4": 1.0,
+   "GMM + BIC": 1.0,
+   "alone: LEIDEN": 1.0,
+   "perfect pick (AMI)": 1.0,
+   "pick by silhouette": 1.0,
+   "pick by Calinski-Harabasz": 1.0,
+   "pick by Davies-Bouldin": 1.0,
+   "pick by stability": 1.0,
+   "pick by agreement": 1.0
+  },
+  "index picks": [
+   {
+    "pick by silhouette": "GMM",
+    "pick by Calinski-Harabasz": "GMM",
+    "pick by Davies-Bouldin": "GMM",
+    "pick by stability": "GMM",
+    "pick by agreement": "GMM"
+   },
+   {
+    "pick by silhouette": "GMM",
+    "pick by Calinski-Harabasz": "GMM",
+    "pick by Davies-Bouldin": "GMM",
+    "pick by stability": "GMM",
+    "pick by agreement": "GMM"
+   },
+   {
+    "pick by silhouette": "GMM",
+    "pick by Calinski-Harabasz": "GMM",
+    "pick by Davies-Bouldin": "HDBSCAN",
+    "pick by stability": "GMM",
+    "pick by agreement": "GMM"
+   }
+  ],
+  "CPU seconds per sample (all 11 options)": 2.1035377979278564,
+  "fails": [],
+  "ClustRecNet algos": [
+   "gaussian",
+   "gaussian",
+   "gaussian"
+  ]
+ },
+ "uci/wine (13-D)": {
+  "PICKER v5": 0.8974949815093206,
+  "GMM + BIC": 0.43597274461630614,
+  "alone: LEIDEN": 0.8185002617773525,
+  "PICKER v4": 0.8497695015684054,
+  "ClustRecNet": 0.0,
+  "TabClustPFN": 0.8076571646868511,
+  "alone: SPHERE": 0.1344032504129646,
+  "alone: HDBSCAN": 0.46867969972228013,
+  "alone: SHAPES": 0.748688026286108,
+  "alone: GRAPH": 0.45356971295106,
+  "alone: KMEANS": 0.8974949815093206,
+  "alone: WARD": 0.7899332213582837,
+  "alone: SPECTRAL": 0.8283681410876073,
+  "alone: UMAP-HDBSCAN": 0.7741763976704018,
+  "alone: UMAP-GMM": 0.3722885841893094,
+  "pick by silhouette": 0.46867969972228013,
+  "pick by Calinski-Harabasz": 0.8974949815093206,
+  "pick by Davies-Bouldin": 0.46867969972228013,
+  "pick by stability": 0.7495198919899005,
+  "pick by agreement": 0.7889472921474492,
+  "perfect pick": 0.8974949815093206,
+  "group": "dev",
+  "n": 178,
+  "true groups": 3,
+  "pick v5": "KMEANS",
+  "picks v4": [
+   "KMEANS",
+   "SPECTRAL",
+   "SPECTRAL"
+  ],
+  "AMI": {
+   "PICKER v5": 0.874579440437926,
+   "PICKER v4": 0.8215482549448031,
+   "GMM + BIC": 0.5584943146645757,
+   "alone: LEIDEN": 0.7975547322660308,
+   "perfect pick (AMI)": 0.874579440437926,
+   "pick by silhouette": 0.6098635319582137,
+   "pick by Calinski-Harabasz": 0.874579440437926,
+   "pick by Davies-Bouldin": 0.6098635319582137,
+   "pick by stability": 0.7775098621652505,
+   "pick by agreement": 0.7788646372770905
+  },
+  "index picks": [
+   {
+    "pick by silhouette": "HDBSCAN",
+    "pick by Calinski-Harabasz": "KMEANS",
+    "pick by Davies-Bouldin": "HDBSCAN",
+    "pick by stability": "GRAPH",
+    "pick by agreement": "UMAP-HDBSCAN"
+   },
+   {
+    "pick by silhouette": "HDBSCAN",
+    "pick by Calinski-Harabasz": "KMEANS",
+    "pick by Davies-Bouldin": "HDBSCAN",
+    "pick by stability": "KMEANS",
+    "pick by agreement": "UMAP-HDBSCAN"
+   },
+   {
+    "pick by silhouette": "HDBSCAN",
+    "pick by Calinski-Harabasz": "KMEANS",
+    "pick by Davies-Bouldin": "HDBSCAN",
+    "pick by stability": "KMEANS",
+    "pick by agreement": "LEIDEN"
+   }
+  ],
+  "CPU seconds per sample (all 11 options)": 1.6733676592508953,
+  "fails": [],
+  "ClustRecNet algos": [
+   "dbscan",
+   "dbscan",
+   "dbscan"
+  ]
+ }
+}

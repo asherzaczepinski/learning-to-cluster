@@ -736,3 +736,13 @@ vote fixes that but adds only +0.004. v4 also beat Leiden in CV (+0.032) and tie
 evidence here. Box $0.11 (a first box never started, $0). Test 10: 54 new candidates + 7 never-run test-9 reserves,
 random order seed 10 (b2086a5), 16 image / 16 text / 8 table + 21 reserves; pre-registration e86ed56 (H3: v5 beats
 Leiden alone). 40 shapes, seeds 10000-10041.
+
+## Dec 22 ~12:10: TEST 10 (pre-registered, 40 fresh real sets + 40 shapes): v5 ties both GMM and Leiden on real data
+H1 v5 vs GMM real 0.308 vs 0.285, +0.022 [-0.004, +0.051] not shown (first miss since test 7); H2 shapes 0.898 vs
+0.641 +0.257 better; H3 vs Leiden alone 0.286, +0.021 [-0.013, +0.060] not shown; H4 not worse holds; H5 vs v4
++0.003 n.s. v5 has the highest real-data mean of every method but no significant lead. Amendment 1 (secondary): v5
+beats choosing by silhouette (+0.156 [+0.111, +0.202]), Calinski-Harabasz (+0.071), Davies-Bouldin (+0.186),
+stability (+0.057 [+0.020, +0.091]); agreement +0.022 n.s. on real but +0.244 on shapes. AMI: v5 vs GMM +0.038
+[+0.019, +0.056]; vs Leiden 0.000. ClustRecNet 0.126, TabClustPFN 0.219, perfect pick 0.379. Deviations: pucrio
+(offline), cic_ids2017 (leak check, likely false positive), mic21 (>20 GB) replaced by reserves by rule. Box ~$1.2.
+Next (Asher): picker v11 = cautious picks + attention picker with a goes-bad head per method, practice incl. test 10.
