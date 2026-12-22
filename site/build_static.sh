@@ -7,7 +7,8 @@ OUT=site/_deploy
 rm -rf "$OUT/img" "$OUT"/*.html "$OUT"/*.js "$OUT"/*.pdf "$OUT"/*.png 2>/dev/null || true
 mkdir -p "$OUT/img"
 .venv/bin/python site/make_compare_data.py > /dev/null
-cp site/index.html site/map.html site/compare.html site/compare_data.js "$OUT/"
+cp site/index.html site/map.html site/compare.html site/compare_data.js site/explorer.js "$OUT/"
+[ -f site/viz_data.json ] && cp site/viz_data.json "$OUT/"
 cp paper/paper.pdf "$OUT/paper.pdf"
 [ -f proto/results/gallery.png ] && cp proto/results/gallery.png "$OUT/gallery.png"
 for f in clusterability/results/prior2_samples.png router/results/router_map.png router/results/router_map_hard.png \

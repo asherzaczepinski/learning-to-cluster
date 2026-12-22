@@ -32,6 +32,21 @@
   .verdict p { font-size: 15.5px; color: var(--ink2); margin: 0; }
   .yes { color: var(--mint); } .no { color: var(--rose); } .maybe { color: var(--amber); }
 
+  .ex-card { margin-top: 18px; }
+  .ex-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .ex-nav { font: inherit; font-size: 18px; font-weight: 800; width: 40px; height: 36px; border-radius: 10px; border: 1.5px solid var(--rule); background: #fff; cursor: pointer; color: var(--ink); }
+  .ex-nav:hover { border-color: var(--ink); }
+  .ex-sel { font: inherit; font-size: 15px; font-weight: 650; height: 36px; border-radius: 10px; border: 1.5px solid var(--rule); padding: 0 10px; background: #fff; color: var(--ink); max-width: 100%; flex: 0 1 340px; min-width: 0; }
+  .ex-meta { font-size: 14px; color: var(--ink2); }
+  .ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ex-grid figure { margin: 0; }
+  .ex-grid figcaption { font-size: 14.5px; margin-bottom: 6px; color: var(--ink2); min-height: 44px; }
+  .ex-grid figcaption b { color: var(--ink); }
+  .ex-c { display: block; width: 100%; aspect-ratio: 1.15; border-radius: 14px; background: radial-gradient(circle at 50% 40%, #fbfcfe, #eef2f9); cursor: grab; touch-action: none; }
+  .ex-c:active { cursor: grabbing; }
+  .ex-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .ex-hint { font-size: 13.5px; color: var(--ink3); margin: 10px 0 0; }
+  @media (max-width: 640px) { .ex-grid { grid-template-columns: 1fr; } .ex-c { aspect-ratio: 1.3; } .ex-sel { flex: 1 1 0; } .ex-meta { flex-basis: 100%; } .ex-grid figcaption { min-height: 0; } }
   .top-now { margin-top: 26px; }
   .top-lede { font-size: clamp(18px, 1.9vw, 21px); line-height: 1.55; color: var(--ink2); max-width: 880px; }
   .top-lede b { color: var(--ink); }
@@ -189,6 +204,11 @@
     <h1>Learning to Cluster</h1>
     <div class="top-now">
       <p class="top-lede"><b>What has improved.</b> The project started as a transformer that learns what a cluster is from made-up examples. It beat HDBSCAN, but on real data it kept losing to the plain Gaussian mixture (GMM): significantly worse in test 4, still behind in tests 5 and 6, level in test 7. Your idea in test 8 changed that. Instead of blending methods, the picker runs five methods, reads clues from the data and from each method's answer, and keeps <em>one</em> answer. On 29 fresh real datasets it scored <b>0.418 against GMM's 0.376</b>: the first win over GMM in eight pre-registered tests, though a narrow one. It also roughly doubled ClustRecNet (0.214), the newest published picker.</p>
+      <div class="tv-card ex-card">
+        <div class="tv-h">See it cluster: click through the test 8 datasets</div>
+        <div class="tv-s">Real images, text and tables it had never seen, plus synthetic shapes. Left: the real answer. Right: what your picker returned, or switch to any single method.</div>
+        <div id="explorer"></div>
+      </div>
       <div class="top-vis">
         <div class="tv-card">
           <div class="tv-h">The road to beating GMM on real data</div>
@@ -814,6 +834,7 @@
 </div>
 
 <script src="/compare_data.js"></script>
+<script src="/explorer.js"></script>
 <script>
 (() => {
   // tests 4-8: best method of each test minus GMM + BIC on real data (results_tests.json of each test)
